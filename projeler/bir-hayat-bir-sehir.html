@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bir Hayat, Bir Şehir · Serkan A.</title>
-  <meta name="description" content="Bir Hayat, Bir Şehir: Android için çevrimdışı 3B yaşam ve şehir simülasyonu. Şu an karakter prototipi.">
+  <meta name="description" content="Bir Hayat, Bir Şehir: Android için çevrimdışı 3B yaşam ve şehir simülasyonu. Şu an oynanabilir karakter prototipi: yürü, koş, kamera takip eder.">
   <meta property="og:title" content="Bir Hayat, Bir Şehir">
-  <meta property="og:description" content="Android için çevrimdışı 3B yaşam ve şehir simülasyonu. Şu an karakter prototipi.">
+  <meta property="og:description" content="Android için çevrimdışı 3B yaşam ve şehir simülasyonu. Şu an oynanabilir karakter prototipi: yürü, koş, kamera takip eder.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://serkan737526.github.io/assets/img/bir-hayat-bir-sehir-1.jpg">
+  <meta property="og:image" content="https://serkan737526.github.io/assets/img/bir-hayat-bir-sehir-2.jpg">
   <link rel="canonical" href="https://serkan737526.github.io/projeler/bir-hayat-bir-sehir.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
@@ -36,30 +36,36 @@
     <div class="project-hero">
       <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Godot 4</span><span class="tag">Android hedefi</span><span class="tag">Tarayıcı</span></div>
       <h1>Bir Hayat, Bir Şehir</h1>
-      <p class="lead">Android için çevrimdışı, 3B bir yaşam ve şehir simülasyonu. Bu sürüm yalnızca karakter prototipidir: ortada bir karakter zemine düşüp duruyor. Hareket, kamera ve oyun içeriği henüz yok.</p>
+      <p class="lead">Android için çevrimdışı, 3B bir yaşam ve şehir simülasyonu. Bu sürüm bir karakter prototipidir: gri bir sahnede karakteri klavye ile yürütüp koşturabilirsiniz, kamera arkadan takip eder. Şehir, görevler ve araçlar henüz yok.</p>
       <div class="btns">
         <a class="btn primary" href="../bir-hayat-bir-sehir/" target="_blank" rel="noopener">Tarayıcıda dene</a>
       </div>
     </div>
 
     <figure class="shot">
-      <img src="../assets/img/bir-hayat-bir-sehir-1.jpg" alt="Gri zeminde duran tek bir karakter kapsülü" width="480" height="360">
-      <figcaption>Karakter prototipi: kapsül zemine oturur ve durur.</figcaption>
+      <img src="../assets/img/bir-hayat-bir-sehir-2.jpg" alt="Gri bir sahnede karakter kapsülü ve iki blok; kamera karakteri arkadan izliyor" width="480" height="360">
+      <figcaption>Karakter prototipi: kamera karakteri arkadan ve yukarıdan izler.</figcaption>
     </figure>
 
     <section>
-      <h2>Ne oynanabilir?</h2>
-      <p>Şu an kontrol yok. Sayfayı açtığınızda karakter yukarıdan düşer ve zeminde durur. Bu, karakterin zemine oturduğunu gösteren ilk adımdır.</p>
-      <p>Telefonda test edilmedi. Tarayıcı sürümü bilgisayarda açılmak için hazırlandı.</p>
+      <h2>Nasıl oynanır?</h2>
+      <p>Amaç şimdilik karakterin hareketini ve kamerayı denemek. Klavye ile oynanır:</p>
+      <ul>
+        <li><strong>W A S D</strong>: yürü (ileri, sola, geri, sağa)</li>
+        <li><strong>Shift</strong> (basılı tut) + yön: koş</li>
+      </ul>
+      <p>Sahnede iki blok var; karakter bloklara çarpar. Kamera duvarların içine girmez.</p>
+      <p>Telefonda çalışmaz: dokunmatik kontrol henüz yok. Tarayıcı sürümü bilgisayar içindir.</p>
     </section>
 
     <section>
       <h2>Bu sürümde yenilikler</h2>
-      <p class="sub">Sürüm 0.1.0 · 27.11.2026</p>
+      <p class="sub">Sürüm 0.2.0 · 27.11.2026</p>
       <ul>
-        <li>Karakter sahnesi: kapsül gövde, çarpışma kutusu ve yerçekimi.</li>
-        <li>Zemine oturma: karakter zemin altına inmiyor ve titremiyor.</li>
-        <li>Tarayıcı için ilk derleme (Godot 4, Compatibility çizici).</li>
+        <li>Yürüme ve koşma: W A S D ve Shift ile hareket, ivmeli hız ve dönüş.</li>
+        <li>Üçüncü şahıs takip kamerası: yumuşak takip, duvar içine girmez.</li>
+        <li>Oynanabilir demo sahnesi: iki blok ve geniş bir zemin.</li>
+        <li>Önceki sürüm (0.1.0): karakterin zemine oturduğu ilk prototip.</li>
       </ul>
     </section>
   </main>
