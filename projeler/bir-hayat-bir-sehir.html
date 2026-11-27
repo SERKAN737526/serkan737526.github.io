@@ -36,7 +36,7 @@
     <div class="project-hero">
       <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Godot 4</span><span class="tag">Android hedefi</span><span class="tag">Tarayıcı</span></div>
       <h1>Bir Hayat, Bir Şehir</h1>
-      <p class="lead">Android için çevrimdışı, 3B bir yaşam ve şehir simülasyonu. Bu sürüm bir karakter prototipidir: gri bir sahnede karakteri klavye ile yürütüp koşturabilirsiniz, kamera arkadan takip eder. Şehir, görevler ve araçlar henüz yok.</p>
+      <p class="lead">Android için çevrimdışı, 3B bir yaşam ve şehir simülasyonu. Bu sürüm bir karakter prototipidir: gri bir sahnede karakteri yürütüp koşturabilir, kamerayı çevirebilirsiniz; kamera karakteri arkadan takip eder ve çevirdiğiniz açıda kalır. Şehir, görevler ve araçlar henüz yok.</p>
       <div class="btns">
         <a class="btn primary" href="../bir-hayat-bir-sehir/" target="_blank" rel="noopener">Tarayıcıda dene</a>
       </div>
@@ -47,25 +47,38 @@
       <figcaption>Karakter prototipi: kamera karakteri arkadan ve yukarıdan izler.</figcaption>
     </figure>
 
+    <figure class="shot">
+      <img src="../assets/img/bir-hayat-bir-sehir-3.png" alt="Android sanal cihazında karakter kapsülü, iki blok, sol altta joystick ve sağ altta KOŞ düğmesi" width="1200" height="540">
+      <figcaption>Android sanal cihazı (emülatör) ekranı: karakter, iki blok, joystick ve KOŞ düğmesi.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <img src="../assets/img/bir-hayat-bir-sehir-4.png" alt="Android sanal cihazında kamera sola çevrildikten sonra bloklar görüş dışında, karakter ortada" width="1200" height="540">
+      <figcaption>Aynı sahne, boş alanda sürüklenerek kamera çevrildikten sonra (emülatör; bloklar görüş dışında).</figcaption>
+    </figure>
+
     <section>
       <h2>Nasıl oynanır?</h2>
-      <p>Amaç şimdilik karakterin hareketini ve kamerayı denemek. Klavye ile oynanır:</p>
+      <p>Amaç şimdilik karakterin hareketini ve kamerayı denemek. Klavye ile oynanır; kamera yönü hareketin yönünü belirler (kameranın baktığı yöne yürürsünüz):</p>
       <ul>
         <li><strong>W A S D</strong>: yürü (ileri, sola, geri, sağa)</li>
         <li><strong>Shift</strong> (basılı tut) + yön: koş</li>
+        <li><strong>Q E</strong>: kamerayı sola / sağa çevir (yalnızca masaüstü; kamera çevirdiğiniz açıda kalır)</li>
       </ul>
       <p>Sahnede iki blok var; karakter bloklara çarpar. Kamera duvarların içine girmez.</p>
-      <p>Dokunmatik ekranda sol altta sanal joystick (yön, yarıya kadar sürüklersen yavaş yürür) ve sağ altta KOŞ düğmesi görünür. Telefonun tarayıcısında henüz denenmedi; Android sanal cihazında joystick doğrulandı, gerçek telefonda test edilmedi.</p>
+      <p>Dokunmatik ekranda sol altta sanal joystick (yön, yarıya kadar sürüklersen yavaş yürür) ve sağ altta KOŞ düğmesi görünür. Ekranın boş yerinde yatay sürükleyerek kamerayı çevirirsiniz (joystick ve KOŞ alanlarında çalışmaz). Telefonun tarayıcısında henüz denenmedi; Android sanal cihazında joystick ve kamera sürükleme doğrulandı, gerçek telefonda test edilmedi.</p>
     </section>
 
     <section>
       <h2>Bu sürümde yenilikler</h2>
-      <p class="sub">Sürüm 0.3.0 · 27.11.2026</p>
+      <p class="sub">Sürüm 0.4.0 · 27.11.2026</p>
       <ul>
-        <li>Mobil kontrol: sol altta sanal joystick, sağ altta koşma düğmesi (iki parmakla birlikte kullanılır).</li>
+        <li>Kamera çevirme: boş alanda yatay parmak sürüklemesi (masaüstünde Q/E); kamera çevirdiğiniz açıda kalır.</li>
+        <li>Hareket yönü kameraya göre: joystick ve W A S D kameranın baktığı yöne yürütür.</li>
+        <li>Önceki sürüm (0.3.0): mobil kontrol; sol altta sanal joystick, sağ altta koşma düğmesi (iki parmakla birlikte).</li>
         <li>Joystick analog: yarım sürükleme yarı hızda yürütür, ölü bölge içinde karakter durur.</li>
         <li>Klavye kontrolü aynen çalışmaya devam eder.</li>
-        <li>Önceki sürümler: 0.2.0 yürüme/koşma ve takip kamerası, 0.1.0 ilk prototip.</li>
+        <li>Daha önceki sürümler: 0.2.0 yürüme/koşma ve takip kamerası, 0.1.0 ilk prototip.</li>
       </ul>
     </section>
   </main>
