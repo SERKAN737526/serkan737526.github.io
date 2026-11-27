@@ -1,0 +1,140 @@
+// Fotoform tarayıcı denemesi (istek kutusu): fotoğraf Cloudflare Worker'a gider, Serkan'ın bilgisayarındaki
+// Fotoform modeli ücretsiz Kaggle GPU'sunda üretir ve geri yükler. Ziyaretçi takip koduyla modeli görür.
+// Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
+
+const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
+const LIMIT = 3;
+const KEY = "fotoform_dene_kodlar";
+const KOD = /^[0-9A-HJKMNP-TV-Z]{8}$/;
+const $ = (id) => document.getElementById(id);
+
+let foto = null;
+let gonderiliyor = false;
+let izleyici = null;
+
+function kodlar() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "[]").filter((k) => KOD.test(k)); } catch { return []; }
+}
+function kodEkle(k) {
+  try { localStorage.setItem(KEY, JSON.stringify([k, ...kodlar().filter((x) => x !== k)].slice(0, 10))); } catch { /* özel pencere */ }
+}
+function kalan() { return Math.max(0, LIMIT - kodlar().length); }
+
+function durum(metin, hata = false) {
+  const d = $("durum");
+  d.textContent = metin;
+  d.classList.toggle("hata", hata);
+}
+function guncelle() {
+  const k = kalan();
+  $("hak").textContent = k > 0 ? `Bu tarayıcıda kalan deneme: ${k} / ${LIMIT}` :
+    "Deneme hakkınız doldu. Sınırsız kullanım için Fotoform programını kullanın.";
+  $("gonder").disabled = !API || gonderiliyor || !foto || !$("izin").checked || k <= 0;
+  const list = $("gecmis");
+  list.replaceChildren();
+  for (const kd of kodlar()) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = kd;
+    b.addEventListener("click", () => izle(kd));
+    list.appendChild(b);
+  }
+  $("gecmis-kutu").hidden = !kodlar().length;
+}
+
+function fotoAyarla(blob) {
+  foto = blob;
+  const img = $("onizleme");
+  img.src = URL.createObjectURL(blob);
+  img.style.display = "block";
+  guncelle();
+}
+
+// Büyük fotoğrafı tarayıcıda küçült (en uzun kenar 1600 px, JPEG): hızlı yükleme, 8 MB sınırına takılmaz.
+async function kucult(blob) {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+  } catch { return blob; }
+}
+
+$("dosya").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  if (!f.type.startsWith("image/")) { durum("Lütfen bir fotoğraf dosyası seçin.", true); return; }
+  fotoAyarla(f);
+});
+$("ornek").addEventListener("click", async () => {
+  try { fotoAyarla(await (await fetch("../assets/img/foto3d-termos-foto.jpg")).blob()); }
+  catch { durum("Örnek fotoğraf yüklenemedi.", true); }
+});
+$("izin").addEventListener("change", guncelle);
+
+async function gonder() {
+  if (gonderiliyor || !foto || kalan() <= 0) return;
+  gonderiliyor = true; guncelle();
+  try {
+    durum("Fotoğraf gönderiliyor…");
+    const veri = await kucult(foto);
+    const r = await fetch(API + "/istek", { method: "POST", headers: { "Content-Type": veri.type || "image/jpeg" }, body: veri });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.kod) throw new Error(j.hata || "İstek kutusuna ulaşılamadı.");
+    kodEkle(j.kod);
+    izle(j.kod);
+  } catch (e) {
+    durum(e.message || String(e), true);
+  } finally {
+    gonderiliyor = false; guncelle();
+  }
+}
+$("gonder").addEventListener("click", gonder);
+
+function bicim(d) {
+  if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. Model, Fotoform'un çalıştığı bilgisayar açıkken üretilir; bu birkaç dakikadan birkaç saate sürebilir. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+  if (d.durum === "isleniyor") return "Üretiliyor (ücretsiz Kaggle GPU'su, genelde 10-30 dakika)…";
+  if (d.durum === "hata") return d.mesaj || "Bu fotoğraftan model üretilemedi.";
+  return "";
+}
+
+async function izle(kod) {
+  clearTimeout(izleyici);
+  $("kod").textContent = kod;
+  $("kod-kutu").hidden = false;
+  if (!API) return;
+  try {
+    const r = await fetch(`${API}/durum/${kod}`, { cache: "no-store" });
+    const d = await r.json();
+    if (!r.ok) { durum(d.hata || "Durum alınamadı.", true); return; }
+    if (d.durum === "hazir") return goster(kod);
+    durum(bicim(d), d.durum === "hata");
+    if (d.durum !== "hata") izleyici = setTimeout(() => izle(kod), 30000);
+  } catch {
+    durum("İstek kutusuna ulaşılamadı. Biraz sonra yeniden denenecek.", true);
+    izleyici = setTimeout(() => izle(kod), 60000);
+  }
+}
+
+async function goster(kod) {
+  durum("Model indiriliyor…");
+  const r = await fetch(`${API}/model/${kod}`, { cache: "no-store" });
+  if (!r.ok) { durum("Model indirilemedi.", true); return; }
+  const yerel = URL.createObjectURL(await r.blob());
+  const mv = $("sonuc");
+  mv.src = yerel; mv.style.display = "block";
+  const a = $("indir"); a.href = yerel; a.download = `fotoform_${kod}.glb`; a.hidden = false;
+  durum("Hazır. Fareyle ya da parmağınızla döndürebilirsiniz. Model 7 gün saklanır.");
+}
+
+$("kod-ac").addEventListener("click", () => {
+  const k = ($("kod-gir").value || "").trim().toUpperCase();
+  if (KOD.test(k)) izle(k); else durum("Kod 8 karakter olmalı (ör. 7KX2M9QD).", true);
+});
+
+if (!API) durum("Deneme kutusu henüz açılmadı. Yakında burada olacak.", true);
+guncelle();
+const ilk = (new URLSearchParams(location.search).get("kod") || "").toUpperCase();
+if (KOD.test(ilk)) izle(ilk);
+else if (kodlar().length) izle(kodlar()[0]);

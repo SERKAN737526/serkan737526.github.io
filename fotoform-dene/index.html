@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr" data-api="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Fotoform · Tarayıcıda dene · Serkan A.</title>
+  <meta name="description" content="Bir fotoğraf gönderin, Fotoform ücretsiz Kaggle GPU'sunda 3D modelini üretsin (en çok 3 deneme).">
+  <link rel="canonical" href="https://serkan737526.github.io/fotoform-dene/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/js/model-ayar.js"></script>
+  <script type="module" src="../assets/js/model-viewer.min.js"></script>
+  <script type="module" src="../assets/js/fotoform-dene.js"></script>
+  <style>
+    .dene { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
+    @media (max-width: 760px) { .dene { grid-template-columns: minmax(0, 1fr); } }
+    .dene .kutu { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 1rem; }
+    #onizleme { width: 100%; max-height: 320px; object-fit: contain; border-radius: 8px; display: none; margin-top: .8rem; }
+    #sonuc { width: 100%; height: 420px; display: none; border-radius: 8px; background: rgba(127,127,127,.08); }
+    #durum { min-height: 1.5em; margin: .6rem 0; }
+    #durum.hata { color: #d33; }
+    .dene label.onay { display: flex; gap: .5rem; align-items: flex-start; margin: .8rem 0; font-size: .95em; }
+    .dene .btns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .dene input[type=file] { max-width: 100%; }
+    #kod { font-family: ui-monospace, monospace; font-size: 1.3em; letter-spacing: .12em; }
+    #kod-gir { font-family: ui-monospace, monospace; width: 9.5em; padding: .4rem; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="sig"><span class="s">S</span>erkan <span class="a">A</span>.</span></a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="../#profil">Profil</a></li>
+          <li><a href="../#ozgecmis">Özgeçmiş</a></li>
+          <li><a href="../#projeler">Projeler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="../#projeler">Projeler</a> / <a href="../projeler/foto3d-studyo.html">Fotoform</a> / Tarayıcıda dene</p>
+
+    <div class="project-hero">
+      <h1>Fotoform'u dene</h1>
+      <p class="lead">Bir nesnenin fotoğrafını gönderin; Fotoform onu ücretsiz Kaggle GPU'sunda dokulu bir 3D modele çevirsin. Model hazır olunca bu sayfada döndürüp GLB olarak indirebilirsiniz. Ücretsizdir; bu tarayıcıdan en çok <b>3 deneme</b> yapılabilir.</p>
+    </div>
+
+    <section class="dene">
+      <div class="kutu">
+        <h2>1. Fotoğraf gönder</h2>
+        <p class="note">Tek nesne, iyi ışık, nesne çerçeveyi doldursun. Arka plan otomatik temizlenir.</p>
+        <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp">
+        <div class="btns" style="margin-top:.6rem"><button class="btn" type="button" id="ornek">Örnek fotoğrafı kullan (termos)</button></div>
+        <img id="onizleme" alt="Seçilen fotoğraf">
+        <label class="onay"><input type="checkbox" id="izin"> <span>Fotoğrafın, modelin üretilmesi için bu sitenin istek kutusuna (Cloudflare) ve oradan Kaggle'a (Google) gönderileceğini kabul ediyorum. Fotoğraf model bitince silinir; model 7 gün saklanır.</span></label>
+        <div class="btns"><button class="btn primary" type="button" id="gonder" disabled>Gönder</button></div>
+        <p id="hak" class="note"></p>
+      </div>
+      <div class="kutu">
+        <h2>2. Sonuç</h2>
+        <p id="kod-kutu" hidden>Takip kodunuz: <span id="kod"></span></p>
+        <p id="durum" role="status" aria-live="polite">Fotoğraf seçip "Gönder"e basın.</p>
+        <model-viewer id="sonuc" alt="Üretilen 3D model" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.05"></model-viewer>
+        <div class="btns" style="margin-top:.6rem"><a class="btn" id="indir" href="#" hidden>GLB olarak indir</a></div>
+        <div id="gecmis-kutu" hidden><p class="note" style="margin-top:1rem">Bu tarayıcıdaki istekleriniz:</p><div class="btns" id="gecmis"></div></div>
+        <div class="btns" style="margin-top:1rem"><input id="kod-gir" maxlength="8" placeholder="Kod" aria-label="Takip kodu"><button class="btn" type="button" id="kod-ac">Kodla aç</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bilmeniz gerekenler</h2>
+      <ul>
+        <li>Model anında çıkmaz: istekler sıraya girer ve Fotoform'un çalıştığı bilgisayar açıkken ücretsiz Kaggle GPU'sunda üretilir. Bu, birkaç dakikadan birkaç saate sürebilir. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
+        <li>Ücretsiz GPU süresi sınırlı olduğu için günde toplam istek sayısı da sınırlıdır.</li>
+        <li>Burada çıkan, tek fotoğraftan yapılmış modeldir. Çok fotoğraf, parçalara ayırma, ölçekleme, kalite kontrolü ve oyun motorlarına aktarma <a href="../projeler/foto3d-studyo.html">Fotoform programında</a> vardır.</li>
+        <li>Telefonda da çalışır; model görüntüleyici için güncel bir tarayıcı gerekir.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yil">2026</span> Serkan A.</span>
+      <a href="../projeler/foto3d-studyo.html">← Fotoform</a>
+    </div>
+  </footer>
+</body>
+</html>
