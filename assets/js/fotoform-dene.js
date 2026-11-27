@@ -1,5 +1,5 @@
-// Fotoform tarayıcı denemesi (istek kutusu): fotoğraf Cloudflare Worker'a gider, Serkan'ın bilgisayarındaki
-// Fotoform modeli ücretsiz Kaggle GPU'sunda üretir ve geri yükler. Ziyaretçi takip koduyla modeli görür.
+// Fotoform tarayıcı denemesi (istek kutusu): fotoğraf Cloudflare Worker'a gider, Worker 10 dakikada bir
+// Kaggle'da iş başlatır; iş modeli ücretsiz GPU'da üretip geri yükler. Ziyaretçi takip koduyla modeli görür.
 // Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
 
 const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
@@ -93,7 +93,7 @@ async function gonder() {
 $("gonder").addEventListener("click", gonder);
 
 function bicim(d) {
-  if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. Model, Fotoform'un çalıştığı bilgisayar açıkken üretilir; bu birkaç dakikadan birkaç saate sürebilir. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+  if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir Kaggle'a gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
   if (d.durum === "isleniyor") return "Üretiliyor (ücretsiz Kaggle GPU'su, genelde 10-30 dakika)…";
   if (d.durum === "hata") return d.mesaj || "Bu fotoğraftan model üretilemedi.";
   return "";
