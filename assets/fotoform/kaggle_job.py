@@ -8,6 +8,43 @@
 # ikinci GPU'da yapılır: GPU0 sıradaki şekli üretirken GPU1 bir öncekini boyar.
 import json, os, sys, time, glob, subprocess, traceback, threading
 
+# transformers, Kaggle imajındaki TensorFlow/JAX'i de içe aktarmaya çalışır (kullanılmaz; dakikalarca CPU yer,
+# doku eklentisi derlemesiyle yarışır). Kapatılır; alt süreçler de bu ortamı devralır.
+for _k, _v in (("USE_TF", "0"), ("USE_TORCH", "1"), ("USE_JAX", "0"), ("TRANSFORMERS_NO_TF", "1"),
+               ("TF_CPP_MIN_LOG_LEVEL", "3")):
+    os.environ.setdefault(_k, _v)
+
+# diffusers içe aktarılırken importlib.metadata.packages_distributions() çağırır: Kaggle imajındaki ~1000 paketin her
+# dosyası için yol nesnesi kurar, ~60-100 sn sürüyordu (tanı günlüğünde diffusers/utils/import_utils.py → pathlib).
+# Aynı eşlemeyi RECORD / top_level.txt dosyalarını düz metin okuyarak çıkaran hızlı sürüm (sonuç aynı, birkaç sn).
+PD_PATCH = r"""
+import importlib.metadata as _md, inspect as _insp, collections as _co
+def _f3d_packages_distributions():
+    out = _co.defaultdict(list)
+    for dist in _md.distributions():
+        try:
+            name = dist.metadata["Name"]
+            tl = dist.read_text("top_level.txt")
+            if tl:
+                tops = set(tl.split())
+            else:
+                tops = set()
+                for line in (dist.read_text("RECORD") or "").splitlines():
+                    path = line.split(",", 1)[0].strip()
+                    if not path:
+                        continue
+                    parts = path.split("/")
+                    tops.add(parts[0] if len(parts) > 1 else (_insp.getmodulename(path) or path))
+                tops = {t for t in tops if "." not in t}         # standart sürümdeki gibi: içe aktarılabilir adlar
+            for t in tops:
+                out[t].append(name)
+        except Exception:
+            continue
+    return dict(out)
+_md.packages_distributions = _f3d_packages_distributions
+"""
+exec(PD_PATCH)
+
 T0 = time.time()
 WORK = "/kaggle/working"
 INPUT = "/kaggle/input"
@@ -47,7 +84,7 @@ def _site_hazirla():
         except Exception as e:  # noqa: BLE001
             log(f"site fotoğrafı alınamadı {kod}: {e}")
     with open(os.path.join(d, "params.json"), "w", encoding="utf-8") as f:
-        json.dump({"model": "hunyuan3d2", "texture": True, "steps": 30, "octree_resolution": 256,
+        json.dump({"model": "hunyuan3d2", "texture": True, "steps": 30, "octree_resolution": 256, "fast_shape": True,
                    "max_faces": 40000, "items": items}, f)
     log(f"site kipi: {len(items)} istek")
     return d
@@ -70,6 +107,12 @@ def _site_teslim():
                           "application/json")
         except Exception as e:  # noqa: BLE001
             log(f"site teslim başarısız {kod}: {e}")
+            try:                                   # ziyaretçi sonsuza dek "işleniyor" görmesin
+                _site_req("PUT", f"/is/durum/{kod}", json.dumps({"durum": "hata",
+                          "mesaj": "Model hazırlandı ama siteye yüklenemedi. Lütfen yeniden gönderin."}).encode(),
+                          "application/json")
+            except Exception as e2:  # noqa: BLE001
+                log(f"site hata durumu da yazılamadı {kod}: {e2}")
 
 
 def log(msg):
@@ -103,6 +146,48 @@ def sh(cmd):
     return r.stdout
 
 
+WHEELS = "/tmp/f3d_wheels"
+
+
+def _wheel_key():
+    """Derlenmiş doku eklentilerinin geçerli olduğu ortam: torch / Python sürümü, Hunyuan3D kodu, GPU mimarisi."""
+    try:
+        from importlib.metadata import version
+        cc = subprocess.run("nvidia-smi --query-gpu=compute_cap --format=csv,noheader", shell=True,
+                            capture_output=True, text=True, timeout=30).stdout.split()
+        head = subprocess.run("git -C /kaggle/working/Hunyuan3D-2 rev-parse HEAD", shell=True,
+                              capture_output=True, text=True, timeout=30).stdout.strip()
+        if not cc or not head:
+            return None
+        return {"v": 1, "torch": version("torch"), "py": f"{sys.version_info[0]}.{sys.version_info[1]}",
+                "hy3d": head, "cc": sorted(set(cc))}
+    except Exception as e:  # noqa: BLE001
+        log(f"tekerlek anahtarı alınamadı: {type(e).__name__}: {e}")
+        return None
+
+
+def _wheel_cache(key):
+    """Girdilerde uyan önbellek klasörü (f3dwhl_meta.json + tekerlekler) ya da None."""
+    if not key:
+        return None
+    for m in glob.glob(f"{INPUT}/**/f3dwhl_meta.json", recursive=True):
+        try:
+            meta = json.load(open(m, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if meta == key:
+            os.makedirs(WHEELS + "_in", exist_ok=True)
+            d = os.path.dirname(m)
+            for f in glob.glob(os.path.join(d, "f3dwhl_*.whl")):     # pip, tekerlek adının özgün olmasını ister
+                dst = os.path.join(WHEELS + "_in", os.path.basename(f)[len("f3dwhl_"):])
+                if not os.path.exists(dst):
+                    os.symlink(f, dst)
+            log("doku eklentisi önbelleği uyuyor")
+            return WHEELS + "_in"
+        log(f"doku eklentisi önbelleği bu makineye uymuyor (önbellek {meta}, makine {key}); derlenecek")
+    return None
+
+
 def background(name, fn):
     """Arka plan işi: hata ana akışı durdurmaz (ana akış gerekirse aynı işi kendisi yapar)."""
     def run():
@@ -124,6 +209,7 @@ def background(name, fn):
 #   <D>/END → ana süreç, tüm şekiller kuyruğa girince; işçi kuyruğu bitirip çıkar
 TEX_WORKER_SRC = r"""
 import os, sys, json, time, glob, traceback
+exec(sys.argv[3]) if len(sys.argv) > 3 else None     # hızlı packages_distributions (ana süreçle aynı yama)
 T = time.time()
 D, SUBS = sys.argv[1], sys.argv[2].split(",")
 
@@ -251,6 +337,18 @@ try:
         SHAPE = ("tencent/Hunyuan3D-2mini", "hunyuan3d-dit-v2-mini")
     else:
         SHAPE = ("tencent/Hunyuan3D-2", "hunyuan3d-dit-v2-0")
+    # Hızlı şekil: turbo ağ (5-8 adımda aynı işi yapar; ince ayrıntı biraz yumuşar). Taslak/düşük kalitede istenir.
+    fast_shape = bool(params.get("fast_shape", False)) and SHAPE[1] in ("hunyuan3d-dit-v2-0", "hunyuan3d-dit-v2-mini")
+    if fast_shape:
+        SHAPE = (SHAPE[0], SHAPE[1] + "-turbo")
+        steps = max(5, min(steps, 8))
+        log(f"hızlı şekil: {SHAPE[1]}, {steps} adım")
+    # FlashVDM: hacim çözümleme (yüzey çıkarma) hızlı kod yoluyla (~8 kat hızlı, sonuç neredeyse aynı); 2.1'de yok
+    FLASH_VAE = {"tencent/Hunyuan3D-2": ("tencent/Hunyuan3D-2", "hunyuan3d-vae-v2-0-turbo"),
+                 "tencent/Hunyuan3D-2mv": ("tencent/Hunyuan3D-2", "hunyuan3d-vae-v2-0-turbo"),
+                 "tencent/Hunyuan3D-2mini": ("tencent/Hunyuan3D-2mini", "hunyuan3d-vae-v2-mini-turbo")}.get(SHAPE[0])
+    if params.get("flashvdm", True) is False:
+        FLASH_VAE = None
     PAINT_SUBS = ("hunyuan3d-paint-v2-0-turbo", "hunyuan3d-paint-v2-0")
     V21 = SHAPE[0].endswith("2.1")
     SHAPE_FILE = "model.fp16.ckpt" if V21 else "model.fp16.safetensors"
@@ -416,8 +514,15 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
     DL_OK = {}
 
     def _snap(repo, allow=None, ignore=None):
-        from huggingface_hub import snapshot_download
-        snapshot_download(repo_id=repo, allow_patterns=allow, ignore_patterns=ignore, local_dir=os.path.join(MODELS, repo))
+        # Ayrı süreçte ve düşük öncelikte: ~10 GB indirme, şekil kodunun içe aktarılmasıyla (~2 dk sürüyordu) yarışmasın.
+        code = ("import sys, json; from huggingface_hub import snapshot_download as s; a = json.loads(sys.argv[1]); "
+                "s(repo_id=a[0], allow_patterns=a[1], ignore_patterns=a[2], local_dir=a[3])")
+        # En düşük disk/işlemci önceliği: şekil kodunun içe aktarılması (binlerce küçük dosya okur) beklemesin
+        pre = ["ionice", "-c", "3", "nice", "-n", "15"] if os.path.exists("/usr/bin/ionice") else []
+        r = subprocess.run(pre + [sys.executable, "-c", code, json.dumps([repo, allow, ignore, os.path.join(MODELS, repo)])],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError((r.stderr or "")[-400:])
 
     def _drop(repo, sub):
         # yarım kalan yerel klasör yükleyiciyi yanıltmasın: silinince yükleyici kendisi indirir (eski yol)
@@ -445,6 +550,11 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
             if not os.path.exists(os.path.join(MODELS, SHAPE[0], SHAPE[1], SHAPE_FILE)):
                 log("şekil klasöründe beklenen dosya yok; klasörün tamamı indiriliyor")
                 _snap(SHAPE[0], allow=[f"{SHAPE[1]}/*"])
+            if FLASH_VAE:
+                try:
+                    _snap(FLASH_VAE[0], allow=[f"{FLASH_VAE[1]}/config.yaml", f"{FLASH_VAE[1]}/model.fp16.safetensors"])
+                except Exception as e:  # noqa: BLE001  (FlashVDM yükleyicisi gerekirse kendisi indirir)
+                    log(f"hızlı çözücü ağırlıkları önceden indirilemedi: {type(e).__name__}: {str(e)[:160]}")
             DL_OK["shape"] = True
             log(f"şekil ağırlıkları hazır ({time.time()-t:.0f} sn)")
         except Exception as e:  # noqa: BLE001
@@ -470,6 +580,7 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
     # işçisi hemen başlar; büyük gereksinim kurulumu bunlarla paralel sürer.
     RESULT["stage"] = "install"
     mark(0.20, "install")
+
     if not os.path.isdir("/kaggle/working/Hunyuan3D-2"):
         sh("cd /kaggle/working && (mkdir Hunyuan3D-2 && cd Hunyuan3D-2 && git init -q && git remote add origin https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git && git fetch -q --depth 1 origin f8db63096c8282cb27354314d896feba5ba6ff8a && git checkout -q FETCH_HEAD) || (rm -rf Hunyuan3D-2 && git clone -q --depth 1 https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git)")   # denenmiş sürüm (2026-11-27); bulunamazsa en son
     if V21 and not os.path.isdir("/kaggle/working/Hunyuan3D-2.1"):
@@ -563,13 +674,52 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
         return _P
     builds = []
     if want_texture:
-        # CUDA eklentileri CPU'da derlenir; gereksinim kurulumu ve şekil üretimiyle paralel ilerler
-        for d in ("custom_rasterizer", "differentiable_renderer"):
-            cmd = f"cd /kaggle/working/Hunyuan3D-2/hy3dgen/texgen/{d} && MAX_JOBS={1 if LOW_RAM else 4} nice -n 19 python setup.py install > /kaggle/working/build_{d}.log 2>&1"
+        # Doku eklentileri (CUDA): önceki bir işin derlediği tekerlek dosyaları "fotoform-onbellek" veri setinde varsa
+        # ve bu makineye uyuyorsa (aynı torch, Python, Hunyuan3D kodu, GPU mimarisi) saniyeler içinde kurulur.
+        # Yoksa derlenir (~3 dk; gereksinim kurulumu ve şekil üretimiyle paralel) ve tekerlekler çıktıya yazılır:
+        # uygulama onları önbellek veri setine koyar, sonraki işler derlemez.
+        wkey = _wheel_key()
+        cache = _wheel_cache(wkey)
+        for d, pkg in (("custom_rasterizer", "custom_rasterizer"), ("differentiable_renderer", "mesh_processor")):
+            lg = f"/kaggle/working/build_{d}.log"
+            src = f"/kaggle/working/Hunyuan3D-2/hy3dgen/texgen/{d}"
+            legacy = f"cd {src} && MAX_JOBS={1 if LOW_RAM else 4} nice -n 19 python setup.py install >> {lg} 2>&1"
+            if cache:
+                cmd = (f"(python -m pip install -q --no-deps --force-reinstall {cache}/{pkg}-*.whl > {lg} 2>&1) || ({legacy})")
+            else:
+                arch = ";".join(wkey.get("cc") or []) if wkey else ""
+                env = f"TORCH_CUDA_ARCH_LIST='{arch}' " if arch else ""
+                cmd = (f"(cd {src} && {env}MAX_JOBS={1 if LOW_RAM else 4} nice -n 19 python -m pip wheel -q --no-build-isolation "
+                       f"--no-deps -w {WHEELS} . > {lg} 2>&1 && python -m pip install -q --no-deps --force-reinstall "
+                       f"{WHEELS}/{pkg}-*.whl >> {lg} 2>&1) || ({legacy})")
             builds.append((d, subprocess.Popen(cmd, shell=True)))
-        log("doku eklentileri arka planda derleniyor")
+        log("doku eklentileri " + ("önbellekten kuruluyor" if cache else "arka planda derleniyor"))
+        if not cache and wkey:
+            def _save_wheel_meta():
+                import shutil
+                if all(proc.wait() == 0 for _, proc in builds) and \
+                        len(glob.glob(f"{WHEELS}/custom_rasterizer-*.whl")) == 1 and len(glob.glob(f"{WHEELS}/mesh_processor-*.whl")) == 1:
+                    for f in glob.glob(f"{WHEELS}/*.whl"):            # /tmp ile /kaggle/working ayrı disk: kopyala
+                        shutil.copyfile(f, os.path.join(WORK, "f3dwhl_" + os.path.basename(f)))
+                    with open(os.path.join(WORK, "f3dwhl_meta.json"), "w", encoding="utf-8") as fh:
+                        json.dump(wkey, fh)
+                    RESULT["wheels_built"] = True
+                    log("doku eklentisi tekerlekleri çıktıya yazıldı (sonraki işler derlemeyecek)")
+            background("tekerlek kaydet", _save_wheel_meta)
     import torch
     log(f"torch {torch.__version__} cuda={torch.cuda.is_available()} gpu={torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-'}")
+    # Ağırlık indirmesi paket kurulumlarından SONRA başlar: aynı anda olunca PyPI indirmeleri HF indirmesiyle
+    # bant için yarışıp çok yavaşlıyordu (ölçüm 15 Ekim). Arka plan modelini alt süreç kendisi indirir.
+    background("ağırlık indirme", download_all)
+    # diffusers içe aktarılırken torch._dynamo (sympy, triton…) yüklenir. Doku işçisi aynı anda aynı şeyi yükleyince
+    # yarışmadan ~100 sn sürüp şekil adımını bekletiyordu; boş makinede ~16 sn. Bu yüzden işçi başlamadan önce,
+    # pip kurulumları BİTTİKTEN sonra (önce yapılınca numpy sürümü karışıyordu) burada yüklenir.
+    t = time.time()
+    try:
+        import torchvision, torch._dynamo, diffusers  # noqa: F401
+        log(f"torch/diffusers içe aktarıldı ({time.time()-t:.0f} sn)")
+    except Exception as e:  # noqa: BLE001
+        log(f"torch/diffusers önceden içe aktarılamadı: {type(e).__name__}: {str(e)[:160]}")
     tex_worker = None
     queued = {}                                   # kuyruk anahtarı -> birim kimliği
     n_gpu = torch.cuda.device_count() if torch.cuda.is_available() else 0
@@ -580,7 +730,7 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
             with open(worker_py, "w", encoding="utf-8") as f:
                 f.write(TEX_WORKER_SRC)
             env = dict(os.environ, CUDA_VISIBLE_DEVICES="1", PYTHONUNBUFFERED="1")
-            tex_worker = subprocess.Popen([sys.executable, worker_py, TEXQ, ",".join(PAINT_SUBS)], env=env,
+            tex_worker = subprocess.Popen([sys.executable, worker_py, TEXQ, ",".join(PAINT_SUBS), PD_PATCH], env=env,
                                           stdout=open(os.path.join(WORK, "tex_worker.log"), "w"), stderr=subprocess.STDOUT)
 
             def _builds_marker():
@@ -593,9 +743,6 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
         except Exception as e:  # noqa: BLE001
             tex_worker = None
             log(f"doku işçisi başlatılamadı, tek GPU ile devam: {type(e).__name__}: {e}")
-    # Ağırlık indirmesi paket kurulumlarından SONRA başlar: aynı anda olunca PyPI indirmeleri HF indirmesiyle
-    # bant için yarışıp çok yavaşlıyordu (ölçüm 15 Ekim). Arka plan modelini alt süreç kendisi indirir.
-    background("ağırlık indirme", download_all)
     READY["reqs"] = threading.Event()
 
     def _texture_reqs():
@@ -608,10 +755,43 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
 
     SHAPE_HOLD = {}
 
+    def _flash(p):
+        """FlashVDM'yi açar; olmazsa (eski kod, ağırlık yok) eski yolla devam eder."""
+        if not FLASH_VAE or not hasattr(p, "enable_flashvdm"):
+            return p
+        try:
+            t = time.time()
+            p.enable_flashvdm(mc_algo="mc")
+            log(f"FlashVDM açık ({time.time()-t:.0f} sn)")
+        except Exception as e:  # noqa: BLE001
+            log(f"FlashVDM açılamadı, normal çözümleme: {type(e).__name__}: {str(e)[:160]}")
+        return p
+
     def _preload_shape():
         # İçe aktarma (~40 sn) + yükleme (~65 sn) arka plan ayırma sürerken yapılır; bellek azsa ana akış yükler
         try:
-            _P = shape_pipeline_cls()
+            t_imp = time.time()
+            me = threading.get_ident()
+            done_imp = threading.Event()
+
+            def _where():                       # tanı: içe aktarma uzun sürerse o an hangi dosyada olduğu
+                while not done_imp.wait(20):
+                    for tid, f in sys._current_frames().items():
+                        files = []
+                        while f is not None and len(files) < 60:
+                            files.append(f.f_code.co_filename)
+                            f = f.f_back
+                        if not any("importlib._bootstrap" in x or "<frozen importlib" in x for x in files):
+                            continue                       # yalnız şu an içe aktarma yapan iş parçacığı
+                        files = [x.split("-packages/")[-1] for x in files if "importlib" not in x]
+                        log(f"  içe aktarma sürüyor ({time.time()-t_imp:.0f} sn, iş parçacığı {tid}): "
+                            f"{files[:2] + ['…'] + files[-6:]}")
+            threading.Thread(target=_where, daemon=True).start()
+            try:
+                _P = shape_pipeline_cls()
+            finally:
+                done_imp.set()
+            log(f"şekil kodu içe aktarıldı ({time.time()-t_imp:.0f} sn)")
             import psutil
             free_gb = psutil.virtual_memory().available / 1e9
             if free_gb < 12:
@@ -620,7 +800,7 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
             t = time.time()
             READY["shape"].wait(timeout=1800)
             w = time.time() - t
-            SHAPE_HOLD["pipe"] = _P.from_pretrained(SHAPE[0], subfolder=SHAPE[1])
+            SHAPE_HOLD["pipe"] = _flash(_P.from_pretrained(SHAPE[0], subfolder=SHAPE[1]))
             log(f"şekil modeli önceden yüklendi ({time.time()-t-w:.0f} sn; ağırlık bekleme {w:.0f} sn, boş RAM {free_gb:.1f} GB)")
         except Exception as e:  # noqa: BLE001
             SHAPE_HOLD["error"] = f"{type(e).__name__}: {str(e)[:200]}"
@@ -639,7 +819,7 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
         t = time.time()
         READY["shape"].wait(timeout=1800)
         w = time.time() - t
-        p = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(SHAPE[0], subfolder=SHAPE[1])
+        p = _flash(Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(SHAPE[0], subfolder=SHAPE[1]))
         log(f"şekil modeli yüklendi ({time.time()-t-w:.0f} sn; ağırlık bekleme {w:.0f} sn)")
         return p
 
