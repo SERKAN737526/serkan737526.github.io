@@ -876,7 +876,8 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
     items = params.get("items") or []
     if items:
         by_name = {os.path.basename(p): p for p in photos}
-        units = [{"id": str(it["id"]), "photos": [by_name[it["photo"]]]} for it in items if it.get("photo") in by_name]
+        units = [{"id": str(it["id"]), "photos": [by_name[it["photo"]]], "seed": it.get("seed")}
+                 for it in items if it.get("photo") in by_name]
         multi = False
         RESULT["items"] = {u["id"]: {"ok": False} for u in units}
         log(f"toplu iş: {len(units)} model")
@@ -916,7 +917,10 @@ json.dump(info, open(os.path.join(out_dir, "info.json"), "w"))
                 inp, nsteps = img, steps
             if k == 0:
                 img.save(os.path.join(WORK, "input_rgba.png"))
-            mesh = pipe(image=inp, num_inference_steps=nsteps, octree_resolution=octree, num_chunks=20000)[0]
+            extra = {}
+            if u.get("seed") is not None:            # aynı fotoğraftan farklı adaylar: birim başına tohum
+                extra["generator"] = torch.Generator().manual_seed(int(u["seed"]))
+            mesh = pipe(image=inp, num_inference_steps=nsteps, octree_resolution=octree, num_chunks=20000, **extra)[0]
             log(f"[{tag}] şekil çıkarımı ({time.time()-t:.0f} sn), ham yüz={len(mesh.faces)}")
             t = time.time()
             for fn in (FloaterRemover(), DegenerateFaceRemover(), FaceReducer()):
