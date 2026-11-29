@@ -1,0 +1,110 @@
+{
+ "baslik": "Ankara Etnografya Müzesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Bernard Gagnon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ethnography_Museum_of_Ankara.jpg",
+   "dosyaAdi": "Ethnography Museum of Ankara.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ethnography_Museum_of_Ankara.jpg",
+   "cozunurlukOzgun": "4909×3273",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ethnography_Museum_Exterior_in_2011_11.jpg",
+   "dosyaAdi": "Ankara Ethnography Museum Exterior in 2011 11.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ankara_Ethnography_Museum_Exterior_in_2011_11.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Etnografya_M%C3%BCzesi,_2019_03.jpg",
+   "dosyaAdi": "Ankara Etnografya Müzesi, 2019 03.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ankara_Etnografya_M%C3%BCzesi%2C_2019_03.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "Dış cephe, 2019"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Etnografya_M%C3%BCzesi,_2019_12.jpg",
+   "dosyaAdi": "Ankara Etnografya Müzesi, 2019 12.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Ankara_Etnografya_M%C3%BCzesi%2C_2019_12.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Etnografya_M%C3%BCzesi,_2019_34.jpg",
+   "dosyaAdi": "Ankara Etnografya Müzesi, 2019 34.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ankara_Etnografya_M%C3%BCzesi%2C_2019_34.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Etnografya_M%C3%BCzesi,_2019_35.jpg",
+   "dosyaAdi": "Ankara Etnografya Müzesi, 2019 35.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Ankara_Etnografya_M%C3%BCzesi%2C_2019_35.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Eser vitrini: berber dioraması",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ethnography_Museum_Diorama_showing_barber_in_2014_02.jpg",
+   "dosyaAdi": "Ankara Ethnography Museum Diorama showing barber in 2014 02.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Ankara_Ethnography_Museum_Diorama_showing_barber_in_2014_02.jpg",
+   "cozunurlukOzgun": "5472×3648",
+   "not": "Eser vitrini: berber dioraması"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Eser vitrini: seramik",
+   "yazar": "Murray Foubister",
+   "lisans": "CC BY-SA 2.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_4P5C4755_(41584731615).jpg",
+   "dosyaAdi": "Ankara 4P5C4755 (41584731615).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ankara_4P5C4755_%2841584731615%29.jpg",
+   "cozunurlukOzgun": "4727×3151",
+   "not": "Eser vitrini: seramik"
+  }
+ ]
+}

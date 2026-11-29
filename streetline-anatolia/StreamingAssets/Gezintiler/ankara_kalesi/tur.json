@@ -1,0 +1,123 @@
+{
+ "baslik": "Ankara Kalesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Akkale",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Castillo_de_Ankara,_Ankara,_Turqu%C3%ADa,_2024-10-02,_DD_11-13_HDR.jpg",
+   "dosyaAdi": "Castillo de Ankara, Ankara, Turquía, 2024-10-02, DD 11-13 HDR.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Castillo_de_Ankara%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-02%2C_DD_11-13_HDR.jpg",
+   "cozunurlukOzgun": "5136×3424",
+   "not": "Akkale, dış, HDR, yüksek kalite"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Surlar",
+   "yazar": "LordReco",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Kalesi_surlar%C4%B1.jpg",
+   "dosyaAdi": "Ankara Kalesi surları.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Ankara_Kalesi_surlar%C4%B1.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "Surlar"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Surlar",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Muralla_del_castillo_de_Ankara,_Ankara,_Turqu%C3%ADa,_2024-10-02,_DD_03.jpg",
+   "dosyaAdi": "Muralla del castillo de Ankara, Ankara, Turquía, 2024-10-02, DD 03.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Muralla_del_castillo_de_Ankara%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-02%2C_DD_03.jpg",
+   "cozunurlukOzgun": "5814×5170",
+   "not": "Surlar, yakın"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Kale kapısı (Hisar Kapı)",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Hisar_Kap%C4%B1_in_2011_02.jpg",
+   "dosyaAdi": "Ankara Hisar Kapı in 2011 02.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Ankara_Hisar_Kap%C4%B1_in_2011_02.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "Kale kapısı (Hisar Kapı)"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Kale kapısı",
+   "yazar": "Radosław Botev",
+   "lisans": "CC BY 3.0 pl",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Gate_of_Ankara_Castle_(1).jpg",
+   "dosyaAdi": "Gate of Ankara Castle (1).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Gate_of_Ankara_Castle_%281%29.jpg",
+   "cozunurlukOzgun": "4000×3000",
+   "not": "Kale kapısı, küçük dosya"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç kale kapısı (Parmak Kapı)",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Parmak_Kap%C4%B1_at_inner_castle_side_in_2011_02.jpg",
+   "dosyaAdi": "Ankara Parmak Kapı at inner castle side in 2011 02.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Ankara_Parmak_Kap%C4%B1_at_inner_castle_side_in_2011_02.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç kale kapısı (Parmak Kapı)"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "İç kale sokağı",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ickale_street_view_in_2011_01.jpg",
+   "dosyaAdi": "Ankara Ickale street view in 2011 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ankara_Ickale_street_view_in_2011_01.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç kale sokağı"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Kaleden şehir manzarası",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Vista_de_Ankara,_Turqu%C3%ADa,_2024-10-02,_DD_26-28_HDR.jpg",
+   "dosyaAdi": "Vista de Ankara, Turquía, 2024-10-02, DD 26-28 HDR.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Vista_de_Ankara%2C_Turqu%C3%ADa%2C_2024-10-02%2C_DD_26-28_HDR.jpg",
+   "cozunurlukOzgun": "8652×5768",
+   "not": "Kaleden şehir manzarası"
+  },
+  {
+   "id": "f09",
+   "resim": "09.jpg",
+   "tur": "foto",
+   "baslik": "GENİŞ PANORAMA (3",
+   "yazar": "Bjørn Christian Tørrissen",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Kalesi%27nden_%C5%9Fehir_panoramas%C4%B1.JPG",
+   "dosyaAdi": "Ankara Kalesi'nden şehir panoraması.JPG",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Ankara_Kalesi%27nden_%C5%9Fehir_panoramas%C4%B1.JPG",
+   "cozunurlukOzgun": "3227×897",
+   "not": "GENİŞ PANORAMA (3,6:1, 360° değil), kaleden şehir"
+  }
+ ]
+}

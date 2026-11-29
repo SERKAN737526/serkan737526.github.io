@@ -1,0 +1,97 @@
+{
+ "baslik": "Augustus Tapınağı",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Monumento_de_Ancira,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_48.jpg",
+   "dosyaAdi": "Monumento de Ancira, Ankara, Turquía, 2024-10-03, DD 48.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Monumento_de_Ancira%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_48.jpg",
+   "cozunurlukOzgun": "7071×4714",
+   "not": "Dış, genel görünüm"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Klaus-Peter Simon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:AugustusAnkara2.jpg",
+   "dosyaAdi": "AugustusAnkara2.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/AugustusAnkara2.jpg",
+   "cozunurlukOzgun": "5064×3408",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Cella iç duvarları",
+   "yazar": "Carole Raddato from Frankfurt, Germany",
+   "lisans": "CC BY-SA 2.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:The_Temple_of_Augustus_and_Rome_with_the_Res_Gestae_Divi_Augusti_(%22Deeds_of_the_Divine_Augustus%22)_inscribed_on_the_walls_of_the_cella,_Ancyra,_Ankara_(Turkey)_(26068597826).jpg",
+   "dosyaAdi": "The Temple of Augustus and Rome with the Res Gestae Divi Augusti (\"Deeds of the Divine Augustus\") inscribed on the walls of the cella, Ancyra, Ankara (Turkey) (26068597826).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/The_Temple_of_Augustus_and_Rome_with_the_Res_Gestae_Divi_Augusti_%28%22Deeds_of_the_Divine_Augustus%22%29_inscribed_on_the_walls_of_the_cella%2C_Ancyra%2C_Ankara_%28Turkey%29_%2826068597826%29.jpg",
+   "cozunurlukOzgun": "4745×3141",
+   "not": "Cella iç duvarları, yazıt"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Ön giriş (pronaos)",
+   "yazar": "StefanC",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_vorhalle_augustus-roma-tempel.jpg",
+   "dosyaAdi": "Ankara vorhalle augustus-roma-tempel.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Ankara_vorhalle_augustus-roma-tempel.jpg",
+   "cozunurlukOzgun": "3872×2592",
+   "not": "Ön giriş (pronaos)"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Latince Res Gestae yazıtı",
+   "yazar": "Klaus-Peter Simon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:AugustusAnkara3.jpg",
+   "dosyaAdi": "AugustusAnkara3.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/AugustusAnkara3.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "Latince Res Gestae yazıtı, yakın"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "Çevre",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Augustus_Tap%C4%B1na%C4%9F%C4%B1_ve_Hac%C4%B1_Bayram_Camii_%C3%A7evresi,_2023_05.jpg",
+   "dosyaAdi": "Augustus Tapınağı ve Hacı Bayram Camii çevresi, 2023 05.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Augustus_Tap%C4%B1na%C4%9F%C4%B1_ve_Hac%C4%B1_Bayram_Camii_%C3%A7evresi%2C_2023_05.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "Çevre, 2023"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Tarihî siyah-beyaz (Matson)",
+   "yazar": "Matson Collection",
+   "lisans": "Public domain",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Turkey._Ankara._Temple_of_Augustus_Caesar._Latin_inscription_closer_up._LOC_matpc.03372.jpg",
+   "dosyaAdi": "Turkey. Ankara. Temple of Augustus Caesar. Latin inscription closer up. LOC matpc.03372.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Turkey._Ankara._Temple_of_Augustus_Caesar._Latin_inscription_closer_up._LOC_matpc.03372.jpg",
+   "cozunurlukOzgun": "5773×4247",
+   "not": "Tarihî siyah-beyaz (Matson), kamu malı"
+  }
+ ]
+}

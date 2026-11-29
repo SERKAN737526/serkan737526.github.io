@@ -1,0 +1,97 @@
+{
+ "baslik": "Erimtan Arkeoloji ve Sanat Müzesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Bina dışı (tek dış fotoğraf)",
+   "yazar": "Nedim Ardoğa",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Erimtan.jpg",
+   "dosyaAdi": "Erimtan.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Erimtan.jpg",
+   "cozunurlukOzgun": "3402×2551",
+   "not": "Bina dışı (tek dış fotoğraf)"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Phyrexian",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0626.jpg",
+   "dosyaAdi": "Ankara - Erimtan Arkeoloji ve Sanat Müzesi 0626.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0626.jpg",
+   "cozunurlukOzgun": "5792×3861",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Phyrexian",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0628.jpg",
+   "dosyaAdi": "Ankara - Erimtan Arkeoloji ve Sanat Müzesi 0628.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0628.jpg",
+   "cozunurlukOzgun": "5825×3883",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Archaeology_and_art_museum_Ground_floor_view_2019_3451.jpg",
+   "dosyaAdi": "Ankara Archaeology and art museum Ground floor view 2019 3451.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Ankara_Archaeology_and_art_museum_Ground_floor_view_2019_3451.jpg",
+   "cozunurlukOzgun": "1600×1067",
+   "not": "İç mekân, zemin kat (küçük dosya)"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Eser vitrini (cam eserler)",
+   "yazar": "Phyrexian",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0643.JPG",
+   "dosyaAdi": "Ankara - Erimtan Arkeoloji ve Sanat Müzesi 0643.JPG",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0643.JPG",
+   "cozunurlukOzgun": "6000×4000",
+   "not": "Eser vitrini (cam eserler)"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "Eser vitrini (metal eserler)",
+   "yazar": "Phyrexian",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0567.jpg",
+   "dosyaAdi": "Ankara - Erimtan Arkeoloji ve Sanat Müzesi 0567.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Ankara_-_Erimtan_Arkeoloji_ve_Sanat_M%C3%BCzesi_0567.jpg",
+   "cozunurlukOzgun": "6000×4000",
+   "not": "Eser vitrini (metal eserler)"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Eser yakın plan (seramik)",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Archaeology_and_art_museum_Skyphos_Glazed_terracotta_2019_3474.jpg",
+   "dosyaAdi": "Ankara Archaeology and art museum Skyphos Glazed terracotta 2019 3474.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ankara_Archaeology_and_art_museum_Skyphos_Glazed_terracotta_2019_3474.jpg",
+   "cozunurlukOzgun": "6588×4392",
+   "not": "Eser yakın plan (seramik)"
+  }
+ ]
+}

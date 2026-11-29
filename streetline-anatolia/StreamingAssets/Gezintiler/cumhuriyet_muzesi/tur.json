@@ -1,0 +1,110 @@
+{
+ "baslik": "Cumhuriyet Müzesi (II. TBMM)",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Dursun Sülük",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:II._TBMM.jpg",
+   "dosyaAdi": "II. TBMM.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/II._TBMM.jpg",
+   "cozunurlukOzgun": "6240×4160",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Museum_of_the_Republic_Exterior_in_2011_01.jpg",
+   "dosyaAdi": "Ankara Museum of the Republic Exterior in 2011 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Ankara_Museum_of_the_Republic_Exterior_in_2011_01.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Modern primat",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ikinci_TBMM,_T%C3%BCrk_Bayra%C4%9F%C4%B1_inik.jpg",
+   "dosyaAdi": "Ikinci TBMM, Türk Bayrağı inik.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ikinci_TBMM%2C_T%C3%BCrk_Bayra%C4%9F%C4%B1_inik.jpg",
+   "cozunurlukOzgun": "4000×3000",
+   "not": "Dış cephe, küçük dosya"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dursun Sülük",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:II._TBMM_Alt_Kat.jpg",
+   "dosyaAdi": "II. TBMM Alt Kat.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/II._TBMM_Alt_Kat.jpg",
+   "cozunurlukOzgun": "6240×4160",
+   "not": "İç mekân, alt kat"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Old_parliament_hall_in_1993_909.jpg",
+   "dosyaAdi": "Ankara Old parliament hall in 1993 909.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ankara_Old_parliament_hall_in_1993_909.jpg",
+   "cozunurlukOzgun": "6064×3855",
+   "not": "İç mekân, Genel Kurul salonu"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Museum_of_the_Republic_Parliament_hall_in_2011_01.jpg",
+   "dosyaAdi": "Ankara Museum of the Republic Parliament hall in 2011 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Ankara_Museum_of_the_Republic_Parliament_hall_in_2011_01.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç mekân, Genel Kurul salonu"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Museum_of_the_Republic_Interior_in_2011_09.jpg",
+   "dosyaAdi": "Ankara Museum of the Republic Interior in 2011 09.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Ankara_Museum_of_the_Republic_Interior_in_2011_09.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç mekân, koridor/salon"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Tarihî fotoğraf",
+   "yazar": "Unknown authorUnknown author",
+   "lisans": "Public domain",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_TBMM%27den_%C3%A7%C4%B1karken.jpg",
+   "dosyaAdi": "Atatürk TBMM'den çıkarken.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Atat%C3%BCrk_TBMM%27den_%C3%A7%C4%B1karken.jpg",
+   "cozunurlukOzgun": "3303×2339",
+   "not": "Tarihî fotoğraf, kamu malı (öne çıkan resim)"
+  }
+ ]
+}

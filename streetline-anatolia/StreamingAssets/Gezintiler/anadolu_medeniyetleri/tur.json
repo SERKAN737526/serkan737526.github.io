@@ -1,0 +1,110 @@
+{
+ "baslik": "Anadolu Medeniyetleri Müzesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "𐰇𐱅𐰚𐰤 (Commons kullanıcı adı, Göktürk harfleri; oyun yazı tipinde görünmez)",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Anadolu_Medeniyetleri_M%C3%BCzesi_(1).jpg",
+   "dosyaAdi": "Anadolu Medeniyetleri Müzesi (1).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Anadolu_Medeniyetleri_M%C3%BCzesi_%281%29.jpg",
+   "cozunurlukOzgun": "5712×4284",
+   "not": "Dış, giriş kapısı (Kurşunlu Han), güncel"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Carole Raddato from Frankfurt, Germany",
+   "lisans": "CC BY-SA 2.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations,_Ankara_(31785606212).jpg",
+   "dosyaAdi": "Museum of Anatolian Civilizations, Ankara (31785606212).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Museum_of_Anatolian_Civilizations%2C_Ankara_%2831785606212%29.jpg",
+   "cozunurlukOzgun": "4879×3227",
+   "not": "Dış cephe, avlu tarafı"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Giriş (dikey)",
+   "yazar": "Raicem",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Entrance_of_the_Museum_of_Anatolian_Civilizations_in_Ankara.jpg",
+   "dosyaAdi": "Entrance of the Museum of Anatolian Civilizations in Ankara.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Entrance_of_the_Museum_of_Anatolian_Civilizations_in_Ankara.jpg",
+   "cozunurlukOzgun": "3024×4032",
+   "not": "Giriş (dikey)"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe 2024",
+   "yazar": "Radosław Botev",
+   "lisans": "CC BY 3.0 pl",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations_2024.jpg",
+   "dosyaAdi": "Museum of Anatolian Civilizations 2024.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Museum_of_Anatolian_Civilizations_2024.jpg",
+   "cozunurlukOzgun": "4000×3000",
+   "not": "Dış cephe 2024, küçük dosya"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Carole Raddato from Frankfurt, Germany",
+   "lisans": "CC BY-SA 2.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations,_Ankara_(31816927331).jpg",
+   "dosyaAdi": "Museum of Anatolian Civilizations, Ankara (31816927331).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Museum_of_Anatolian_Civilizations%2C_Ankara_%2831816927331%29.jpg",
+   "cozunurlukOzgun": "4928×3264",
+   "not": "İç mekân, salon"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Ingeborg Simon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Museum_Ankara_04.jpg",
+   "dosyaAdi": "Museum Ankara 04.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Museum_Ankara_04.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "İç mekân, salon"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Veritas-tr",
+   "lisans": "Public domain",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Anadolu_Medeniyetleri_M%C3%BCzesi%27nden.jpg",
+   "dosyaAdi": "Anadolu Medeniyetleri Müzesi'nden.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Anadolu_Medeniyetleri_M%C3%BCzesi%27nden.jpg",
+   "cozunurlukOzgun": "3664×2748",
+   "not": "İç mekân, kubbe/tavan penceresi; kamu malı"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Eser vitrini (Hitit öncesi güneş kursu)",
+   "yazar": "Dursun Sülük",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Anadolu_Medeniyetleri_M%C3%BCzesi_G%C3%BCne%C5%9F_Kursu.jpg",
+   "dosyaAdi": "Anadolu Medeniyetleri Müzesi Güneş Kursu.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Anadolu_Medeniyetleri_M%C3%BCzesi_G%C3%BCne%C5%9F_Kursu.jpg",
+   "cozunurlukOzgun": "6240×4160",
+   "not": "Eser vitrini (Hitit öncesi güneş kursu); arkeolojik eser"
+  }
+ ]
+}

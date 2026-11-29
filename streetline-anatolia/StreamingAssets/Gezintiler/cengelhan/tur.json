@@ -1,0 +1,97 @@
+{
+ "baslik": "Çengelhan (Rahmi M. Koç Müzesi)",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "GENİŞ PANORAMA (3",
+   "yazar": "Tevfik Teker",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Rahmi_Ko%C3%A7_Museum.jpg",
+   "dosyaAdi": "Rahmi Koç Museum.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Rahmi_Ko%C3%A7_Museum.jpg",
+   "cozunurlukOzgun": "13712×3744",
+   "not": "GENİŞ PANORAMA (3,66:1, silindirik, 360° değil); avlu; 33 MB, küçültülmeli"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "İç avlu genel görünüm",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_General_view_in_2011_01.jpg",
+   "dosyaAdi": "Ankara Çengelhan Rahmi Koç Museum General view in 2011 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ankara_%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_General_view_in_2011_01.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç avlu genel görünüm"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "İç avlu genel görünüm",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_General_view_in_2011_03.jpg",
+   "dosyaAdi": "Ankara Çengelhan Rahmi Koç Museum General view in 2011 03.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ankara_%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_General_view_in_2011_03.jpg",
+   "cozunurlukOzgun": "4256×2832",
+   "not": "İç avlu genel görünüm"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân/sergi",
+   "yazar": "Nicoleon",
+   "lisans": "CC0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_ANKARA.jpg",
+   "dosyaAdi": "Çengelhan Rahmi Koç Museum ANKARA.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/%C3%87engelhan_Rahmi_Ko%C3%A7_Museum_ANKARA.jpg",
+   "cozunurlukOzgun": "4032×3024",
+   "not": "İç mekân/sergi"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Sergi salonu",
+   "yazar": "Nicoleon",
+   "lisans": "CC0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Salle_du_mus%C3%A9.jpg",
+   "dosyaAdi": "Salle du musé.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Salle_du_mus%C3%A9.jpg",
+   "cozunurlukOzgun": "4032×3024",
+   "not": "Sergi salonu"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Tevfik Teker",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Rahmi_Ko%C3%A7_Museum_%C4%B0nside.jpg",
+   "dosyaAdi": "Rahmi Koç Museum İnside.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Rahmi_Ko%C3%A7_Museum_%C4%B0nside.jpg",
+   "cozunurlukOzgun": "4000×3000",
+   "not": "İç mekân"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Bina",
+   "yazar": "User:Quintucket",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Rahmi_M._Ko%C3%A7_Museum,_Ankara.jpg",
+   "dosyaAdi": "Rahmi M. Koç Museum, Ankara.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Rahmi_M._Ko%C3%A7_Museum%2C_Ankara.jpg",
+   "cozunurlukOzgun": "1600×1200",
+   "not": "Bina, düşük çözünürlük"
+  }
+ ]
+}

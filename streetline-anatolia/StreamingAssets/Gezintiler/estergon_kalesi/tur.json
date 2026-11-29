@@ -1,0 +1,97 @@
+{
+ "baslik": "Estergon Kalesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Castillo_de_Estergon,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_56.jpg",
+   "dosyaAdi": "Castillo de Estergon, Ankara, Turquía, 2024-10-03, DD 56.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Castillo_de_Estergon%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_56.jpg",
+   "cozunurlukOzgun": "7741×5034",
+   "not": "Dış, genel, 2024"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "GENİŞ PANORAMA (2",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Castillo_de_Estergon,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_57-60_PAN.jpg",
+   "dosyaAdi": "Castillo de Estergon, Ankara, Turquía, 2024-10-03, DD 57-60 PAN.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Castillo_de_Estergon%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_57-60_PAN.jpg",
+   "cozunurlukOzgun": "8909×4060",
+   "not": "GENİŞ PANORAMA (2,19:1 dikiş, 360° değil)"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Castillo_de_Estergon,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_80.jpg",
+   "dosyaAdi": "Castillo de Estergon, Ankara, Turquía, 2024-10-03, DD 80.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Castillo_de_Estergon%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_80.jpg",
+   "cozunurlukOzgun": "8350×5567",
+   "not": "Dış, 2024"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exterior_in_2012_01.jpg",
+   "dosyaAdi": "Ankara Keçiören Estergon Türk Kültür Merkezi Exterior in 2012 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exterior_in_2012_01.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "Dış, surlar"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Merdivenler",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Stairs_in_2012_03.jpg",
+   "dosyaAdi": "Ankara Keçiören Estergon Türk Kültür Merkezi Stairs in 2012 03.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Stairs_in_2012_03.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "Merdivenler"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exhibits_in_2012_09.jpg",
+   "dosyaAdi": "Ankara Keçiören Estergon Türk Kültür Merkezi Exhibits in 2012 09.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exhibits_in_2012_09.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "İç mekân, sergi"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exhibits_in_2012_11.jpg",
+   "dosyaAdi": "Ankara Keçiören Estergon Türk Kültür Merkezi Exhibits in 2012 11.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Ankara_Ke%C3%A7i%C3%B6ren_Estergon_T%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_Exhibits_in_2012_11.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "İç mekân, sergi"
+  }
+ ]
+}

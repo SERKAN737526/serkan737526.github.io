@@ -1,0 +1,110 @@
+{
+ "baslik": "Hacı Bayram Veli Camii",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "360° ADAYI (doğrulanmadı): 2:1 oran",
+   "yazar": "İsmail Çamönü",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Panoramic_View_of_the_Interior_of_Haci_Bayram_Mosque_in_Ankara.jpg",
+   "dosyaAdi": "Panoramic View of the Interior of Haci Bayram Mosque in Ankara.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Panoramic_View_of_the_Interior_of_Haci_Bayram_Mosque_in_Ankara.jpg",
+   "cozunurlukOzgun": "7727×3872",
+   "not": "360° ADAYI (doğrulanmadı): 2:1 oran, EXIF/GPano yok, Pano360 şablonu yok; büyük olasılıkla telefon panoraması. İç mekân (istenen dış değil)"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Uğurgüler06",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hac%C4%B1_bayram_veli_cam%C4%B1.jpg",
+   "dosyaAdi": "Hacı bayram veli camı.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Hac%C4%B1_bayram_veli_cam%C4%B1.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Ugurgulervikipedia",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hac%C4%B1_Bayram%C4%B1_Veli_Camii.jpg",
+   "dosyaAdi": "Hacı Bayramı Veli Camii.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hac%C4%B1_Bayram%C4%B1_Veli_Camii.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Uğurgüler06",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:HACI_BAYRAM-I_VEL%C4%B0%C4%B0_CAM%C4%B0%C4%B0.jpg",
+   "dosyaAdi": "HACI BAYRAM-I VELİİ CAMİİ.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/HACI_BAYRAM-I_VEL%C4%B0%C4%B0_CAM%C4%B0%C4%B0.jpg",
+   "cozunurlukOzgun": "4240×3888",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Dış",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Hac%C4%B1_Bayram_Mosque_Exterior_and_Augustus_Temple_in_2014_06.jpg",
+   "dosyaAdi": "Ankara Hacı Bayram Mosque Exterior and Augustus Temple in 2014 06.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ankara_Hac%C4%B1_Bayram_Mosque_Exterior_and_Augustus_Temple_in_2014_06.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "Dış, Augustus Tapınağı ile birlikte"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "Cami önü meydan/park",
+   "yazar": "Bernard Gagnon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Haci_Bayram_Cami_Park_01.jpg",
+   "dosyaAdi": "Haci Bayram Cami Park 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Haci_Bayram_Cami_Park_01.jpg",
+   "cozunurlukOzgun": "4923×3255",
+   "not": "Cami önü meydan/park"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Bernard Gagnon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Haci_Bayram_Mosque_01.jpg",
+   "dosyaAdi": "Haci Bayram Mosque 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Haci_Bayram_Mosque_01.jpg",
+   "cozunurlukOzgun": "4569×3137",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Minare (dikey)",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mezquita_Hac%C4%B1_Bayram,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_49.jpg",
+   "dosyaAdi": "Mezquita Hacı Bayram, Ankara, Turquía, 2024-10-03, DD 49.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Mezquita_Hac%C4%B1_Bayram%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_49.jpg",
+   "cozunurlukOzgun": "4536×8548",
+   "not": "Minare (dikey), 2024"
+  }
+ ]
+}

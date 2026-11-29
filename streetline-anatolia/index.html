@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streetline: Anatolia — Tarayıcı Demosu</title>
+<link rel="shortcut icon" href="TemplateData/favicon.ico">
+<style>
+  :root { --bg:#111417; --fg:#e8eaed; --muted:#9aa3ad; --accent:#e0a53a; --bar:#2a3038; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  canvas { width:100%; height:100%; display:block; background:#000; outline:none; }
+  #panel { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:16px; background:var(--bg); }
+  .card { max-width:560px; width:100%; }
+  h1 { margin:0 0 4px; font-size:26px; letter-spacing:.3px; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .bar { height:10px; background:var(--bar); border-radius:5px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .2s; }
+  #durum { margin-top:8px; color:var(--muted); font-size:14px; min-height:21px; }
+  .keys { margin:18px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:auto 1fr; gap:4px 14px; font-size:14px; }
+  .keys b { color:var(--accent); font-weight:600; }
+  #hata { display:none; margin-top:14px; padding:10px 12px; border-radius:6px; background:#4a1f1f; color:#ffd9d9; }
+  #tam { position:absolute; right:12px; bottom:12px; display:none; padding:6px 12px; border:0; border-radius:6px; background:rgba(0,0,0,.55); color:#fff; cursor:pointer; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <button id="tam" type="button">Tam ekran</button>
+  <div id="panel"><div class="card">
+    <h1>Streetline: Anatolia</h1>
+    <p class="sub">Tarayıcı demosu: Keçiören merkezinden küçük bir bölge. Geliştirme sürümünden alınmış bir kesittir.</p>
+    <div class="bar"><div id="dolu"></div></div>
+    <div id="durum">Hazırlanıyor…</div>
+    <ul class="keys">
+      <li><b>W / S</b></li><li>Gaz, fren (oklar da olur)</li>
+      <li><b>A / D</b></li><li>Direksiyon</li>
+      <li><b>Boşluk</b></li><li>El freni</li>
+      <li><b>Sol Shift / Ctrl</b></li><li>Vites yükselt / düşür</li>
+      <li><b>L · Q / E · Z</b></li><li>Farlar · sinyaller · dörtlü</li>
+      <li><b>R</b></li><li>Aracı yola geri koy</li>
+    </ul>
+    <div id="hata"></div>
+    <p class="sub" style="margin-top:18px">İndirme büyüktür (yaklaşık 350 MB). Bilgisayarda güncel Chrome, Edge ya da Firefox önerilir; telefonda çalışmaz. <a href="../projeler/streetline-anatolia.html">← Proje sayfası</a></p>
+  </div></div>
+</div>
+<script>
+(function () {
+  var NAME = "streetline-anatolia", VER = "8fb2e254";
+  var PARTS = ["streetline-anatolia.data.part1","streetline-anatolia.data.part2","streetline-anatolia.data.part3","streetline-anatolia.data.part4"], TOTAL = 365215851;
+  var dolu = document.getElementById("dolu"), durum = document.getElementById("durum"), hata = document.getElementById("hata");
+  function goster(msg) { hata.style.display = "block"; hata.textContent = msg; }
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    goster("Bu demo telefon ve tablette çalışmaz. Lütfen bir bilgisayardan açın.");
+    durum.textContent = ""; return;
+  }
+  var got = 0;
+  function mb(x) { return (x / 1048576).toFixed(0); }
+  function parca(url) {
+    return fetch(url + "?v=" + VER).then(function (r) {
+      if (!r.ok) throw new Error(url + " indirilemedi (" + r.status + ")");
+      var reader = r.body.getReader(), chunks = [];
+      function oku() {
+        return reader.read().then(function (s) {
+          if (s.done) return new Blob(chunks);
+          chunks.push(s.value); got += s.value.length;
+          dolu.style.width = (70 * got / TOTAL) + "%";
+          durum.textContent = "İndiriliyor: " + mb(got) + " / " + mb(TOTAL) + " MB";
+          return oku();
+        });
+      }
+      return oku();
+    });
+  }
+  var blobs = [], p = Promise.resolve();
+  PARTS.forEach(function (n) { p = p.then(function () { return parca("Build/" + n); }).then(function (b) { blobs.push(b); }); });
+  p.then(function () {
+    var dataUrl = URL.createObjectURL(new Blob(blobs));
+    blobs = null;
+    durum.textContent = "Açılıyor (bu adım bir dakika kadar sürebilir)…";
+    var s = document.createElement("script");
+    s.src = "Build/" + NAME + ".loader.js?v=" + VER;
+    s.onload = function () {
+      var canvas = document.getElementById("unity-canvas");
+      createUnityInstance(canvas, {
+        dataUrl: dataUrl,
+        frameworkUrl: "Build/" + NAME + ".framework.js.unityweb?v=" + VER,
+        codeUrl: "Build/" + NAME + ".wasm.unityweb?v=" + VER,
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Streetline", productName: "Streetline Anatolia", productVersion: "0.1.0",
+        cacheControl: function () { return "no-store"; },
+        showBanner: function (msg, type) { if (type === "error") goster(msg); }
+      }, function (pr) { dolu.style.width = (70 + 30 * pr) + "%"; }).then(function (u) {
+        document.getElementById("panel").style.display = "none";
+        var t = document.getElementById("tam"); t.style.display = "block"; t.onclick = function () { u.SetFullscreen(1); };
+        canvas.focus();
+      }).catch(function (e) { goster("Demo açılamadı: " + e); });
+    };
+    s.onerror = function () { goster("Yükleyici indirilemedi."); };
+    document.body.appendChild(s);
+  }).catch(function (e) { goster("İndirme hatası: " + e.message + ". Sayfayı yenileyip tekrar deneyin."); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+ "baslik": "Ulucanlar Cezaevi Müzesi",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Ana giriş kapısı (düşük çözünürlük)",
+   "yazar": "Aroyyo",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ulucanlar_Cezaevi_M%C3%BCzesi_Giri%C5%9Fi.jpg",
+   "dosyaAdi": "Ulucanlar Cezaevi Müzesi Girişi.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Ulucanlar_Cezaevi_M%C3%BCzesi_Giri%C5%9Fi.jpg",
+   "cozunurlukOzgun": "2040×1530",
+   "not": "Ana giriş kapısı (düşük çözünürlük)"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Giriş tabelası",
+   "yazar": "Furkan Akkurt",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ulucanlar_Prison_Museum_entrance_Ankara_2025.jpg",
+   "dosyaAdi": "Ulucanlar Prison Museum entrance Ankara 2025.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ulucanlar_Prison_Museum_entrance_Ankara_2025.jpg",
+   "cozunurlukOzgun": "1920×2560",
+   "not": "Giriş tabelası, 2025 (dikey)"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Avlu/bina",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ulucanlar_Cezaevi_M%C3%BCzesi.jpg",
+   "dosyaAdi": "Ulucanlar Cezaevi Müzesi.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Ulucanlar_Cezaevi_M%C3%BCzesi.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "Avlu/bina"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Avlu/bina",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ulucanlar_Cezaevi_M%C3%BCzesi,_2019_02.jpg",
+   "dosyaAdi": "Ulucanlar Cezaevi Müzesi, 2019 02.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Ulucanlar_Cezaevi_M%C3%BCzesi%2C_2019_02.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "Avlu/bina, 2019"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "YGulyayeva",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ward_of_Ulucanlar.jpg",
+   "dosyaAdi": "Ward of Ulucanlar.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ward_of_Ulucanlar.jpg",
+   "cozunurlukOzgun": "4032×3024",
+   "not": "İç mekân, koğuş"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Canercangul",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ko%C4%9Fu%C5%9Flardan.jpg",
+   "dosyaAdi": "Koğuşlardan.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Ko%C4%9Fu%C5%9Flardan.jpg",
+   "cozunurlukOzgun": "4032×3024",
+   "not": "İç mekân, koğuş"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "YGulyayeva",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ulucanlar_Exhibition.jpg",
+   "dosyaAdi": "Ulucanlar Exhibition.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Ulucanlar_Exhibition.jpg",
+   "cozunurlukOzgun": "3024×4032",
+   "not": "İç mekân, açık görüş salonu sergisi (dikey)"
+  },
+  {
+   "id": "f08",
+   "resim": "08.jpg",
+   "tur": "foto",
+   "baslik": "Eser: matbaa makinesi",
+   "yazar": "YGulyayeva",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Printing_Press_Ulucanlar.jpg",
+   "dosyaAdi": "Printing Press Ulucanlar.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Printing_Press_Ulucanlar.jpg",
+   "cozunurlukOzgun": "3939×2935",
+   "not": "Eser: matbaa makinesi"
+  }
+ ]
+}

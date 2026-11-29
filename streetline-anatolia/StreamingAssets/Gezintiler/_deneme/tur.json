@@ -1,0 +1,31 @@
+{
+  "baslik": "Deneme gezintisi (görüntüleyici sınaması)",
+  "dugumler": [
+    {
+      "id": "a",
+      "resim": "pano_deneme.png",
+      "tur": "360",
+      "baslik": "Yön ızgarası (kırmızı: ileri, yeşil: sağ, mavi: arka, sarı: sol)",
+      "yazar": "Streetline: Anatolia (üretilmiş)",
+      "lisans": "CC0",
+      "kaynak": "oyun içinde üretildi",
+      "baglantilar": [
+        {
+          "hedef": "b",
+          "yaw": 90,
+          "pitch": -5,
+          "etiket": "Fotoğrafa geç"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "resim": "foto_deneme.png",
+      "tur": "foto",
+      "baslik": "Düz fotoğraf örneği",
+      "yazar": "Streetline: Anatolia (üretilmiş)",
+      "lisans": "CC0",
+      "kaynak": "oyun içinde üretildi"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "baslik": "Roma Hamamı Ören Yeri",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "DÜZ (2:1 kırpılmış tek kare",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ba%C3%B1os_romanos,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_23.jpg",
+   "dosyaAdi": "Baños romanos, Ankara, Turquía, 2024-10-03, DD 23.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Ba%C3%B1os_romanos%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_23.jpg",
+   "cozunurlukOzgun": "8688×4300",
+   "not": "DÜZ (2:1 kırpılmış tek kare, 360° DEĞİL); sıcak odalar genel görünüm"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Genel görünüm",
+   "yazar": "Diego Delso",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ba%C3%B1os_romanos,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_09.jpg",
+   "dosyaAdi": "Baños romanos, Ankara, Turquía, 2024-10-03, DD 09.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Ba%C3%B1os_romanos%2C_Ankara%2C_Turqu%C3%ADa%2C_2024-10-03%2C_DD_09.jpg",
+   "cozunurlukOzgun": "8678×5785",
+   "not": "Genel görünüm, 2024"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "Kazı alanı genel",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Baths_of_Caracalla_NW_corner_of_excavated_area_in_2012_01.jpg",
+   "dosyaAdi": "Ankara Baths of Caracalla NW corner of excavated area in 2012 01.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ankara_Baths_of_Caracalla_NW_corner_of_excavated_area_in_2012_01.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "Kazı alanı genel"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "Ören yeri",
+   "yazar": "Kemal KOZBAEV",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Roma_Hamam%C4%B1_2022-09-09_10.42.07_1790930550.JPG",
+   "dosyaAdi": "Ankara Roma Hamamı 2022-09-09 10.42.07 1790930550.JPG",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Ankara_Roma_Hamam%C4%B1_2022-09-09_10.42.07_1790930550.JPG",
+   "cozunurlukOzgun": "4896×3672",
+   "not": "Ören yeri, 2022"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "Lapidarium (taş eser bahçesi)",
+   "yazar": "Dosseman",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Baths_of_Caracalla_Lapidarium_general_view_in_2012_02.jpg",
+   "dosyaAdi": "Ankara Baths of Caracalla Lapidarium general view in 2012 02.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Ankara_Baths_of_Caracalla_Lapidarium_general_view_in_2012_02.jpg",
+   "cozunurlukOzgun": "4928×3280",
+   "not": "Lapidarium (taş eser bahçesi)"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "Lapidarium",
+   "yazar": "Carole Raddato from Frankfurt, Germany",
+   "lisans": "CC BY-SA 2.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Roman_Baths_Open_Air_Museum,_Ankara_(25880752744).jpg",
+   "dosyaAdi": "Ankara Roman Baths Open Air Museum, Ankara (25880752744).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Ankara_Roman_Baths_Open_Air_Museum%2C_Ankara_%2825880752744%29.jpg",
+   "cozunurlukOzgun": "4928×3264",
+   "not": "Lapidarium, eserler"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Bilgi panoları",
+   "yazar": "Ingeborg Simon",
+   "lisans": "CC BY-SA 3.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ankara_Thermen04.jpg",
+   "dosyaAdi": "Ankara Thermen04.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Ankara_Thermen04.jpg",
+   "cozunurlukOzgun": "5184×3456",
+   "not": "Bilgi panoları"
+  }
+ ]
+}

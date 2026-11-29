@@ -1,0 +1,97 @@
+{
+ "baslik": "Kurtuluş Savaşı Müzesi (I. TBMM)",
+ "kaynakNotu": "Fotoğraflar Wikimedia Commons, açık lisans (her düğümde yazar+lisans). Değiştirilmedi; yalnız 1920 px küçültülmüş sürüm. CC BY-SA: atıf ekranda.",
+ "dugumler": [
+  {
+   "id": "f01",
+   "resim": "01.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Dursun Sülük",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:I._TBMM.jpg",
+   "dosyaAdi": "I. TBMM.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/I._TBMM.jpg",
+   "cozunurlukOzgun": "6240×4160",
+   "not": "Dış cephe"
+  },
+  {
+   "id": "f02",
+   "resim": "02.jpg",
+   "tur": "foto",
+   "baslik": "Dış cephe",
+   "yazar": "Modern primat",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Birinci_TBMM,_T%C3%BCrk_Bayra%C4%9F%C4%B1_inik1.jpg",
+   "dosyaAdi": "Birinci TBMM, Türk Bayrağı inik1.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Birinci_TBMM%2C_T%C3%BCrk_Bayra%C4%9F%C4%B1_inik1.jpg",
+   "cozunurlukOzgun": "4000×3000",
+   "not": "Dış cephe, küçük dosya"
+  },
+  {
+   "id": "f03",
+   "resim": "03.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "𐰇𐱅𐰚𐰤 (Commons kullanıcı adı, Göktürk harfleri; oyun yazı tipinde görünmez)",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Birinci_Meclis_Genel_Kurul_Salonu.jpg",
+   "dosyaAdi": "Birinci Meclis Genel Kurul Salonu.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Birinci_Meclis_Genel_Kurul_Salonu.jpg",
+   "cozunurlukOzgun": "5712×4284",
+   "not": "İç mekân, Genel Kurul salonu"
+  },
+  {
+   "id": "f04",
+   "resim": "04.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "𐰇𐱅𐰚𐰤 (Commons kullanıcı adı, Göktürk harfleri; oyun yazı tipinde görünmez)",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Birinci_Meclis_Genel_Kurul_Salonu_(3).jpg",
+   "dosyaAdi": "Birinci Meclis Genel Kurul Salonu (3).jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Birinci_Meclis_Genel_Kurul_Salonu_%283%29.jpg",
+   "cozunurlukOzgun": "5712×4284",
+   "not": "İç mekân, Genel Kurul salonu"
+  },
+  {
+   "id": "f05",
+   "resim": "05.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "𐰇𐱅𐰚𐰤 (Commons kullanıcı adı, Göktürk harfleri; oyun yazı tipinde görünmez)",
+   "lisans": "CC BY-SA 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Birinci_Meclis_Reis_Odas%C4%B1.jpg",
+   "dosyaAdi": "Birinci Meclis Reis Odası.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Birinci_Meclis_Reis_Odas%C4%B1.jpg",
+   "cozunurlukOzgun": "4284×5712",
+   "not": "İç mekân, Reis odası (dikey)"
+  },
+  {
+   "id": "f06",
+   "resim": "06.jpg",
+   "tur": "foto",
+   "baslik": "İç mekân",
+   "yazar": "Gargarapalvin",
+   "lisans": "CC BY 4.0",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_(I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1),_2023_07.jpg",
+   "dosyaAdi": "Kurtuluş Savaşı Müzesi (I. Türkiye Büyük Millet Meclisi Binası), 2023 07.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_%28I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1%29%2C_2023_07.jpg",
+   "cozunurlukOzgun": "3648×2736",
+   "not": "İç mekân, sergi"
+  },
+  {
+   "id": "f07",
+   "resim": "07.jpg",
+   "tur": "foto",
+   "baslik": "Tarihî siyah-beyaz (Matson)",
+   "yazar": "Matson Collection",
+   "lisans": "Public domain",
+   "kaynak": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Turkey._Ankara._An_old_parliament_building._Bus_in_front_LOC_matpc.16726.jpg",
+   "dosyaAdi": "Turkey. Ankara. An old parliament building. Bus in front LOC matpc.16726.jpg",
+   "ozgunUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Turkey._Ankara._An_old_parliament_building._Bus_in_front_LOC_matpc.16726.jpg",
+   "cozunurlukOzgun": "4594×3414",
+   "not": "Tarihî siyah-beyaz (Matson), kamu malı"
+  }
+ ]
+}
