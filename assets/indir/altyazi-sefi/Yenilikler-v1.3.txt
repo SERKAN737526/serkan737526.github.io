@@ -1,3 +1,20 @@
+Altyazı Şefi eklentisi 1.3.2 (30 Kasım 2026)
+
+1.3.2: YOUTUBE REKLAM ENGELLEME
+- Video reklamı gelince sessize alınır, çok hızlı oynatılıp sonuna geçilir, "Atla" düğmesi varsa basılır;
+  reklam bitince ses ve hız eski hâline döner.
+- Sayfadaki reklam kutuları ("Sponsorlu" videolar, üst afiş, oynatıcı yanı reklamlar) gizlenir.
+- Paneldeki "Reklam Engelle" anahtarıyla kapatılabilir (varsayılan: açık).
+
+1.3.1: ALTYAZI VE DUBLAJ VİDEOYLA BİRLİKTE
+- Araç çubuğundaki simgeye basınca en üstte "Türkçe dublajı başlat" düğmesi: videonun kendi altyazısını kullanan
+  asıl mod başlar (oynatıcıdaki mavi düğmeyle aynı). YouTube'da yedek "Bu sekmede çevir" gösterilmez.
+- Video durunca yazı ilerlemez ve ses susar; devam edince kaldığı yerden sürer.
+- Eklenti kurulunca ya da güncellenince açık sekmelere hemen eklenir (sayfayı yenilemek gerekmez).
+- Yedek "Bu sekmede çevir" modunda da video durunca yazı gizlenir; "Sesli dublaj" işaretliyse ayrıca açmadan okur.
+
+------------------------------------------------------------
+
 Altyazı Şefi eklentisi 1.3: YouTube'da AutoDub gibi
 
 NE DEĞİŞTİ
