@@ -275,3 +275,5 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   a { color: inherit; }
   .wrap { width: 100%; }
 }
+
+.group-title{margin:28px 0 12px;font-size:1.05rem;letter-spacing:.02em;color:var(--muted,#9aa4ae);text-transform:uppercase}
