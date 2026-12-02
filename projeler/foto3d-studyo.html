@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Fotoform · Serkan A.</title>
+  <title>Fotoform 0.2.0 · Serkan A.</title>
   <meta name="description" content="Fotoğraflardan gerçek 3D model üreten, düzenleyen ve oyun motorlarına aktaran Windows uygulaması.">
   <meta property="og:title" content="Fotoform">
   <meta property="og:description" content="Fotoğraflardan gerçek 3D model üreten Windows uygulaması.">
@@ -36,7 +36,7 @@
     <p class="crumbs"><a href="../#projeler">Projeler</a> / Fotoform</p>
 
     <div class="project-hero">
-      <div class="tags"><span class="tag status">v0.1.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">MIT lisansı</span></div>
+      <div class="tags"><span class="tag status">v0.2.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">MIT lisansı</span></div>
       <h1>Fotoform</h1>
       <p class="lead">Fotoğraflardan gerçek 3D geometri üreten, modeli parça parça düzenleyen ve Unity, Unreal, Godot'ya aktaran Windows uygulaması. Ücretli servis kullanmaz.</p>
       <div class="btns">
@@ -87,9 +87,34 @@
       <figcaption>Telefonla çekilen tek fotoğraftan üretilen, dokulu 360° model.</figcaption>
     </figure>
 
+    <section aria-labelledby="arayuz-baslik">
+      <h2 id="arayuz-baslik">Yeni arayüz (0.2.0)</h2>
+      <p class="sub">Program açılınca ne yapılacağını büyük kartlarla gösteren başlangıç paneli, üst araç çubuğu ve ücretsiz Kaggle GPU'yu adım adım anlatan bilgi penceresi.</p>
+      <figure class="shot">
+        <img src="../assets/img/fotoform-0.2-baslangic.jpg" alt="Fotoform başlangıç paneli: Fotoğraftan 3D model, Hazır 3D dosya aç ve Proje kartları, üstte araç çubuğu" loading="lazy" width="1600" height="812">
+        <figcaption>Başlangıç paneli: fotoğraf ekle, hazır STL/GLB aç ya da projeye dön. Üst çubukta en sık kullanılan işlemler.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/img/fotoform-0.2-model.jpg" alt="Fotoform 3D görünümünde yüklenmiş bir model, sağda parça listesi ve özellikler" loading="lazy" width="1600" height="812">
+        <figcaption>Model yüklenince panelin yerini 3D görünüm ve ölçüm araçları alır.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/img/fotoform-0.2-kaggle.jpg" alt="Kaggle GPU bilgi penceresi: ücretsiz mi, kota nasıl işler, kurulum adımları" loading="lazy" width="1080" height="960">
+        <figcaption>Kaggle GPU penceresi: haftada 30 saat ücretsiz GPU, kota, beş adımlı kurulum ve canlı kalan süre.</figcaption>
+      </figure>
+    </section>
+
     <section>
       <h2>Özellikler</h2>
-      <p class="sub">Sürüm 0.1.0 · Türkçe ve İngilizce arayüz, basit ve gelişmiş mod.</p>
+      <p class="sub">Sürüm 0.2.0 · 2 Aralık 2026 · Türkçe ve İngilizce arayüz, basit ve gelişmiş mod.</p>
+      <h3 class="demo-h">Bu sürümde yenilikler</h3>
+      <ul class="features">
+        <li><strong>149 ürün türü</strong>Diş laboratuvarı, mekanik parça, ev, elektronik, araç ve doğa nesneleri için hazır profiller; fotoğraftan tür tanıma öğreniyor.</li>
+        <li><strong>Başlangıç paneli ve araç çubuğu</strong>Fotoğraf ekle, 3D dosya aç, kaydet, dışa aktar ve Kaggle GPU tek tıkla; STL/GLB açma yeri artık aranmıyor.</li>
+        <li><strong>Kaggle GPU anlatımı</strong>Ücretsiz olduğu, haftalık 30 saatlik kota, kurulum adımları ve kalan süre program içinde.</li>
+        <li><strong>Daha küçük ekranlara uyum</strong>Yan paneller daralabiliyor, ilerleme çubuğu iş yokken gizli, model yüklenince kamera kadraja oturuyor.</li>
+      </ul>
+      <h3 class="demo-h">Temel özellikler</h3>
       <ul class="features">
         <li><strong>Tek fotoğraftan 3D</strong>Ücretsiz bulut GPU ile dokulu, ayrıntılı 360° model ya da saniyeler içinde derinlik kabartması.</li>
         <li><strong>Çoklu fotoğraftan 3D</strong>Farklı açılardan çekilmiş fotoğraflarla daha doğru geometri.</li>
