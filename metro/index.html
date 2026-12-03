@@ -184,7 +184,7 @@ kbd {
         <h1>Temelden Şehre</h1>
       </div>
       <p class="lead">Telefondaki APK ile aynı oyun. Karasu şantiyesinde kamyonu Z01 kazı ağzında yükle, GPS okunu izleyerek yaklaşık 2 km ötedeki Z04 döküm sahasına götür, dök, her seferde 25.000 ₺ kazan. Kamyonu kantarda tartıp Z04'e dök; araçtan inip yürü, TAIGA T-80 ekskavatöre bin, kamyonu kendin doldur. <b>Klavye:</b> W A S D sür / yürü / sol kol · ok tuşları sağ kol · F in/bin · R/V vites (Pro) · E araç değiştir · Q sürüş/kazı · C kamera · fareyle sürükle: kamerayı çevir · teker: yaklaş · Boşluk fren · Esc menü. Oyun kolu da çalışır.</p>
-      <div class="gate" id="gate">
+      <div class="gate" id="gate" hidden>
         <label for="pin">Giriş şifresi</label>
         <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••">
         <div id="pinmsg" role="alert"></div>
@@ -299,8 +299,7 @@ kbd {
   var gate = document.getElementById("gate");
   var pin = document.getElementById("pin");
   var pinmsg = document.getElementById("pinmsg");
-  var unlocked = false;
-  try { unlocked = localStorage.getItem("metro_pin") === PIN_HASH; } catch (e) { unlocked = false; }
+  var unlocked = true; // Şifre şimdilik kapalı: herkes oynayabilir.
   if (unlocked) gate.hidden = true;
 
   function sha256(text) {
