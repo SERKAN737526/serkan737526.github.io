@@ -1,3 +1,5 @@
+# © 2026 Serkan A. Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilemez, dağıtılamaz.
+# Copyright © 2026 Serkan A. All rights reserved. No copying, modification or redistribution without permission.
 # Foto3D Kaggle işi: /kaggle/input/<veri seti>/ içindeki fotoğraf(lar)dan GLB üretir.
 # Kaggle notebook'unda (GPU açık, internet açık) "script" olarak çalışır. Çıktılar /kaggle/working/ altına yazılır:
 #   out.glb          şekil (köşe rengi yok)
