@@ -95,13 +95,18 @@ $("gonder").addEventListener("click", gonder);
 function bicim(d) {
   if (d.durum === "bekliyor" && d.mesaj) return d.mesaj + " Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.";
   if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir GPU'ya gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
-  if (d.durum === "isleniyor") return "Üretiliyor (ücretsiz bulut GPU'su, genelde 10-30 dakika)…";
+  if (d.durum === "isleniyor") {
+    const dk = d.zaman ? Math.max(0, Math.round((Date.now() - d.zaman) / 60000)) : 0;
+    if (dk >= 40) return `Üretiliyor · ${dk} dakikadır. Ücretsiz GPU sırası şu an yoğun; iş sırasını bekliyor, kendiliğinden tamamlanacak. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+    return `Üretiliyor${dk ? ` · ${dk} dakikadır` : ""} (ücretsiz bulut GPU'su, genelde 10-30 dakika)…`;
+  }
   if (d.durum === "hata") return d.mesaj || "Bu fotoğraftan model üretilemedi.";
   return "";
 }
 
 async function izle(kod) {
   clearTimeout(izleyici);
+  if ($("kod").textContent !== kod) $("indir").hidden = true;   // başka koda geçildi: eski modelin düğmesi kalmasın
   $("kod").textContent = kod;
   $("kod-kutu").hidden = false;
   if (!API) return;

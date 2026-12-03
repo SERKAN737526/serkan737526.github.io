@@ -1,3 +1,6 @@
+/* hidden özniteliği her zaman gizlesin (.btn gibi display veren sınıflar onu ezmesin) */
+[hidden] { display: none !important; }
+
 :root {
   --bg: #0e1015;
   --bg-2: #151821;
