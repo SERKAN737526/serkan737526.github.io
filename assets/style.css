@@ -13,31 +13,39 @@
 }
 
 @font-face {
-  font-family: "Great Vibes";
-  src: url("fonts/great-vibes-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
+  font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Italianno";
-  src: url("fonts/italianno-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
+  font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display"; font-weight: 700; font-display: swap;
+  src: url("fonts/playfair-display-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display"; font-weight: 700; font-display: swap;
+  src: url("fonts/playfair-display-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 * { box-sizing: border-box; }
 
-/* İmza: "Serkan A." — S ve A el yazısı, altın renkli */
-.sig { white-space: nowrap; font-weight: 700; }
+/* İmza: "Serkan A." — serif monogram, S ve A altın renkli */
+.sig { white-space: nowrap; font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: .01em; }
 .sig .s, .sig .a {
-  font-weight: 400;
-  line-height: 0;
-  padding: 0 .06em;
-  background: linear-gradient(135deg, #ffe29a, var(--accent) 45%, #d98a1c);
+  background: linear-gradient(160deg, #ffe7a8, var(--accent) 50%, #c9801a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.sig .s { font-family: "Great Vibes", cursive; font-size: 1.6em; margin-right: -.04em; }
-.sig .a { font-family: "Italianno", cursive; font-size: 1.95em; }
+.sig .s { font-size: 1.18em; margin-right: .01em; }
+
+h1, h2, .brand { font-family: "Playfair Display", Georgia, serif; letter-spacing: .005em; }
 
 html { scroll-behavior: smooth; }
 
@@ -45,7 +53,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
