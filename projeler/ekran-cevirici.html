@@ -34,11 +34,11 @@
     <p class="crumbs"><a href="../#projeler">Projeler</a> / Ekran Çevirici</p>
 
     <div class="project-hero">
-      <div class="tags"><span class="tag status">v0.3.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">Kurulumsuz</span></div>
+      <div class="tags"><span class="tag status">v0.3.1</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">Kurulumsuz</span></div>
       <h1>Ekran Çevirici</h1>
       <p class="lead">Türkçe desteği olmayan programları ve oyunları Türkçe görerek kullanmak için. Ekrandaki İngilizce yazıları anlık olarak çevirir ve aynı yerin üstüne yazar; köşedeki küçük düğmeyle Türkçe ile asıl dil arasında geçilir. Kurulum yok, çeviri bilgisayarınızda yapılır.</p>
       <div class="btns">
-        <a class="btn primary" href="https://github.com/SERKAN737526/serkan737526.github.io/releases/download/ekran-cevirici-v0.3.0/EkranCevirici-0.3.0.zip" rel="noopener">İndir · Windows (zip, 261 MB)</a>
+        <a class="btn primary" href="https://github.com/SERKAN737526/serkan737526.github.io/releases/download/ekran-cevirici-v0.3.1/EkranCevirici-0.3.1.zip" rel="noopener">İndir · Windows (zip, 261 MB)</a>
         <a class="btn" href="#kullanim">Nasıl kullanılır?</a>
         <button class="btn" type="button" data-share="" data-title="Ekran Çevirici">Paylaş</button>
       </div>
@@ -46,7 +46,7 @@
 
     <figure class="shot">
       <video src="../assets/video/ekran-cevirici-tanitim.mp4?v=0.3.0" poster="../assets/img/ekran-cevirici-program-sonra.jpg?v=0.3.0" muted loop playsinline autoplay preload="metadata" width="1280" height="720"></video>
-      <figcaption>Kısa tanıtım: bir program, bir oyun ve bir web sayfasının İngilizce (EN) ve çevrilmiş (TR) hali. Örnek ekranlar sürüm 0.3.0'ın kendi okuma, çeviri ve yerleştirme koduyla üretilmiştir.</figcaption>
+      <figcaption>Kısa tanıtım: bir program, bir oyun ve bir web sayfasının İngilizce (EN) ve çevrilmiş (TR) hali. Örnek ekranlar sürüm 0.3.1'in kendi okuma, çeviri ve yerleştirme koduyla üretilmiştir.</figcaption>
     </figure>
 
     <section aria-labelledby="ornek-baslik">
@@ -89,7 +89,7 @@
 
     <section id="kullanim">
       <h2>Nasıl kullanılır?</h2>
-      <p class="sub">Sürüm 0.3.0 · 3 Aralık 2026 · Ücretsiz. Reklam yok, takip yok.</p>
+      <p class="sub">Sürüm 0.3.1 · 3 Aralık 2026 · Ücretsiz. Reklam yok, takip yok.</p>
       <ul class="features">
         <li><strong>1. İndirin ve açın</strong>Zip dosyasını bir klasöre çıkarın, <code>EkranCevirici.exe</code> dosyasına çift tıklayın. Kurulum yoktur; <code>_internal</code> ve <code>model</code> klasörleri exe'nin yanında kalmalıdır.</li>
         <li><strong>2. EN düğmesine tıklayın</strong>Program birkaç saniyede açılır ve ekranın sağ altında küçük bir EN düğmesi çıkar. Tıklayınca TR olur ve yazılar Türkçeye döner; düğmede "TR…" yazıyorsa çeviri sürüyordur.</li>
@@ -101,7 +101,14 @@
 
     <section>
       <h2>Özellikler</h2>
-      <h3 class="demo-h">Bu sürümde yenilikler (0.3.0)</h3>
+      <h3 class="demo-h">Bu sürümde yenilikler (0.3.1)</h3>
+      <ul class="features">
+        <li><strong>Çeviriler doğru yerde</strong>Windows'un okuyucusu metni eğik sanınca kutular kayıyor, bazı kelimeler iki kez okunuyordu; düzeltildi.</li>
+        <li><strong>Renk geçişli zeminler</strong>Oyun menülerindeki gibi geçişli zeminlerde çeviri kutusunun rengi doğru seçilir.</li>
+        <li><strong>Okunaklı boyut</strong>Uzun çeviriler önce sağdaki boş yere taşar; yazı gereksiz küçülmez.</li>
+        <li><strong>İşaretli yazılar</strong>"·", "—", "…" gibi işaretler içeren yazılar da çevrilir.</li>
+      </ul>
+      <h3 class="demo-h">0.3.0</h3>
       <ul class="features">
         <li><strong>Daha doğru okuma</strong>Küçük yazılar ikinci kez, daha çok büyütülerek okunur. Testlerde harfi harfine doğru okunan yazı oranı %89'dan %93'e çıktı.</li>
         <li><strong>Web sayfalarında bütün cümleler</strong>Satır sonunda bölünen cümleler tek parça olarak çevrilip satırlara dağıtılır; büyütülünce kaybolan bağlantı kelimeleri de tamamlanır.</li>
