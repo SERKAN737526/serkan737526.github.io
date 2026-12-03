@@ -282,3 +282,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 
 .group-title{margin:28px 0 12px;font-size:1.05rem;letter-spacing:.02em;color:var(--muted,#9aa4ae);text-transform:uppercase}
+
+/* proje sayfasında uygulama simgesi + adı */
+.app-title { display: flex; align-items: center; gap: 16px; }
+.app-logo { width: 72px; height: 72px; flex: none; }
+.app-eski { color: var(--muted); margin: -4px 0 14px; font-size: .95rem; }
+@media (max-width: 600px) { .app-logo { width: 52px; height: 52px; } }
