@@ -35,15 +35,9 @@
 
 * { box-sizing: border-box; }
 
-/* İmza: "Serkan A." — serif monogram, S ve A altın renkli */
+/* İmza: "Serkan A." — serif, yazının geri kalanıyla aynı renk */
 .sig { white-space: nowrap; font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: .01em; }
-.sig .s, .sig .a {
-  background: linear-gradient(160deg, #ffe7a8, var(--accent) 50%, #c9801a);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.sig .s { font-size: 1.18em; margin-right: .01em; }
+.sig .s, .sig .a { color: inherit; }
 
 h1, h2, .brand { font-family: "Playfair Display", Georgia, serif; letter-spacing: .005em; }
 
@@ -278,7 +272,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   section { padding: 12pt 0; }
   .skills article, .timeline > li, .certs li { break-inside: avoid; }
   .portrait { box-shadow: none; width: 110px; }
-  .sig .s, .sig .a { background: none; color: var(--accent); }
+  .sig .s, .sig .a { color: inherit; }
   .stats { margin-top: 12pt; }
   a { color: inherit; }
   .wrap { width: 100%; }
