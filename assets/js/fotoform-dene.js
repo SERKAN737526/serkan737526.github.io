@@ -94,8 +94,8 @@ $("gonder").addEventListener("click", gonder);
 
 function bicim(d) {
   if (d.durum === "bekliyor" && d.mesaj) return d.mesaj + " Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.";
-  if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir Kaggle'a gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
-  if (d.durum === "isleniyor") return "Üretiliyor (ücretsiz Kaggle GPU'su, genelde 10-30 dakika)…";
+  if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir GPU'ya gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+  if (d.durum === "isleniyor") return "Üretiliyor (ücretsiz bulut GPU'su, genelde 10-30 dakika)…";
   if (d.durum === "hata") return d.mesaj || "Bu fotoğraftan model üretilemedi.";
   return "";
 }

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Fotoform · Tarayıcıda dene · Serkan A.</title>
-  <meta name="description" content="Bir fotoğraf gönderin, Fotoform ücretsiz Kaggle GPU'sunda 3D modelini üretsin (en çok 3 deneme).">
+  <meta name="description" content="Bir fotoğraf gönderin, Fotoform ücretsiz bulut GPU'sunda 3D modelini üretsin (en çok 3 deneme).">
   <link rel="canonical" href="https://serkan737526.github.io/fotoform-dene/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=3">
@@ -48,7 +48,7 @@
 
     <div class="project-hero">
       <h1>Fotoform'u dene</h1>
-      <p class="lead">Bir nesnenin fotoğrafını gönderin; Fotoform onu ücretsiz Kaggle GPU'sunda dokulu bir 3D modele çevirsin. Model hazır olunca bu sayfada döndürüp GLB olarak indirebilirsiniz. Ücretsizdir; bu tarayıcıdan en çok <b>3 deneme</b> yapılabilir.</p>
+      <p class="lead">Bir nesnenin fotoğrafını gönderin; Fotoform onu ücretsiz bulut GPU'sunda dokulu bir 3D modele çevirsin. Model hazır olunca bu sayfada döndürüp GLB olarak indirebilirsiniz. Ücretsizdir; bu tarayıcıdan en çok <b>3 deneme</b> yapılabilir.</p>
     </div>
 
     <section class="dene">
@@ -58,7 +58,7 @@
         <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp">
         <div class="btns" style="margin-top:.6rem"><button class="btn" type="button" id="ornek">Örnek fotoğrafı kullan (termos)</button></div>
         <img id="onizleme" alt="Seçilen fotoğraf">
-        <label class="onay"><input type="checkbox" id="izin"> <span>Fotoğrafın, modelin üretilmesi için bu sitenin istek kutusuna (Cloudflare) ve oradan Kaggle'a (Google) gönderileceğini kabul ediyorum. Fotoğraf model bitince silinir; model 7 gün saklanır.</span></label>
+        <label class="onay"><input type="checkbox" id="izin"> <span>Fotoğrafın, modelin üretilmesi için yurt dışındaki (ABD) bulut sunucu ve GPU hizmet sağlayıcılarına gönderileceğini kabul ediyorum. Fotoğraf model bitince silinir; model 7 gün saklanır.</span></label>
         <div class="btns"><button class="btn primary" type="button" id="gonder" disabled>Gönder</button></div>
         <p id="hak" class="note"></p>
       </div>
@@ -76,7 +76,7 @@
     <section>
       <h2>Bilmeniz gerekenler</h2>
       <ul>
-        <li>Model anında çıkmaz: istekler 10 dakikada bir toplanıp ücretsiz Kaggle GPU'sunda üretilir; genelde 10-30 dakika sürer. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
+        <li>Model anında çıkmaz: istekler 10 dakikada bir toplanıp ücretsiz bulut GPU'sunda üretilir; genelde 10-30 dakika sürer. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
         <li>Ücretsiz GPU süresi sınırlı olduğu için günde toplam istek sayısı da sınırlıdır.</li>
         <li>Burada çıkan, tek fotoğraftan yapılmış modeldir. Çok fotoğraf, parçalara ayırma, ölçekleme, kalite kontrolü ve oyun motorlarına aktarma <a href="../projeler/foto3d-studyo.html">Fotoform programında</a> vardır.</li>
         <li>Telefonda da çalışır; model görüntüleyici için güncel bir tarayıcı gerekir.</li>
