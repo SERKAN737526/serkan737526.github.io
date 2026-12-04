@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://altyazi-sefi-istek.blue737526.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site raporu</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <script src="../assets/js/rapor-yonetim.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <section>
+      <h1>Site raporu</h1>
+      <p class="sub">Kaç kişi girdi, nereye tıkladı, hangi oyunu açtı. Kişi bilgisi tutulmaz; yalnızca günlük sayılar. Şifre, istekler sayfasıyla aynı.</p>
+
+      <form id="giris" class="istek-form">
+        <label class="tam">Şifre
+          <input name="sifre" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="tam secim"><input name="hatirla" type="checkbox"> Bu cihazda hatırla (yalnızca kendi telefonunuz ya da bilgisayarınızda işaretleyin)</label>
+        <div class="tam"><button class="btn primary" type="submit">Aç</button>
+          <p id="giris-durum" class="form-durum" role="status"></p></div>
+      </form>
+
+      <div id="panel" hidden>
+        <div class="btns panel-ust">
+          <button class="btn" type="button" data-gun="1">Bugün</button>
+          <button class="btn" type="button" data-gun="7">7 gün</button>
+          <button class="btn primary" type="button" data-gun="30">30 gün</button>
+          <button class="btn" type="button" data-gun="365">1 yıl</button>
+          <button class="btn" type="button" id="cikis">Çıkış</button>
+        </div>
+        <div id="rapor"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

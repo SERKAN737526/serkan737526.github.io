@@ -288,3 +288,15 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .app-logo { width: 72px; height: 72px; flex: none; }
 .app-eski { color: var(--muted); margin: -4px 0 14px; font-size: .95rem; }
 @media (max-width: 600px) { .app-logo { width: 52px; height: 52px; } }
+
+/* Site raporu (yonetim/rapor.html) */
+.rapor-ozet { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+.rapor-sayi { border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 14px 16px; }
+.rapor-sayi strong { display: block; font-size: 2rem; line-height: 1.1; }
+.rapor-sayi span { color: var(--muted, #666); font-size: .9rem; }
+.rapor-kutu { margin: 26px 0; }
+.rapor-kutu h2 { font-size: 1.2rem; margin-bottom: 10px; }
+.rapor-satir { display: grid; grid-template-columns: minmax(0, 2fr) minmax(60px, 1fr) auto; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line, #eee); font-size: .92rem; }
+.rapor-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rapor-cubuk { height: 8px; background: var(--line, #eee); border-radius: 4px; overflow: hidden; }
+.rapor-cubuk span { display: block; height: 100%; background: var(--accent, #2a6); }
