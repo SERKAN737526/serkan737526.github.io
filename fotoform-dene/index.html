@@ -22,6 +22,8 @@
     #sonuc { width: 100%; height: 420px; display: none; border-radius: 8px; background: rgba(127,127,127,.08); }
     #durum { min-height: 1.5em; margin: .6rem 0; }
     #durum.hata { color: #d33; }
+    #tanima { margin: .6rem 0 0; }
+    #tanima.uyari { color: #f5a64a; }
     .dene label.onay { display: flex; gap: .5rem; align-items: flex-start; margin: .8rem 0; font-size: .95em; }
     .dene .btns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
     .dene input[type=file] { max-width: 100%; }
@@ -59,6 +61,8 @@
         <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp">
         <div class="btns" style="margin-top:.6rem"><button class="btn" type="button" id="ornek">Örnek fotoğrafı kullan (termos)</button></div>
         <img id="onizleme" alt="Seçilen fotoğraf">
+        <p id="tanima" class="note" role="status" aria-live="polite" hidden></p>
+        <div class="btns"><button class="btn" type="button" id="tani-dugme" hidden>Nesneyi tanı (~64 MB model bir kez indirilir)</button></div>
         <label class="onay"><input type="checkbox" id="izin"> <span>Fotoğrafın, modelin üretilmesi için yurt dışındaki (ABD) bulut sunucu ve GPU hizmet sağlayıcılarına gönderileceğini kabul ediyorum. Fotoğraf model bitince silinir; model 7 gün saklanır.</span></label>
         <div class="btns"><button class="btn primary" type="button" id="gonder" disabled>Gönder</button></div>
         <p id="hak" class="note"></p>
@@ -80,6 +84,7 @@
         <li>Model anında çıkmaz: istekler 10 dakikada bir toplanıp ücretsiz bulut GPU'sunda üretilir; genelde 10-30 dakika sürer. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
         <li>Ücretsiz GPU süresi sınırlı olduğu için günde toplam istek sayısı da sınırlıdır.</li>
         <li>Burada çıkan, tek fotoğraftan yapılmış modeldir. Çok fotoğraf, parçalara ayırma, ölçekleme, kalite kontrolü ve oyun motorlarına aktarma <a href="../projeler/foto3d-studyo.html">Fotoform programında</a> vardır.</li>
+        <li>Fotoğrafı seçince içindeki nesne, fotoğraf hiçbir yere gönderilmeden tarayıcınızda tanınır (Fotoform programındaki 149 ürün türü). Bunun için ilk seferde ~64 MB'lık tanıma modeli indirilir; sonra tarayıcınızda saklanır. Veri tasarrufu açıksa model ancak siz isteyince iner.</li>
         <li>Telefonda da çalışır; model görüntüleyici için güncel bir tarayıcı gerekir.</li>
       </ul>
     </section>

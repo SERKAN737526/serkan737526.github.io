@@ -1,6 +1,8 @@
-// Fotoform tarayıcı denemesi (istek kutusu): fotoğraf Cloudflare Worker'a gider, Worker 10 dakikada bir
-// Kaggle'da iş başlatır; iş modeli ücretsiz GPU'da üretip geri yükler. Ziyaretçi takip koduyla modeli görür.
+// © 2026 Serkan A. Tüm hakları saklıdır.
+// Fotoform tarayıcı denemesi: fotoğraf istek kutusuna gider, istekler 10 dakikada bir toplanıp bulut GPU'sunda
+// modele çevrilir. Ziyaretçi takip koduyla modeli görür. Fotoğraf seçilince nesne tarayıcıda tanınır (fotoform-tanima.js).
 // Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
+import { tani } from "./fotoform-tanima.js";
 
 const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
 const LIMIT = 3;
@@ -47,6 +49,55 @@ function fotoAyarla(blob) {
   img.src = URL.createObjectURL(blob);
   img.style.display = "block";
   guncelle();
+  taniBaslat(blob);
+}
+
+// ---------------------------------------------------------------- tarayıcıda nesne tanıma
+const MODEL_INDI = "fotoform_tanima_model";
+let taniNo = 0;
+function modelIndiMi() { try { return localStorage.getItem(MODEL_INDI) === "1"; } catch { return false; } }
+
+function taniYaz(parcalar, sinif = "") {
+  const el = $("tanima");
+  el.className = "note" + (sinif ? " " + sinif : "");
+  el.replaceChildren(...parcalar.map((p) => {
+    if (typeof p === "string") return document.createTextNode(p);
+    const b = document.createElement("b"); b.textContent = p.kalin; return b;
+  }));
+  el.hidden = false;
+}
+
+async function taniBaslat(blob, zorla = false) {
+  const no = ++taniNo;
+  const tasarruf = navigator.connection && navigator.connection.saveData;
+  if (tasarruf && !zorla && !modelIndiMi()) {       // veri tasarrufu açıksa model kendiliğinden indirilmez
+    $("tanima").hidden = true; $("tani-dugme").hidden = false; return;
+  }
+  $("tani-dugme").hidden = true;
+  taniYaz(["Fotoğraftaki nesne tarayıcınızda tanınıyor…"]);
+  try {
+    const r = await tani(blob, (y) => {
+      if (no === taniNo) taniYaz([`Tanıma modeli indiriliyor (yalnızca ilk seferde, ~64 MB): %${y}`]);
+    });
+    if (no !== taniNo) return;
+    try { localStorage.setItem(MODEL_INDI, "1"); } catch { /* özel pencere */ }
+    if (r.red) {
+      taniYaz(["Bu fotoğraf ", { kalin: r.ad }, " gibi görünüyor. En iyi sonuç için tek bir nesnenin, sade arka planlı " +
+        "fotoğrafını kullanın; yine de gönderebilirsiniz."], "uyari");
+    } else if (r.emin) {
+      taniYaz([r.olasilik < 0.5 ? "Büyük olasılıkla: " : "Tanınan nesne: ", { kalin: r.ad },
+        ". Tanıma tarayıcınızda yapıldı; fotoğraf bunun için hiçbir yere gönderilmedi."]);
+    } else {
+      const adlar = r.ilk3.map((x) => x.ad);
+      const parca = ["Nesneden emin olamadım. En yakın tahminler: "];
+      adlar.forEach((a, i) => { parca.push({ kalin: a }); if (i < adlar.length - 1) parca.push(i === adlar.length - 2 ? " ya da " : ", "); });
+      parca.push(". Model yine de üretilebilir.");
+      taniYaz(parca);
+    }
+  } catch (e) {
+    if (no !== taniNo || /yeni fotoğraf/.test(String(e && e.message))) return;
+    taniYaz(["Bu tarayıcıda nesne tanıma çalışmadı; fotoğrafı yine de gönderebilirsiniz."]);
+  }
 }
 
 // Büyük fotoğrafı tarayıcıda küçült (en uzun kenar 1600 px, JPEG): hızlı yükleme, 8 MB sınırına takılmaz.
@@ -72,6 +123,7 @@ $("ornek").addEventListener("click", async () => {
   catch { durum("Örnek fotoğraf yüklenemedi.", true); }
 });
 $("izin").addEventListener("change", guncelle);
+$("tani-dugme").addEventListener("click", () => { if (foto) taniBaslat(foto, true); });
 
 async function gonder() {
   if (gonderiliyor || !foto || kalan() <= 0) return;
