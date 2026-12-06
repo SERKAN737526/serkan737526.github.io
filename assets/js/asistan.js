@@ -17,6 +17,7 @@
 
   // Yanıttaki bu sitenin adreslerini bağlantıya çevirir (başka adresler düz yazı kalır).
   function metinEkle(kutu, metin) {
+    metin = String(metin).replace(/\*\*([^*]+)\*\*/g, "$1").replace(/^[ \t]*[*-][ \t]+/gm, "• ");   // markdown işaretleri düz yazıya
     var re = /https:\/\/serkan737526\.github\.io\/[^\s)\]>"']*/g, son = 0, m;
     while ((m = re.exec(metin))) {
       var adres = m[0].replace(/[.,;:!?]+$/, "");
