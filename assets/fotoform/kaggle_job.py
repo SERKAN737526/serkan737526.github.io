@@ -93,28 +93,45 @@ def _site_hazirla():
 
 
 def _site_teslim():
-    """Her istek için dokulu (yoksa dokusuz) GLB'yi kutuya yükler; olmayanlara hata yazar."""
-    for kod in SITE_KODLAR:
-        try:
-            g = os.path.join(WORK, f"out_{kod}_textured.glb")
-            if not os.path.exists(g):
-                g = os.path.join(WORK, f"out_{kod}.glb")
+    """Her istek için dokulu (yoksa dokusuz) GLB'yi kutuya yükler.
+
+    Model çıkmayan istekte suç ancak kanıt varsa fotoğrafa yüklenir: aynı işte başka bir fotoğraf üretildiyse sistem
+    çalışıyordu, sorun bu fotoğraftadır ("hata"). Hiçbiri üretilmediyse ya da yükleme başarısızsa sorun bizdedir
+    ("sistem"): istek ziyaretçiye bir şey yaptırmadan sıraya döner ve yeniden üretilir."""
+    def _dosya(kod):
+        for ad in (f"out_{kod}_textured.glb", f"out_{kod}.glb"):     # dokulu çok büyükse dokusuz
+            g = os.path.join(WORK, ad)
             if os.path.exists(g) and os.path.getsize(g) <= 24 * 1024 * 1024:
-                with open(g, "rb") as f:
-                    _site_req("PUT", f"/is/model/{kod}", f.read(), "model/gltf-binary", timeout=300)
-                log(f"site teslim: {kod}")
+                return g
+        return None
+
+    def _durum(kod, durum, mesaj):
+        try:
+            _site_req("PUT", f"/is/durum/{kod}", json.dumps({"durum": durum, "mesaj": mesaj}).encode(),
+                      "application/json")
+        except Exception as e:  # noqa: BLE001
+            log(f"site durumu yazılamadı {kod}: {e}")
+
+    dosyalar = {kod: _dosya(kod) for kod in SITE_KODLAR}
+    sistem_calisti = any(dosyalar.values())
+    for kod, g in dosyalar.items():
+        if g is None:
+            if sistem_calisti:
+                hata = (RESULT.get("items", {}).get(kod) or {}).get("error", "")
+                log(f"site: {kod} fotoğraftan model çıkmadı ({hata[:120]})")
+                _durum(kod, "hata", "Aynı turdaki diğer fotoğraflar üretildi ama bu fotoğraftan model çıkmadı "
+                       "(çoğunlukla nesne arka plandan ayrılamadığında olur).")
             else:
-                _site_req("PUT", f"/is/durum/{kod}", json.dumps({"durum": "hata",
-                          "mesaj": "Bu fotoğraftan model üretilemedi. Tek nesne, iyi ışıkla yeniden deneyin."}).encode(),
-                          "application/json")
+                log(f"site: {kod} üretilemedi, sistem hatası: {str(RESULT.get('error', ''))[:160]}")
+                _durum(kod, "sistem", "GPU işi tamamlanamadı")
+            continue
+        try:
+            with open(g, "rb") as f:
+                _site_req("PUT", f"/is/model/{kod}", f.read(), "model/gltf-binary", timeout=300)
+            log(f"site teslim: {kod}")
         except Exception as e:  # noqa: BLE001
             log(f"site teslim başarısız {kod}: {e}")
-            try:                                   # ziyaretçi sonsuza dek "işleniyor" görmesin
-                _site_req("PUT", f"/is/durum/{kod}", json.dumps({"durum": "hata",
-                          "mesaj": "Model hazırlandı ama siteye yüklenemedi. Lütfen yeniden gönderin."}).encode(),
-                          "application/json")
-            except Exception as e2:  # noqa: BLE001
-                log(f"site hata durumu da yazılamadı {kod}: {e2}")
+            _durum(kod, "sistem", "model siteye yüklenemedi")
 
 
 def log(msg):
