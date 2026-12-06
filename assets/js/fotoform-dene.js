@@ -149,6 +149,8 @@ function bicim(d) {
   if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir GPU'ya gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
   if (d.durum === "isleniyor") {
     const dk = d.zaman ? Math.max(0, Math.round((Date.now() - d.zaman) / 60000)) : 0;
+    if (d.asama === "sirada") return `GPU sırasında bekliyor · ${dk} dakikadır. Ücretsiz GPU'lar şu an dolu; sıra gelince üretim kendiliğinden başlar (uzun beklerse iş otomatik yeniden gönderilir). Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+    if (d.asama === "calisiyor") return `Üretiliyor · ${dk} dakikadır (GPU'da çalışıyor, genelde 10-30 dakika)…`;
     if (dk >= 40) return `Üretiliyor · ${dk} dakikadır. Ücretsiz GPU sırası şu an yoğun; iş sırasını bekliyor, kendiliğinden tamamlanacak. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
     return `Üretiliyor${dk ? ` · ${dk} dakikadır` : ""} (ücretsiz bulut GPU'su, genelde 10-30 dakika)…`;
   }
