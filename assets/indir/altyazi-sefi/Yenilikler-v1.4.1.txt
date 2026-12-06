@@ -1,0 +1,36 @@
+Altyazı Şefi eklentisi 1.4.1: YENİ DOĞAL TÜRKÇE SESLER
+
+- Panel › Dublaj › Ses listesine üç yeni ses geldi:
+    Fahrettin (Erkek, doğal), Fettah (Erkek, doğal), Deniz (Kadın, doğal)
+  Bilgisayarın içinde çalışırlar, ücretsizdir, internetsiz okurlar.
+  Bir sesi ilk seçişte model bir kez iner (~60 MB, panelde yüzde görünür), sonra hazır bekler.
+  Örnekleri dinlemek için: ses-ornekleri klasörü (ornek-fahrettin.mp3, ornek-fettah.mp3, ornek-deniz.mp3).
+- Doğal ses bir sebeple çalışmazsa dublaj kesilmez, Google sesiyle sürer.
+- Not: Deniz sesinin kayıtları ticari olmayan kullanım için açık (CC BY-NC-SA); Fahrettin ve Fettah serbest (CC0).
+
+----------------------------------------------------------------
+Altyazı Şefi eklentisi 1.4: HER SİTEDE, HER VİDEODA tek dokunuşla Türkçe dublaj
+
+NE DEĞİŞTİ
+- Her sitedeki videonun sağ üstünde (fareyle üstüne gelince) mavi Altyazı Şefi düğmesi var. ARTIK TEK DOKUNUŞ YETER:
+  basınca Türkçe dublaj hemen başlar, panel de açılır (ayarlar için). Kapatmak için paneldeki büyük düğme.
+  YouTube'da düğme yine oynatıcının alt çubuğunda.
+- ALTYAZISI OLMAYAN videolar da artık çalışır: eklenti videonun KENDİ SESİNİ dinler, konuşmayı yazıya çevirir
+  (yapay zekâ ses tanıma, bilgisayarın içinde, ücretsiz), Türkçeye çevirir, Türkçe okur ve sarı altyazı gösterir.
+  "Bu sekmede çevir" demeye, izin vermeye gerek yok. Video sesi kesilmez.
+  Türkçe ses konuşmadan 1–3 saniye sonra gelir (önce dinlemesi gerekiyor).
+- İlk seferde konuşma modeli bir kez iner (~40–80 MB, birkaç dakika sürebilir; panelde yüzde görünür).
+  Sonra bilgisayarda hazır bekler.
+- Sıra: videonun altyazısı varsa o kullanılır (daha hızlı ve doğru); yoksa video dinlenir.
+- Film sitelerinde oynatıcı başka bir sitenin çerçevesindeyse düğme o çerçevenin içinde çıkar ve orada çalışır.
+
+ÇALIŞMAYAN DURUMLAR (dürüstçe)
+- Korumalı (DRM) videolar (Netflix, Disney+, Amazon gibi) ve sesini başka siteden izinsiz çeken oynatıcılar:
+  tarayıcı sesi eklentiye vermez. Panel bunu yazar ve "Bu sekmede çevir"i önerir (araç çubuğundaki simge,
+  sekmenin sesini dinler; Chrome/Edge'de çalışır).
+- Safari videonun sesini eklentiye vermez: Safari'de altyazılı videolar çalışır, altyazısızlar için Chrome önerilir.
+- Firefox'ta video dinleme denenmedi.
+
+GÜNCELLEME (Chrome/Edge/Brave/Opera)
+Yeni zip'in içindeki dosyaları eski eklenti klasörünün İÇİNE kopyala ("değiştir"), sonra chrome://extensions'ta ↻ yenile.
+Klasörün yeri değişmezse etkinleştirme kodu aynen geçerli kalır.
