@@ -35,12 +35,12 @@
     <p class="crumbs"><a href="../#projeler">Projeler</a> / Türkçe Perde</p>
 
     <div class="project-hero">
-      <div class="tags"><span class="tag status">v0.4.1</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">Kurulumsuz</span></div>
+      <div class="tags"><span class="tag status">v0.5.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span><span class="tag">Kurulumsuz</span></div>
       <h1 class="app-title"><img class="app-logo" src="../assets/img/turkce-perde-logo.png" alt="" width="72" height="72">Türkçe Perde</h1>
       <p class="app-eski">Eski adı: Ekran Çevirici</p>
       <p class="lead"><em>…ve perde açılır, yazılar Türkçeye döner.</em> Türkçe desteği olmayan programları ve oyunları Türkçe görerek kullanmak için. Ekrandaki İngilizce yazıları anlık olarak çevirir ve aynı yerin üstüne yazar; köşedeki küçük düğmeyle Türkçe ile asıl dil arasında geçilir. Kurulum yok, çeviri bilgisayarınızda yapılır.</p>
       <div class="btns">
-        <a class="btn primary" href="https://github.com/SERKAN737526/serkan737526.github.io/releases/download/turkce-perde-v0.4.1/TurkcePerde-0.4.1.zip" rel="noopener">İndir · Windows (zip, 261 MB)</a>
+        <a class="btn primary" href="https://github.com/SERKAN737526/serkan737526.github.io/releases/download/turkce-perde-v0.5.0/TurkcePerde-0.5.0.zip" rel="noopener">İndir · Windows (zip, 261 MB)</a>
         <a class="btn" href="#kullanim">Nasıl kullanılır?</a>
         <button class="btn" type="button" data-share="" data-title="Türkçe Perde">Paylaş</button>
       </div>
@@ -91,11 +91,12 @@
 
     <section id="kullanim">
       <h2>Nasıl kullanılır?</h2>
-      <p class="sub">Sürüm 0.4.1 · 4 Aralık 2026 · Ücretsiz. Reklam yok, takip yok.</p>
+      <p class="sub">Sürüm 0.5.0 · 6 Aralık 2026 · Ücretsiz. Reklam yok, takip yok.</p>
       <ul class="features">
         <li><strong>1. İndirin ve açın</strong>Zip dosyasını bir klasöre çıkarın, <code>TurkcePerde.exe</code> dosyasına çift tıklayın. Kurulum yoktur; <code>_internal</code> ve <code>model</code> klasörleri exe'nin yanında kalmalıdır.</li>
         <li><strong>2. EN düğmesine tıklayın</strong>Önce perdesi aralanan kısa bir açılış ekranı gelir; program birkaç saniyede açılır ve ekranın sağ altında küçük bir EN düğmesi çıkar. Tıklayınca TR olur ve yazılar Türkçeye döner; düğmede "TR…" yazıyorsa çeviri sürüyordur.</li>
         <li><strong>3. Dilediğiniz an geri dönün</strong>Düğmeye tekrar tıklayın ya da <strong>Ctrl+F9</strong>'a basın; ekran aslına döner.</li>
+        <li><strong>Oyun altyazıları için: Altyazı modu</strong>Düğmeye sağ tıklayıp "Altyazı alanını seç…" deyin ve fareyle altyazıların çıktığı bölgeyi çerçeveleyin, sonra "Mod: Altyazı"yı seçin. Düğmede ALT yazar; o alandaki konuşmalar yaklaşık yarım saniyede Türkçe olarak üstünde çıkar. Seçtiğiniz alan bir sonraki açılışta hatırlanır.</li>
         <li><strong>Sağ tık menüsü</strong>Çeviri kaynağı (internetsiz model ya da Google), "Şimdi yenile" ve "Çıkış". Düğmeyi sürükleyerek taşıyabilirsiniz.</li>
       </ul>
       <p class="note">Windows "bilinmeyen yayıncı" uyarısı gösterirse "Ek bilgi" → "Yine de çalıştır" deyin; program imzalı değildir.</p>
@@ -103,7 +104,18 @@
 
     <section>
       <h2>Özellikler</h2>
-      <h3 class="demo-h">Bu sürümde yenilikler (0.4.1)</h3>
+      <h3 class="demo-h">Bu sürümde yenilikler (0.5.0)</h3>
+      <ul class="features">
+        <li><strong>Yeni: Altyazı modu</strong>Oyunların hikâye bölümlerinde kısa süre görünen altyazılar ve konuşmalar için. Seçtiğiniz alan saniyede birkaç kez okunur; Türkçesi altyazı çıktıktan 0,4-0,5 saniye sonra üstünde belirir.</li>
+        <li><strong>Okumaya vakit kalır</strong>Altyazı kaybolsa da Türkçesi birkaç saniye ekranda kalır; önceki iki konuşma üstünde küçük ve soluk olarak durur. Harf harf yazılan konuşmaların Türkçesi de yazı tamamlandıkça tamamlanır.</li>
+        <li><strong>Hareketli oyun ekranları</strong>Tüm ekran modunda sürekli kıpırdayan oyun ekranlarındaki yazılar da çevriliyor; başka pencereye geçince eski çeviriler yarım saniyede kalkıyor.</li>
+        <li><strong>Oyun kelimeleri</strong>Save, Play, Start, Got it!, Health, Upgrade gibi sık menü kelimeleri doğrudan Türkçeleşiyor; dil adları (Deutsch, Français…) ve sayı ağırlıklı yazılar olduğu gibi bırakılıyor.</li>
+      </ul>
+      <figure class="shot">
+        <img src="../assets/img/turkce-perde-altyazi.jpg" alt="Hareketli bir sahnenin altında altyazı modu: en yeni konuşma büyük beyaz yazıyla, önceki iki konuşma üstünde soluk yazıyla Türkçe gösteriliyor; sağ altta yeşil ALT düğmesi" loading="lazy" width="1600" height="563">
+        <figcaption>Altyazı modu canlı denemede: en yeni konuşma beyaz, öncekiler üstünde soluk. Deneme sahnesi programın kendisiyle gerçek zamanlı çevrildi.</figcaption>
+      </figure>
+      <h3 class="demo-h">0.4.1</h3>
       <ul class="features">
         <li><strong>Simgeler harf sanılmıyor</strong>Seçim düğmeleri ve yuvarlak simgeler artık "O" ya da "@" diye okunmuyor; "O Standart", "@ Sorunlar" gibi satırlar düzgün çıkıyor.</li>
         <li><strong>Çizgili menüler çevriliyor</strong>"previous | next | index" gibi çizgiyle ayrılmış menüler artık "önceki | sonraki | dizin" diye çevriliyor.</li>
