@@ -13,7 +13,7 @@
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="../assets/js/fotoform-dene.js?v=3"></script>
+  <script type="module" src="../assets/js/fotoform-dene.js?v=4"></script>
   <style>
     .dene { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
     @media (max-width: 760px) { .dene { grid-template-columns: minmax(0, 1fr); } }
@@ -83,7 +83,8 @@
       <h2>Bilmeniz gerekenler</h2>
       <ul>
         <li>Model anında çıkmaz: istekler 10 dakikada bir toplanıp ücretsiz bulut GPU'sunda üretilir; genelde 10-30 dakika sürer. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
-        <li>Gönderdiğiniz anda, GPU sırası beklenirken tarayıcınız fotoğrafı herkese açık bir yapay zekâ alanına da (Hunyuan3D-2.1, Tencent; sunucu ABD'de) gönderir ve genelde 30-60 saniyede renksiz bir şekil önizlemesi gösterir. Bu, sizin ücretsiz kotanızdan yürür; kota doluysa önizleme çıkmaz, asıl model yine gelir.</li>
+        <li>Gönderdiğiniz anda, GPU sırası beklenirken tarayıcınız fotoğrafı herkese açık bir yapay zekâ alanına da (Hunyuan3D-2.1, Tencent; sunucu ABD'de) gönderir ve genelde 30-60 saniyede renksiz bir şekil önizlemesi gösterir. Bu, sizin ücretsiz kotanızdan yürür; kota doluysa önizleme çıkmaz. Önizleme takip kodunuzla 7 gün saklanır.</li>
+        <li>Ücretsiz GPU sırası 2 saat içinde açılmazsa sizi daha fazla bekletmeyiz: istek kapanır, deneme hakkınız iade edilir ve elinizde varsa renksiz önizleme kalır.</li>
         <li>Ücretsiz GPU süresi sınırlı olduğu için günde toplam istek sayısı da sınırlıdır.</li>
         <li>Burada çıkan, tek fotoğraftan yapılmış modeldir. Çok fotoğraf, parçalara ayırma, ölçekleme, kalite kontrolü ve oyun motorlarına aktarma <a href="../projeler/foto3d-studyo.html">Fotoform programında</a> vardır.</li>
         <li>Fotoğrafı seçince içindeki nesne, fotoğraf hiçbir yere gönderilmeden tarayıcınızda tanınır (Fotoform programındaki 149 ürün türü). Bunun için ilk seferde ~64 MB'lık tanıma modeli indirilir; sonra tarayıcınızda saklanır. Veri tasarrufu açıksa model ancak siz isteyince iner.</li>

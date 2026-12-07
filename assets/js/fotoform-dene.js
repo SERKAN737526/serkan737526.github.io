@@ -153,9 +153,9 @@ function bicim(d) {
   if (d.durum === "bekliyor") return `Sırada${d.sira ? ` (${d.sira}. sıra)` : ""}. İstekler 10 dakikada bir GPU'ya gönderilir; model genelde 10-30 dakikada hazır olur. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
   if (d.durum === "isleniyor") {
     const dk = d.zaman ? Math.max(0, Math.round((Date.now() - d.zaman) / 60000)) : 0;
-    if (d.asama === "sirada") return `GPU sırasında bekliyor · ${dk} dakikadır. Ücretsiz GPU'lar şu an dolu; sıra gelince üretim kendiliğinden başlar (uzun beklerse iş otomatik yeniden gönderilir). Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+    if (d.asama === "sirada") return `GPU sırasında bekliyor · ${dk} dakikadır. Ücretsiz GPU'lar şu an dolu; sıra gelince üretim kendiliğinden başlar. 2 saat içinde başlamazsa istek kapanır ve hakkınız iade edilir. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
     if (d.asama === "calisiyor") return `Üretiliyor · ${dk} dakikadır (GPU'da çalışıyor, genelde 10-30 dakika)…`;
-    if (dk >= 40) return `Üretiliyor · ${dk} dakikadır. Ücretsiz GPU sırası şu an yoğun; iş sırasını bekliyor, kendiliğinden tamamlanacak. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
+    if (dk >= 40) return `Üretiliyor · ${dk} dakikadır. Ücretsiz GPU sırası şu an yoğun. 2 saat içinde başlamazsa istek kapanır ve hakkınız iade edilir. Bu sayfayı kapatabilirsiniz, kodunuz kayıtlı.`;
     return `Üretiliyor${dk ? ` · ${dk} dakikadır` : ""} (ücretsiz bulut GPU'su, genelde 10-30 dakika)…`;
   }
   if (d.durum === "hata") return d.mesaj || "Bu fotoğraftan model üretilemedi.";
@@ -177,7 +177,8 @@ async function izle(kod) {
     if (!r.ok) { durum(d.hata || "Durum alınamadı.", true); return; }
     if (d.durum === "hazir") return goster(kod);
     durum(bicim(d), d.durum === "hata");
-    onizlemeGoster(kod);
+    if (d.onizleme && !onizlemeler.has(kod)) await onizlemeIndir(kod);
+    onizlemeGoster(kod, d.durum === "hata");
     if (d.durum !== "hata") izleyici = setTimeout(() => izle(kod), 30000);
   } catch {
     durum("İstek kutusuna ulaşılamadı. Biraz sonra yeniden denenecek.", true);
@@ -188,7 +189,15 @@ async function izle(kod) {
 // ---------------------------------------------------------------- hızlı önizleme (GPU sırası beklenirken)
 function hizliYaz(metin) { const el = $("hizli"); el.textContent = metin; el.hidden = !metin; }
 
-function onizlemeGoster(kod) {
+// Önizleme kodla sunucuda saklanır: sayfa kapansa ya da GPU sonucu hiç gelmese de kodla yeniden açılır.
+async function onizlemeIndir(kod) {
+  try {
+    const r = await fetch(`${API}/onizleme/${kod}`, { cache: "no-store" });
+    if (r.ok) onizlemeler.set(kod, URL.createObjectURL(await r.blob()));
+  } catch { /* önizleme yoksa yalnız durum gösterilir */ }
+}
+
+function onizlemeGoster(kod, sonuncu = false) {
   const u = onizlemeler.get(kod);
   if (!u || hazirlar.has(kod) || $("kod").textContent !== kod) return;
   const mv = $("sonuc");
@@ -198,7 +207,10 @@ function onizlemeGoster(kod) {
     }, { once: true });
     mv.src = u; mv.style.display = "block";
   }
-  hizliYaz("Gördüğünüz renksiz hızlı önizleme (yalnızca şekil). Renkli ve daha ayrıntılı model hazır olunca burada kendiliğinden değişecek.");
+  const a = $("indir"); a.href = u; a.download = `fotoform_${kod}_onizleme.glb`; a.textContent = "Renksiz önizlemeyi indir (GLB)"; a.hidden = false;
+  hizliYaz(sonuncu
+    ? "GPU modeli gelmedi, ama fotoğrafınızın renksiz şekil önizlemesi hazır: döndürüp inceleyebilir, GLB olarak indirebilirsiniz."
+    : "Gördüğünüz renksiz hızlı önizleme (yalnızca şekil). Renkli ve daha ayrıntılı model hazır olunca burada kendiliğinden değişecek.");
 }
 
 async function hizliBaslat(veri, kod) {
@@ -207,6 +219,7 @@ async function hizliBaslat(veri, kod) {
     const glb = await hizliSekil(veri, (m) => { if ($("kod").textContent === kod && !hazirlar.has(kod)) hizliYaz(`Hızlı önizleme hazırlanıyor: ${m}…`); });
     onizlemeler.set(kod, URL.createObjectURL(glb));
     onizlemeGoster(kod);
+    fetch(`${API}/onizleme/${kod}`, { method: "PUT", headers: { "Content-Type": "model/gltf-binary" }, body: glb }).catch(() => {});
   } catch {
     if ($("kod").textContent === kod && !onizlemeler.has(kod)) hizliYaz("");   // kota dolu ya da alan kapalı: yalnız sıra
   }
@@ -220,7 +233,7 @@ async function goster(kod) {
   const mv = $("sonuc");
   mv.src = yerel; mv.style.display = "block";
   hazirlar.add(kod); hizliYaz("");
-  const a = $("indir"); a.href = yerel; a.download = `fotoform_${kod}.glb`; a.hidden = false;
+  const a = $("indir"); a.href = yerel; a.download = `fotoform_${kod}.glb`; a.textContent = "GLB olarak indir"; a.hidden = false;
   durum("Hazır. Fareyle ya da parmağınızla döndürebilirsiniz. Model 7 gün saklanır.");
 }
 
