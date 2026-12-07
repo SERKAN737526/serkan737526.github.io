@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.workers.dev https://tencent-hunyuan3d-2-1.hf.space; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.workers.dev https://tencent-hunyuan3d-2-1.hf.space https://stabilityai-stable-fast-3d.hf.space; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Fotoform · Tarayıcıda dene · Serkan A.</title>
   <meta name="description" content="Bir fotoğraf gönderin, Fotoform ücretsiz bulut GPU'sunda 3D modelini üretsin (en çok 3 deneme).">
@@ -13,7 +13,7 @@
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="../assets/js/fotoform-dene.js?v=4"></script>
+  <script type="module" src="../assets/js/fotoform-dene.js?v=6"></script>
   <style>
     .dene { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
     @media (max-width: 760px) { .dene { grid-template-columns: minmax(0, 1fr); } }
@@ -83,8 +83,8 @@
       <h2>Bilmeniz gerekenler</h2>
       <ul>
         <li>Model anında çıkmaz: istekler 10 dakikada bir toplanıp ücretsiz bulut GPU'sunda üretilir; genelde 10-30 dakika sürer. Sayfayı kapatabilirsiniz; kodunuz bu tarayıcıda kayıtlıdır, başka cihazdan kodla açabilirsiniz.</li>
-        <li>Gönderdiğiniz anda, GPU sırası beklenirken tarayıcınız fotoğrafı herkese açık bir yapay zekâ alanına da (Hunyuan3D-2.1, Tencent; sunucu ABD'de) gönderir ve genelde 30-60 saniyede renksiz bir şekil önizlemesi gösterir. Bu, sizin ücretsiz kotanızdan yürür; kota doluysa önizleme çıkmaz. Önizleme takip kodunuzla 7 gün saklanır.</li>
-        <li>Ücretsiz GPU sırası 2 saat içinde açılmazsa sizi daha fazla bekletmeyiz: istek kapanır, deneme hakkınız iade edilir ve elinizde varsa renksiz önizleme kalır.</li>
+        <li>Gönderdiğiniz anda tarayıcınız fotoğrafı herkese açık yapay zekâ alanlarına da gönderir ve GPU sırasını beklemeden hızlı bir model gösterir: önce birkaç saniyede renkli model (Stable Fast 3D, Stability AI), o olmazsa yaklaşık 30-60 saniyede renksiz şekil (Hunyuan3D-2.1, Tencent). Bu alanların sunucuları ABD'dedir ve ücretsizdir. Hızlı model takip kodunuzla 7 gün saklanır; GPU'daki daha ayrıntılı model gelirse yerine geçer.</li>
+        <li>Ücretsiz GPU sırası 2 saat içinde açılmazsa sizi daha fazla bekletmeyiz: istek kapanır, deneme hakkınız iade edilir ve elinizde varsa hızlı model kalır.</li>
         <li>Ücretsiz GPU süresi sınırlı olduğu için günde toplam istek sayısı da sınırlıdır.</li>
         <li>Burada çıkan, tek fotoğraftan yapılmış modeldir. Çok fotoğraf, parçalara ayırma, ölçekleme, kalite kontrolü ve oyun motorlarına aktarma <a href="../projeler/foto3d-studyo.html">Fotoform programında</a> vardır.</li>
         <li>Fotoğrafı seçince içindeki nesne, fotoğraf hiçbir yere gönderilmeden tarayıcınızda tanınır (Fotoform programındaki 149 ürün türü). Bunun için ilk seferde ~64 MB'lık tanıma modeli indirilir; sonra tarayıcınızda saklanır. Veri tasarrufu açıksa model ancak siz isteyince iner.</li>

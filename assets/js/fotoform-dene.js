@@ -3,7 +3,7 @@
 // modele çevrilir. Ziyaretçi takip koduyla modeli görür. Fotoğraf seçilince nesne tarayıcıda tanınır (fotoform-tanima.js).
 // Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
 import { tani } from "./fotoform-tanima.js";
-import { hizliSekil } from "./fotoform-hizli.js";
+import { renkliModel, hizliSekil } from "./fotoform-hizli.js?v=2";
 
 const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
 const LIMIT = 3;
@@ -14,7 +14,8 @@ const $ = (id) => document.getElementById(id);
 let foto = null;
 let gonderiliyor = false;
 let izleyici = null;
-const onizlemeler = new Map();          // kod → renksiz hızlı önizleme (nesne adresi)
+const onizlemeler = new Map();          // kod → hızlı model (nesne adresi): renkli ya da renksiz şekil
+const onizlemeRenkli = new Map();       // kod → hızlı model renkli mi (GLB'deki dokudan)
 const hazirlar = new Set();             // asıl modeli gösterilen kodlar
 
 function kodlar() {
@@ -176,8 +177,8 @@ async function izle(kod) {
     const d = await r.json();
     if (!r.ok) { durum(d.hata || "Durum alınamadı.", true); return; }
     if (d.durum === "hazir") return goster(kod);
-    durum(bicim(d), d.durum === "hata");
     if (d.onizleme && !onizlemeler.has(kod)) await onizlemeIndir(kod);
+    durum(bicim(d), d.durum === "hata" && !onizlemeler.has(kod));    // hızlı model elde varsa kırmızı hata değil
     onizlemeGoster(kod, d.durum === "hata");
     if (d.durum !== "hata") izleyici = setTimeout(() => izle(kod), 30000);
   } catch {
@@ -193,31 +194,50 @@ function hizliYaz(metin) { const el = $("hizli"); el.textContent = metin; el.hid
 async function onizlemeIndir(kod) {
   try {
     const r = await fetch(`${API}/onizleme/${kod}`, { cache: "no-store" });
-    if (r.ok) onizlemeler.set(kod, URL.createObjectURL(await r.blob()));
+    if (r.ok) await onizlemeKoy(kod, await r.blob());
   } catch { /* önizleme yoksa yalnız durum gösterilir */ }
+}
+
+// GLB'de doku (görsel) varsa model renklidir; dosyanın kendisinden okunur.
+async function onizlemeKoy(kod, blob) {
+  let renkli = false;
+  try {
+    const b = await blob.arrayBuffer(), dv = new DataView(b);
+    const js = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, dv.getUint32(12, true))));
+    renkli = (js.images || []).length > 0 && (js.textures || []).length > 0;
+  } catch { /* okunamazsa renksiz sayılır */ }
+  onizlemeRenkli.set(kod, renkli);
+  onizlemeler.set(kod, URL.createObjectURL(blob));
 }
 
 function onizlemeGoster(kod, sonuncu = false) {
   const u = onizlemeler.get(kod);
   if (!u || hazirlar.has(kod) || $("kod").textContent !== kod) return;
   const mv = $("sonuc");
+  const yaz = (renkli) => {
+    const a = $("indir"); a.href = u; a.download = `fotoform_${kod}_hizli.glb`; a.textContent = "Hızlı modeli indir (GLB)"; a.hidden = false;
+    const tur = renkli ? "renkli hızlı model" : "renksiz şekil önizlemesi";
+    hizliYaz(sonuncu
+      ? `GPU'daki ayrıntılı model gelmedi, ama fotoğrafınızın ${tur} hazır: döndürüp inceleyebilir, GLB olarak indirebilirsiniz.`
+      : `Gördüğünüz ${tur}. GPU'daki daha ayrıntılı model hazır olursa burada kendiliğinden değişecek.`);
+  };
   if (mv.src !== u) {
-    mv.addEventListener("load", () => {                 // renksiz ağ beyaz parlar: mat gri ki biçimi okunsun
+    if (!onizlemeRenkli.get(kod)) mv.addEventListener("load", () => {   // renksiz ağ beyaz parlar: mat gri ki biçimi okunsun
       try { for (const m of mv.model.materials) { const p = m.pbrMetallicRoughness; p.setBaseColorFactor([0.62, 0.64, 0.68, 1]); p.setMetallicFactor(0); p.setRoughnessFactor(0.7); } } catch { /* eski görüntüleyici */ }
     }, { once: true });
     mv.src = u; mv.style.display = "block";
   }
-  const a = $("indir"); a.href = u; a.download = `fotoform_${kod}_onizleme.glb`; a.textContent = "Renksiz önizlemeyi indir (GLB)"; a.hidden = false;
-  hizliYaz(sonuncu
-    ? "GPU modeli gelmedi, ama fotoğrafınızın renksiz şekil önizlemesi hazır: döndürüp inceleyebilir, GLB olarak indirebilirsiniz."
-    : "Gördüğünüz renksiz hızlı önizleme (yalnızca şekil). Renkli ve daha ayrıntılı model hazır olunca burada kendiliğinden değişecek.");
+  yaz(!!onizlemeRenkli.get(kod));
 }
 
 async function hizliBaslat(veri, kod) {
-  hizliYaz("Hızlı önizleme hazırlanıyor (renksiz şekil, genelde 30-60 saniye)…");
+  const bildir = (m) => { if ($("kod").textContent === kod && !hazirlar.has(kod)) hizliYaz(`Hızlı model hazırlanıyor: ${m}…`); };
+  hizliYaz("Hızlı model hazırlanıyor (genelde 10-60 saniye)…");
   try {
-    const glb = await hizliSekil(veri, (m) => { if ($("kod").textContent === kod && !hazirlar.has(kod)) hizliYaz(`Hızlı önizleme hazırlanıyor: ${m}…`); });
-    onizlemeler.set(kod, URL.createObjectURL(glb));
+    let glb;
+    try { glb = await renkliModel(veri, bildir); }               // renkli, birkaç saniye
+    catch { glb = await hizliSekil(veri, bildir); }               // olmazsa renksiz şekil
+    await onizlemeKoy(kod, glb);
     onizlemeGoster(kod);
     fetch(`${API}/onizleme/${kod}`, { method: "PUT", headers: { "Content-Type": "model/gltf-binary" }, body: glb }).catch(() => {});
   } catch {
