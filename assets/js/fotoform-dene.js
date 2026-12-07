@@ -218,7 +218,7 @@ function onizlemeGoster(kod, sonuncu = false) {
     const a = $("indir"); a.href = u; a.download = `fotoform_${kod}_hizli.glb`; a.textContent = "Hızlı modeli indir (GLB)"; a.hidden = false;
     const tur = renkli ? "renkli hızlı model" : "renksiz şekil önizlemesi";
     hizliYaz(sonuncu
-      ? `GPU'daki ayrıntılı model gelmedi, ama fotoğrafınızın ${tur} hazır: döndürüp inceleyebilir, GLB olarak indirebilirsiniz.`
+      ? `GPU'daki ayrıntılı model gelmedi, ama fotoğrafınızın ${renkli ? "renkli hızlı modeli" : tur} hazır: döndürüp inceleyebilir, GLB olarak indirebilirsiniz.`
       : `Gördüğünüz ${tur}. GPU'daki daha ayrıntılı model hazır olursa burada kendiliğinden değişecek.`);
   };
   if (mv.src !== u) {
