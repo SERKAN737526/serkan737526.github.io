@@ -3,6 +3,7 @@
 // modele çevrilir. Ziyaretçi takip koduyla modeli görür. Fotoğraf seçilince nesne tarayıcıda tanınır (fotoform-tanima.js).
 // Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
 import { tani } from "./fotoform-tanima.js";
+import { hizliSekil } from "./fotoform-hizli.js";
 
 const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
 const LIMIT = 3;
@@ -13,6 +14,8 @@ const $ = (id) => document.getElementById(id);
 let foto = null;
 let gonderiliyor = false;
 let izleyici = null;
+const onizlemeler = new Map();          // kod → renksiz hızlı önizleme (nesne adresi)
+const hazirlar = new Set();             // asıl modeli gösterilen kodlar
 
 function kodlar() {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]").filter((k) => KOD.test(k)); } catch { return []; }
@@ -136,6 +139,7 @@ async function gonder() {
     if (!r.ok || !j.kod) throw new Error(j.hata || "İstek kutusuna ulaşılamadı.");
     kodEkle(j.kod);
     izle(j.kod);
+    hizliBaslat(veri, j.kod);
   } catch (e) {
     durum(e.message || String(e), true);
   } finally {
@@ -160,7 +164,10 @@ function bicim(d) {
 
 async function izle(kod) {
   clearTimeout(izleyici);
-  if ($("kod").textContent !== kod) $("indir").hidden = true;   // başka koda geçildi: eski modelin düğmesi kalmasın
+  if ($("kod").textContent !== kod) {             // başka koda geçildi: eski modelin düğmesi ve görüntüsü kalmasın
+    $("indir").hidden = true; hizliYaz("");
+    if (!onizlemeler.has(kod)) { $("sonuc").removeAttribute("src"); $("sonuc").style.display = "none"; }
+  }
   $("kod").textContent = kod;
   $("kod-kutu").hidden = false;
   if (!API) return;
@@ -170,10 +177,38 @@ async function izle(kod) {
     if (!r.ok) { durum(d.hata || "Durum alınamadı.", true); return; }
     if (d.durum === "hazir") return goster(kod);
     durum(bicim(d), d.durum === "hata");
+    onizlemeGoster(kod);
     if (d.durum !== "hata") izleyici = setTimeout(() => izle(kod), 30000);
   } catch {
     durum("İstek kutusuna ulaşılamadı. Biraz sonra yeniden denenecek.", true);
     izleyici = setTimeout(() => izle(kod), 60000);
+  }
+}
+
+// ---------------------------------------------------------------- hızlı önizleme (GPU sırası beklenirken)
+function hizliYaz(metin) { const el = $("hizli"); el.textContent = metin; el.hidden = !metin; }
+
+function onizlemeGoster(kod) {
+  const u = onizlemeler.get(kod);
+  if (!u || hazirlar.has(kod) || $("kod").textContent !== kod) return;
+  const mv = $("sonuc");
+  if (mv.src !== u) {
+    mv.addEventListener("load", () => {                 // renksiz ağ beyaz parlar: mat gri ki biçimi okunsun
+      try { for (const m of mv.model.materials) { const p = m.pbrMetallicRoughness; p.setBaseColorFactor([0.62, 0.64, 0.68, 1]); p.setMetallicFactor(0); p.setRoughnessFactor(0.7); } } catch { /* eski görüntüleyici */ }
+    }, { once: true });
+    mv.src = u; mv.style.display = "block";
+  }
+  hizliYaz("Gördüğünüz renksiz hızlı önizleme (yalnızca şekil). Renkli ve daha ayrıntılı model hazır olunca burada kendiliğinden değişecek.");
+}
+
+async function hizliBaslat(veri, kod) {
+  hizliYaz("Hızlı önizleme hazırlanıyor (renksiz şekil, genelde 30-60 saniye)…");
+  try {
+    const glb = await hizliSekil(veri, (m) => { if ($("kod").textContent === kod && !hazirlar.has(kod)) hizliYaz(`Hızlı önizleme hazırlanıyor: ${m}…`); });
+    onizlemeler.set(kod, URL.createObjectURL(glb));
+    onizlemeGoster(kod);
+  } catch {
+    if ($("kod").textContent === kod && !onizlemeler.has(kod)) hizliYaz("");   // kota dolu ya da alan kapalı: yalnız sıra
   }
 }
 
@@ -184,6 +219,7 @@ async function goster(kod) {
   const yerel = URL.createObjectURL(await r.blob());
   const mv = $("sonuc");
   mv.src = yerel; mv.style.display = "block";
+  hazirlar.add(kod); hizliYaz("");
   const a = $("indir"); a.href = yerel; a.download = `fotoform_${kod}.glb`; a.hidden = false;
   durum("Hazır. Fareyle ya da parmağınızla döndürebilirsiniz. Model 7 gün saklanır.");
 }
