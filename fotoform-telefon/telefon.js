@@ -18,10 +18,18 @@ function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {
   }
 })();
 const TEL = oku("ff_tel", null);
+const UYGULAMA = /FotoformApp\//.test(navigator.userAgent);   // Android uygulamasının içinde mi?
 const bagli = !!(TEL && TEL.k && /^https:\/\//.test(TEL.w || ""));
 $("eslesmedi").style.display = bagli ? "none" : "block";
 $("ana").hidden = !bagli;
-if (!window.matchMedia("(display-mode: standalone)").matches) $("kur").style.display = "block";
+if (!UYGULAMA && !window.matchMedia("(display-mode: standalone)").matches) $("kur").style.display = "block";
+if (UYGULAMA) $("eslesmedi-not").textContent = "Bilgisayarda Fotoform'u açın: Otomasyon → Telefonu bağla. Çıkan QR kodu telefonun kamerasıyla okutun; bu uygulama açılır ve bir kez eşlenir. Kamera tarayıcıda açarsa sayfadaki \"Uygulamaya bağla\" düğmesine dokunun.";
+// Tarayıcıda eşlendiyse ve telefon Android ise: anahtarı uygulamaya da ver (bir kez)
+if (bagli && !UYGULAMA && /Android/i.test(navigator.userAgent)) {
+  const q = new URLSearchParams({ k: TEL.k, w: TEL.w }).toString();
+  $("uygulama").href = `intent://esle?${q}#Intent;scheme=fotoform;package=io.github.serkan737526.fotoform;end`;
+  $("uygulama-kutu").hidden = false;
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 function durum(t, kotu = false) { $("durum").textContent = t; $("durum").className = kotu ? "kotu" : ""; }
@@ -151,6 +159,15 @@ async function goster(kod) {
   durum("");
 }
 $("kapat").addEventListener("click", () => { $("gorunum").style.display = "none"; });
+
+// --- Android uygulamasından gelen fotoğraf ("Paylaş → Fotoform"): önce telefonda saklanır, sonra gönderilir
+window.fotoformAl = async (b64) => {
+  const ikili = atob(b64);
+  const u8 = new Uint8Array(ikili.length);
+  for (let i = 0; i < ikili.length; i++) u8[i] = ikili.charCodeAt(i);
+  await kutuyaKoy([new File([u8], "foto.jpg", { type: "image/jpeg" })]);
+  gonder();
+};
 
 // --- düğmeler
 $("cek").addEventListener("click", () => $("kamera").click());

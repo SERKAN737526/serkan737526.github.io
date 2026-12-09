@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="simge-192.png">
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="telefon.js?v=2"></script>
+  <script type="module" src="telefon.js?v=3"></script>
   <style>
     :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
     * { box-sizing: border-box; }
@@ -46,6 +46,7 @@
     #gorunum .ust { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1rem; }
     #gorunum button, #gorunum a { font: inherit; padding: .45rem .9rem; border-radius: 10px; border: 1px solid #3a3f4b; background: transparent; color: #fff; text-decoration: none; }
     #eslesmedi { display: none; background: var(--kart); border-radius: 12px; padding: 1rem; }
+    .dugme-kucuk { display: inline-block; margin-top: .4rem; padding: .45rem .9rem; border-radius: 10px; background: var(--vurgu); color: #fff; text-decoration: none; font-weight: 600; }
     #kur { display: none; margin-top: 1rem; font-size: .9rem; color: var(--soluk); }
   </style>
 </head>
@@ -55,7 +56,7 @@
 
   <div id="eslesmedi">
     <b>Bu telefon henüz bağlı değil.</b>
-    <p class="not">Bilgisayarda Fotoform'u açın: <i>Otomasyon → Telefonu bağla</i>. Çıkan QR kodu bu telefonun kamerasıyla okutun.</p>
+    <p class="not" id="eslesmedi-not">Bilgisayarda Fotoform'u açın: <i>Otomasyon → Telefonu bağla</i>. Çıkan QR kodu bu telefonun kamerasıyla okutun.</p>
   </div>
 
   <div id="ana" hidden>
@@ -67,6 +68,7 @@
     <input id="galeri" type="file" accept="image/*" multiple>
     <div id="durum" role="status"></div>
     <div class="liste" id="liste"></div>
+    <p id="uygulama-kutu" class="not" hidden>Fotoform Android uygulaması kuruluysa: <a id="uygulama" class="dugme-kucuk">Uygulamaya bağla</a></p>
     <p id="kur">İpucu: tarayıcı menüsünden <b>Ana ekrana ekle</b> derseniz Fotoform telefonunuzda uygulama gibi açılır; galeride <b>Paylaş → Fotoform</b> ile de gönderebilirsiniz.</p>
   </div>
 

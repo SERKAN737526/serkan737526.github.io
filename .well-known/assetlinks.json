@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.serkan737526.fotoform",
+    "sha256_cert_fingerprints": ["C3:A5:BF:1D:10:2A:B3:1C:A9:A3:3F:39:D2:8E:BF:04:DC:6B:87:20:2C:A3:50:60:3E:22:64:76:56:91:20:58"]
+  }
+}]
