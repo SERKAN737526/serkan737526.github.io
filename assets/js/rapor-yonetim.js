@@ -155,6 +155,24 @@
     girisDurum.textContent = ""; yukle(30);
   });
   document.getElementById("cikis").addEventListener("click", cikis);
+
+  // ---------- PC'yi uzaktan aç (Wake-on-LAN) ----------
+  // Worker'a istek bırakılır; evdeki eski telefon onu alıp bilgisayara uyandırma sinyalini gönderir.
+  var pcAc = document.getElementById("pc-ac");
+  var pcAcDurum = document.getElementById("pc-ac-durum");
+  pcAc.addEventListener("click", function () {
+    if (!sifre) return;
+    pcAc.disabled = true;
+    pcAcDurum.className = "form-durum"; pcAcDurum.textContent = "Gönderiliyor…";
+    fetch(API + "/pc/uyandir", { method: "POST", headers: { Authorization: "Bearer " + sifre }, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { d: r.status, j: j }; }); })
+      .then(function (s) {
+        if (s.d === 200 && s.j && s.j.ok && s.j.gecerliSn) { pcAcDurum.className = "form-durum tamam"; pcAcDurum.textContent = "Komut gönderildi, 1 dakika içinde açılır."; return; }
+        pcAcDurum.className = "form-durum hata";
+        pcAcDurum.textContent = s.d === 401 ? "Şifre yanlış." : s.d === 429 ? "Çok fazla yanlış deneme. 1 saat sonra tekrar deneyin." : s.d === 404 || (s.j && s.j.ad) ? "Sunucu bu özelliği henüz desteklemiyor (Worker güncellenmeli)." : "Komut gönderilemedi.";
+      }, function () { pcAcDurum.className = "form-durum hata"; pcAcDurum.textContent = "Sunucuya ulaşılamadı."; })
+      .then(function () { setTimeout(function () { pcAc.disabled = false; }, 5000); });
+  });
   panel.addEventListener("click", function (e) {
     var b = e.target.closest("[data-gun]"); if (!b) return;
     panel.querySelectorAll("[data-gun]").forEach(function (x) { x.classList.toggle("primary", x === b); });
