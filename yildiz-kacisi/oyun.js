@@ -520,7 +520,7 @@
       c.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4);
       text('Tekrar oynamak için dokun', W / 2, H * 0.82, U * 0.05, '#ffffff');
       c.globalAlpha = 1;
-      text('Tam sürüm için sayfadaki Android APK\'yı indir', W / 2, H * 0.88, U * 0.032, '#90a4ae', 'center', 600);
+      text('Tam sürüm yakında', W / 2, H * 0.88, U * 0.032, '#90a4ae', 'center', 600);
     }
   }
 
