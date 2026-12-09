@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' data: blob: https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#12141a">
+  <title>Fotoform Telefon</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="simge-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="simge-192.png">
+  <script src="../assets/js/model-ayar.js"></script>
+  <script type="module" src="../assets/js/model-viewer.min.js"></script>
+  <script type="module" src="telefon.js?v=1"></script>
+  <style>
+    :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--yazi); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+    h1 { font-size: 1.35rem; margin: .2rem 0 .3rem; display: flex; align-items: center; gap: .5rem; }
+    h1 img { width: 32px; height: 32px; border-radius: 8px; }
+    .not { color: var(--soluk); font-size: .92rem; margin: 0 0 1rem; }
+    .dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1rem 0; }
+    .dugme { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 108px;
+             border-radius: 16px; border: 0; background: var(--vurgu); color: #fff; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+    .dugme.ikinci { background: var(--kart); color: var(--yazi); border: 1px solid #2d313b; }
+    .dugme span { font-size: 2rem; line-height: 1; }
+    input[type=file] { display: none; }
+    #durum { min-height: 1.4em; margin: .4rem 0 1rem; }
+    #durum.kotu { color: var(--kotu); }
+    .liste { display: grid; gap: .6rem; }
+    .oge { display: grid; grid-template-columns: 64px 1fr; gap: .7rem; align-items: center; background: var(--kart);
+           border-radius: 12px; padding: .55rem; }
+    .oge img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #000; }
+    .oge b { display: block; font-size: .95rem; }
+    .oge small { color: var(--soluk); display: block; }
+    .oge .hazir { color: var(--iyi); }
+    .oge .hata { color: var(--kotu); }
+    .oge .eylem { display: flex; gap: .4rem; margin-top: .35rem; flex-wrap: wrap; }
+    .oge .eylem button, .oge .eylem a { font: inherit; font-size: .88rem; padding: .3rem .7rem; border-radius: 8px; border: 1px solid #3a3f4b;
+           background: transparent; color: var(--yazi); text-decoration: none; }
+    #gorunum { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; flex-direction: column; z-index: 5; }
+    #gorunum model-viewer { flex: 1; width: 100%; background: #1a1c22; }
+    #gorunum .ust { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1rem; }
+    #gorunum button, #gorunum a { font: inherit; padding: .45rem .9rem; border-radius: 10px; border: 1px solid #3a3f4b; background: transparent; color: #fff; text-decoration: none; }
+    #eslesmedi { display: none; background: var(--kart); border-radius: 12px; padding: 1rem; }
+    #kur { display: none; margin-top: 1rem; font-size: .9rem; color: var(--soluk); }
+  </style>
+</head>
+<body>
+  <h1><img src="simge-192.png" alt="">Fotoform Telefon</h1>
+  <p class="not">Çektiğiniz fotoğraf bilgisayarınızdaki Fotoform'a gider; orada 3D modele çevrilir ve burada görünür. Bilgisayar kapalıysa fotoğraf 7 gün bekler, Fotoform açılınca üretilir.</p>
+
+  <div id="eslesmedi">
+    <b>Bu telefon henüz bağlı değil.</b>
+    <p class="not">Bilgisayarda Fotoform'u açın: <i>Otomasyon → Telefonu bağla</i>. Çıkan QR kodu bu telefonun kamerasıyla okutun.</p>
+  </div>
+
+  <div id="ana" hidden>
+    <div class="dugmeler">
+      <button class="dugme" id="cek" type="button"><span>📷</span>Fotoğraf çek</button>
+      <button class="dugme ikinci" id="sec" type="button"><span>🖼️</span>Galeriden seç</button>
+    </div>
+    <input id="kamera" type="file" accept="image/*" capture="environment">
+    <input id="galeri" type="file" accept="image/*" multiple>
+    <div id="durum" role="status"></div>
+    <div class="liste" id="liste"></div>
+    <p id="kur">İpucu: tarayıcı menüsünden <b>Ana ekrana ekle</b> derseniz Fotoform telefonunuzda uygulama gibi açılır; galeride <b>Paylaş → Fotoform</b> ile de gönderebilirsiniz.</p>
+  </div>
+
+  <div id="gorunum">
+    <div class="ust"><button id="kapat" type="button">✕ Kapat</button><a id="indir" download>GLB indir</a></div>
+    <model-viewer id="mv" alt="Üretilen 3D model" camera-controls touch-action="none" auto-rotate shadow-intensity="1" exposure="1.05"></model-viewer>
+  </div>
+</body>
+</html>
