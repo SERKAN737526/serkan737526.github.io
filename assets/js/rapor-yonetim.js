@@ -65,6 +65,7 @@
     fetch(API + "/rapor?gun=" + gun, { headers: { Authorization: "Bearer " + sifre }, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { d: r.status, j: j }; }); })
       .then(function (s) {
+        if (s.d === 429) { cikis(); girisDurum.textContent = "Çok fazla yanlış deneme. 1 saat sonra tekrar deneyin."; girisDurum.className = "form-durum hata"; return; }
         if (s.d === 401) { cikis(); girisDurum.textContent = "Şifre yanlış."; girisDurum.className = "form-durum hata"; return; }
         if (s.d === 503) { cikis(); girisDurum.textContent = "Sunucudaki şifre (ADMIN_TOKEN) ayarlı değil."; girisDurum.className = "form-durum hata"; return; }
         if (!s.j || !s.j.ok) { rapor.textContent = ""; rapor.appendChild(el("p", "form-durum hata", "Rapor alınamadı. Sunucu güncellenmemiş olabilir.")); return; }
