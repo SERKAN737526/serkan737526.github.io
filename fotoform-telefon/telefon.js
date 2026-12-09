@@ -5,6 +5,7 @@ const KUTU = "fotoform-paylasilan";
 const $ = (id) => document.getElementById(id);
 const KOD = /^[0-9A-HJKMNP-TV-Z]{8}$/;
 const EN_UZUN = 2048;
+const SET = "application/x-fotoform-set";   // aynı nesnenin birden çok karesi: tek istek, tek model (FFS1 kabı)
 
 function oku(k, v) { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } }
 function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* dolu */ } }
@@ -67,6 +68,7 @@ let gonderiyor = false;
 async function gonder() {
   if (!bagli || gonderiyor) return;
   gonderiyor = true;
+  let tekrar = false;
   try {
     const kutu = await caches.open(KUTU);
     const anahtarlar = await kutu.keys();
@@ -74,28 +76,42 @@ async function gonder() {
     for (const istek of anahtarlar) {
       const yanit = await kutu.match(istek);
       if (!yanit) continue;
-      const dosya = new File([await yanit.blob()], "foto", { type: yanit.headers.get("Content-Type") || "image/jpeg" });
-      durum(`Gönderiliyor… (${anahtarlar.length - n} fotoğraf)`);
+      const tur = yanit.headers.get("Content-Type") || "image/jpeg";
+      const set = tur === SET;
+      const adet = parseInt(yanit.headers.get("X-Adet") || "1", 10) || 1;
       let h;
-      try { h = await hazirla(dosya); } catch { await kutu.delete(istek); durum("Bu dosya okunamadı.", true); continue; }
+      if (set) {
+        h = { blob: await yanit.blob(), onizleme: yanit.headers.get("X-Onizleme") || "" };
+        durum(`Gönderiliyor… (${adet} kare, ${(h.blob.size / 1048576).toFixed(1)} MB)`);
+      } else {
+        const dosya = new File([await yanit.blob()], "foto", { type: tur });
+        durum(`Gönderiliyor… (${anahtarlar.length - n} fotoğraf)`);
+        try { h = await hazirla(dosya); } catch { await kutu.delete(istek); durum("Bu dosya okunamadı.", true); continue; }
+      }
       let r;
       try {
         r = await fetch(`${TEL.w}/telefon/istek`, { method: "POST", body: h.blob,
-          headers: { "Content-Type": "image/jpeg", Authorization: "Bearer " + TEL.k } });
+          headers: { "Content-Type": set ? SET : "image/jpeg", Authorization: "Bearer " + TEL.k } });
       } catch {
         durum("İnternet yok: fotoğraflar telefonda bekliyor, bağlantı gelince kendiliğinden gönderilecek.", true);
         return;
       }
       const j = await r.json().catch(() => ({}));
       if (r.status === 401) { durum(j.hata || "Eşleşme geçersiz; programda QR kodu yeniden okutun.", true); return; }
+      if (r.status === 413 || r.status === 415) { await kutu.delete(istek); durum(j.hata || "Bu gönderi kabul edilmedi.", true); continue; }
       if (!r.ok || !KOD.test(j.kod || "")) { durum(j.hata || "Gönderilemedi; biraz sonra yeniden denenecek.", true); return; }
       await kutu.delete(istek);
-      kayitYaz([{ kod: j.kod, zaman: Date.now(), onizleme: h.onizleme, durum: "telefon" }, ...kayitlar()]);
+      kayitYaz([{ kod: j.kod, zaman: Date.now(), onizleme: h.onizleme, durum: "telefon",
+                  adet: set ? adet : 1, tur: set ? (yanit.headers.get("X-Tur") || "") : "" }, ...kayitlar()]);
       n++;
       ciz();
     }
-    if (n) durum(`${n} fotoğraf bilgisayara gönderildi.`);
-  } finally { gonderiyor = false; }
+    if (n) durum(`${n} gönderi bilgisayara ulaştı.`);
+    tekrar = (await kutu.keys()).length > 0;        // gönderim sürerken yeni kare çekildiyse onu da gönder
+  } finally {
+    gonderiyor = false;
+    if (tekrar) setTimeout(gonder, 200);
+  }
 }
 
 // --- liste ve durum takibi
@@ -114,7 +130,8 @@ function ciz() {
     const d = document.createElement("div"); d.className = "oge";
     const img = document.createElement("img"); img.src = k.onizleme || "simge-192.png"; img.alt = "";
     const sag = document.createElement("div");
-    const b = document.createElement("b"); b.textContent = saat(k.zaman);
+    const b = document.createElement("b");
+    b.textContent = saat(k.zaman) + (k.adet > 1 ? ` · ${k.adet} kare, tek model` : "");
     const s = document.createElement("small");
     s.textContent = k.durum === "hata" ? (k.mesaj || "Üretilemedi.") : (METIN[k.durum] || "Bekliyor");
     if (k.durum === "hazir") s.className = "hazir";
@@ -169,8 +186,188 @@ window.fotoformAl = async (b64) => {
   gonder();
 };
 
+// --- uygulama içi kamera: deklanşöre her dokunuş bir kare (onay sormaz)
+// Tek tek: her kare ayrı model. Çok açı: ön / yan / arka / öteki yan → tek model. Tarama: nesnenin çevresinde tur → tek model.
+// Açı adları bilgisayardaki çoklu görünüm modelinin adlarıdır: önden sağa doğru dönünce görünen yan "left".
+const ACILAR = [["front", "1/4 · Önden çekin"], ["left", "2/4 · Sağa doğru dönün, yandan çekin"],
+                ["back", "3/4 · Arkasından çekin"], ["right", "4/4 · Öteki yanından çekin"]];
+const TARAMA_ARALIK = 450, TARAMA_EN_COK = 48, TARAMA_EN_AZ = 8;
+let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0;
+
+function u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; }
+function setYap(meta, bloblar) {
+  const m = new TextEncoder().encode(JSON.stringify(meta));
+  const p = [new TextEncoder().encode("FFS1"), u32(m.length), m];
+  for (const b of bloblar) p.push(u32(b.size), b);
+  return new Blob(p, { type: SET });
+}
+
+// Videonun o anki karesi: { blob, onizleme }
+async function kareAl(enUzun, kalite) {
+  const v = $("vid");
+  if (!v.videoWidth) return null;
+  const o = Math.min(1, enUzun / Math.max(v.videoWidth, v.videoHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(v.videoWidth * o); c.height = Math.round(v.videoHeight * o);
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", kalite));
+  if (!blob) return null;
+  const k = document.createElement("canvas");
+  const ko = 96 / Math.max(c.width, c.height);
+  k.width = Math.round(c.width * ko); k.height = Math.round(c.height * ko);
+  k.getContext("2d").drawImage(c, 0, 0, k.width, k.height);
+  return { blob, onizleme: k.toDataURL("image/jpeg", 0.7) };
+}
+
+function cakar() { const c = $("cakar"); c.style.transition = "none"; c.style.opacity = ".55"; requestAnimationFrame(() => { c.style.transition = ""; c.style.opacity = "0"; }); }
+
+function kipCiz() {
+  for (const b of document.querySelectorAll("#cekim .kipler button")) b.classList.toggle("secili", b.dataset.kip === kip);
+  const n = kareler.length;
+  let ipucu = "", sayac = "";
+  if (kip === "tek") {
+    ipucu = "Her dokunuş ayrı bir model olur." + (nokta ? "" : " Nesne ortada değilse üstüne dokunun.");
+    sayac = tekSayi ? `${tekSayi} gönderildi` : "";
+  } else if (kip === "acilar") {
+    ipucu = n < 4 ? ACILAR[n][1] : "";
+    sayac = n ? `${n}/4 kare` : "Tek model";
+  } else {
+    ipucu = taramaZ ? "Sağa doğru yürüyerek nesnenin etrafında tam bir tur atın; bitince düğmeye dokunun."
+      : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.` : "Tur tamamsa Gönder'e dokunun.")
+           : "Nesnenin önünde durun, düğmeye dokunun ve sağa doğru yürüyerek etrafında tam bir tur atın.");
+    sayac = n ? `${n} kare` : "Tek model";
+  }
+  $("c-ipucu").textContent = ipucu;
+  $("c-sayac").textContent = sayac;
+  $("deklansor").classList.toggle("kayit", !!taramaZ);
+  $("c-gonder").hidden = taramaZ || !((kip === "acilar" && n >= 2) || (kip === "tarama" && n >= TARAMA_EN_AZ));
+}
+
+function taramaDur() { if (taramaZ) { clearInterval(taramaZ); taramaZ = null; } }
+
+function kipSec(yeni) {
+  taramaDur();
+  kip = yeni; kareler = [];
+  kipCiz();
+}
+
+async function setGonder() {
+  taramaDur();
+  await cekiyor;                       // son dokunuşun karesi hâlâ hazırlanıyorsa bekle
+  if (kareler.length < 2) return;
+  const meta = { tur: kip };
+  if (kip === "acilar") meta.acilar = kareler.map((k) => k.aci);
+  if (nokta) meta.nokta = [+nokta.x.toFixed(4), +nokta.y.toFixed(4)];
+  const blob = setYap(meta, kareler.map((k) => k.blob));
+  const kutu = await caches.open(KUTU);
+  await kutu.put(`./bekleyen/${Date.now()}-set`, new Response(blob, { headers: {
+    "Content-Type": SET, "X-Adet": String(kareler.length), "X-Tur": kip, "X-Onizleme": kareler[0].onizleme } }));
+  kareler = [];
+  kameraKapat();
+  gonder();
+}
+
+let cekiyor = Promise.resolve();
+function deklansor() { cekiyor = cekiyor.then(kareCek).catch(() => {}); return cekiyor; }
+
+async function kareCek() {
+  if (kip === "tarama") {
+    if (taramaZ) { taramaDur(); kipCiz(); return; }
+    kareler = [];
+    const al = async () => {
+      const k = await kareAl(1280, 0.8);
+      if (!k || !taramaZ) return;
+      kareler.push(k);
+      if (kareler.length >= TARAMA_EN_COK) taramaDur();
+      kipCiz();
+    };
+    taramaZ = setInterval(al, TARAMA_ARALIK);
+    al(); kipCiz();
+    return;
+  }
+  const k = await kareAl(kip === "tek" ? EN_UZUN : 1600, 0.9);
+  if (!k) return;
+  cakar();
+  if (navigator.vibrate) navigator.vibrate(15);
+  if (kip === "tek") {
+    const kutu = await caches.open(KUTU);
+    if (nokta) {            // nesneye dokunulduysa nokta da gider: bilgisayar yalnızca o nesneyi alır
+      const blob = setYap({ tur: "tek", nokta: [+nokta.x.toFixed(4), +nokta.y.toFixed(4)] }, [k.blob]);
+      await kutu.put(`./bekleyen/${Date.now()}-tek`, new Response(blob, { headers: {
+        "Content-Type": SET, "X-Adet": "1", "X-Tur": "tek", "X-Onizleme": k.onizleme } }));
+    } else {
+      await kutu.put(`./bekleyen/${Date.now()}-0`, new Response(k.blob, { headers: { "Content-Type": "image/jpeg" } }));
+    }
+    tekSayi++;
+    kipCiz();
+    gonder();
+    return;
+  }
+  kareler.push({ ...k, aci: ACILAR[kareler.length][0] });
+  if (kareler.length >= 4) { setGonder(); return; }
+  kipCiz();
+}
+
+// Nesnenin üstüne dokunma: işaret ekranda kalır, sonraki karelerde nesneyi işaretin altında tutun
+function noktaKoy(e) {
+  const v = $("vid");
+  if (!v.videoWidth) return;
+  const r = v.getBoundingClientRect();
+  const o = Math.min(r.width / v.videoWidth, r.height / v.videoHeight);        // object-fit: contain
+  const gw = v.videoWidth * o, gh = v.videoHeight * o;
+  const x = (e.clientX - r.left - (r.width - gw) / 2) / gw, y = (e.clientY - r.top - (r.height - gh) / 2) / gh;
+  if (x < 0 || x > 1 || y < 0 || y > 1) return;
+  const n = $("nisan");
+  if (nokta && Math.hypot(e.clientX - nokta.ex, e.clientY - nokta.ey) < 40) { nokta = null; n.style.display = "none"; kipCiz(); return; }
+  nokta = { x, y, ex: e.clientX, ey: e.clientY };
+  n.style.left = e.clientX + "px"; n.style.top = e.clientY + "px"; n.style.display = "block";
+  kipCiz();
+}
+
+async function kameraAc() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  try {
+    akis = await navigator.mediaDevices.getUserMedia({ audio: false,
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+  } catch { akis = null; return false; }
+  const v = $("vid");
+  v.srcObject = akis;
+  try { await v.play(); } catch { /* otomatik oynar */ }
+  tekSayi = 0; kareler = []; nokta = null; $("nisan").style.display = "none";
+  $("cekim").style.display = "block";
+  kipCiz();
+  return true;
+}
+
+function kameraKapat() {
+  taramaDur();
+  if (akis) { for (const t of akis.getTracks()) t.stop(); akis = null; }
+  $("vid").srcObject = null;
+  $("cekim").style.display = "none";
+  kareler = [];
+}
+
+$("deklansor").addEventListener("click", deklansor);
+$("c-gonder").addEventListener("click", setGonder);
+$("c-kapat").addEventListener("click", kameraKapat);
+$("vid").addEventListener("click", noktaKoy);
+for (const b of document.querySelectorAll("#cekim .kipler button")) b.addEventListener("click", () => kipSec(b.dataset.kip));
+document.addEventListener("visibilitychange", () => { if (document.hidden && akis) kameraKapat(); });
+// Android uygulamasının geri tuşu: açık katmanı kapatır (1 = işlendi)
+window.fotoformGeri = () => {
+  if ($("cekim").style.display === "block") { kameraKapat(); return 1; }
+  if ($("gorunum").style.display === "flex") { $("gorunum").style.display = "none"; return 1; }
+  return 0;
+};
+
 // --- düğmeler
-$("cek").addEventListener("click", () => $("kamera").click());
+$("cek").addEventListener("click", async () => {
+  if (await kameraAc()) return;
+  // Kamera izni yok ya da eski uygulama: telefonun kendi kamerasına düş (her karede onay ister)
+  if (/FotoformApp\/1(\D|$)/.test(navigator.userAgent))
+    durum("Seri çekim için Fotoform uygulamasının yeni sürümünü kurun (bilgisayardaki programlarım klasöründe).", true);
+  $("kamera").click();
+});
 $("sec").addEventListener("click", () => $("galeri").click());
 for (const id of ["kamera", "galeri"]) {
   $(id).addEventListener("change", async (e) => {

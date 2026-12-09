@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' data: blob: https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' data: blob: https://*.workers.dev; media-src 'self' blob: mediastream:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#12141a">
@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="simge-192.png">
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="telefon.js?v=3"></script>
+  <script type="module" src="telefon.js?v=4"></script>
   <style>
     :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
     * { box-sizing: border-box; }
@@ -48,11 +48,32 @@
     #eslesmedi { display: none; background: var(--kart); border-radius: 12px; padding: 1rem; }
     .dugme-kucuk { display: inline-block; margin-top: .4rem; padding: .45rem .9rem; border-radius: 10px; background: var(--vurgu); color: #fff; text-decoration: none; font-weight: 600; }
     #kur { display: none; margin-top: 1rem; font-size: .9rem; color: var(--soluk); }
+    /* uygulama içi kamera: seri çekim, çok açı, tarama */
+    #cekim { position: fixed; inset: 0; background: #000; display: none; z-index: 6; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    #cekim video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    #cekim .c-ust { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: .5rem; align-items: center;
+                    padding: max(10px, env(safe-area-inset-top)) 10px 10px; background: linear-gradient(#000a, #0000); }
+    #cekim .c-ust button { font: inherit; color: #fff; background: #0008; border: 1px solid #fff5; border-radius: 999px; padding: .45rem .8rem; }
+    #cekim .kipler { display: flex; gap: .35rem; margin-left: auto; }
+    #cekim .kipler button.secili { background: var(--vurgu); border-color: var(--vurgu); font-weight: 600; }
+    #c-ipucu { position: absolute; left: 12px; right: 12px; bottom: calc(150px + env(safe-area-inset-bottom)); text-align: center; color: #fff;
+               font-size: 1rem; font-weight: 600; text-shadow: 0 1px 4px #000, 0 0 12px #000; pointer-events: none; }
+    #cekim .c-alt { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+                    padding: 14px 16px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(#0000, #000c); }
+    #c-sayac { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+    #deklansor { width: 78px; height: 78px; border-radius: 50%; border: 5px solid #fff; background: #fff3; padding: 0; position: relative; }
+    #deklansor::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; transition: all .12s; }
+    #deklansor:active::after { inset: 12px; }
+    #deklansor.kayit::after { inset: 22px; border-radius: 8px; background: #ff4d4d; }
+    #c-gonder { justify-self: end; font: inherit; font-weight: 700; color: #fff; background: var(--vurgu); border: 0; border-radius: 12px; padding: .7rem 1.1rem; }
+    #nisan { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid #ffd54a; border-radius: 50%; display: none;
+             box-shadow: 0 0 0 2px #0008; pointer-events: none; }
+    #cakar { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .18s; }
   </style>
 </head>
 <body>
   <h1><img src="simge-192.png" alt="">Fotoform Telefon</h1>
-  <p class="not">Çektiğiniz fotoğraf bilgisayarınızdaki Fotoform'a gider; orada 3D modele çevrilir ve burada görünür. Bilgisayar kapalıysa fotoğraf 7 gün bekler, Fotoform açılınca üretilir.</p>
+  <p class="not">Çektiğiniz fotoğraf bilgisayarınızdaki Fotoform'a gider; orada 3D modele çevrilir ve burada görünür. Bilgisayar kapalıysa fotoğraf 7 gün bekler, Fotoform açılınca üretilir. <b>Çok açı</b> ve <b>Tarama</b> ile aynı nesnenin birçok karesi tek modele dönüşür.</p>
 
   <div id="eslesmedi">
     <b>Bu telefon henüz bağlı değil.</b>
@@ -70,6 +91,26 @@
     <div class="liste" id="liste"></div>
     <p id="uygulama-kutu" class="not" hidden>Fotoform Android uygulaması kuruluysa: <a id="uygulama" class="dugme-kucuk">Uygulamaya bağla</a></p>
     <p id="kur">İpucu: tarayıcı menüsünden <b>Ana ekrana ekle</b> derseniz Fotoform telefonunuzda uygulama gibi açılır; galeride <b>Paylaş → Fotoform</b> ile de gönderebilirsiniz.</p>
+  </div>
+
+  <div id="cekim">
+    <video id="vid" playsinline muted autoplay></video>
+    <div id="nisan"></div>
+    <div id="cakar"></div>
+    <div class="c-ust">
+      <button id="c-kapat" type="button">✕ Kapat</button>
+      <div class="kipler" role="tablist">
+        <button type="button" data-kip="tek" class="secili">Tek tek</button>
+        <button type="button" data-kip="acilar">Çok açı</button>
+        <button type="button" data-kip="tarama">Tarama</button>
+      </div>
+    </div>
+    <div id="c-ipucu" role="status"></div>
+    <div class="c-alt">
+      <div id="c-sayac"></div>
+      <button id="deklansor" type="button" aria-label="Çek"></button>
+      <button id="c-gonder" type="button" hidden>Gönder</button>
+    </div>
   </div>
 
   <div id="gorunum">
