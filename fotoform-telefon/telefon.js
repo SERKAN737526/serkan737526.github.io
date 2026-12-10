@@ -191,8 +191,13 @@ window.fotoformAl = async (b64) => {
 // Açı adları bilgisayardaki çoklu görünüm modelinin adlarıdır: önden sağa doğru dönünce görünen yan "left".
 const ACILAR = [["front", "1/4 · Önden çekin"], ["left", "2/4 · Sağa doğru dönün, yandan çekin"],
                 ["back", "3/4 · Arkasından çekin"], ["right", "4/4 · Öteki yanından çekin"]];
-const TARAMA_ARALIK = 450, TARAMA_EN_COK = 48, TARAMA_EN_AZ = 8;
+const TARAMA_EN_COK = 48, TARAMA_EN_AZ = 8;
+// Tarama kareleri saatle değil, görüntü DURUNCA çekilir (çevirirken bulanık / elli kare çekilmez, aynı kare iki kez gitmez).
+const ORNEK_ARALIK = 150, EN_GEC = 700, EN_GEC_KESIN = 2000;
+const CERCEVE_ORAN = 0.72;     // çok açı ve taramada nesnenin çevresi kırpılır: aynı boyutta daha çok ayrıntı
+const EGIM_COK = 45;           // kamera nesneye bundan dik bakıyorsa uyar (model görünümleri yandan bekler)
 let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0;
+let cerceve = true, egim = null;
 
 function u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; }
 function setYap(meta, bloblar) {
@@ -202,14 +207,56 @@ function setYap(meta, bloblar) {
   return new Blob(p, { type: SET });
 }
 
+// Videonun ekranda kapladığı alan (object-fit: contain)
+function videoEkran() {
+  const v = $("vid"), r = v.getBoundingClientRect();
+  const o = Math.min(r.width / v.videoWidth, r.height / v.videoHeight);
+  const gw = v.videoWidth * o, gh = v.videoHeight * o;
+  return { o, gw, gh, sol: r.left + (r.width - gw) / 2, ust: r.top + (r.height - gh) / 2 };
+}
+
+const cerceveAcik = () => cerceve && kip !== "tek";
+
+// Kırpılacak kare (video piksellerinde): dokunulan noktanın, yoksa görüntünün ortasında
+function kirpKutu() {
+  const v = $("vid");
+  if (!cerceveAcik() || !v.videoWidth) return null;
+  const k = Math.round(Math.min(v.videoWidth, v.videoHeight) * CERCEVE_ORAN);
+  const cx = (nokta ? nokta.x : 0.5) * v.videoWidth, cy = (nokta ? nokta.y : 0.5) * v.videoHeight;
+  return { x: Math.round(Math.min(v.videoWidth - k, Math.max(0, cx - k / 2))),
+           y: Math.round(Math.min(v.videoHeight - k, Math.max(0, cy - k / 2))), k };
+}
+
+function cerceveCiz() {
+  const c = $("cerceve"), kutu = kirpKutu();
+  $("c-cerceve").hidden = kip === "tek";
+  $("c-cerceve").textContent = cerceve ? "Çerçeve: açık" : "Çerçeve: kapalı";
+  if (!kutu) { c.style.display = "none"; return; }
+  const e = videoEkran();
+  c.style.left = (e.sol + kutu.x * e.o) + "px"; c.style.top = (e.ust + kutu.y * e.o) + "px";
+  c.style.width = c.style.height = (kutu.k * e.o) + "px";
+  c.style.display = "block";
+}
+
+// Bilgisayara giden nokta: kırpılmış karede kırpıya göre
+function noktaMeta() {
+  if (!nokta) return null;
+  const v = $("vid"), kutu = kirpKutu();
+  const x = kutu ? (nokta.x * v.videoWidth - kutu.x) / kutu.k : nokta.x;
+  const y = kutu ? (nokta.y * v.videoHeight - kutu.y) / kutu.k : nokta.y;
+  return [+Math.min(1, Math.max(0, x)).toFixed(4), +Math.min(1, Math.max(0, y)).toFixed(4)];
+}
+
 // Videonun o anki karesi: { blob, onizleme }
 async function kareAl(enUzun, kalite) {
   const v = $("vid");
   if (!v.videoWidth) return null;
-  const o = Math.min(1, enUzun / Math.max(v.videoWidth, v.videoHeight));
+  const kutu = kirpKutu() || { x: 0, y: 0, k: 0 };
+  const kw = kutu.k || v.videoWidth, kh = kutu.k || v.videoHeight;
+  const o = Math.min(1, enUzun / Math.max(kw, kh));
   const c = document.createElement("canvas");
-  c.width = Math.round(v.videoWidth * o); c.height = Math.round(v.videoHeight * o);
-  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  c.width = Math.round(kw * o); c.height = Math.round(kh * o);
+  c.getContext("2d").drawImage(v, kutu.x, kutu.y, kw, kh, 0, 0, c.width, c.height);
   const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", kalite));
   if (!blob) return null;
   const k = document.createElement("canvas");
@@ -232,16 +279,56 @@ function kipCiz() {
     ipucu = n < 4 ? ACILAR[n][1] : "";
     sayac = n ? `${n}/4 kare` : "Tek model";
   } else {
-    ipucu = taramaZ ? "Sağa doğru yürüyerek nesnenin etrafında tam bir tur atın; bitince düğmeye dokunun."
+    ipucu = taramaZ ? "Nesneyi adım adım çevirip elinizi çekin (ya da çevresinde yürüyün). Görüntü durunca kendiliğinden çeker; tur bitince düğmeye dokunun."
       : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.` : "Tur tamamsa Gönder'e dokunun.")
-           : "Nesnenin önünde durun, düğmeye dokunun ve sağa doğru yürüyerek etrafında tam bir tur atın.");
+           : "Nesneyi çerçeveye alın, düğmeye dokunun; nesneyi tam bir tur çevirin ya da çevresinde yürüyün.");
     sayac = n ? `${n} kare` : "Tek model";
   }
   $("c-ipucu").textContent = ipucu;
   $("c-sayac").textContent = sayac;
   $("deklansor").classList.toggle("kayit", !!taramaZ);
   $("c-gonder").hidden = taramaZ || !((kip === "acilar" && n >= 2) || (kip === "tarama" && n >= TARAMA_EN_AZ));
+  cerceveCiz();
+  egimCiz();
 }
+
+// --- eğim: telefon nesneye ne kadar yukarıdan bakıyor (0 = tam yandan, 90 = tam tepeden)
+function egimOlay(e) {
+  if (e.beta == null || e.gamma == null) return;
+  const rad = Math.PI / 180;
+  const asagi = 90 - Math.acos(Math.max(-1, Math.min(1, Math.cos(e.beta * rad) * Math.cos(e.gamma * rad)))) / rad;
+  egim = egim == null ? asagi : egim * 0.8 + asagi * 0.2;
+  egimCiz();
+}
+function egimCiz() {
+  const uyar = kip !== "tek" && egim != null && egim > EGIM_COK;
+  const yazi = uyar ? `Çok yukarıdan bakıyorsunuz (${Math.round(egim)}°). Telefonu alçaltıp dikleştirin.` : "";
+  if ($("c-egim").textContent !== yazi) $("c-egim").textContent = yazi;
+}
+async function egimDinle() {
+  egim = null;
+  // İzin isteyen tarayıcılarda sorulur; sonuç ne olursa olsun dinlenir (izin yoksa olay gelmez, uyarı da çıkmaz)
+  window.addEventListener("deviceorientation", egimOlay);
+  try {
+    if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
+  } catch { /* izin yok: uyarısız sürer */ }
+}
+const ortanca = (l) => { const s = l.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : null; };
+
+// --- durunca çek: görüntünün küçük gri örnekleri karşılaştırılır
+let ornekTuval = null;
+function ornekAl() {
+  const v = $("vid");
+  if (!v.videoWidth) return null;
+  ornekTuval = ornekTuval || Object.assign(document.createElement("canvas"), { width: 32, height: 32 });
+  const kutu = kirpKutu() || { x: 0, y: 0, k: 0 };
+  const g = ornekTuval.getContext("2d", { willReadFrequently: true });
+  g.drawImage(v, kutu.x, kutu.y, kutu.k || v.videoWidth, kutu.k || v.videoHeight, 0, 0, 32, 32);
+  const d = g.getImageData(0, 0, 32, 32).data, s = new Uint8Array(1024);
+  for (let i = 0; i < 1024; i++) s[i] = (d[i * 4] * 3 + d[i * 4 + 1] * 6 + d[i * 4 + 2]) / 10;
+  return s;
+}
+function ornekFark(a, b) { let t = 0; for (let i = 0; i < 1024; i++) t += Math.abs(a[i] - b[i]); return t / 1024; }
 
 function taramaDur() { if (taramaZ) { clearInterval(taramaZ); taramaZ = null; } }
 
@@ -257,7 +344,10 @@ async function setGonder() {
   if (kareler.length < 2) return;
   const meta = { tur: kip };
   if (kip === "acilar") meta.acilar = kareler.map((k) => k.aci);
-  if (nokta) meta.nokta = [+nokta.x.toFixed(4), +nokta.y.toFixed(4)];
+  if (nokta) meta.nokta = noktaMeta();
+  const eg = ortanca(kareler.map((k) => k.egim).filter((x) => x != null));
+  if (eg != null) meta.egim = Math.round(eg);          // bilgisayar bakış açısını bilir (yandan çekimde ortak ölçek)
+  if (cerceveAcik()) meta.kirpik = 1;
   const blob = setYap(meta, kareler.map((k) => k.blob));
   const kutu = await caches.open(KUTU);
   await kutu.put(`./bekleyen/${Date.now()}-set`, new Response(blob, { headers: {
@@ -274,15 +364,35 @@ async function kareCek() {
   if (kip === "tarama") {
     if (taramaZ) { taramaDur(); kipCiz(); return; }
     kareler = [];
-    const al = async () => {
-      const k = await kareAl(1280, 0.8);
+    let onceki = null, imza = null, sonCekim = 0, durgun = 0, aliyor = false;
+    const taban = [];                       // el titremesinin olağan düzeyi: "durgun" eşiği buna göre
+    const al = async (ornek) => {
+      aliyor = true;
+      const k = await kareAl(1280, 0.85);
+      aliyor = false;
       if (!k || !taramaZ) return;
-      kareler.push(k);
+      kareler.push({ ...k, egim });
+      imza = ornek; sonCekim = performance.now();
+      if (navigator.vibrate) navigator.vibrate(10);
       if (kareler.length >= TARAMA_EN_COK) taramaDur();
       kipCiz();
     };
-    taramaZ = setInterval(al, TARAMA_ARALIK);
-    al(); kipCiz();
+    const tik = () => {
+      const s = ornekAl();
+      if (!s || aliyor) return;
+      const hareket = onceki ? ornekFark(s, onceki) : 99;
+      onceki = s;
+      if (hareket < 99) { taban.push(hareket); if (taban.length > 20) taban.shift(); }
+      const esik = Math.max(3.5, 2 * Math.min(...taban, 99));
+      durgun = hareket < esik ? durgun + 1 : 0;
+      const yeni = !imza || ornekFark(s, imza) > Math.max(6, 1.5 * esik);      // son çekilenden farklı mı
+      const gecen = performance.now() - sonCekim;
+      if (!imza || (yeni && (durgun >= 2                                      // durdu: net kare
+                             || (gecen > EN_GEC && hareket < 4 * esik)        // yürüyerek tarama: hiç durulmaz
+                             || gecen > EN_GEC_KESIN))) al(s);                // ne olursa olsun boş kalmasın
+    };
+    taramaZ = setInterval(tik, ORNEK_ARALIK);
+    tik(); kipCiz();
     return;
   }
   const k = await kareAl(kip === "tek" ? EN_UZUN : 1600, 0.9);
@@ -292,7 +402,7 @@ async function kareCek() {
   if (kip === "tek") {
     const kutu = await caches.open(KUTU);
     if (nokta) {            // nesneye dokunulduysa nokta da gider: bilgisayar yalnızca o nesneyi alır
-      const blob = setYap({ tur: "tek", nokta: [+nokta.x.toFixed(4), +nokta.y.toFixed(4)] }, [k.blob]);
+      const blob = setYap({ tur: "tek", nokta: noktaMeta() }, [k.blob]);
       await kutu.put(`./bekleyen/${Date.now()}-tek`, new Response(blob, { headers: {
         "Content-Type": SET, "X-Adet": "1", "X-Tur": "tek", "X-Onizleme": k.onizleme } }));
     } else {
@@ -303,7 +413,7 @@ async function kareCek() {
     gonder();
     return;
   }
-  kareler.push({ ...k, aci: ACILAR[kareler.length][0] });
+  kareler.push({ ...k, aci: ACILAR[kareler.length][0], egim });
   if (kareler.length >= 4) { setGonder(); return; }
   kipCiz();
 }
@@ -312,10 +422,8 @@ async function kareCek() {
 function noktaKoy(e) {
   const v = $("vid");
   if (!v.videoWidth) return;
-  const r = v.getBoundingClientRect();
-  const o = Math.min(r.width / v.videoWidth, r.height / v.videoHeight);        // object-fit: contain
-  const gw = v.videoWidth * o, gh = v.videoHeight * o;
-  const x = (e.clientX - r.left - (r.width - gw) / 2) / gw, y = (e.clientY - r.top - (r.height - gh) / 2) / gh;
+  const g = videoEkran();
+  const x = (e.clientX - g.sol) / g.gw, y = (e.clientY - g.ust) / g.gh;
   if (x < 0 || x > 1 || y < 0 || y > 1) return;
   const n = $("nisan");
   if (nokta && Math.hypot(e.clientX - nokta.ex, e.clientY - nokta.ey) < 40) { nokta = null; n.style.display = "none"; kipCiz(); return; }
@@ -328,7 +436,7 @@ async function kameraAc() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
   try {
     akis = await navigator.mediaDevices.getUserMedia({ audio: false,
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 2560 }, height: { ideal: 1440 } } });
   } catch { akis = null; return false; }
   const v = $("vid");
   v.srcObject = akis;
@@ -336,11 +444,13 @@ async function kameraAc() {
   tekSayi = 0; kareler = []; nokta = null; $("nisan").style.display = "none";
   $("cekim").style.display = "block";
   kipCiz();
+  egimDinle();
   return true;
 }
 
 function kameraKapat() {
   taramaDur();
+  window.removeEventListener("deviceorientation", egimOlay);
   if (akis) { for (const t of akis.getTracks()) t.stop(); akis = null; }
   $("vid").srcObject = null;
   $("cekim").style.display = "none";
@@ -351,6 +461,9 @@ $("deklansor").addEventListener("click", deklansor);
 $("c-gonder").addEventListener("click", setGonder);
 $("c-kapat").addEventListener("click", kameraKapat);
 $("vid").addEventListener("click", noktaKoy);
+$("vid").addEventListener("loadedmetadata", cerceveCiz);
+window.addEventListener("resize", () => { if (akis) cerceveCiz(); });
+$("c-cerceve").addEventListener("click", () => { cerceve = !cerceve; kipCiz(); });
 for (const b of document.querySelectorAll("#cekim .kipler button")) b.addEventListener("click", () => kipSec(b.dataset.kip));
 document.addEventListener("visibilitychange", () => { if (document.hidden && akis) kameraKapat(); });
 // Android uygulamasının geri tuşu: açık katmanı kapatır (1 = işlendi)

@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="simge-192.png">
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="telefon.js?v=4"></script>
+  <script type="module" src="telefon.js?v=5"></script>
   <style>
     :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
     * { box-sizing: border-box; }
@@ -68,6 +68,11 @@
     #c-gonder { justify-self: end; font: inherit; font-weight: 700; color: #fff; background: var(--vurgu); border: 0; border-radius: 12px; padding: .7rem 1.1rem; }
     #nisan { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid #ffd54a; border-radius: 50%; display: none;
              box-shadow: 0 0 0 2px #0008; pointer-events: none; }
+    #cerceve { position: fixed; border: 2px solid #fffd; border-radius: 14px; box-shadow: 0 0 0 9999px #0008; pointer-events: none; display: none; }
+    #c-egim { position: absolute; left: 12px; right: 12px; top: calc(64px + env(safe-area-inset-top)); text-align: center; color: #ffd54a;
+              font-weight: 700; text-shadow: 0 1px 4px #000, 0 0 12px #000; pointer-events: none; }
+    #cekim .c-sol { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
+    #c-cerceve { font: inherit; font-size: .85rem; color: #fff; background: #0008; border: 1px solid #fff5; border-radius: 999px; padding: .35rem .7rem; }
     #cakar { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .18s; }
   </style>
 </head>
@@ -95,6 +100,7 @@
 
   <div id="cekim">
     <video id="vid" playsinline muted autoplay></video>
+    <div id="cerceve"></div>
     <div id="nisan"></div>
     <div id="cakar"></div>
     <div class="c-ust">
@@ -105,9 +111,13 @@
         <button type="button" data-kip="tarama">Tarama</button>
       </div>
     </div>
+    <div id="c-egim" role="status"></div>
     <div id="c-ipucu" role="status"></div>
     <div class="c-alt">
-      <div id="c-sayac"></div>
+      <div class="c-sol">
+        <div id="c-sayac"></div>
+        <button id="c-cerceve" type="button" hidden>Çerçeve: açık</button>
+      </div>
       <button id="deklansor" type="button" aria-label="Çek"></button>
       <button id="c-gonder" type="button" hidden>Gönder</button>
     </div>
