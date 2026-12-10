@@ -517,9 +517,8 @@
     text(S.newBest ? '★ YENİ REKOR! ★' : 'REKOR: ' + best, W / 2, H * 0.4 + U * 0.27, U * 0.05, '#ffd54f');
     text('Seviye ' + S.level + '  •  ' + S.bossesDown + ' patron', W / 2, H * 0.4 + U * 0.35, U * 0.04, '#b0bec5', 'center', 600);
     if (S.overT > 1) {
-      c.globalAlpha = 0.6 + 0.4 * Math.sin(S.t * 4);
-      text('Tekrar oynamak için dokun', W / 2, H * 0.82, U * 0.05, '#ffffff');
-      c.globalAlpha = 1;
+      var b = playBtn();
+      button(b.x, b.y, b.w, b.h, 'TEKRAR OYNA', '#00acc1');
       text('Tam sürüm yakında', W / 2, H * 0.88, U * 0.032, '#90a4ae', 'center', 600);
     }
   }
@@ -528,18 +527,26 @@
   function pos(ev) { var r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
   cv.addEventListener('pointerdown', function (ev) {
     var p = pos(ev);
-    if (S.state === 'menu') { if (inBox(playBtn(), p.x, p.y) || p.y > H * 0.3) start(); return; }
-    if (S.state === 'over') { if (S.overT > 1) start(); return; }
+    // yalnızca OYNA / TEKRAR OYNA düğmesi oyunu başlatır
+    if (S.state === 'menu') { if (inBox(playBtn(), p.x, p.y)) { start(); dragLock = true; } return; }
+    if (S.state === 'over') { if (S.overT > 1 && inBox(playBtn(), p.x, p.y)) { start(); dragLock = true; } return; }
+    dragLock = false;
     if (S.choice) {
+      dragLock = true; // kart seçtikten sonra parmak kaysa da gemi oraya gitmesin
       if (S.choiceT < 0.45) return;
       for (var i = 0; i < S.choice.length; i++) { var b = perkCard(i); if (inBox(b, p.x, p.y)) { choose(S.choice[i]); return; } }
       return;
     }
     S.ship.tx = p.x;
   });
-  cv.addEventListener('pointermove', function (ev) { if (S.state === 'play' && !S.choice && (ev.buttons || ev.pointerType === 'mouse')) S.ship.tx = pos(ev).x; });
+  var dragLock = false;
+  cv.addEventListener('pointermove', function (ev) {
+    if (S.state !== 'play' || S.choice) return;
+    if (ev.pointerType === 'mouse') { if (!ev.buttons) dragLock = false; if (!dragLock) S.ship.tx = pos(ev).x; return; }
+    if (ev.buttons && !dragLock) S.ship.tx = pos(ev).x;
+  });
   window.addEventListener('keydown', function (ev) {
-    if (S.state !== 'play') { if (ev.key === 'Enter' || ev.key === ' ') start(); return; }
+    if (S.state !== 'play') { if ((ev.key === 'Enter' || ev.key === ' ') && (S.state === 'menu' || S.overT > 1)) start(); return; }
     if (S.choice && ev.key >= '1' && ev.key <= '3') { var p = S.choice[+ev.key - 1]; if (p && S.choiceT > 0.45) choose(p); return; }
     if (ev.key === 'ArrowLeft') S.ship.tx = S.ship.x - U * 0.25;
     if (ev.key === 'ArrowRight') S.ship.tx = S.ship.x + U * 0.25;
