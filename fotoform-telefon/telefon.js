@@ -198,6 +198,9 @@ const CERCEVE_ORAN = 0.72;     // çok açı ve taramada nesnenin çevresi kırp
 const EGIM_COK = 45;           // kamera nesneye bundan dik bakıyorsa uyar (model görünümleri yandan bekler)
 let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0;
 let cerceve = true, egim = null;
+// Temiz görünüm: bilgisayar kareleri önce yapay zekâya hizalı, elsiz görünümler olarak çizdirir (yardımcısı açıksa)
+let temiz = false;
+try { temiz = localStorage.getItem("fotoform-temiz") === "1"; } catch { /* saklama kapalı */ }
 
 function u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; }
 function setYap(meta, bloblar) {
@@ -231,6 +234,9 @@ function cerceveCiz() {
   const c = $("cerceve"), kutu = kirpKutu();
   $("c-cerceve").hidden = kip === "tek";
   $("c-cerceve").textContent = cerceve ? "Çerçeve: açık" : "Çerçeve: kapalı";
+  $("c-temiz").hidden = kip === "tek";
+  $("c-temiz").textContent = temiz ? "Temiz görünüm: açık" : "Temiz görünüm: kapalı";
+  $("c-temiz").classList.toggle("acik", temiz);
   if (!kutu) { c.style.display = "none"; return; }
   const e = videoEkran();
   c.style.left = (e.sol + kutu.x * e.o) + "px"; c.style.top = (e.ust + kutu.y * e.o) + "px";
@@ -264,6 +270,15 @@ async function kareAl(enUzun, kalite) {
   k.width = Math.round(c.width * ko); k.height = Math.round(c.height * ko);
   k.getContext("2d").drawImage(c, 0, 0, k.width, k.height);
   return { blob, onizleme: k.toDataURL("image/jpeg", 0.7) };
+}
+
+// Kameranın üstünde birkaç saniyelik bilgi satırı
+let kisaZ = null;
+function durumKisa(yazi) {
+  const e = $("c-bilgi");
+  e.textContent = yazi;
+  clearTimeout(kisaZ);
+  kisaZ = setTimeout(() => { e.textContent = ""; }, 4500);
 }
 
 function cakar() { const c = $("cakar"); c.style.transition = "none"; c.style.opacity = ".55"; requestAnimationFrame(() => { c.style.transition = ""; c.style.opacity = "0"; }); }
@@ -348,6 +363,7 @@ async function setGonder() {
   const eg = ortanca(kareler.map((k) => k.egim).filter((x) => x != null));
   if (eg != null) meta.egim = Math.round(eg);          // bilgisayar bakış açısını bilir (yandan çekimde ortak ölçek)
   if (cerceveAcik()) meta.kirpik = 1;
+  if (temiz) meta.temiz = 1;
   const blob = setYap(meta, kareler.map((k) => k.blob));
   const kutu = await caches.open(KUTU);
   await kutu.put(`./bekleyen/${Date.now()}-set`, new Response(blob, { headers: {
@@ -464,6 +480,13 @@ $("vid").addEventListener("click", noktaKoy);
 $("vid").addEventListener("loadedmetadata", cerceveCiz);
 window.addEventListener("resize", () => { if (akis) cerceveCiz(); });
 $("c-cerceve").addEventListener("click", () => { cerceve = !cerceve; kipCiz(); });
+$("c-temiz").addEventListener("click", () => {
+  temiz = !temiz;
+  try { localStorage.setItem("fotoform-temiz", temiz ? "1" : "0"); } catch { /* saklama kapalı */ }
+  kipCiz();
+  durumKisa(temiz ? "Kareler önce yapay zekâya temiz görünüm olarak çizdirilir (bilgisayarda yardımcı açıksa; 3-4 dk sürer)."
+                  : "Kareler doğrudan modele çevrilir.");
+});
 for (const b of document.querySelectorAll("#cekim .kipler button")) b.addEventListener("click", () => kipSec(b.dataset.kip));
 document.addEventListener("visibilitychange", () => { if (document.hidden && akis) kameraKapat(); });
 // Android uygulamasının geri tuşu: açık katmanı kapatır (1 = işlendi)

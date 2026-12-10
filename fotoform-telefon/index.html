@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="simge-192.png">
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="telefon.js?v=5"></script>
+  <script type="module" src="telefon.js?v=6"></script>
   <style>
     :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
     * { box-sizing: border-box; }
@@ -72,7 +72,10 @@
     #c-egim { position: absolute; left: 12px; right: 12px; top: calc(64px + env(safe-area-inset-top)); text-align: center; color: #ffd54a;
               font-weight: 700; text-shadow: 0 1px 4px #000, 0 0 12px #000; pointer-events: none; }
     #cekim .c-sol { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
-    #c-cerceve { font: inherit; font-size: .85rem; color: #fff; background: #0008; border: 1px solid #fff5; border-radius: 999px; padding: .35rem .7rem; }
+    #c-cerceve, #c-temiz { font: inherit; font-size: .85rem; color: #fff; background: #0008; border: 1px solid #fff5; border-radius: 999px; padding: .35rem .7rem; }
+    #c-temiz.acik { background: var(--vurgu); border-color: var(--vurgu); font-weight: 600; }
+    #c-bilgi { position: absolute; left: 12px; right: 12px; top: calc(118px + env(safe-area-inset-top)); text-align: center; color: #fff;
+               font-size: .9rem; text-shadow: 0 1px 4px #000, 0 0 12px #000; pointer-events: none; }
     #cakar { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .18s; }
   </style>
 </head>
@@ -112,11 +115,13 @@
       </div>
     </div>
     <div id="c-egim" role="status"></div>
+    <div id="c-bilgi" role="status"></div>
     <div id="c-ipucu" role="status"></div>
     <div class="c-alt">
       <div class="c-sol">
         <div id="c-sayac"></div>
         <button id="c-cerceve" type="button" hidden>Çerçeve: açık</button>
+        <button id="c-temiz" type="button" hidden>Temiz görünüm: kapalı</button>
       </div>
       <button id="deklansor" type="button" aria-label="Çek"></button>
       <button id="c-gonder" type="button" hidden>Gönder</button>
