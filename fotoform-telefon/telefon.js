@@ -191,12 +191,14 @@ window.fotoformAl = async (b64) => {
 // Açı adları bilgisayardaki çoklu görünüm modelinin adlarıdır: önden sağa doğru dönünce görünen yan "left".
 const ACILAR = [["front", "1/4 · Önden çekin"], ["left", "2/4 · Sağa doğru dönün, yandan çekin"],
                 ["back", "3/4 · Arkasından çekin"], ["right", "4/4 · Öteki yanından çekin"]];
-const TARAMA_EN_COK = 48, TARAMA_EN_AZ = 8;
-// Tarama kareleri saatle değil, görüntü DURUNCA çekilir (çevirirken bulanık / elli kare çekilmez, aynı kare iki kez gitmez).
-const ORNEK_ARALIK = 150, EN_GEC = 700, EN_GEC_KESIN = 2000;
+const TARAMA_EN_COK = 150, TARAMA_EN_AZ = 8;
+// Hızlı seri tarama: saniyede ~5 kare, beklemeden. Bulanık kareler sorun değil: bilgisayar her görünüm için
+// o açının yakınındaki EN NET kareyi seçer (kare ne kadar sıksa seçenek o kadar çok). Görüntü hiç değişmiyorsa
+// (tur durdu) kare alınmaz; set gönderi sınırına (24 MB) yaklaşınca çekim kendiliğinden biter.
+const SERI_ARALIK = 200, SERI_EN_UZUN = 1024, SERI_KALITE = 0.8, SERI_BUTCE = 20 * 1048576, AYNI_ESIK = 2.0;
 const CERCEVE_ORAN = 0.72;     // çok açı ve taramada nesnenin çevresi kırpılır: aynı boyutta daha çok ayrıntı
 const EGIM_COK = 45;           // kamera nesneye bundan dik bakıyorsa uyar (model görünümleri yandan bekler)
-let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0;
+let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0, taramaBasi = 0;
 let cerceve = true, egim = null;
 // Temiz görünüm: bilgisayar kareleri önce yapay zekâya hizalı, elsiz görünümler olarak çizdirir (yardımcısı açıksa)
 let temiz = false;
@@ -294,10 +296,10 @@ function kipCiz() {
     ipucu = n < 4 ? ACILAR[n][1] : "";
     sayac = n ? `${n}/4 kare` : "Tek model";
   } else {
-    ipucu = taramaZ ? "Nesneyi adım adım çevirip elinizi çekin (ya da çevresinde yürüyün). Görüntü durunca kendiliğinden çeker; tur bitince düğmeye dokunun."
+    ipucu = taramaZ ? "Nesneyi düzgün bir hızla tam bir tur çevirin (10-20 sn) ya da çevresinde yürüyün; durmanız gerekmez. Tur bitince düğmeye dokunun."
       : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.` : "Tur tamamsa Gönder'e dokunun.")
-           : "Nesneyi çerçeveye alın, düğmeye dokunun; nesneyi tam bir tur çevirin ya da çevresinde yürüyün.");
-    sayac = n ? `${n} kare` : "Tek model";
+           : "Nesneyi çerçeveye alın, düğmeye dokunun; telefon saniyede ~5 kare çeker. Nesneyi tam bir tur çevirin ya da çevresinde yürüyün.");
+    sayac = n ? `${n} kare` + (taramaZ ? ` · ${Math.round((performance.now() - taramaBasi) / 1000)} sn` : "") : "Tek model";
   }
   $("c-ipucu").textContent = ipucu;
   $("c-sayac").textContent = sayac;
@@ -380,34 +382,23 @@ async function kareCek() {
   if (kip === "tarama") {
     if (taramaZ) { taramaDur(); kipCiz(); return; }
     kareler = [];
-    let onceki = null, imza = null, sonCekim = 0, durgun = 0, aliyor = false;
-    const taban = [];                       // el titremesinin olağan düzeyi: "durgun" eşiği buna göre
-    const al = async (ornek) => {
+    let imza = null, aliyor = false, boyut = 0;
+    taramaBasi = performance.now();
+    const tik = async () => {
+      if (aliyor || !taramaZ) return;
+      const s = ornekAl();
+      if (!s) return;
+      if (imza && ornekFark(s, imza) < AYNI_ESIK) return;          // görüntü değişmedi: aynı kare iki kez gitmesin
       aliyor = true;
-      const k = await kareAl(1280, 0.85);
+      const k = await kareAl(SERI_EN_UZUN, SERI_KALITE);
       aliyor = false;
       if (!k || !taramaZ) return;
-      kareler.push({ ...k, egim });
-      imza = ornek; sonCekim = performance.now();
-      if (navigator.vibrate) navigator.vibrate(10);
-      if (kareler.length >= TARAMA_EN_COK) taramaDur();
+      kareler.push({ blob: k.blob, onizleme: kareler.length ? null : k.onizleme, egim });
+      imza = s; boyut += k.blob.size;
+      if (kareler.length >= TARAMA_EN_COK || boyut >= SERI_BUTCE) { taramaDur(); durumKisa("Kare sınırına ulaşıldı; Gönder'e dokunun."); }
       kipCiz();
     };
-    const tik = () => {
-      const s = ornekAl();
-      if (!s || aliyor) return;
-      const hareket = onceki ? ornekFark(s, onceki) : 99;
-      onceki = s;
-      if (hareket < 99) { taban.push(hareket); if (taban.length > 20) taban.shift(); }
-      const esik = Math.max(3.5, 2 * Math.min(...taban, 99));
-      durgun = hareket < esik ? durgun + 1 : 0;
-      const yeni = !imza || ornekFark(s, imza) > Math.max(6, 1.5 * esik);      // son çekilenden farklı mı
-      const gecen = performance.now() - sonCekim;
-      if (!imza || (yeni && (durgun >= 2                                      // durdu: net kare
-                             || (gecen > EN_GEC && hareket < 4 * esik)        // yürüyerek tarama: hiç durulmaz
-                             || gecen > EN_GEC_KESIN))) al(s);                // ne olursa olsun boş kalmasın
-    };
-    taramaZ = setInterval(tik, ORNEK_ARALIK);
+    taramaZ = setInterval(tik, SERI_ARALIK);
     tik(); kipCiz();
     return;
   }
