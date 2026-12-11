@@ -46,7 +46,7 @@
 
     <figure class="shot">
       <video src="../assets/video/maden-baronu-tanitim.mp4" poster="../assets/img/maden-baronu-video.jpg" muted loop playsinline autoplay preload="metadata" width="1600" height="720"></video>
-      <figcaption>Kısa tanıtım: işçiler kuyuyu kazarken cevher birikiyor, göçük oluyor, yeni sipariş geliyor (oyunun kendi kaydı).</figcaption>
+      <figcaption>Kısa tanıtım: işçiler kuyuyu kazarken cevher birikiyor; sonra Piyasa paneli açılıyor ve fiyatı yüksek petrol satılıyor (oyunun kendi kaydı).</figcaption>
     </figure>
 
     <section>
@@ -57,6 +57,7 @@
         <li><strong>İşçi al, Matkap, Güvenlik</strong>: daha hızlı kaz, göçük ve gaz kazalarını azalt.</li>
         <li><strong>Sondaj</strong>: aşağıda ne olduğunu önceden gör. <strong>Galeriler</strong>: kuyunun yanlarına tünel aç.</li>
         <li><strong>Ar-Ge, Banka, Şirket</strong>: araştırma yap, kredi çek, şirket kademesi atla.</li>
+        <li><strong>Piyasa</strong>: fiyatların son 30 gününü gör. Cevher satırında yeşil ▲ fiyatın normalden yüksek olduğunu, yani satmak için iyi bir gün olduğunu gösterir.</li>
         <li><strong>II ▶ ▶▶ ▶▶▶</strong>: oyunu durdur ya da hızlandır.</li>
       </ul>
       <p class="note">Kayıt tarayıcının kendisinde tutulur; sayfayı kapatıp açınca kaldığın yerden devam edersin. Ekran yatay düzene göre tasarlandı. Masaüstü tarayıcıda denendi; telefon tarayıcısında henüz denenmedi (telefonda yatay tutun).</p>
@@ -73,6 +74,7 @@
         <a href="../assets/img/maden-baronu-5.jpg"><img src="../assets/img/maden-baronu-5.jpg" alt="Araştırma (Ar-Ge) listesi: hızlı delme, tahkimat, sözleşme uzmanı" loading="lazy" width="1600" height="720"></a>
         <a href="../assets/img/maden-baronu-6.jpg"><img src="../assets/img/maden-baronu-6.jpg" alt="Başarımlar listesi: ilk altın, kara altın, ilk elmas, dibe vuruş" loading="lazy" width="1600" height="720"></a>
         <a href="../assets/img/maden-baronu-7.jpg"><img src="../assets/img/maden-baronu-7.jpg" alt="Maden dipte: dip taraması ve sipariş satırı" loading="lazy" width="1600" height="720"></a>
+        <a href="../assets/img/maden-baronu-9.jpg"><img src="../assets/img/maden-baronu-9.jpg" alt="Piyasa paneli: her cevherin fiyatı, normal fiyatı, yüzde farkı ve son 30 günün fiyat çizgisi" loading="lazy" width="1600" height="720"></a>
         <a href="../assets/img/maden-baronu-8.jpg"><img src="../assets/img/maden-baronu-8.jpg" alt="Gün 42: yeni sahaya taşınma ve sondaj sonucu" loading="lazy" width="1600" height="720"></a>
       </div>
     </section>
@@ -80,7 +82,7 @@
     <section>
       <h2>Neler var?</h2>
       <ul class="features">
-        <li><strong>Beş cevher</strong>Kum ve demirle başla; altın, elmas ve petrol için ayırma tesisi, hassas elek ve pompa kur. Fiyatlar zamanla değişir.</li>
+        <li><strong>Beş cevher ve piyasa</strong>Kum ve demirle başla; altın, elmas ve petrol için ayırma tesisi, hassas elek ve pompa kur. Fiyatlar dalgalanır ve normal değerine döner; Piyasa panelinde fiyat çizgisini izleyip doğru günde sat.</li>
         <li><strong>Derinlik ve galeriler</strong>Kuyu 300 metreye, derinleştirince 600 metreye iner. Her 30 metrede sola ve sağa galeri açılır; derin katlar daha zengin ama daha tehlikelidir.</li>
         <li><strong>Kazalar</strong>Göçük, su baskını ve gaz sızıntısı çalışmayı durdurur. Güvenlik yatırımı ve tahkimat araştırması riski düşürür.</li>
         <li><strong>Şirketini büyüt</strong>Siparişler, satış müdürü, Ar-Ge, banka kredisi, yeni sahalar ve şirket kademeleri.</li>
@@ -91,13 +93,13 @@
 
     <section>
       <h2>Bu sürümde yenilikler</h2>
-      <p class="sub">Sürüm 0.12.2 · 10.12.2026</p>
+      <p class="sub">Sürüm 0.13.0 · 11.12.2026</p>
       <ul>
-        <li>İlk tarayıcı sürümü: oyun artık kurulum olmadan tarayıcıda oynanabiliyor.</li>
-        <li>Telefon aniden kapanırsa kayıt artık boş kalmıyor; oyun kaldığı günden devam ediyor.</li>
-        <li>Şirket kademesi: bölge şirketine yükselme, Şirket paneli ve yüzeyde yeni yapılar.</li>
-        <li>Derin kat: kuyu 600 metreye kadar derinleştirilebiliyor, derin katlar daha zengin.</li>
-        <li>Banka kredisi ve Ar-Ge araştırmaları (önceki sürümlerden).</li>
+        <li>Yeni Piyasa paneli: her cevherin şu anki ve normal fiyatı, yüzde farkı ve son 30 günün fiyat çizgisi; panelden doğrudan satış.</li>
+        <li>Cevher satırlarında fiyat işareti: yeşil ▲ fiyat normalin en az %10 üstünde (satmak için iyi gün), soluk ▼ en az %10 altında.</li>
+        <li>Satış müdürü varsa panel, müdürün fiyata bakmadan her gün sattığını hatırlatır.</li>
+        <li>Önceki sürüm (0.12.2): ilk tarayıcı sürümü; telefon aniden kapanınca kayıt artık boş kalmıyor.</li>
+        <li>Daha önce: şirket kademesi, 600 metreye derin kat, banka kredisi ve Ar-Ge.</li>
       </ul>
     </section>
   </main>
