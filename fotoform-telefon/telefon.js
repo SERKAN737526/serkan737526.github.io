@@ -196,7 +196,8 @@ const TARAMA_EN_COK = 150, TARAMA_EN_AZ = 8;
 // o açının yakınındaki EN NET kareyi seçer (kare ne kadar sıksa seçenek o kadar çok). Görüntü hiç değişmiyorsa
 // (tur durdu) kare alınmaz; set gönderi sınırına (24 MB) yaklaşınca çekim kendiliğinden biter.
 const SERI_ARALIK = 200, SERI_EN_UZUN = 1024, SERI_KALITE = 0.8, SERI_BUTCE = 20 * 1048576, AYNI_ESIK = 2.0;
-const CERCEVE_ORAN = 0.72;     // çok açı ve taramada nesnenin çevresi kırpılır: aynı boyutta daha çok ayrıntı
+const FG_EN_AZ = 20;           // bilgisayarın fotogrametri (ölçerek birleştirme) için istediği en az kare
+const CERCEVE_ORAN = 0.72;    // çok açı ve taramada nesnenin çevresi kırpılır: aynı boyutta daha çok ayrıntı
 const EGIM_COK = 45;           // kamera nesneye bundan dik bakıyorsa uyar (model görünümleri yandan bekler)
 let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0, taramaBasi = 0;
 let cerceve = true, egim = null;
@@ -223,9 +224,12 @@ function videoEkran() {
 const cerceveAcik = () => cerceve && kip !== "tek";
 
 // Kırpılacak kare (video piksellerinde): dokunulan noktanın, yoksa görüntünün ortasında
+// Tarama sürerken kutu sabittir: kareler arasında kayarsa bilgisayar kameranın odağını yanlış hesaplar (fotogrametri)
+let kirpSabit = null;
 function kirpKutu() {
   const v = $("vid");
   if (!cerceveAcik() || !v.videoWidth) return null;
+  if (taramaZ && kirpSabit) return kirpSabit;
   const k = Math.round(Math.min(v.videoWidth, v.videoHeight) * CERCEVE_ORAN);
   const cx = (nokta ? nokta.x : 0.5) * v.videoWidth, cy = (nokta ? nokta.y : 0.5) * v.videoHeight;
   return { x: Math.round(Math.min(v.videoWidth - k, Math.max(0, cx - k / 2))),
@@ -296,9 +300,11 @@ function kipCiz() {
     ipucu = n < 4 ? ACILAR[n][1] : "";
     sayac = n ? `${n}/4 kare` : "Tek model";
   } else {
-    ipucu = taramaZ ? "Nesneyi düzgün bir hızla tam bir tur çevirin (10-20 sn) ya da çevresinde yürüyün; durmanız gerekmez. Tur bitince düğmeye dokunun."
-      : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.` : "Tur tamamsa Gönder'e dokunun.")
-           : "Nesneyi çerçeveye alın, düğmeye dokunun; telefon saniyede ~5 kare çeker. Nesneyi tam bir tur çevirin ya da çevresinde yürüyün.");
+    ipucu = taramaZ ? "Yavaş ve sürekli çevirin, nesne hep çerçevede kalsın. Altı da çıksın isterseniz tur bitince nesneyi ters çevirip bir tur daha atın. Bitince düğmeye dokunun."
+      : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.`
+                : n < FG_EN_AZ ? `${n} kare az: bilgisayar ölçemez, yapay zekâyla tahmin eder. Daha yavaş bir tur daha iyi olur; yine de Gönder'e dokunabilirsiniz.`
+                : "Tamamsa Gönder'e dokunun. Bilgisayar bütün kareleri ölçerek birleştirir (birkaç dakika sürer).")
+           : "Nesneyi çerçeveye alın, düğmeye dokunun ve 15-20 saniyede yavaşça tam bir tur çevirin (ya da çevresinde yürüyün). Yazılı, desenli yüzler en iyi ölçülür; düz tek renk ya da parlak nesnelerde yapay zekâ kullanılır.");
     sayac = n ? `${n} kare` + (taramaZ ? ` · ${Math.round((performance.now() - taramaBasi) / 1000)} sn` : "") : "Tek model";
   }
   $("c-ipucu").textContent = ipucu;
@@ -315,6 +321,7 @@ function egimOlay(e) {
   const rad = Math.PI / 180;
   const asagi = 90 - Math.acos(Math.max(-1, Math.min(1, Math.cos(e.beta * rad) * Math.cos(e.gamma * rad)))) / rad;
   egim = egim == null ? asagi : egim * 0.8 + asagi * 0.2;
+  yonSon = [e.beta, e.gamma];
   egimCiz();
 }
 function egimCiz() {
@@ -322,8 +329,12 @@ function egimCiz() {
   const yazi = uyar ? `Çok yukarıdan bakıyorsunuz (${Math.round(egim)}°). Telefonu alçaltıp dikleştirin.` : "";
   if ($("c-egim").textContent !== yazi) $("c-egim").textContent = yazi;
 }
+// Karenin çekildiği andaki telefon duruşu: [beta, gamma, ekran açısı] (bilgisayar yerçekimi yönünü buradan bulur;
+// fotogrametride nesnenin "yukarısı" ilk karelerdeki duruşundan çıkar, ikinci turda ters çevrilse de bozulmaz)
+let yonSon = null;
+const yonAl = () => yonSon ? [+yonSon[0].toFixed(1), +yonSon[1].toFixed(1), (screen.orientation && screen.orientation.angle) || 0] : null;
 async function egimDinle() {
-  egim = null;
+  egim = null; yonSon = null;
   // İzin isteyen tarayıcılarda sorulur; sonuç ne olursa olsun dinlenir (izin yoksa olay gelmez, uyarı da çıkmaz)
   window.addEventListener("deviceorientation", egimOlay);
   try {
@@ -366,6 +377,7 @@ async function setGonder() {
   if (eg != null) meta.egim = Math.round(eg);          // bilgisayar bakış açısını bilir (yandan çekimde ortak ölçek)
   if (cerceveAcik()) meta.kirpik = 1;
   if (temiz) meta.temiz = 1;
+  if (kip === "tarama" && kareler.some((k) => k.yon)) meta.yon = kareler.map((k) => k.yon || null);
   const blob = setYap(meta, kareler.map((k) => k.blob));
   const kutu = await caches.open(KUTU);
   await kutu.put(`./bekleyen/${Date.now()}-set`, new Response(blob, { headers: {
@@ -393,11 +405,12 @@ async function kareCek() {
       const k = await kareAl(SERI_EN_UZUN, SERI_KALITE);
       aliyor = false;
       if (!k || !taramaZ) return;
-      kareler.push({ blob: k.blob, onizleme: kareler.length ? null : k.onizleme, egim });
+      kareler.push({ blob: k.blob, onizleme: kareler.length ? null : k.onizleme, egim, yon: yonAl() });
       imza = s; boyut += k.blob.size;
       if (kareler.length >= TARAMA_EN_COK || boyut >= SERI_BUTCE) { taramaDur(); durumKisa("Kare sınırına ulaşıldı; Gönder'e dokunun."); }
       kipCiz();
     };
+    kirpSabit = kirpKutu();
     taramaZ = setInterval(tik, SERI_ARALIK);
     tik(); kipCiz();
     return;
