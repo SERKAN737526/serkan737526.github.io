@@ -48,7 +48,9 @@
   var ZONES = [
     { name: 'Asteroit Kuşağı', boss: 'DEV GÖKTAŞI', top: '#070b1e', bot: '#2a1745', n1: '#7c4dff', n2: '#00b8d4' },
     { name: 'Mor Bulutsu', boss: 'BULUTSU BEKÇİSİ', top: '#12051f', bot: '#4a0e4e', n1: '#d500f9', n2: '#ff4081' },
-    { name: 'Kızıl Dev', boss: 'LAV DEVİ', top: '#1a0505', bot: '#5a1a05', n1: '#ff3d00', n2: '#ffab00' }
+    { name: 'Kızıl Dev', boss: 'LAV DEVİ', top: '#1a0505', bot: '#5a1a05', n1: '#ff3d00', n2: '#ffab00' },
+    { name: 'Buz Halkası', boss: 'BUZ KRALI', top: '#02121c', bot: '#0b3d4f', n1: '#00e5ff', n2: '#64ffda' },
+    { name: 'Karanlık Boşluk', boss: 'BOŞLUK YİYİCİ', top: '#020204', bot: '#140a1e', n1: '#76ff03', n2: '#6200ea' }
   ];
   var bg = null, bgZone = -1;
 
@@ -69,7 +71,7 @@
       state: 'menu', t: 0, play: 0, score: 0, lives: 3, inv: 0, level: 1, xp: 0, need: 8,
       ship: { x: W / 2, tx: W / 2 }, bullets: [], rocks: [], stars: [], enemies: [], parts: [], texts: [],
       boss: null, bossesDown: 0, perks: {}, choice: null, choiceT: 0, fire: 0.3, spawn: 1, starT: 1.5, enemyT: 10,
-      shieldT: 0, regen: 0, shake: 0, overT: 0, newBest: false, streak: 0, streakT: 0
+      shieldT: 0, regen: 0, shake: 0, overT: 0, newBest: false, streak: 0, streakT: 0, ult: 0, wave: 0, saveT: 0
     };
   }
   function perk(id) { return S.perks[id] || 0; }
@@ -88,7 +90,35 @@
   function start() {
     var keep = best; reset(); best = keep;
     S.state = 'play'; S.ship.x = S.ship.tx = W / 2;
+    clearSave();
   }
+
+  // ---------- kaldığın yerden devam ----------
+  var SAVE_KEY = 'yk_devam';
+  function saveRun() {
+    if (S.state !== 'play' && S.state !== 'pause') return;
+    try {
+      var o = JSON.parse(JSON.stringify(S)); o.state = 'pause'; o.parts = []; o.texts = []; o.choice = null;
+      o.sx = S.ship.x / W; o.ship.x = o.ship.tx = 0; // ekran boyutu değişebilir
+      localStorage.setItem(SAVE_KEY, JSON.stringify(o));
+    } catch (e) { /* özel pencere */ }
+  }
+  function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch (e) { return false; } }
+  function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
+  function savedInfo() { try { var o = JSON.parse(localStorage.getItem(SAVE_KEY)); return 'Sv ' + o.level + ' • ' + o.score + ' puan'; } catch (e) { return ''; } }
+  function resumeRun() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!o) return;
+      var keep = best; reset(); best = keep;
+      for (var k in o) S[k] = o[k];
+      S.ship.x = S.ship.tx = (o.sx || 0.5) * W; S.inv = 2; S.state = 'pause';
+      clearSave();
+    } catch (e) { clearSave(); }
+  }
+  function pauseGame() { if (S.state === 'play') { S.state = 'pause'; saveRun(); } }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pauseGame(); });
+  window.addEventListener('pagehide', function () { if (S && (S.state === 'play' || S.state === 'pause')) saveRun(); });
+  window.addEventListener('blur', function () { pauseGame(); });
 
   // ---------- doğuranlar ----------
   function spawnRock(big) {
@@ -102,8 +132,38 @@
     S.rocks.push({ x: x, y: y, r: U * 0.016, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, a: 0, spin: 0, shape: null, hp: 1, flash: 0, child: true, plasma: true });
   }
   function spawnEnemy() {
-    var r = U * 0.07, x = rnd(r * 2, W - r * 2);
-    S.enemies.push({ x: x, bx: x, y: -r, r: r, hp: 3 * Math.pow(1.15, S.level - 1), max: 3 * Math.pow(1.15, S.level - 1), t: 0, shoot: 1.2, flash: 0 });
+    var roll = Math.random(), kind = 'ufo';
+    if (S.level >= 6 && roll < 0.35) kind = 'kamikaze';
+    else if (S.level >= 8 && roll > 0.7) kind = 'shield';
+    var r = U * (kind === 'kamikaze' ? 0.05 : 0.07), x = rnd(r * 2, W - r * 2);
+    var hp = (kind === 'kamikaze' ? 1.6 : 3) * Math.pow(1.15, S.level - 1);
+    S.enemies.push({ x: x, bx: x, y: -r, r: r, hp: hp, max: hp, t: 0, shoot: 1.2, flash: 0, kind: kind,
+      sh: kind === 'shield' ? hp * 1.2 : 0, lock: 0, dash: false, dvx: 0, dvy: 0 });
+  }
+  function hurtEnemy(en, dmg) {
+    if (en.sh > 0) { en.sh -= dmg; if (en.sh <= 0) { en.hp += en.sh; en.sh = 0; burst(en.x, en.y, '#40c4ff', 18, 0.6); float(en.x, en.y, 'KALKAN KIRILDI', '#40c4ff', 0.7); } }
+    else en.hp -= dmg;
+  }
+  function killEnemy(en) {
+    burst(en.x, en.y, '#ff4081', 24, 0.8); kill(en.x, en.y, 20, '#ff80ab'); gainXp(3); chargeUlt(0.08);
+    if (Math.random() < 0.3) S.stars.push({ x: en.x, y: en.y, r: U * 0.03, vy: H * 0.2, ph: 0 });
+  }
+  // ---------- süper güç ----------
+  function chargeUlt(v) {
+    if (S.state !== 'play') return;
+    var was = S.ult < 1; S.ult = Math.min(1, S.ult + v);
+    if (was && S.ult >= 1) float(W / 2, H * 0.5, 'SÜPER GÜÇ HAZIR!', '#00e5ff', 1.4);
+  }
+  function ultBtn() { var r = U * 0.085; return { x: W - r * 2.35, y: H * 0.56 - r, w: r * 2, h: r * 2, r: r }; }
+  function fireUlt() {
+    if (S.ult < 1 || S.state !== 'play' || S.choice) return;
+    S.ult = 0; S.wave = 0.01; S.shake = 0.7; S.inv = Math.max(S.inv, 1);
+    var rs = S.rocks; S.rocks = [];
+    rs.forEach(function (m) { burst(m.x, m.y, m.plasma ? '#ff80ab' : '#ffab40', 8, 0.5); if (!m.plasma) { S.score += 5 * S.level; gainXp(1); } });
+    S.enemies.forEach(function (e) { burst(e.x, e.y, '#ff4081', 20, 0.8); S.score += 20 * S.level; });
+    S.enemies = [];
+    if (S.boss) damageBoss(S.boss.max * 0.3);
+    float(W / 2, H * 0.42, 'SÜPER GÜÇ!', '#00e5ff', 1.2);
   }
   function spawnBoss() {
     var hp = 25 + 12 * S.level;
@@ -153,7 +213,7 @@
       }
     }
     kill(m.x, m.y, 5, '#ffcc80');
-    gainXp(1);
+    gainXp(1); chargeUlt(0.025);
   }
 
   function hit() {
@@ -165,6 +225,7 @@
       S.state = 'over'; S.overT = 0; S.choice = null;
       S.bullets = []; S.enemies.forEach(function (e) { burst(e.x, e.y, '#ff4081', 10, 0.6); }); S.enemies = [];
       if (S.score > best) { best = S.score; S.newBest = true; saveBest(); }
+      clearSave();
     }
   }
 
@@ -179,6 +240,8 @@
     if (S.choice) { S.choiceT += dt; return; }
 
     S.play += dt;
+    if (S.wave > 0) { S.wave += dt; if (S.wave > 0.8) S.wave = 0; }
+    S.saveT += dt; if (S.saveT > 3) { S.saveT = 0; saveRun(); }
     var lv = 1 + Math.floor(S.play / 15);
     if (lv > S.level) { S.level = lv; float(W / 2, H * 0.24, 'SEVİYE ' + lv, '#80d8ff', 1.2); if (lv % 5 === 0 && !S.boss) spawnBoss(); }
     if (S.inv > 0) S.inv -= dt;
@@ -223,8 +286,8 @@
       for (var e = 0; e < S.enemies.length && !b.dead; e++) {
         var en = S.enemies[e];
         if (d2(b.x, b.y, en.x, en.y) < Math.pow(en.r * 1.1, 2)) {
-          en.hp -= b.dmg; en.flash = 0.08; b.dead = true;
-          if (en.hp <= 0) { S.enemies.splice(e, 1); burst(en.x, en.y, '#ff4081', 24, 0.8); kill(en.x, en.y, 20, '#ff80ab'); gainXp(3); if (Math.random() < 0.3) S.stars.push({ x: en.x, y: en.y, r: U * 0.03, vy: H * 0.2, ph: 0 }); }
+          hurtEnemy(en, b.dmg); en.flash = 0.08; b.dead = true;
+          if (en.hp <= 0) { S.enemies.splice(e, 1); killEnemy(en); }
         }
       }
       for (var m = 0; m < S.rocks.length && !b.dead; m++) {
@@ -273,6 +336,14 @@
     // düşmanlar
     for (i = S.enemies.length - 1; i >= 0; i--) {
       en = S.enemies[i]; en.t += dt; if (en.flash > 0) en.flash -= dt;
+      if (en.kind === 'kamikaze') {
+        if (en.dash) { en.x += en.dvx * dt; en.y += en.dvy * dt; }
+        else if (en.lock > 0) { en.lock -= dt; if (en.lock <= 0) { var kdx = sx.x - en.x, kdy = sy - en.y, kd = Math.max(1, Math.sqrt(kdx * kdx + kdy * kdy)); en.dvx = kdx / kd * H * 0.9; en.dvy = kdy / kd * H * 0.9; en.dash = true; } }
+        else { en.y += 0.38 * H * dt; if (en.y >= H * 0.22) { en.y = H * 0.22; en.lock = 0.8; } }
+        if (en.y - en.r > H || en.x < -en.r * 3 || en.x > W + en.r * 3) { S.enemies.splice(i, 1); continue; }
+        if (d2(en.x, en.y, sx.x, sy) < Math.pow(en.r * 0.8 + sr * 0.8, 2)) { S.enemies.splice(i, 1); burst(en.x, en.y, '#ff1744', 20, 0.7); hit(); if (S.state !== 'play') return; }
+        continue;
+      }
       en.y += 0.055 * H * dt;
       en.x = Math.max(en.r, Math.min(W - en.r, en.bx + Math.sin(en.t * 1.8) * W * 0.25));
       if (en.y - en.r > H) { S.enemies.splice(i, 1); continue; }
@@ -311,7 +382,7 @@
       burst(b.x, b.y, '#ffab00', 60, 1.3); burst(b.x, b.y, '#ffffff', 30, 1);
       var g = 150 * S.level; S.score += g; float(W / 2, H * 0.3, 'PATRON YENİLDİ! +' + g, '#ffd740', 2);
       for (var k = 0; k < 3; k++) S.stars.push({ x: b.x + (k - 1) * b.r * 0.6, y: b.y, r: U * 0.035, vy: H * 0.22, ph: k });
-      S.boss = null; S.bossesDown++; S.shake = 0.8; gainXp(8);
+      S.boss = null; S.bossesDown++; S.shake = 0.8; gainXp(8); chargeUlt(0.3);
       float(W / 2, H * 0.36, 'BÖLGE: ' + zone().name, zone().n1, 2.2);
     }
   }
@@ -381,6 +452,15 @@
 
   function drawEnemy(e) {
     var r = e.r;
+    if (e.kind === 'kamikaze') {
+      if (e.lock > 0) { c.strokeStyle = (S.t * 16 | 0) % 2 ? 'rgba(255,23,68,.8)' : 'rgba(255,23,68,.35)'; c.lineWidth = U * 0.004; c.beginPath(); c.moveTo(e.x, e.y); c.lineTo(S.ship.x, shipY()); c.stroke(); }
+      var ang = e.dash ? Math.atan2(e.dvy, e.dvx) : Math.atan2(shipY() - e.y, S.ship.x - e.x);
+      glow(e.x, e.y, r * 2.2, '#ff1744', 0.4);
+      c.save(); c.translate(e.x, e.y); c.rotate(ang);
+      c.fillStyle = e.flash > 0 ? '#fff' : '#d50000'; c.beginPath(); c.moveTo(r * 1.2, 0); c.lineTo(-r * 0.8, -r * 0.75); c.lineTo(-r * 0.4, 0); c.lineTo(-r * 0.8, r * 0.75); c.closePath(); c.fill();
+      c.fillStyle = '#ffea00'; c.beginPath(); c.arc(r * 0.15, 0, r * 0.16, 0, 6.283); c.fill(); c.restore();
+      return;
+    }
     glow(e.x, e.y, r * 2.6, '#ff4081', 0.35);
     c.fillStyle = 'rgba(128,216,255,.67)'; c.beginPath(); c.ellipse(e.x, e.y - r * 0.32, r * 0.45, r * 0.42, 0, 0, 6.283); c.fill();
     var g = c.createLinearGradient(0, e.y - r * 0.32, 0, e.y + r * 0.42); g.addColorStop(0, '#b0bec5'); g.addColorStop(1, '#37474f');
@@ -388,6 +468,8 @@
     c.strokeStyle = '#ff4081'; c.lineWidth = r * 0.07; c.stroke();
     for (var k = 0; k < 4; k++) { var a = e.t * 5 + k * 1.57; if (Math.sin(a) < -0.2) continue; c.fillStyle = k % 2 ? '#00e5ff' : '#ffea00'; c.beginPath(); c.arc(e.x + Math.cos(a) * r * 0.7, e.y + r * 0.05, r * 0.09, 0, 6.283); c.fill(); }
     c.fillStyle = '#76ff03'; c.beginPath(); c.arc(e.x, e.y - r * 0.35, r * 0.14, 0, 6.283); c.fill();
+    if (e.sh > 0) { var f = Math.min(1, e.sh / (e.max * 1.2)); c.fillStyle = 'rgba(64,196,255,' + (0.15 + 0.25 * f).toFixed(2) + ')'; c.beginPath(); c.arc(e.x, e.y, r * 1.35, 0, 6.283); c.fill();
+      c.strokeStyle = '#80d8ff'; c.lineWidth = r * (0.05 + 0.1 * f); c.stroke(); }
   }
 
   function drawBoss(b) {
@@ -418,6 +500,10 @@
     c.fillStyle = 'rgba(255,255,255,.14)'; roundRect(x + h * 0.3, y + h * 0.08, w - h * 0.6, h * 0.42, h * 0.3); c.fill();
     text(label, x + w / 2, y + h * 0.64, h * 0.42, '#ffffff');
   }
+  function pauseBtn() { var s = U * 0.12; return { x: W - s * 1.25, y: 50, w: s, h: s }; } // sağ üstteki "Sayfaya dön" bağlantısının altında
+  function resumeBtn() { var w = U * 0.6, h = U * 0.12; return { x: W / 2 - w / 2, y: H * 0.45, w: w, h: h }; }
+  function menuBtn() { var w = U * 0.6, h = U * 0.12; return { x: W / 2 - w / 2, y: H * 0.45 + U * 0.16, w: w, h: h }; }
+  function contBtn() { var w = U * 0.72, h = U * 0.11; var p = playBtn(); return { x: W / 2 - w / 2, y: p.y - h - U * 0.04, w: w, h: h }; }
   function playBtn() { var w = U * 0.6, h = U * 0.14; return { x: W / 2 - w / 2, y: H * 0.66, w: w, h: h }; }
   function inBox(b, x, y) { return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
 
@@ -444,6 +530,7 @@
 
     if (S.state === 'menu') drawMenu();
     else if (S.state === 'play') { drawHud(); if (S.choice) drawChoice(); }
+    else if (S.state === 'pause') { drawHud(); drawPause(); }
     else if (S.state === 'over') drawOver();
   }
 
@@ -463,6 +550,16 @@
     c.fillStyle = '#00e5ff'; roundRect(x, by, Math.max(U * 0.016, bw * S.xp / S.need), U * 0.016, U * 0.008); c.fill();
     text('GÜÇ', x + bw + U * 0.015, by + U * 0.016, U * 0.026, '#80deea', 'left');
     if (S.streak >= 3) { text('SERİ ' + S.streak, W - U * 0.05, y + U * 0.21, U * 0.05, '#ff9100', 'right', 900); }
+    // duraklat düğmesi
+    var pb = pauseBtn(); c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(pb.x + pb.w / 2, pb.y + pb.h / 2, pb.w / 2, 0, 6.283); c.fill();
+    c.fillStyle = '#fff'; c.fillRect(pb.x + pb.w * 0.34, pb.y + pb.h * 0.3, pb.w * 0.1, pb.h * 0.4); c.fillRect(pb.x + pb.w * 0.56, pb.y + pb.h * 0.3, pb.w * 0.1, pb.h * 0.4);
+    // süper güç düğmesi
+    var ub = ultBtn(), ucx = ub.x + ub.r, ucy = ub.y + ub.r, ready = S.ult >= 1;
+    if (ready) glow(ucx, ucy, ub.r * 2.6, '#00e5ff', 0.5 + 0.25 * Math.sin(S.t * 6));
+    c.fillStyle = ready ? '#00b8d4' : 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(ucx, ucy, ub.r, 0, 6.283); c.fill();
+    c.strokeStyle = '#00e5ff'; c.lineWidth = ub.r * 0.12; c.beginPath(); c.arc(ucx, ucy, ub.r * 1.05, -Math.PI / 2, -Math.PI / 2 + 6.283 * S.ult); c.stroke();
+    text('⚡', ucx, ucy + ub.r * 0.35, ub.r, '#ffffff');
+    if (S.wave > 0) { c.strokeStyle = 'rgba(0,229,255,' + (1 - S.wave / 0.8).toFixed(2) + ')'; c.lineWidth = U * 0.02; c.beginPath(); c.arc(S.ship.x, shipY(), S.wave * H * 1.4, 0, 6.283); c.stroke(); }
     if (S.play < 4) {
       c.globalAlpha = Math.min(1, 4 - S.play);
       text('← Parmağını kaydır →', W / 2, H * 0.62, U * 0.05, '#ffffff');
@@ -492,6 +589,14 @@
     }
   }
 
+  function drawPause() {
+    c.fillStyle = 'rgba(4,6,20,.7)'; c.fillRect(0, 0, W, H);
+    text('DURAKLATILDI', W / 2, H * 0.34, U * 0.1, '#ffffff', 'center', 900);
+    text('Oyun kaydedildi, sonra da devam edebilirsin', W / 2, H * 0.34 + U * 0.06, U * 0.035, '#b0bec5', 'center', 600);
+    var a = resumeBtn(); button(a.x, a.y, a.w, a.h, 'DEVAM', '#00acc1');
+    var b = menuBtn(); button(b.x, b.y, b.w, b.h, 'MENÜ', '#5e35b1');
+  }
+
   function drawMenu() {
     var y = H * 0.2;
     c.save(); c.shadowColor = '#ffab00'; c.shadowBlur = U * 0.04;
@@ -501,10 +606,12 @@
     c.restore();
     drawShip(W / 2, y + U * 0.33 + Math.sin(S.t * 2) * U * 0.015, U * 0.065);
     text('Web sürümü · kısa demo', W / 2, y + U * 0.5, U * 0.038, '#b0bec5', 'center', 600);
+    text('⚡ süper güç: sağdaki düğme ya da boşluk tuşu', W / 2, y + U * 0.56, U * 0.03, '#80deea', 'center', 600);
     var b = playBtn(), pulse = 1 + 0.03 * Math.sin(S.t * 4);
+    if (hasSave()) { var cb = contBtn(); button(cb.x, cb.y, cb.w, cb.h, '▶ DEVAM ET (' + savedInfo() + ')', '#2e7d32'); }
     button(b.x - b.w * (pulse - 1) / 2, b.y, b.w * pulse, b.h, 'OYNA', '#00acc1');
     text('REKOR: ' + best, W / 2, b.y + b.h + U * 0.09, U * 0.045, '#ffd54f');
-    text('Tam sürüm (5 bölge, 5 gemi, görevler, sezon) Android\'de', W / 2, H * 0.93, U * 0.032, '#90a4ae', 'center', 600);
+    text('Tam sürüm (hikâye, 8 gemi, modlar, atölye) Android\'de', W / 2, H * 0.93, U * 0.032, '#90a4ae', 'center', 600);
   }
 
   function drawOver() {
@@ -528,9 +635,20 @@
   cv.addEventListener('pointerdown', function (ev) {
     var p = pos(ev);
     // yalnızca OYNA / TEKRAR OYNA düğmesi oyunu başlatır
-    if (S.state === 'menu') { if (inBox(playBtn(), p.x, p.y)) { start(); dragLock = true; } return; }
+    if (S.state === 'menu') {
+      if (hasSave() && inBox(contBtn(), p.x, p.y)) { resumeRun(); return; }
+      if (inBox(playBtn(), p.x, p.y)) { start(); dragLock = true; } return;
+    }
+    if (S.state === 'pause') {
+      if (inBox(resumeBtn(), p.x, p.y)) { S.state = 'play'; dragLock = true; }
+      else if (inBox(menuBtn(), p.x, p.y)) { saveRun(); S.state = 'menu'; S.rocks = []; S.enemies = []; S.boss = null; S.bullets = []; S.stars = []; }
+      return;
+    }
     if (S.state === 'over') { if (S.overT > 1 && inBox(playBtn(), p.x, p.y)) { start(); dragLock = true; } return; }
     dragLock = false;
+    if (S.state === 'play' && !S.choice && inBox(pauseBtn(), p.x, p.y)) { pauseGame(); return; }
+    if (S.state === 'play' && !S.choice && inBox(ultBtn(), p.x, p.y)) { fireUlt(); dragLock = true; return; }
+    if (S.state === 'play' && !S.choice && ev.isPrimary === false) { fireUlt(); return; } // ikinci parmak
     if (S.choice) {
       dragLock = true; // kart seçtikten sonra parmak kaysa da gemi oraya gitmesin
       if (S.choiceT < 0.45) return;
@@ -546,7 +664,10 @@
     if (ev.buttons && !dragLock) S.ship.tx = pos(ev).x;
   });
   window.addEventListener('keydown', function (ev) {
+    if (S.state === 'pause') { if (ev.key === 'Escape' || ev.key === 'p' || ev.key === 'Enter') S.state = 'play'; return; }
     if (S.state !== 'play') { if ((ev.key === 'Enter' || ev.key === ' ') && (S.state === 'menu' || S.overT > 1)) start(); return; }
+    if (ev.key === 'Escape' || ev.key === 'p') { pauseGame(); return; }
+    if (ev.key === ' ') { ev.preventDefault(); fireUlt(); return; }
     if (S.choice && ev.key >= '1' && ev.key <= '3') { var p = S.choice[+ev.key - 1]; if (p && S.choiceT > 0.45) choose(p); return; }
     if (ev.key === 'ArrowLeft') S.ship.tx = S.ship.x - U * 0.25;
     if (ev.key === 'ArrowRight') S.ship.tx = S.ship.x + U * 0.25;
@@ -562,5 +683,5 @@
   }
   requestAnimationFrame(frame);
   // test kancası (yalnızca otomatik kontrol için)
-  window.__yk = { state: function () { return S; }, start: start };
+  window.__yk = { state: function () { return S; }, start: start, pause: pauseGame, resume: resumeRun, hasSave: hasSave, fireUlt: fireUlt };
 })();
