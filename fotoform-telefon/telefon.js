@@ -14,13 +14,20 @@ function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {
 (function eslestir() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("k") && h.get("w")) {
-    yaz("ff_tel", { k: h.get("k"), w: h.get("w").replace(/\/$/, "") });
+    const w = h.get("w").replace(/\/$/, "");
     history.replaceState(null, "", location.pathname);
+    // Fotoğraflar yalnızca Fotoform sunucusuna gider: başka adrese yönlendiren bağlantı reddedilir.
+    if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev$/i.test(w)) { alert("Bu eşleme bağlantısı geçersiz."); return; }
+    const eski = oku("ff_tel", null);
+    // Önceden başka bir sunucuyla eşlenmişse sorulur: bir bağlantı fotoğrafları sessizce başka yere çeviremesin
+    if (eski && eski.w && eski.w !== w &&
+        !confirm("Bu telefon başka bir bilgisayarla eşlenmiş. Fotoğraflar bundan sonra yeni bilgisayara gitsin mi?\n\n" + w)) return;
+    yaz("ff_tel", { k: h.get("k"), w });
   }
 })();
 const TEL = oku("ff_tel", null);
 const UYGULAMA = /FotoformApp\//.test(navigator.userAgent);   // Android uygulamasının içinde mi?
-const bagli = !!(TEL && TEL.k && /^https:\/\//.test(TEL.w || ""));
+const bagli = !!(TEL && TEL.k && /^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(TEL.w || ""));
 $("eslesmedi").style.display = bagli ? "none" : "block";
 $("ana").hidden = !bagli;
 if (!UYGULAMA && !window.matchMedia("(display-mode: standalone)").matches) $("kur").style.display = "block";
@@ -106,7 +113,7 @@ async function gonder() {
       n++;
       ciz();
     }
-    if (n) durum(`${n} gönderi bilgisayara ulaştı.`);
+    if (n) durum(`${n} gönderi sunucuya ulaştı; bilgisayar açıkken modele çevrilir.`);
     tekrar = (await kutu.keys()).length > 0;        // gönderim sürerken yeni kare çekildiyse onu da gönder
   } finally {
     gonderiyor = false;
@@ -116,7 +123,7 @@ async function gonder() {
 
 // --- liste ve durum takibi
 const METIN = {
-  telefon: "Bilgisayara ulaştı; Fotoform açıkken 1-2 dakikada üretilir.",
+  telefon: "Sunucuya ulaştı; bilgisayarda Fotoform açıkken üretilir (tek fotoğraf 1-2 dk, tarama birkaç dakika).",
   isleniyor: "Bilgisayarda 3D modele çevriliyor…",
   hazir: "Hazır",
 };
@@ -147,8 +154,13 @@ function ciz() {
   }
 }
 
+let takipte = false;
 async function takip() {
-  if (!bagli) return;
+  if (!bagli || takipte) return;
+  takipte = true;
+  try { await takipEt(); } finally { takipte = false; }
+}
+async function takipEt() {
   const l = kayitlar();
   let degisti = false;
   for (const k of l) {
@@ -199,7 +211,7 @@ const SERI_ARALIK = 200, SERI_EN_UZUN = 1024, SERI_KALITE = 0.8, SERI_BUTCE = 20
 const FG_EN_AZ = 20;           // bilgisayarın fotogrametri (ölçerek birleştirme) için istediği en az kare
 const CERCEVE_ORAN = 0.72;    // çok açı ve taramada nesnenin çevresi kırpılır: aynı boyutta daha çok ayrıntı
 const EGIM_COK = 45;           // kamera nesneye bundan dik bakıyorsa uyar (model görünümleri yandan bekler)
-let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0, taramaBasi = 0;
+let akis = null, kip = "tek", kareler = [], nokta = null, taramaZ = null, tekSayi = 0, taramaBasi = 0, taramaNo = 0;
 let cerceve = true, egim = null;
 // Temiz görünüm: bilgisayar kareleri önce yapay zekâya hizalı, elsiz görünümler olarak çizdirir (yardımcısı açıksa)
 let temiz = false;
@@ -253,7 +265,7 @@ function cerceveCiz() {
 // Bilgisayara giden nokta: kırpılmış karede kırpıya göre
 function noktaMeta() {
   if (!nokta) return null;
-  const v = $("vid"), kutu = kirpKutu();
+  const v = $("vid"), kutu = (kip === "tarama" && kirpSabit && cerceveAcik()) ? kirpSabit : kirpKutu();
   const x = kutu ? (nokta.x * v.videoWidth - kutu.x) / kutu.k : nokta.x;
   const y = kutu ? (nokta.y * v.videoHeight - kutu.y) / kutu.k : nokta.y;
   return [+Math.min(1, Math.max(0, x)).toFixed(4), +Math.min(1, Math.max(0, y)).toFixed(4)];
@@ -332,14 +344,20 @@ function egimCiz() {
 // Karenin çekildiği andaki telefon duruşu: [beta, gamma, ekran açısı] (bilgisayar yerçekimi yönünü buradan bulur;
 // fotogrametride nesnenin "yukarısı" ilk karelerdeki duruşundan çıkar, ikinci turda ters çevrilse de bozulmaz)
 let yonSon = null;
-const yonAl = () => yonSon ? [+yonSon[0].toFixed(1), +yonSon[1].toFixed(1), (screen.orientation && screen.orientation.angle) || 0] : null;
-async function egimDinle() {
-  egim = null; yonSon = null;
-  // İzin isteyen tarayıcılarda sorulur; sonuç ne olursa olsun dinlenir (izin yoksa olay gelmez, uyarı da çıkmaz)
-  window.addEventListener("deviceorientation", egimOlay);
+const ekranAcisi = () => ((screen.orientation && screen.orientation.angle) ?? ((window.orientation || 0) + 360) % 360) || 0;
+const yonAl = () => yonSon ? [+yonSon[0].toFixed(1), +yonSon[1].toFixed(1), ekranAcisi()] : null;
+// iPhone izni yalnızca dokunuşun içinde, başka bir bekleme (kamera izni) olmadan istenebilir: "Fotoğraf çek"
+// dokunuşunda ilk iş olarak çağrılır.
+let egimIzni = null;
+function egimIzinIste() {
   try {
-    if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission();
+    if (!egimIzni && window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission)
+      egimIzni = DeviceOrientationEvent.requestPermission().catch(() => "denied");
   } catch { /* izin yok: uyarısız sürer */ }
+}
+function egimDinle() {
+  egim = null; yonSon = null;
+  window.addEventListener("deviceorientation", egimOlay);   // izin yoksa olay gelmez, uyarı da çıkmaz
 }
 const ortanca = (l) => { const s = l.slice().sort((a, b) => a - b); return s.length ? s[s.length >> 1] : null; };
 
@@ -361,12 +379,20 @@ function ornekFark(a, b) { let t = 0; for (let i = 0; i < 1024; i++) t += Math.a
 function taramaDur() { if (taramaZ) { clearInterval(taramaZ); taramaZ = null; } }
 
 function kipSec(yeni) {
+  if (kareler.length && yeni !== kip && !confirm("Çekilen kareler silinsin mi?")) return;
   taramaDur();
+  kirpSabit = null;
   kip = yeni; kareler = [];
   kipCiz();
 }
 
+let setGonderiyor = false;
 async function setGonder() {
+  if (setGonderiyor) return;           // iki kez dokunulursa iki iş oluşmasın
+  setGonderiyor = true;
+  try { await setGonderIc(); } finally { setGonderiyor = false; }
+}
+async function setGonderIc() {
   taramaDur();
   await cekiyor;                       // son dokunuşun karesi hâlâ hazırlanıyorsa bekle
   if (kareler.length < 2) return;
@@ -378,11 +404,13 @@ async function setGonder() {
   if (cerceveAcik()) meta.kirpik = 1;
   if (temiz) meta.temiz = 1;
   if (kip === "tarama" && kareler.some((k) => k.yon)) meta.yon = kareler.map((k) => k.yon || null);
-  const blob = setYap(meta, kareler.map((k) => k.blob));
+  const giden = kareler;
+  kareler = []; kirpSabit = null;
+  $("c-gonder").hidden = true;
+  const blob = setYap(meta, giden.map((k) => k.blob));
   const kutu = await caches.open(KUTU);
   await kutu.put(`./bekleyen/${Date.now()}-set`, new Response(blob, { headers: {
-    "Content-Type": SET, "X-Adet": String(kareler.length), "X-Tur": kip, "X-Onizleme": kareler[0].onizleme } }));
-  kareler = [];
+    "Content-Type": SET, "X-Adet": String(giden.length), "X-Tur": kip, "X-Onizleme": giden[0].onizleme } }));
   kameraKapat();
   gonder();
 }
@@ -396,15 +424,22 @@ async function kareCek() {
     kareler = [];
     let imza = null, aliyor = false, boyut = 0;
     taramaBasi = performance.now();
+    const benim = ++taramaNo;
+    const v0 = $("vid"), vw = v0.videoWidth, vh = v0.videoHeight;
     const tik = async () => {
-      if (aliyor || !taramaZ) return;
+      if (aliyor || !taramaZ || benim !== taramaNo) return;
+      if (v0.videoWidth !== vw || v0.videoHeight !== vh) {      // telefon döndürüldü: kareler birbirine uymaz
+        taramaDur(); kipCiz();
+        durumKisa("Telefon döndürüldü; tarama durdu. Telefonu aynı tutuşla tutup yeniden başlatın.");
+        return;
+      }
       const s = ornekAl();
       if (!s) return;
       if (imza && ornekFark(s, imza) < AYNI_ESIK) return;          // görüntü değişmedi: aynı kare iki kez gitmesin
       aliyor = true;
       const k = await kareAl(SERI_EN_UZUN, SERI_KALITE);
       aliyor = false;
-      if (!k || !taramaZ) return;
+      if (!k || !taramaZ || benim !== taramaNo) return;     // bu sırada tarama durdu ya da yenisi başladı
       kareler.push({ blob: k.blob, onizleme: kareler.length ? null : k.onizleme, egim, yon: yonAl() });
       imza = s; boyut += k.blob.size;
       if (kareler.length >= TARAMA_EN_COK || boyut >= SERI_BUTCE) { taramaDur(); durumKisa("Kare sınırına ulaşıldı; Gönder'e dokunun."); }
@@ -442,6 +477,7 @@ async function kareCek() {
 function noktaKoy(e) {
   const v = $("vid");
   if (!v.videoWidth) return;
+  if (taramaZ) { durumKisa("Tarama sürerken nokta değiştirilemez."); return; }
   const g = videoEkran();
   const x = (e.clientX - g.sol) / g.gw, y = (e.clientY - g.ust) / g.gh;
   if (x < 0 || x > 1 || y < 0 || y > 1) return;
@@ -452,7 +488,7 @@ function noktaKoy(e) {
   kipCiz();
 }
 
-async function kameraAc() {
+async function kameraAc(sifirla = true) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
   try {
     akis = await navigator.mediaDevices.getUserMedia({ audio: false,
@@ -461,7 +497,7 @@ async function kameraAc() {
   const v = $("vid");
   v.srcObject = akis;
   try { await v.play(); } catch { /* otomatik oynar */ }
-  tekSayi = 0; kareler = []; nokta = null; $("nisan").style.display = "none";
+  if (sifirla) { tekSayi = 0; kareler = []; nokta = null; kirpSabit = null; $("nisan").style.display = "none"; }
   $("cekim").style.display = "block";
   kipCiz();
   egimDinle();
@@ -483,7 +519,10 @@ $("c-kapat").addEventListener("click", kameraKapat);
 $("vid").addEventListener("click", noktaKoy);
 $("vid").addEventListener("loadedmetadata", cerceveCiz);
 window.addEventListener("resize", () => { if (akis) cerceveCiz(); });
-$("c-cerceve").addEventListener("click", () => { cerceve = !cerceve; kipCiz(); });
+$("c-cerceve").addEventListener("click", () => {
+  if (taramaZ || (kip === "tarama" && kareler.length)) { durumKisa("Tarama karelerinde çerçeve değiştirilemez."); return; }
+  cerceve = !cerceve; kipCiz();
+});
 $("c-temiz").addEventListener("click", () => {
   temiz = !temiz;
   try { localStorage.setItem("fotoform-temiz", temiz ? "1" : "0"); } catch { /* saklama kapalı */ }
@@ -492,7 +531,22 @@ $("c-temiz").addEventListener("click", () => {
                   : "Kareler doğrudan modele çevrilir.");
 });
 for (const b of document.querySelectorAll("#cekim .kipler button")) b.addEventListener("click", () => kipSec(b.dataset.kip));
-document.addEventListener("visibilitychange", () => { if (document.hidden && akis) kameraKapat(); });
+// Arka plana gidince (bildirim perdesi, arama, başka uygulama) kamera durur ama çekilen kareler SİLİNMEZ;
+// geri dönünce kamera aynı karelerle yeniden açılır.
+let duraklatildi = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && akis) {
+    const tariyordu = !!taramaZ;
+    taramaDur();
+    for (const t of akis.getTracks()) t.stop();
+    akis = null; $("vid").srcObject = null;
+    duraklatildi = true;
+    if (tariyordu) setTimeout(() => durumKisa("Tarama durakladı; kareler duruyor. Gönder'e dokunun ya da yeniden başlatın."), 500);
+  } else if (!document.hidden && duraklatildi && $("cekim").style.display === "block") {
+    duraklatildi = false;
+    kameraAc(false).then((ok) => { if (!ok) kameraKapat(); });
+  }
+});
 // Android uygulamasının geri tuşu: açık katmanı kapatır (1 = işlendi)
 window.fotoformGeri = () => {
   if ($("cekim").style.display === "block") { kameraKapat(); return 1; }
@@ -502,7 +556,9 @@ window.fotoformGeri = () => {
 
 // --- düğmeler
 $("cek").addEventListener("click", async () => {
+  egimIzinIste();                       // iPhone: dokunuşun içinde, kamera izninden önce
   if (await kameraAc()) return;
+  durum("Kamera açılamadı (izin verilmemiş olabilir). Telefonun kamerası açılmazsa \"Galeriden seç\" ile gönderebilirsiniz.", true);
   // Kamera izni yok ya da eski uygulama: telefonun kendi kamerasına düş (her karede onay ister)
   if (/FotoformApp\/1(\D|$)/.test(navigator.userAgent))
     durum("Seri çekim için Fotoform uygulamasının yeni sürümünü kurun (bilgisayardaki programlarım klasöründe).", true);
