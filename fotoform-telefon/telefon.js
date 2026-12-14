@@ -554,6 +554,38 @@ window.fotoformGeri = () => {
   return 0;
 };
 
+// --- canlı 3B tarama (uygulama 1.3+: ARCore ile telefonun yeri ve derinlik her karede ölçülür)
+const YEREL = window.FotoformYerel;
+if (UYGULAMA && YEREL && YEREL.ar) {
+  let ar = "hayir";
+  try { ar = YEREL.ar(); } catch { /* eski köprü */ }
+  if (ar !== "hayir") { $("canli").hidden = false; $("canli-not").hidden = false; }
+}
+$("canli").addEventListener("click", () => { try { YEREL.tara(); } catch { durum("Canlı tarama açılamadı.", true); } });
+window.fotoformCanli = async (s) => {
+  if (!s || s.hata) { durum((s && s.hata) || "Canlı tarama yapılamadı.", true); return; }
+  try {
+    durum("Tarama telefona kaydediliyor…");
+    const parcalar = [], PARCA = 512 * 1024;
+    for (let bas = 0; bas < s.boyut; bas += PARCA) {
+      const b64 = YEREL.parca(bas, PARCA);
+      if (!b64) throw new Error("okunamadı");
+      const ikili = atob(b64), u8 = new Uint8Array(ikili.length);
+      for (let i = 0; i < ikili.length; i++) u8[i] = ikili.charCodeAt(i);
+      parcalar.push(u8);
+    }
+    const blob = new Blob(parcalar, { type: SET });
+    if (blob.size !== s.boyut) throw new Error("eksik");
+    const kutu = await caches.open(KUTU);
+    await kutu.put(`./bekleyen/${Date.now()}-canli`, new Response(blob, { headers: {
+      "Content-Type": SET, "X-Adet": String(s.adet), "X-Tur": "canli", "X-Onizleme": s.onizleme || "" } }));
+    YEREL.alindi();
+    gonder();
+  } catch {
+    durum("Canlı tarama telefona kaydedilemedi; yeniden tarayın.", true);
+  }
+};
+
 // --- düğmeler
 $("cek").addEventListener("click", async () => {
   egimIzinIste();                       // iPhone: dokunuşun içinde, kamera izninden önce

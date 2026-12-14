@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="simge-192.png">
   <script src="../assets/js/model-ayar.js"></script>
   <script type="module" src="../assets/js/model-viewer.min.js"></script>
-  <script type="module" src="telefon.js?v=10"></script>
+  <script type="module" src="telefon.js?v=11"></script>
   <style>
     :root { --bg: #12141a; --kart: #1c1f27; --yazi: #e8e9ec; --soluk: #9a9da3; --vurgu: #4f8cff; --iyi: #4caf50; --kotu: #ff6b6b; }
     * { box-sizing: border-box; }
@@ -89,6 +89,8 @@
   </div>
 
   <div id="ana" hidden>
+    <button class="dugme" id="canli" type="button" hidden style="width:100%;margin-bottom:.6rem"><span>🧊</span>Canlı 3B tarama</button>
+    <p class="not" id="canli-not" hidden>Nesne masada dursun. Telefon önce masayı tanır, sonra nesneye dokunursunuz; çevresinde dolaştıkça nesne ekranda noktalarla oluşur, boş kalan taraf halkada görünür.</p>
     <div class="dugmeler">
       <button class="dugme" id="cek" type="button"><span>📷</span>Fotoğraf çek</button>
       <button class="dugme ikinci" id="sec" type="button"><span>🖼️</span>Galeriden seç</button>
