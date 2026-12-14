@@ -312,11 +312,11 @@ function kipCiz() {
     ipucu = n < 4 ? ACILAR[n][1] : "";
     sayac = n ? `${n}/4 kare` : "Tek model";
   } else {
-    ipucu = taramaZ ? "Yavaş ve sürekli çevirin, nesne hep çerçevede kalsın. Altı da çıksın isterseniz tur bitince nesneyi ters çevirip bir tur daha atın. Bitince düğmeye dokunun."
+    ipucu = taramaZ ? "Yavaş ve sürekli çevirin; nesnenin tamamı hep çerçevenin içinde kalsın. Altı da çıksın isterseniz tur bitince nesneyi ters çevirip bir tur daha atın. Bitince düğmeye dokunun."
       : (n ? (n < TARAMA_EN_AZ ? `En az ${TARAMA_EN_AZ} kare gerekli; yeniden başlatın.`
                 : n < FG_EN_AZ ? `${n} kare az: bilgisayar ölçemez, yapay zekâyla tahmin eder. Daha yavaş bir tur daha iyi olur; yine de Gönder'e dokunabilirsiniz.`
                 : "Tamamsa Gönder'e dokunun. Bilgisayar bütün kareleri ölçerek birleştirir (birkaç dakika sürer).")
-           : "Nesneyi çerçeveye alın, düğmeye dokunun ve 15-20 saniyede yavaşça tam bir tur çevirin (ya da çevresinde yürüyün). Yazılı, desenli yüzler en iyi ölçülür; düz tek renk ya da parlak nesnelerde yapay zekâ kullanılır.");
+           : "Nesnenin TAMAMI çerçevenin içinde olsun, kenarlarında biraz masa görünsün (parça parça değil; telefonu 30-50 cm uzak tutun). Düğmeye dokunun ve 15-20 saniyede yavaşça tam bir tur çevirin (ya da çevresinde yürüyün). Yazılı, desenli yüzler en iyi ölçülür; düz tek renk ya da parlak nesnelerde yapay zekâ kullanılır.");
     sayac = n ? `${n} kare` + (taramaZ ? ` · ${Math.round((performance.now() - taramaBasi) / 1000)} sn` : "") : "Tek model";
   }
   $("c-ipucu").textContent = ipucu;
