@@ -182,7 +182,12 @@
   function gainXp(n) {
     if (S.state !== 'play') return;
     S.xp += n;
-    if (S.xp >= S.need && !S.choice) { S.xp -= S.need; S.need += 6; S.choice = rollPerks(); S.choiceT = 0; }
+    if (S.xp >= S.need && !S.choice) {
+      S.xp -= S.need; S.need += 6;
+      var ch = rollPerks();
+      // bütün güçler dolu ve can tamsa seçim ekranı açılmaz (boş ekranda oyun donardı): puan verilir
+      if (ch.length) { S.choice = ch; S.choiceT = 0; } else { var bonus = 50 * S.level; S.score += bonus; float(W / 2, H * 0.4, 'GÜÇLER DOLU +' + bonus, '#ffd740', 1.2); }
+    }
   }
   function choose(p) {
     S.perks[p.id] = perk(p.id) + 1;
@@ -678,10 +683,14 @@
   var last = performance.now();
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    update(dt); draw();
+    try { update(dt); draw(); }
+    catch (err) { // bir hata oyunu dondurmasın: duraklat ve oyunu kaydet
+      if (window.console) console.error(err);
+      try { S.choice = null; pauseGame(); draw(); } catch (e2) { }
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
   // test kancası (yalnızca otomatik kontrol için)
-  window.__yk = { state: function () { return S; }, start: start, pause: pauseGame, resume: resumeRun, hasSave: hasSave, fireUlt: fireUlt };
+  window.__yk = { state: function () { return S; }, start: start, pause: pauseGame, gainXp: gainXp, resume: resumeRun, hasSave: hasSave, fireUlt: fireUlt };
 })();
