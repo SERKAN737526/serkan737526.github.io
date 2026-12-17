@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Deneme</title>
+<style>
+  body{margin:0;background:#0f1216;color:#e8ecf1;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+  #kilit{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  form{background:#171b21;border:1px solid #2a313b;border-radius:12px;padding:24px;width:100%;max-width:340px}
+  h1{font-size:18px;margin:0 0 6px} p{color:#97a3b3;font-size:13px;margin:0 0 14px}
+  input{width:100%;box-sizing:border-box;background:#0f1216;color:#e8ecf1;border:1px solid #2a313b;border-radius:8px;padding:10px;font:inherit}
+  label{display:flex;gap:6px;align-items:center;color:#97a3b3;font-size:13px;margin:10px 0}
+  label input{width:auto}
+  button{width:100%;background:#4fa3ff;border:0;border-radius:8px;padding:10px;font:inherit;font-weight:600;color:#04101f;cursor:pointer}
+  #hata{color:#ff6b6b;font-size:13px;min-height:18px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div id="kilit">
+  <form id="form" autocomplete="off">
+    <h1>Deneme alanı</h1>
+    <p>Bu sayfa şifreyle korunuyor.</p>
+    <input id="sifre" type="password" placeholder="Şifre" autofocus>
+    <label><input id="hatirla" type="checkbox"> Bu sekmede hatırla</label>
+    <button id="gir" type="submit">Aç</button>
+    <div id="hata"></div>
+  </form>
+</div>
+<div id="app" hidden></div>
+<script type="module" src="giris.js"></script>
+</body>
+</html>
