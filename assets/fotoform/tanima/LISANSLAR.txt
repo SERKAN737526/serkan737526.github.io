@@ -3,11 +3,14 @@ Fotoform tarayıcıda nesne tanıma: üçüncü taraf bileşenler
 
 Bu klasördeki tanima-isci.js ve siniflar.json: © 2026 Serkan A. Tüm hakları saklıdır.
 
-1) CLIP görüntü kodlayıcısı (clip-gorsel-q4.onnx)
-   OpenAI CLIP ViT-B/32, Xenova/clip-vit-base-patch32 ONNX dönüşümü (vision_model_q4.onnx).
-   Lisans: MIT. Copyright (c) 2021 OpenAI.
-   https://github.com/openai/CLIP/blob/main/LICENSE
-   https://huggingface.co/Xenova/clip-vit-base-patch32
+1) SigLIP 2 görüntü kodlayıcısı (siglip2-gorsel-q8.onnx)
+   Google SigLIP 2 (google/siglip2-base-patch16-224), onnx-community/siglip2-base-patch16-224-ONNX
+   8 bit ONNX dönüşümü (onnx/vision_model_quantized.onnx, sürüm dedd1e35000301332db9d8d769b3c0f9d5af72ad).
+   Lisans: Apache License 2.0. Copyright 2025 Google LLC.
+   https://www.apache.org/licenses/LICENSE-2.0
+   https://huggingface.co/google/siglip2-base-patch16-224
+   https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX
+   Dosya değiştirilmeden, yalnızca yeniden adlandırılarak dağıtılmaktadır.
 
 2) ONNX Runtime Web 1.31.1 (ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm)
    Lisans: MIT. Copyright (c) Microsoft Corporation.

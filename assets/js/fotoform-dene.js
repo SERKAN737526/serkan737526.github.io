@@ -2,7 +2,7 @@
 // Fotoform tarayıcı denemesi: fotoğraf istek kutusuna gider, istekler 10 dakikada bir toplanıp bulut GPU'sunda
 // modele çevrilir. Ziyaretçi takip koduyla modeli görür. Fotoğraf seçilince nesne tarayıcıda tanınır (fotoform-tanima.js).
 // Dış kütüphane yok; model görüntüleyici sitenin kendi kopyası.
-import { tani } from "./fotoform-tanima.js";
+import { tani } from "./fotoform-tanima.js?v=2";
 import { renkliModel, hizliSekil } from "./fotoform-hizli.js?v=2";
 
 const API = (document.documentElement.dataset.api || "").replace(/\/$/, "");   // <html data-api="https://…workers.dev">
@@ -57,7 +57,7 @@ function fotoAyarla(blob) {
 }
 
 // ---------------------------------------------------------------- tarayıcıda nesne tanıma
-const MODEL_INDI = "fotoform_tanima_model";
+const MODEL_INDI = "fotoform_tanima_model2";   // SigLIP 2 (eski CLIP'i indirmiş olmak yeni modeli indirmiş saymaz)
 let taniNo = 0;
 function modelIndiMi() { try { return localStorage.getItem(MODEL_INDI) === "1"; } catch { return false; } }
 
@@ -81,7 +81,7 @@ async function taniBaslat(blob, zorla = false) {
   taniYaz(["Fotoğraftaki nesne tarayıcınızda tanınıyor…"]);
   try {
     const r = await tani(blob, (y) => {
-      if (no === taniNo) taniYaz([`Tanıma modeli indiriliyor (yalnızca ilk seferde, ~64 MB): %${y}`]);
+      if (no === taniNo) taniYaz([`Tanıma modeli indiriliyor (yalnızca ilk seferde, ~95 MB): %${y}`]);
     });
     if (no !== taniNo) return;
     try { localStorage.setItem(MODEL_INDI, "1"); } catch { /* özel pencere */ }

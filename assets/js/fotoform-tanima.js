@@ -2,8 +2,8 @@
 // Fotoform tarayıcıda nesne tanıma: fotoğrafı hazırlar (masaüstü Fotoform'la aynı üç görünüm) ve arka plan işçisine
 // verir. Fotoğraf bu tarayıcıdan çıkmaz.
 
-const ORT = [0.48145466, 0.4578275, 0.40821073];
-const SAP = [0.26862954, 0.26130258, 0.27577711];
+const ORT = [0.5, 0.5, 0.5];   // SigLIP 2 ön işlemesi (masaüstü Fotoform'la aynı)
+const SAP = [0.5, 0.5, 0.5];
 let isci = null;
 let bekleyen = null;          // { id, resolve, reject }
 let sayac = 0;
@@ -41,7 +41,7 @@ function kareli(src, sx = 0, sy = 0, sw = src.width, sh = src.height) {
   return g.getImageData(0, 0, 224, 224).data;
 }
 
-// CLIP'in kendi ön işlemesi: kısa kenar 224, ortadan kare
+// Kısa kenar 224, ortadan kare (masaüstündeki _center)
 function ortadan(src) {
   const [, g] = tuval(224, 224);
   const k = 224 / Math.min(src.width, src.height);
@@ -101,7 +101,7 @@ export async function tani(blob, bildir = () => {}) {
   if (kutu) gor.push(kareli(src, ...kutu));
   const goruntuler = tensore(gor);
   if (!isci) {
-    isci = new Worker(new URL("../fotoform/tanima/tanima-isci.js", import.meta.url), { type: "module" });
+    isci = new Worker(new URL("../fotoform/tanima/tanima-isci.js?v=2", import.meta.url), { type: "module" });
     isci.onmessage = ({ data }) => {
       if (data.tur === "ilerleme") { ilerleme(data.yuzde); return; }
       const b = bekleyen;

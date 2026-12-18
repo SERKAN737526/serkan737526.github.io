@@ -1,12 +1,14 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
-// Fotoform tarayıcıda nesne tanıma (arka plan işçisi). Fotoğraf hiçbir yere gönderilmez: CLIP görüntü kodlayıcısı
-// (OpenAI CLIP, MIT; 4 bit ONNX) bu tarayıcıda çalışır ve sonuç, Fotoform programının ürün listesiyle karşılaştırılır.
+// Fotoform tarayıcıda nesne tanıma (arka plan işçisi). Fotoğraf hiçbir yere gönderilmez: SigLIP 2 görüntü kodlayıcısı
+// (Google, Apache-2.0; 8 bit ONNX, masaüstü Fotoform'la aynı dosya) bu tarayıcıda çalışır ve sonuç, Fotoform programının
+// ürün listesiyle karşılaştırılır.
 import * as ort from "./ort.wasm.bundle.min.mjs";
 
 const KLASOR = new URL("./", import.meta.url).href;
-const MODEL = KLASOR + "clip-gorsel-q4.onnx";
+const MODEL = KLASOR + "siglip2-gorsel-q8.onnx";
 const SINIFLAR = KLASOR + "siniflar.json";
-const ONBELLEK = "fotoform-tanima-v1";
+const ONBELLEK = "fotoform-tanima-v2";
+const ESKI_ONBELLEK = ["fotoform-tanima-v1"];   // eski CLIP modeli: ziyaretçinin diskinde boşuna yer tutmasın
 
 ort.env.wasm.numThreads = 1;
 ort.env.wasm.wasmPaths = { wasm: KLASOR + "ort-wasm-simd-threaded.wasm" };   // yapıştırıcı kod paketin içinde
@@ -16,12 +18,13 @@ let hazirlik = null;
 // Modeli indirir (ilerleme bildirerek) ve tarayıcının kalıcı önbelleğine koyar; sonraki ziyaretlerde ağdan gelmez.
 async function modelAl() {
   let c = null;
+  try { for (const ad of ESKI_ONBELLEK) await caches.delete(ad); } catch { /* önbellek yok */ }
   try { c = await caches.open(ONBELLEK); } catch { /* özel pencere: önbellek yok */ }
   let r = c ? await c.match(MODEL) : null;
   if (r) return new Uint8Array(await r.arrayBuffer());
   r = await fetch(MODEL);
   if (!r.ok) throw new Error("model indirilemedi (" + r.status + ")");
-  const toplam = +r.headers.get("Content-Length") || 64 * 1024 * 1024;
+  const toplam = +r.headers.get("Content-Length") || 94553333;
   const okuyucu = r.body.getReader();
   const parcalar = [];
   let n = 0, son = 0;
@@ -66,7 +69,7 @@ function karar({ s, T }, e) {
   for (let i = 0; i < n; i++) {
     let t = 0;
     for (let j = 0; j < d; j++) t += T[i * d + j] * e[j];
-    p[i] = 100 * t;
+    p[i] = (s.logit_scale || 100) * t;
     if (p[i] > enb) enb = p[i];
   }
   let top = 0;
@@ -106,7 +109,7 @@ onmessage = async ({ data }) => {
     const { id, goruntuler, adet } = data;                 // Float32Array, adet×3×224×224
     const giris = new ort.Tensor("float32", goruntuler, [adet, 3, 224, 224]);
     const cikis = await h.oturum.run({ pixel_values: giris });
-    const ad = h.oturum.outputNames.includes("image_embeds") ? "image_embeds" : h.oturum.outputNames[0];
+    const ad = h.oturum.outputNames.includes(h.s.output) ? h.s.output : h.oturum.outputNames[0];
     const E = cikis[ad].data;
     const d = h.s.dim;
     let v = new Float64Array(d);
