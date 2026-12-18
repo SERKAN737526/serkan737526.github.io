@@ -22,12 +22,12 @@ async function ac(key) {
   await import(url);
 }
 
-const kayitli = sessionStorage.getItem(KEY);
+const kayitli = localStorage.getItem(KEY);
 if (kayitli) {
   try {
     const key = await crypto.subtle.importKey('raw', b64(kayitli), 'AES-GCM', true, ['decrypt']);
     await ac(key);
-  } catch { sessionStorage.removeItem(KEY); }
+  } catch { localStorage.removeItem(KEY); }
 }
 
 $('form')?.addEventListener('submit', async (e) => {
@@ -37,7 +37,7 @@ $('form')?.addEventListener('submit', async (e) => {
     const key = await anahtar($('sifre').value);
     if ($('hatirla').checked) {
       const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
-      sessionStorage.setItem(KEY, btoa(String.fromCharCode(...raw)));
+      localStorage.setItem(KEY, btoa(String.fromCharCode(...raw)));
     }
     await ac(key);
   } catch (err) {
