@@ -478,6 +478,7 @@ def main(cikti_yolu: str) -> int:
             if gog and gog.get("_slug") and gog["_slug"] in (hedef or "").lower():
                 continue
         elif magaza == "itch":
+            time.sleep(2)  # itch.io art arda isteklere 429 veriyor
             o = guvenli(f"itch {hedef}", itch_dogrula, hedef, ipucu)
             if o:
                 ekle(o, ipucu)
