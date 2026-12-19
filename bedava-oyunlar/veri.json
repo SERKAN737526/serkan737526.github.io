@@ -1,0 +1,326 @@
+{
+ "surum": 1,
+ "son_kontrol": "2026-12-19T19:47:23Z",
+ "kur": {
+  "USD_TRY": 51.3241,
+  "tarih": "18.12.2026",
+  "kaynak": "TCMB döviz satış kuru"
+ },
+ "dogrulandi": [
+  {
+   "magaza": "epic",
+   "baslik": "1000xRESIST",
+   "aciklama": "1000xRESIST is today's Epic mystery game, and it's free to keep for the next 24 hours. You play Watcher, serving the immortal ALLMOTHER in an underground society built after an alien disease wiped out humanity.",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
+   "link": "https://store.epicgames.com/tr/p/1000xresist-fd0537",
+   "tur": "Oyun",
+   "baslangic": "2026-12-19T16:00:00Z",
+   "bitis": "2026-12-20T16:00:00Z",
+   "dogrulama": "Epic Games Store'un resmi ücretsiz oyun servisi",
+   "normal_fiyat": {
+    "tutar": 19.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "TRY",
+    "kaynak": "Epic Games Store",
+    "yaklasik": false
+   },
+   "aciklama_dil": "en",
+   "gamerpower": "https://www.gamerpower.com/1000xresist-epic-games-giveaway"
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Vampire Party",
+   "aciklama": "In Vampire Party, accidents happen while up to 4 players throw rocks at each other.",
+   "turler": "Aksiyon, Basit Eğlence",
+   "tur": "Oyun",
+   "ana_oyun": null,
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg?t=1797637102",
+   "link": "https://store.steampowered.com/app/5711280/",
+   "normal_fiyat": {
+    "tutar": 0.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-20T16:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)",
+   "gamerpower": "https://www.gamerpower.com/vampire-party-steam-giveaway",
+   "baslangic": "2026-12-18T12:18:18Z"
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Circle Empires",
+   "aciklama": "The Circle Empires universe is made of interconnected circles, each containing loot to plunder and foes to defeat. You are the god-like leader of your tiny kingdom, hungry for power. Use your skills to hunt down increasingly powerful enemies and expand your…",
+   "turler": "Indie, Fantasy, Strategy",
+   "tur": "Oyun",
+   "gorsel": "https://images.gog-statics.com/669488b4dde28b7b866ba292b61a28b4c87bc8e65f26fcfcc251da26cde68b4a.png",
+   "link": "https://www.gog.com/en/game/circle_empires",
+   "talep_notu": "GOG ana sayfasındaki hediye kutusundan alınır.",
+   "normal_fiyat": {
+    "tutar": 229.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "TRY",
+    "kaynak": "GOG hediye bölümü",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-21T14:00:59Z",
+   "dogrulama": "GOG ana sayfasındaki resmi hediye (giveaway) bölümü",
+   "gamerpower": "https://www.gamerpower.com/circle-empires-gog-giveaway",
+   "baslangic": "2026-12-18T09:14:15Z"
+  },
+  {
+   "magaza": "steam",
+   "baslik": "World of Warships — Başlangıç Paketi: Ishizuchi",
+   "aciklama": "World of Warships'in tehlikeli sularına ilk kez mi adım atıyorsunuz? Premium bir zırhlı, ilerlemenizi hızlandıracak bir dizi ekonomik bonus ve başka değerli kaynaklar da içeren kutularla güçlü bir başlangıç yapın.",
+   "turler": "Aksiyon, Devasa Çok Oyunculu, Simülasyon",
+   "tur": "Eklenti",
+   "ana_oyun": "World of Warships",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/c6b82804ac904eced60c18bbc650774f0839b6a8/header.jpg?t=1794565828",
+   "link": "https://store.steampowered.com/app/844890/",
+   "normal_fiyat": {
+    "tutar": 24.2,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-25T18:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)"
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Rulebound",
+   "aciklama": "Score Rulebound for free via itch.io! Rulebound is a 3d surreal incremental game where survival depends on split attention.",
+   "turler": "3d, analog-horror, clicker",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzMyNzE3MTM0LnBuZw==/315x250%23c/3S9RMi.png",
+   "link": "https://garagemonke.itch.io/rulebound",
+   "normal_fiyat": {
+    "tutar": 1.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-31T17:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "gamerpower": "https://www.gamerpower.com/rulebound-itch-io-giveaway",
+   "baslangic": "2026-11-27T18:10:28Z"
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Holiday Express",
+   "aciklama": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train…",
+   "turler": "Simülasyon",
+   "tur": "Eklenti",
+   "ana_oyun": "Train Simulator Classic",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
+   "link": "https://store.steampowered.com/app/222621/",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-04T18:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)"
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "aciklama": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+   "turler": "Simülasyon",
+   "tur": "Eklenti",
+   "ana_oyun": "Train Sim World® 7 ",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
+   "link": "https://store.steampowered.com/app/4680240/",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-04T18:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)"
+  }
+ ],
+ "yakinda": [
+  {
+   "magaza": "epic",
+   "baslik": "Gizemli oyun",
+   "aciklama": "Epic hangi oyun olduğunu açılış anında gösteriyor.",
+   "gorsel": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "link": "https://store.epicgames.com/tr/free-games",
+   "tur": "Oyun",
+   "baslangic": "2026-12-20T16:00:00Z",
+   "bitis": "2026-12-21T16:00:00Z",
+   "gizemli": true,
+   "normal_fiyat": null
+  }
+ ],
+ "dogrulanamadi": [
+  {
+   "magaza": "epic",
+   "baslik": "Courier of the Dead",
+   "aciklama": "Some deliveries are heavier than others. Courier of the Dead is a slow-burn psychological adventure game where you carry messages from the dead so their souls can finally rest. It is free to keep on the Epic Games Store for a limited time, so grab it before…",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
+   "link": "https://store.epicgames.com/p/courier-of-the-dead-a4dcd9",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-03T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/courier-of-the-dead-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor."
+  },
+  {
+   "magaza": "epic",
+   "baslik": "Bunnyhop",
+   "aciklama": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies. And right now you can grab it free to keep…",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
+   "link": "https://store.epicgames.com/p/bunnyhop-a179fb",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2026-12-31T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/bunnyhop-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor."
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Will Glow the Wisp",
+   "aciklama": "Download Will Glow the Wisp for free on itch.io! Will Glow the Wisp is a minimalist platformer with lots of particles and bullets.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
+   "link": "https://parttimeindie.itch.io/will-glow-the-wisp",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-05T23:59:59Z",
+   "gamerpower": "https://www.gamerpower.com/will-glow-the-wisp-itchio",
+   "neden": "itch.io sayfası %100 indirim göstermiyor ya da okunamadı."
+  },
+  {
+   "magaza": "epic",
+   "baslik": "PInlody Midnight Gold",
+   "aciklama": "Claim PInlody Midnight Gold for free on Epic Games Store! PInlody Midnight Gold is a 2d pinball game.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
+   "link": "https://store.epicgames.com/p/pinlody-midnight-gold-0befd9",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-09T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/pinlody-midnight-gold-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor."
+  },
+  {
+   "magaza": "epic",
+   "baslik": "Wondering Heart",
+   "aciklama": "Download Wondering Heart for free via Epic Games Store! Wondering Heart is a 2d casual picture puzzle game with 21 illustrated scenes, Check it out!",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
+   "link": "https://store.epicgames.com/p/wondering-heart-411758",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-09T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/wondering-heart-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor."
+  },
+  {
+   "magaza": "itch",
+   "baslik": "MOLOKAUST",
+   "aciklama": "Download MOLOKAUST for free via itch.io! MOLOKAUST is a 3d first-person survival game with realistic graphics and unforgiving gameplay.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
+   "link": "https://elp3luca.itch.io/molokaust",
+   "normal_fiyat": {
+    "tutar": 10.0,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2026-12-20T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/molokaust-itch-io-giveaway",
+   "neden": "itch.io sayfası %100 indirim göstermiyor ya da okunamadı."
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Dual Chroma: Academy Carols",
+   "aciklama": "Grab Dual Chroma: Academy Carols for free on itch.io! Dual Chroma: Academy Carols is a slice-of-life Visual Novel. Check it out, If you are a fan of this type of game!",
+   "gorsel": "https://www.gamerpower.com/offers/1b/63c6f67bb9c8b.jpg",
+   "link": "https://galengames.itch.io/academy-carols",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": null,
+   "gamerpower": "https://www.gamerpower.com/dual-chroma-academy-carols-itch-io-giveaway",
+   "neden": "itch.io sayfası %100 indirim göstermiyor ya da okunamadı."
+  }
+ ],
+ "uyarilar": [
+  "itch https://parttimeindie.itch.io/will-glow-the-wisp: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "itch https://elp3luca.itch.io/molokaust: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "itch https://galengames.itch.io/academy-carols: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ ],
+ "kaynaklar": [
+  "Epic Games Store",
+  "Steam",
+  "GOG",
+  "itch.io",
+  "GamerPower",
+  "TCMB"
+ ]
+}

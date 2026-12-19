@@ -1,0 +1,42 @@
+# Bedava Oyun Radarı: her 30 dakikada bir mağazaları tarar ve veri.json'u
+# ayrı "bedava-oyunlar-veri" dalına yazar. Ana dal (site) hiç değişmez,
+# böylece bilgisayardan yaptığın push'larla çakışmaz.
+# Açık (public) depolarda GitHub Actions ücretsizdir.
+name: Bedava Oyun Radarı
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # GitHub yoğunken birkaç dakika gecikebilir
+  workflow_dispatch: {}       # Actions sekmesinden elle de çalıştırılabilir
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bedava-oyunlar
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: araclar
+
+      - name: Mağazaları tara
+        run: |
+          mkdir -p cikti
+          python3 araclar/bedava_oyunlar.py cikti/veri.json
+
+      - name: Veri dalına yaz
+        run: |
+          cd cikti
+          git init -q -b bedava-oyunlar-veri
+          git config user.name "bedava-oyun-radari"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri.json
+          git commit -q -m "Bedava oyun verisi $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bedava-oyunlar-veri

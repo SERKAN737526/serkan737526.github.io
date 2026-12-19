@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Bedava Oyun Radarı · Serkan A.</title>
+  <meta name="description" content="Steam, Epic Games, GOG ve itch.io'da normalde ücretli olup şu an geçici olarak ücretsiz olan PC oyunları. Her oyun mağazanın kendi verisiyle doğrulanır, fiyatlar TL olarak gösterilir.">
+  <meta property="og:title" content="Bedava Oyun Radarı">
+  <meta property="og:description" content="Şu an bedava olan ücretli PC oyunları: normal fiyatı TL olarak, ne zamana kadar bedava, hangi mağazada.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://serkan737526.github.io/bedava-oyunlar/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="bedava.css?v=1">
+  <script src="../assets/site.js" defer></script>
+  <script src="uygulama.js?v=1" defer></script>
+</head>
+<body class="radar">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="sig"><span class="s">S</span>erkan <span class="a">A</span>.</span></a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="../#profil">Profil</a></li>
+          <li><a href="../#ozgecmis">Özgeçmiş</a></li>
+          <li><a href="../#projeler">Projeler</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="r-hero">
+      <div class="r-izgara" aria-hidden="true"></div>
+      <div class="wrap r-hero-ic">
+        <p class="crumbs"><a href="../#projeler">Projeler</a> / Bedava Oyun Radarı</p>
+        <div class="r-canli" id="canli"><span class="r-nabiz" aria-hidden="true"></span><span id="canli-yazi">Veriler yükleniyor…</span></div>
+        <h1>Bedava Oyun <span>Radarı</span></h1>
+        <p class="lead">Normalde ücretli olan, şu an <strong>sınırlı süre bedava</strong> alıp kütüphanende sonsuza kadar tutabileceğin PC oyunları. Bir oyunu buraya koymadan önce fiyatının gerçekten 0 olduğunu <strong>mağazanın kendi verisinden</strong> kontrol ediyoruz.</p>
+
+        <dl class="r-ozet" id="ozet">
+          <div><dt>Şu an bedava</dt><dd id="oz-adet">–</dd></div>
+          <div><dt>Toplam normal değer</dt><dd id="oz-deger">–</dd></div>
+          <div><dt>İlk biten</dt><dd id="oz-ilk">–</dd></div>
+          <div><dt>Mağaza</dt><dd id="oz-magaza">–</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="r-arac" role="toolbar" aria-label="Süzgeçler">
+        <div class="r-cipler" id="magaza-cipleri" role="group" aria-label="Mağazaya göre süz"></div>
+        <label class="r-sirala">Sırala
+          <select id="sirala">
+            <option value="bitis">Önce bitecekler</option>
+            <option value="deger">En pahalı önce</option>
+            <option value="yeni">En yeni</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="r-bolum" aria-labelledby="h-simdi">
+        <h2 id="h-simdi">Şu an bedava</h2>
+        <div class="r-kartlar" id="kartlar" aria-live="polite">
+          <div class="r-iskelet"></div><div class="r-iskelet"></div><div class="r-iskelet"></div>
+        </div>
+        <p class="r-bos" id="bos" hidden>Şu an doğrulanmış bedava oyun yok. Bir sonraki kontrolde yeniden bakılacak.</p>
+      </section>
+
+      <section class="r-bolum" aria-labelledby="h-yakinda" id="yakinda-bolum" hidden>
+        <h2 id="h-yakinda">Yakında bedava olacak</h2>
+        <p class="sub">Epic Games Store'un resmi takviminden.</p>
+        <div class="r-yakinda" id="yakinda"></div>
+      </section>
+
+      <section class="r-bolum" aria-labelledby="h-supheli" id="supheli-bolum" hidden>
+        <details class="r-supheli">
+          <summary>
+            <span class="r-uyari-ikon" aria-hidden="true">!</span>
+            <span><strong id="h-supheli">Doğrulanamayanlar <span id="supheli-adet"></span></strong>
+            <span class="ince">Başka sitelerde bedava olduğu söyleniyor ama mağazanın kendi verisinden doğrulayamadık. Bunlara “bedava” demiyoruz; almadan önce mağazada fiyatı kendin kontrol et.</span></span>
+          </summary>
+          <ul class="r-supheli-liste" id="supheli"></ul>
+        </details>
+      </section>
+
+      <section class="r-bolum r-nasil" aria-labelledby="h-nasil">
+        <h2 id="h-nasil">Nasıl doğruluyoruz?</h2>
+        <div class="r-adimlar">
+          <article><span class="r-no">1</span><h3>Adayları topla</h3><p>Epic'in resmi ücretsiz oyun takvimi, Steam'in %100 indirim araması, GOG'un ana sayfa hediyesi ve GamerPower'ın hediye listesi taranır.</p></article>
+          <article><span class="r-no">2</span><h3>Mağazaya sor</h3><p>Her aday için mağazanın kendi fiyat verisine bakılır. Fiyat gerçekten 0 değilse, oyun “Doğrulanamayanlar” bölümüne düşer.</p></article>
+          <article><span class="r-no">3</span><h3>TL'ye çevir</h3><p>Epic ve GOG Türkiye fiyatını TL verir. Steam Türkiye'de dolar kullandığı için dolar fiyatı TCMB kuruyla yaklaşık TL'ye çevrilir.</p></article>
+          <article><span class="r-no">4</span><h3>Düzenli tekrar et</h3><p>Liste yaklaşık 30 dakikada bir kendiliğinden yenilenir. Süresi biten oyun sayfadan anında kalkar.</p></article>
+        </div>
+        <p class="r-not">Fiyatlar bilgi amaçlıdır; son sözü her zaman mağaza sayfası söyler. Bazı Steam promosyonları stokla sınırlıdır. Hediye listesi kısmen <a href="https://www.gamerpower.com" rel="noopener" target="_blank">GamerPower</a> verisinden derlenir. Bu sayfa hiçbir mağazayla bağlantılı değildir ve hiçbir şey satmaz.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="r-alt">
+    <div class="wrap">
+      <span>Veri: Epic Games Store, Steam, GOG, itch.io, <a href="https://www.gamerpower.com" rel="noopener" target="_blank">GamerPower</a>, TCMB</span>
+      <span id="son-kontrol"></span>
+    </div>
+  </footer>
+
+  <template id="kart-sablon">
+    <article class="r-kart">
+      <a class="r-gorsel" target="_blank" rel="noopener">
+        <img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <span class="r-magaza"></span>
+        <span class="r-tur"></span>
+      </a>
+      <div class="r-govde">
+        <h3 class="r-baslik"></h3>
+        <p class="r-ana"></p>
+        <p class="r-aciklama"></p>
+
+        <dl class="r-bilgi">
+          <div class="r-fiyat">
+            <dt>Fiyat</dt>
+            <dd><s class="r-eski"></s><b class="r-yeni"></b><span class="r-cevir"></span></dd>
+          </div>
+          <div class="r-sure">
+            <dt>Bedava kalma süresi</dt>
+            <dd><span class="r-geri"></span><span class="r-tarih"></span></dd>
+          </div>
+        </dl>
+        <div class="r-cubuk" aria-hidden="true"><i></i></div>
+
+        <div class="r-dip">
+          <span class="r-dogru" tabindex="0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 3 4.3v5c0 4.3 3 7.9 7 9.2 4-1.3 7-4.9 7-9.2v-5L10 1.5Zm-1.2 12-3.3-3.3 1.4-1.4 1.9 1.9 4.4-4.4 1.4 1.4-5.8 5.8Z"/></svg>Mağazadan doğrulandı</span>
+          <a class="btn primary r-al" target="_blank" rel="noopener">Mağazada aç <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11V3ZM4 5h5v2H5v8h8v-4h2v6H3V5h1Z"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
