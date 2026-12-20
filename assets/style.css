@@ -352,3 +352,17 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid v
 .card > a:first-child { display: block; overflow: hidden; }
 .stats dd { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .card, .card .thumb, .portrait { transition: none; } .card:hover .thumb, .portrait:hover { transform: none; } }
+
+/* Giriş amblemi (fotoğraf yerine) */
+.amblem { margin: 0; width: 280px; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .5)); transition: transform .4s ease; }
+.amblem svg { display: block; width: 100%; height: auto; }
+.amblem:hover { transform: translateY(-4px); }
+.am-yorunge { transform-origin: 160px 160px; animation: am-don 40s linear infinite; }
+.am-nabiz { transform-origin: 160px 160px; animation: am-nabiz 3.2s ease-out infinite; }
+.am-ekg { stroke-dasharray: 220; stroke-dashoffset: 220; animation: am-ciz 4s ease-in-out infinite; }
+@keyframes am-don { to { transform: rotate(360deg); } }
+@keyframes am-nabiz { 0% { opacity: .55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.22); } }
+@keyframes am-ciz { 0% { stroke-dashoffset: 220; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -220; } }
+@media (max-width: 760px) { .amblem { order: -1; width: 160px; } .amblem text:last-of-type { display: none; } }
+@media (prefers-reduced-motion: reduce) { .am-yorunge, .am-nabiz, .am-ekg { animation: none; } .am-ekg { stroke-dashoffset: 0; } }
+@media print { .amblem { display: none; } }
