@@ -335,3 +335,20 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .rapor-cubuk span.pc-yesil { background: #7ee08f; }
 .rapor-cubuk span.pc-sari { background: #ffc850; }
 .rapor-cubuk span.pc-kirmizi { background: #ff6464; }
+
+/* Görsel cilalar (2026-12) */
+::selection { background: rgba(245, 184, 61, .35); color: var(--text); }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portrait {
+  border-color: rgba(245, 184, 61, .35);
+  box-shadow: 0 0 0 8px rgba(245, 184, 61, .05), 0 30px 60px rgba(0, 0, 0, .55);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.portrait:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 0 0 8px rgba(245, 184, 61, .09), 0 36px 70px rgba(0, 0, 0, .6); }
+.card { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px rgba(0, 0, 0, .18); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 18px 40px rgba(0, 0, 0, .35); border-color: rgba(245, 184, 61, .35); }
+.card .thumb { transition: transform .5s ease, filter .5s ease; filter: saturate(.92); }
+.card:hover .thumb { transform: scale(1.035); filter: saturate(1.05); }
+.card > a:first-child { display: block; overflow: hidden; }
+.stats dd { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .card, .card .thumb, .portrait { transition: none; } .card:hover .thumb, .portrait:hover { transform: none; } }
