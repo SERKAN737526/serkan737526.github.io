@@ -317,13 +317,31 @@ def steam_puanlari(appid: int, d: dict) -> list[dict]:
     return puanlar
 
 
+def steam_detay_bilgisi(d: dict) -> dict:
+    """Büyüyen kartta gösterilecek ayrıntılar (mağazanın kendi verisi)."""
+    uzun = metin_kisalt(d.get("about_the_game") or d.get("detailed_description"), 650)
+    platform = [ad for ad, var in (("Windows", (d.get("platforms") or {}).get("windows")),
+                                   ("macOS", (d.get("platforms") or {}).get("mac")),
+                                   ("Linux", (d.get("platforms") or {}).get("linux"))) if var]
+    return {
+        "uzun_aciklama": uzun,
+        "uzun_aciklama_dil": "tr" if turkce_mi(uzun) else "en",
+        "gelistirici": ", ".join(d.get("developers") or [])[:80] or None,
+        "yayinci": ", ".join(d.get("publishers") or [])[:80] or None,
+        "cikis": ((d.get("release_date") or {}).get("date")) or None,
+        "platformlar": platform,
+        "ekran_goruntuleri": [x.get("path_thumbnail") for x in (d.get("screenshots") or [])[:6] if x.get("path_thumbnail")],
+        "kaynak": "Steam",
+    }
+
+
 def steam_zenginlestir(appid: int, *, karsilik: bool = False) -> dict:
     """Bir Steam oyunu için Türkçe açıklama, Türkçe dil desteği ve puanları toplar."""
     d = guvenli(f"steam detay {appid}", _steam_detay, appid, varsayilan={}) or {}
     if not d:
         return {}
     acik = metin_kisalt(d.get("short_description"))
-    ek = {"diller": steam_diller(d), "puanlar": steam_puanlari(appid, d)}
+    ek = {"diller": steam_diller(d), "puanlar": steam_puanlari(appid, d), "detay": steam_detay_bilgisi(d)}
     if acik:
         ek["aciklama"] = acik
         ek["aciklama_dil"] = "tr" if turkce_mi(acik) else "en"
@@ -423,7 +441,7 @@ def gog_hediyesi() -> dict | None:
             if not urun.get("id") or not bitis or bitis <= SIMDI:
                 return None
             pid = urun["id"]
-            ayrinti = guvenli("gog ayrıntı", getir_json, f"https://api.gog.com/products/{pid}?expand=description", varsayilan={}) or {}
+            ayrinti = guvenli("gog ayrıntı", getir_json, f"https://api.gog.com/products/{pid}?expand=description,screenshots", varsayilan={}) or {}
             fiyatlar = guvenli("gog fiyat", getir_json, f"https://api.gog.com/products/{pid}/prices?countryCode=TR", varsayilan={}) or {}
             normal = None
             for p in ((fiyatlar.get("_embedded") or {}).get("prices")) or []:
@@ -439,6 +457,24 @@ def gog_hediyesi() -> dict | None:
             puanlar = []
             katalog = guvenli("gog puan", getir_json, "https://catalog.gog.com/v1/catalog?" + urllib.parse.urlencode(
                 {"limit": 10, "query": "like:" + (urun.get("title") or ""), "countryCode": "TR", "locale": "en-US", "currencyCode": "USD"}), varsayilan={}) or {}
+            uzun = metin_kisalt((ayrinti.get("description") or {}).get("full"), 650)
+            detay = {
+                "uzun_aciklama": uzun, "uzun_aciklama_dil": "tr" if turkce_mi(uzun) else "en",
+                "cikis": (ayrinti.get("release_date") or "")[:10] or None,
+                "platformlar": [ad for k2, ad in (("windows", "Windows"), ("osx", "macOS"), ("linux", "Linux"))
+                                if (ayrinti.get("content_system_compatibility") or {}).get(k2)],
+                "ekran_goruntuleri": [(x.get("formatter_template_url") or "").replace("{formatter}", "ggvgm").replace(".png", ".jpg")
+                                      for x in (ayrinti.get("screenshots") or [])[:6] if x.get("formatter_template_url")],
+                "kaynak": "GOG",
+            }
+            for k in katalog.get("products") or []:
+                if str(k.get("id")) == str(pid):
+                    detay["gelistirici"] = ", ".join(k.get("developers") or []) or None
+                    m2 = re.match(r"(\d{4})\.(\d{2})\.(\d{2})", k.get("releaseDate") or "")
+                    if m2:  # GOG'daki yayın değil, oyunun asıl çıkış tarihi
+                        ay_ad = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"][int(m2[2]) - 1]
+                        detay["cikis"] = f"{int(m2[3])} {ay_ad} {m2[1]}"
+                    detay["yayinci"] = ", ".join(k.get("publishers") or []) or None
             for k in katalog.get("products") or []:
                 if str(k.get("id")) == str(pid) and k.get("reviewsCount"):
                     puanlar.append({"kaynak": "GOG kullanıcıları", "puan": round(k["reviewsRating"] / 10, 1), "olcek": 5,
@@ -455,6 +491,7 @@ def gog_hediyesi() -> dict | None:
                 "aciklama_dil": "tr" if turkce_mi(aciklama or "") else "en",
                 "diller": diller,
                 "puanlar": puanlar,
+                "detay": detay,
                 "normal_fiyat": normal,
                 "simdiki_fiyat": fiyat(0, "TRY", kaynak="GOG hediye bölümü"),
                 "bitis": iso(bitis),
@@ -493,6 +530,8 @@ def itch_dogrula(magaza_url: str, ipucu: dict) -> dict | None:
         "turler": ", ".join((d.get("tags") or [])[:3]),
         "tur": "Oyun",
         "gorsel": d.get("cover_image") or ipucu.get("gorsel"),
+        "detay": {"ekran_goruntuleri": (d.get("screenshots") or [])[:6], "platformlar": [],
+                  "gelistirici": ", ".join(a.get("name", "") for a in d.get("authors") or []) or None, "kaynak": "itch.io"},
         "link": f"https://{p.netloc}{yol}",
         "normal_fiyat": fiyat(orijinal, "USD", kaynak="itch.io"),
         "simdiki_fiyat": fiyat(0, "USD", kaynak="itch.io"),
@@ -548,6 +587,18 @@ def main(cikti_yolu: str) -> int:
                 o["puanlar"] = (o.get("puanlar") or []) + [p for p in ek.get("puanlar") or [] if p["kaynak"] not in {q["kaynak"] for q in o.get("puanlar") or []}]
                 if not o.get("diller") and ek.get("diller"):
                     o["diller"] = ek["diller"]
+                if ek.get("detay"):
+                    det = o.setdefault("detay", {})
+                    kendi_kaynak = det.get("kaynak")
+                    eklendi = False
+                    for k2, v2 in ek["detay"].items():
+                        if v2 and not det.get(k2) and k2 != "kaynak":
+                            det[k2] = v2
+                            eklendi = True
+                    if not kendi_kaynak:
+                        det["kaynak"] = "Steam sürümüne göre"
+                    elif eklendi:
+                        det["kaynak"] = kendi_kaynak + " ve Steam sürümü"
                 # Mağazanın kendi açıklaması Türkçe değilse Steam'in (varsa Türkçe) açıklamasını tercih et
                 if ek.get("aciklama") and (o.get("aciklama_dil") != "tr") and (ek.get("aciklama_dil") == "tr" or o["magaza"] in ("epic", "itch")):
                     o["aciklama"], o["aciklama_dil"] = ek["aciklama"], ek["aciklama_dil"]

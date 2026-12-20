@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "son_kontrol": "2026-12-20T14:52:25Z",
+ "son_kontrol": "2026-12-20T15:03:26Z",
  "kur": {
   "USD_TRY": 51.3241,
   "tarih": "18.12.2026",
@@ -55,6 +55,27 @@
     "seslendirme": false,
     "kaynak": "Steam sürümüne göre"
    },
+   "detay": {
+    "uzun_aciklama": "Peabody Ödülü kazanan 1000xRESIST heyecan verici bir bilimkurgu macerasıdır. Gelecekte 1000 yıl, insanlık tamamen sönmüş ve yabancı bir işgal tarafından yayılan bir hastalık hayatta kalanları yeraltında tutuyor. Sen Gözetmen'sin. ALLMOTHER hizmetindeki amacınızı, her şeyi değiştiren şok edici bir sırrı öğrendiğiniz güne kadar titizlikle yerine getirirsiniz. Yakın gelecekte evrende yalnız olmadığımızı öğreniriz. Dev varlıkların gizemli bir uzaylı ırkı gelir. Biz onlara Occupant diyoruz. Düşman değiller ama önemli değil. Onların gelişi bir ölüm cezasıdır. İnsanlık birkaç ay içinde yok olur, bir hastalığa yenik düşer...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "sunset visitor 斜陽過客",
+    "yayinci": "Fellow Traveller",
+    "cikis": "9 May 2024",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_31555847848f488834c689a1bae292c1277a11fa.600x338.jpg?t=1795802669",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_dcb4a4f1976652d191b459dfea395543f55d7a6c.600x338.jpg?t=1795802669",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_3356fdfb22efb582924561944494100bf8823a51.600x338.jpg?t=1795802669",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_00df2986d4bff270a9bde6140b4192462584a00f.600x338.jpg?t=1795802669",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_ac46f054525466ec962929d3f93f1c67f189c9a4.600x338.jpg?t=1795802669",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1675830/ss_0e873f65ea07a5a7b75d658c9c5a267486de8b37.600x338.jpg?t=1795802669"
+    ],
+    "kaynak": "Steam sürümüne göre",
+    "uzun_aciklama_orijinal": "The Peabody Award winning 1000xRESIST is a thrilling sci-fi adventure. 1000 years in the future, humanity is all but extinguished and a disease spread by an alien occupation keeps the survivors underground. You are Watcher. You dutifully fulfil your purpose in service of the ALLMOTHER, until the day you learn a shocking secret that changes everything. In the near future we learn we are not alone in the universe. A mysterious alien race of giant entities arrives. We call them the Occupants. They are not hostile, but it doesn’t matter. Their arrival is a death sentence. Humanity is wiped out in a matter of months, succumbing to a disease the…",
+    "uzun_aciklama_makine": true
+   },
    "gamerpower": "https://www.gamerpower.com/1000xresist-epic-games-giveaway",
    "aciklama_orijinal": "1000xRESIST is a thrilling sci-fi adventure. The year is unknown, and a disease spread by an alien invasion keeps you underground. You are Watcher. You dutifully fulfil your purpose in serving the ALLMOTHER, until the day you discover a shocking secret that…",
    "makine_cevirisi": true
@@ -68,6 +89,27 @@
     "kaynak": "Steam"
    },
    "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "30 yıl önceki 4 oyunculu parti oyunlarını hatırlıyor musun? Ne demek zor doğdun? Eski bir şey öğren, gel Vampire Party oyna! Vampire Party oynamak kolaydır: 1) Bir kaya alın ve atın (başkasında). 2) Bir füze alın ve atın (başkasında). 3) Özel silahınızı seçin ve atın (başkasında). 4) Başka birini seçin ve özel silahınız olarak atın. Huh? Ama kanepem yok. Endişelenmeyin: \"Couch\", daha çok Couch benzeri olarak bilinen bir oyun türüdür. Ama kontrolcüm yok. Bak, aynı klavyede 2 kişiye kadar destek veriyoruz, ama bunun ötesinde birkaç denetleyiciye ihtiyacınız olacak. Ama benim hiç...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "poncle",
+    "yayinci": "poncle",
+    "cikis": "18 Ara 2026",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/ec9bc14da12260c1c1d17312efbf55a6c2154c03/ss_ec9bc14da12260c1c1d17312efbf55a6c2154c03.600x338.jpg?t=1797637102",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/d9c3f71245e6285944b9a7743730f711623e04ca/ss_d9c3f71245e6285944b9a7743730f711623e04ca.600x338.jpg?t=1797637102",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/1564a9ceae064713b7c5a66788088f7451ee8c1e/ss_1564a9ceae064713b7c5a66788088f7451ee8c1e.600x338.jpg?t=1797637102",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/fb09c561ff1b3ecabaa0167239af696cd1f9f144/ss_fb09c561ff1b3ecabaa0167239af696cd1f9f144.600x338.jpg?t=1797637102",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/e2ad6e261351835b837f82a72a1afebed954dfec/ss_e2ad6e261351835b837f82a72a1afebed954dfec.600x338.jpg?t=1797637102",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/fedec5b6c7d7d407f7a806e3e0c56f59fdeaa685/ss_fedec5b6c7d7d407f7a806e3e0c56f59fdeaa685.600x338.jpg?t=1797637102"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "Remember those 4-player party games from 30 years ago? What do you mean you were barely born?! Learn something old, come play Vampire Party! Playing Vampire Party is easy: 1) Grab a rock and throw it (at someone else). 2) Grab a missile and throw it (at someone else). 3) Choose your special weapon and throw it (at someone else). 4) Choose someone else and throw them as your special weapon. Huh? But I have no couch. Worry not: \"Couch\" is just a game genre, more famously known as Couch-like. But I have no controllers. Look, we support up to 2 people on the same keyboard, but beyond that you'll need a couple of controllers. But I have no…",
+    "uzun_aciklama_makine": true
+   },
    "aciklama": "Vampire Party'ta kazalar meydana gelirken, 4 oyuncu birbirine taş atar.",
    "aciklama_dil": "tr",
    "turler": "Aksiyon, Basit Eğlence",
@@ -125,6 +167,29 @@
      "link": "https://store.steampowered.com/app/834740/#app_reviews_hash"
     }
    ],
+   "detay": {
+    "uzun_aciklama": "Circle Empires evreni birbirine bağlı çemberlerden oluşur, her biri yağmalamak için yağma ve yenmek için düşmanlar içerir. Sen küçük krallığının tanrı benzeri liderisin, güce açsın. Yeteneklerinizi giderek daha güçlü düşmanları avlamak ve imparatorluğunuzu genişletmek için kullanın. Oyun dünyası her oynadığınızda değişir - iki oyun aynı değildir. Ve... Balkabağı yetiştirebilirsiniz! Başlangıçta küçük bir demo olarak piyasaya sürülen Circle Empires, dünya çapında 160.000'den fazla oyuncu tarafından coşkuyla oynandı. Tüm bu sevgiyi binlerce Circle Empires demo oyuncusundan aldığımız için, tam teşekküllü bir RTS'e dönüştürmeye karar verdik. Şimdi, iki yıllık çalışmadan sonra, bu küçük mücevher...",
+    "uzun_aciklama_dil": "tr",
+    "cikis": "8 Ağu 2018",
+    "platformlar": [
+     "Windows",
+     "macOS",
+     "Linux"
+    ],
+    "ekran_goruntuleri": [
+     "https://images-2.gog-statics.com/8c054b0d4aed2c3fbddee9247c48a57082f33b75c1a683e94b94306d6382d9b7_ggvgm.jpg",
+     "https://images-3.gog-statics.com/f127937a3e1ea5299019e12411a4aa23f7850a1cea60ba3c76b1ae63a7cc3438_ggvgm.jpg",
+     "https://images-1.gog-statics.com/43926df3cedcaa931b477df0e76dac927565fa57546ec7dd09d9a50928f0b5b6_ggvgm.jpg",
+     "https://images-2.gog-statics.com/d3ddbb9d0ed5c70e895bc7dd54747ed8ffe2d97745ce8406a3dd65a225fa77de_ggvgm.jpg",
+     "https://images-2.gog-statics.com/25e750bfe31a528e706f5c9e3dd8fafcb12ef5e102fc112206406be1c8521d8f_ggvgm.jpg",
+     "https://images-4.gog-statics.com/bff64cf799dcc1f30968c2923fa30d9769c6ffe3c9bd4db8a6f8cd234c961c78_ggvgm.jpg"
+    ],
+    "kaynak": "GOG",
+    "gelistirici": "Luminous",
+    "yayinci": "Luminous",
+    "uzun_aciklama_orijinal": "The Circle Empires universe is made of interconnected circles, each containing loot to plunder and foes to defeat. You are the god-like leader of your tiny kingdom, hungry for power. Use your skills to hunt down increasingly powerful enemies and expand your empire. The game world changes every time you play - no two games are the same. And... you can grow pumpkins! Originally released as a small demo, Circle Empires was avidly played by 160.000+ gamers worldwide. “Since we got all this love from thousands Circle Empires demo players, we decided to make it into a fully-fledged RTS. Now, after two years of work, this little gem is ready to be…",
+    "uzun_aciklama_makine": true
+   },
    "normal_fiyat": {
     "tutar": 229.19,
     "para": "TRY",
@@ -164,6 +229,25 @@
      "link": "https://store.steampowered.com/app/844890/#app_reviews_hash"
     }
    ],
+   "detay": {
+    "uzun_aciklama": "World of Warships'in tehlikeli sularına ilk kez mi adım atıyorsunuz? Premium bir zırhlı, ilerlemenizi hızlandıracak bir dizi ekonomik bonus ve başka değerli kaynaklar da içeren kutularla güçlü bir başlangıç yapın. Paket içeriği: Ishizuchi | Premium Seviye IV Japon zırhlısı; 6 beceri puanı olan Komutan ve Liman yuvasıyla birlikte geliyor Ana Silahlar Mod I: Ana bataryaların ve torpido kovanlarının dayanıklılığını artırıp onarımlarını hızlandıran bir gemi yükseltmesi. Hasar Savunma Sistemi Mod I: Su alma ve yangın riskini azaltan bir yükseltme. 3x Asya Feneri kalıcı kamuflajı 15x \"+%100 Komutan DP'si\" tüketilir ekonomik bonusu 15x \"+%20 Kredi\"…",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Wargaming Group Limited",
+    "yayinci": "Wargaming Group Limited",
+    "cikis": "21 Haz 2018",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/c615264c8059fd6c771f9323c03e0a8f4423f16a/ss_c615264c8059fd6c771f9323c03e0a8f4423f16a.600x338.jpg?t=1794565828",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/5ea4ced6b7e14ecb4c6a048c1ed2c3b676037d8d/ss_5ea4ced6b7e14ecb4c6a048c1ed2c3b676037d8d.600x338.jpg?t=1794565828",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/aafd9a9042b0d1d53d3da55ce24865f75e577ec6/ss_aafd9a9042b0d1d53d3da55ce24865f75e577ec6.600x338.jpg?t=1794565828",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/9abe4a3195673c5d6925b1321e0a88941db05cc6/ss_9abe4a3195673c5d6925b1321e0a88941db05cc6.600x338.jpg?t=1794565828",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/5726024526d6eb5483a55a5b554cb4b96c9359c7/ss_5726024526d6eb5483a55a5b554cb4b96c9359c7.600x338.jpg?t=1794565828",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/d7eb9a0377c2907c3c5d8e05ef753e282319bd30/ss_d7eb9a0377c2907c3c5d8e05ef753e282319bd30.600x338.jpg?t=1794565828"
+    ],
+    "kaynak": "Steam"
+   },
    "aciklama": "World of Warships'in tehlikeli sularına ilk kez mi adım atıyorsunuz? Premium bir zırhlı, ilerlemenizi hızlandıracak bir dizi ekonomik bonus ve başka değerli kaynaklar da içeren kutularla güçlü bir başlangıç yapın.",
    "aciklama_dil": "tr",
    "turler": "Aksiyon, Devasa Çok Oyunculu, Simülasyon",
@@ -187,45 +271,6 @@
    "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)"
   },
   {
-   "magaza": "itch",
-   "baslik": "Rulebound",
-   "aciklama": "Rulebound, hayatta kalmanın bölünmüş dikkate bağlı olduğu gerçeküstü bir korku artırıcı oyundur. Void'de kapana kısılmış, eski bir CRT TV'de garip bir disk birleştirme oyunu oynayın. Diskleri zıplatın ve birleştirin, yükseltmeleri satın alın ve 3 Golden Discs'i şekillendirin, aynı zamanda...",
-   "aciklama_dil": "tr",
-   "turler": "3d, analog-horror, clicker",
-   "tur": "Oyun",
-   "gorsel": "https://img.itch.zone/aW1nLzMyNzE3MTM0LnBuZw==/315x250%23c/3S9RMi.png",
-   "link": "https://garagemonke.itch.io/rulebound",
-   "normal_fiyat": {
-    "tutar": 1.0,
-    "para": "USD",
-    "kaynak": "itch.io",
-    "yaklasik": false
-   },
-   "simdiki_fiyat": {
-    "tutar": 0.0,
-    "para": "USD",
-    "kaynak": "itch.io",
-    "yaklasik": false
-   },
-   "bitis": "2026-12-31T17:00:00Z",
-   "dogrulama": "itch.io oyun sayfası: %100 indirim",
-   "steam_karsiligi": {
-    "appid": 5057050,
-    "ad": "Rulebound",
-    "link": "https://store.steampowered.com/app/5057050/"
-   },
-   "puanlar": [],
-   "diller": {
-    "turkce": false,
-    "seslendirme": false,
-    "kaynak": "Steam sürümüne göre"
-   },
-   "gamerpower": "https://www.gamerpower.com/rulebound-itch-io-giveaway",
-   "baslangic": "2026-11-27T18:10:28Z",
-   "aciklama_orijinal": "Rulebound is a surreal horror incremental game where survival depends on split attention. Trapped in the Void, play a strange disc-merging game on an old CRT TV. Bounce and merge discs, buy upgrades, and forge 3 Golden Discs while watching for entities in the…",
-   "makine_cevirisi": true
-  },
-  {
    "magaza": "steam",
    "baslik": "The Holiday Express",
    "diller": {
@@ -234,6 +279,27 @@
     "kaynak": "Steam"
    },
    "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "Lütfen dikkat: Train Simulator bu oyunu oynamak için gerekli değildir. Tatil Ekspresi'ne binin! Noel'den bir gece önceydi, evin her yerinde bir yaratık bile kıpırdamıyordu, hatta bir fare bile; çoraplar baca tarafından dikkatle asıldı Bir tavşan kadar hızlı bir tren tarafından vuruldu! Richie Rails 'Electric' Holiday Express ile İlgili Yorumları Oku Parça Oturma Odası'na atıldı, hediyeler ağacın altında, macera başlasın! Nostaljik bir Noel yolculuğunun tadını çıkarmak için ihtiyacınız olan her şey kutuya dahil edilir; bir dizi mevsimsel görevi tamamlayın veya sadece keşfedin ve yolculuğun tadını çıkarın. Bir tavsiye, fareye dikkat et...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Dovetail Games",
+    "yayinci": "Dovetail Games - Trains",
+    "cikis": "4 Ara 2013",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_74d707a1cbbd6ab91550482987607a39dc025f6c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_6da431dc796fe37b1893f53d1a467f84973eae14.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_278e53afce12ec04bf113913c111d3ff6ef18c0c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_0cf555c84c147243c0a7fc001b43d3f0b5a7053c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_464250e10767acb7f70a2ec064317d77cb19e56f.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_1b2b64dd5eb62e5d25162655f70e618fa1cbafe2.600x338.jpg?t=1796406978"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "PLEASE NOTE: Train Simulator is not required to play this game. All Aboard the Holiday Express! ‘Twas the night before Christmas, when all through the house Not a creature was stirring, not even a mouse; The stockings were hung by the chimney with care A train shot by as fast as a hare! Get yourself the Richie Rails 'Electric' Holiday Express. The track has been laid in the Living Room, the presents are under the tree, let the adventure begin! Everything you need to enjoy a nostalgic Christmas journey is included in the box; complete a series of seasonal missions or just explore and enjoy the ride. A word of advice, watch out for the mouse…",
+    "uzun_aciklama_makine": true
+   },
    "aciklama": "Lütfen dikkat: Train Simulator bu oyunu oynamak için gerekli değildir. Tatil Ekspresi'nin tamamı!' Noel'den önceki geceydi, evin her yerinde bir yaratık bile kıpırdamıyordu, hatta bir fare bile; Çoraplar baca tarafından özenle asılmıştıA treni...",
    "aciklama_dil": "tr",
    "turler": "Simülasyon",
@@ -267,6 +333,26 @@
     "kaynak": "Steam"
    },
    "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "Önceki bir Train Sim World için piyasaya sürülen TSW Uyumlu içerik - özellikler orijinal sürümden değişmeden kalabilir ve tüm yeni çekirdek özelliklerden yararlanamayabilir. Los Angeles'ı aydınlatın ve Tren Sim World'deki San Bernardino Hattı boyunca ek hizmetler ve Scenariolar ile tatillerde yolcuları sevindirin. Metrolink'in F125 lokomotifine ve Rotem yolcu arabalarına tırmanın, hepsi Kaliforniya'dan tatil ruhunu getirmek için şenlikli ışıklarla süslenmiştir. F125, bu itme-çekme oluşumunda dönüş yolculuğuna öncülük eden Rotem taksi aracıyla birlikte Metrolink filosunun düzenli bir parçasını oluşturur. Her ne kadar eski birimler tipik olarak...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Dovetail Games",
+    "yayinci": "Dovetail Games - TSW",
+    "cikis": "25 Ağu 2026",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/57e4bd3dd363fd3a5658582c154e0d4f64c1ac9a/ss_57e4bd3dd363fd3a5658582c154e0d4f64c1ac9a.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/cec48085700636290bd2ba6ea999b9f9382d4f0e/ss_cec48085700636290bd2ba6ea999b9f9382d4f0e.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/2692308720e9cac5f17ccbbe9cff1e9577a3ac0d/ss_2692308720e9cac5f17ccbbe9cff1e9577a3ac0d.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/114891a53ba2d5698347e0236592d97bd3a6b79f/ss_114891a53ba2d5698347e0236592d97bd3a6b79f.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/0799877fe95a036a08125867bc7426cdc48ba419/ss_0799877fe95a036a08125867bc7426cdc48ba419.600x338.jpg?t=1797532564"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "TSW Compatible content released for a previous Train Sim World® - features may remain unchanged from the original release and may not make use of all newer core features. Light up Los Angeles and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125 locomotive and its Rotem passenger cars, all adorned with festive lights to bring holiday spirit through California. The F125 forms a regular part of the Metrolink fleet along with the Rotem cab car that leads the return journey in this push-pull formation. Though older units typically run the…",
+    "uzun_aciklama_makine": true
+   },
    "aciklama": "LA'yı aydınlatın ve Tren Sim World'deki San Bernardino Hattı boyunca ek hizmetler ve Scenario'lar ile tatillerde yolcuları sevindirin. Metrolink'in F125'ına tırmanın, hepsi Kaliforniya'dan tatil ruhu getirmek için şenlikli ışıklarla süslendi.",
    "aciklama_dil": "tr",
    "turler": "Simülasyon",
@@ -405,6 +491,25 @@
   },
   {
    "magaza": "itch",
+   "baslik": "Rulebound",
+   "aciklama": "Rulebound, hayatta kalmanın bölünmüş dikkate bağlı olduğu 3d gerçeküstü artırımlı bir oyundur.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
+   "link": "https://garagemonke.itch.io/rulebound",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2026-12-31T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/rulebound-itch-io-giveaway",
+   "neden": "itch.io sayfası %100 indirim göstermiyor ya da okunamadı.",
+   "aciklama_orijinal": "Rulebound is a 3d surreal incremental game where survival depends on split attention.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "itch",
    "baslik": "MOLOKAUST",
    "aciklama": "MOLOKAUST gerçekçi grafikler ve affetmez oyun ile bir 3d birinci şahıs hayatta kalma oyunudur.",
    "gorsel": "https://www.gamerpower.com/offers/1b/6ae25ef1a9917.jpg",
@@ -444,6 +549,7 @@
  ],
  "uyarilar": [
   "itch https://parttimeindie.itch.io/will-glow-the-wisp: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "itch https://garagemonke.itch.io/rulebound: HTTPError: HTTP Error 429: Too Many Requests",
   "itch https://elp3luca.itch.io/molokaust: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
   "itch https://galengames.itch.io/academy-carols: URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
  ],

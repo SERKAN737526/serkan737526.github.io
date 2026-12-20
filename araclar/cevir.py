@@ -80,21 +80,26 @@ def main(veri_yolu: str, onbellek_yolu: str) -> int:
 
     cevirmen = None
     yeni = 0
-    for o in bekleyen:
-        k = anahtar(o["aciklama"])
+    # (sözlük, metin alanı, dil alanı) üçlüleri: kısa açıklama + büyüyen karttaki uzun açıklama
+    isler = [(o, "aciklama", "aciklama_dil") for o in bekleyen] + _uzunlar(veri)
+    for o, alan, dil_alani in isler:
+        k = anahtar(o[alan])
         if k not in onbellek:
             if cevirmen is None:
                 cevirmen = Cevirmen()
             try:
-                onbellek[k] = cevirmen.cevir(o["aciklama"], o.get("baslik") or "")
+                onbellek[k] = cevirmen.cevir(o[alan], o.get("baslik") or o.get("_baslik") or "")
                 yeni += 1
             except Exception as e:  # çevrilemezse orijinal İngilizce kalır
-                print("çevrilemedi:", o.get("baslik"), e)
+                print("çevrilemedi:", o.get("baslik") or o.get("_baslik"), e)
                 continue
-        o["aciklama_orijinal"] = o["aciklama"]
-        o["aciklama"] = onbellek[k]
-        o["aciklama_dil"] = "tr"
-        o["makine_cevirisi"] = True
+        o[alan + "_orijinal"] = o[alan]
+        o[alan] = onbellek[k]
+        o[dil_alani] = "tr"
+        o["makine_cevirisi" if alan == "aciklama" else alan + "_makine"] = True
+    for bolum in BOLUMLER:
+        for o in veri.get(bolum) or []:
+            (o.get("detay") or {}).pop("_baslik", None)
 
     with open(veri_yolu, "w", encoding="utf-8") as f:
         json.dump(veri, f, ensure_ascii=False, indent=1)
@@ -102,6 +107,17 @@ def main(veri_yolu: str, onbellek_yolu: str) -> int:
         json.dump(onbellek, f, ensure_ascii=False, indent=1)
     print(f"çeviri: {len(bekleyen)} açıklama, {yeni} yeni çeviri, önbellekte {len(onbellek)}")
     return 0
+
+
+def _uzunlar(veri: dict) -> list:
+    isler = []
+    for bolum in BOLUMLER:
+        for o in veri.get(bolum) or []:
+            d = o.get("detay") or {}
+            if d.get("uzun_aciklama") and d.get("uzun_aciklama_dil", "en") == "en":
+                d["_baslik"] = o.get("baslik") or ""
+                isler.append((d, "uzun_aciklama", "uzun_aciklama_dil"))
+    return isler
 
 
 def gerekli_mi(veri_yolu: str, onbellek_yolu: str) -> int:
@@ -115,6 +131,9 @@ def gerekli_mi(veri_yolu: str, onbellek_yolu: str) -> int:
         for o in veri.get(bolum) or []:
             if o.get("aciklama") and o.get("aciklama_dil", "en") == "en" and anahtar(o["aciklama"]) not in onbellek:
                 return 0
+    for d, alan, _ in _uzunlar(veri):
+        if anahtar(d[alan]) not in onbellek:
+            return 0
     return 1
 
 

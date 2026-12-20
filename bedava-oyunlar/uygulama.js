@@ -126,6 +126,9 @@
     var t = $("#kart-sablon").content.firstElementChild.cloneNode(true);
     var m = MAGAZA[o.magaza] || MAGAZA.diger;
     t.dataset.magaza = o.magaza;
+    t._oyun = o;
+    t.tabIndex = 0;
+    t.setAttribute("aria-label", o.baslik + ": ayrıntılar için üzerine gel ya da dokun");
     t.style.setProperty("--sira", i);
     var a = t.querySelector(".r-gorsel");
     a.href = o.link; a.setAttribute("aria-label", o.baslik + " mağaza sayfası");
@@ -221,6 +224,7 @@
   }
 
   function kartlariCiz() {
+    if (typeof buyukKapat === "function") buyukKapat(true);
     var hepsi = gecerliOyunlar();
     ozetCiz(hepsi);
     cipleriCiz(hepsi);
@@ -321,6 +325,240 @@
       $("#bos").hidden = false;
     });
   }
+
+
+  // ---------------------------------------------------------------- büyüyen kart
+  // Kartın üzerine gelince (dokunmatikte dokununca) kart aynı sayfada, olduğu yerden
+  // büyüyerek ayrıntılı bir panele dönüşür. Başka sayfaya ya da sekmeye gitmez.
+  var buyuk = null, buyukKart = null, niyetId = null, buyukSaat = null;
+  var dokunmatik = window.matchMedia("(hover: none), (pointer: coarse)");
+
+  function el(etiket, sinif, metin) {
+    var e = document.createElement(etiket);
+    if (sinif) e.className = sinif;
+    if (metin != null) e.textContent = metin;
+    return e;
+  }
+
+  function buyukIcerik(o) {
+    var m = MAGAZA[o.magaza] || MAGAZA.diger;
+    var d = o.detay || {};
+    var kok = el("div", "r-b-ic");
+    kok.dataset.magaza = o.magaza;
+
+    // Görsel ve ekran görüntüleri
+    var vitrin = el("div", "r-b-vitrin");
+    var ana = el("img", "r-b-ana"); ana.alt = o.baslik; ana.referrerPolicy = "no-referrer"; ana.decoding = "async";
+    ana.src = o.gorsel || (d.ekran_goruntuleri || [])[0] || "";
+    ana.addEventListener("error", function () { vitrin.classList.add("yedek"); }, { once: true });
+    vitrin.append(ana);
+    var ust = el("div", "r-b-ust");
+    var mz = el("span", "r-magaza"); mz.innerHTML = SIMGE; mz.append(m.ad);
+    var kapat = el("button", "r-b-kapat"); kapat.type = "button"; kapat.setAttribute("aria-label", "Kapat"); kapat.innerHTML = "&times;";
+    kapat.addEventListener("click", function () { buyukKapat(); });
+    ust.append(mz, kapat);
+    vitrin.append(ust);
+    var resimler = [o.gorsel].concat(d.ekran_goruntuleri || []).filter(Boolean);
+    if (resimler.length > 1) {
+      var seridi = el("div", "r-b-serit");
+      resimler.slice(0, 7).forEach(function (u, i) {
+        var b = el("button", "r-b-kucuk" + (i === 0 ? " secili" : "")); b.type = "button";
+        b.setAttribute("aria-label", (i + 1) + ". görsel");
+        var im = el("img"); im.src = u; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+        im.addEventListener("error", function () { b.remove(); }, { once: true });
+        b.append(im);
+        var goster = function () {
+          ana.src = u; vitrin.classList.remove("yedek");
+          seridi.querySelectorAll(".secili").forEach(function (x) { x.classList.remove("secili"); });
+          b.classList.add("secili");
+        };
+        b.addEventListener("mouseenter", goster);
+        b.addEventListener("click", goster);
+        seridi.append(b);
+      });
+      vitrin.append(seridi);
+    }
+    kok.append(vitrin);
+
+    var govde = el("div", "r-b-govde");
+    var baslik = el("h3", "r-b-baslik", o.baslik);
+    var alt = [];
+    if (o.ana_oyun) alt.push(o.ana_oyun + " için eklenti");
+    else alt.push(o.tur || "Oyun");
+    if (o.turler) alt.push(o.turler);
+    govde.append(baslik, el("p", "r-ana", alt.join(" · ")));
+
+    var rz = el("div", "r-rozetler"); govde.append(rz); rozetleriCiz(rz, o);
+
+    // Fiyat ve süre şeridi
+    var serit = el("div", "r-b-fiyat");
+    var f = fiyatYazisi(o.normal_fiyat);
+    var fk = el("div"); fk.append(el("span", "r-b-et", "Normal fiyatı"));
+    var fe = el("s", "r-eski", f.eski || "Bilinmiyor"); fk.append(fe, el("small", null, f.alt));
+    var sk = el("div"); sk.append(el("span", "r-b-et", "Şimdi"));
+    var yeni = el("b", "r-yeni", o.simdiki_fiyat && o.simdiki_fiyat.para === "USD" ? "0 $" : "0 TL"); yeni.append(el("em", null, "Bedava")); sk.append(yeni);
+    var tk = el("div"); tk.append(el("span", "r-b-et", "Kalan süre"));
+    var geri = el("b", "r-b-geri", o.bitis ? kalanYazi(new Date(o.bitis) - Date.now()) : "Belirtilmemiş");
+    if (o.bitis) geri.dataset.bitis = o.bitis;
+    tk.append(geri, el("small", null, o.bitis ? "Son gün: " + tarihBicim.format(new Date(o.bitis)) : "Mağaza bitiş tarihi vermiyor"));
+    serit.append(fk, sk, tk);
+    govde.append(serit);
+
+    // Açıklama
+    var uzun = d.uzun_aciklama || o.aciklama;
+    if (uzun) {
+      var pa = el("p", "r-b-aciklama", uzun);
+      var makine = d.uzun_aciklama ? d.uzun_aciklama_makine : o.makine_cevirisi;
+      var orijinal = d.uzun_aciklama ? d.uzun_aciklama_orijinal : o.aciklama_orijinal;
+      if (makine) {
+        var mc = el("span", "r-mc", "Otomatik çeviri"); mc.tabIndex = 0;
+        mc.title = "Açık kaynak bir modelle otomatik çevrildi. Orijinal: " + (orijinal || "");
+        pa.prepend(mc);
+      } else if ((d.uzun_aciklama ? d.uzun_aciklama_dil : o.aciklama_dil) === "en") pa.lang = "en";
+      govde.append(pa);
+    }
+    if (o.talep_notu) govde.append(el("p", "r-b-not", o.talep_notu));
+
+    // Künye
+    var kunye = el("dl", "r-b-kunye");
+    function satir(ad, deger) { if (!deger) return; var w = el("div"); w.append(el("dt", null, ad), el("dd", null, deger)); kunye.append(w); }
+    satir("Geliştirici", d.gelistirici);
+    satir("Yayıncı", d.yayinci && d.yayinci !== d.gelistirici ? d.yayinci : null);
+    satir("Çıkış tarihi", d.cikis);
+    satir("Platform", (d.platformlar || []).join(", "));
+    if (o.diller) satir("Türkçe", o.diller.turkce ? (o.diller.seslendirme ? "Arayüz, altyazı ve seslendirme" : "Var (arayüz / altyazı)") : "Yok");
+    satir("Mağaza", m.ad);
+    if (kunye.children.length) govde.append(kunye);
+
+    // Puanların ayrıntısı
+    if ((o.puanlar || []).length) {
+      var pl = el("ul", "r-b-puanlar");
+      o.puanlar.forEach(function (p) {
+        var li = el("li"), a = el("a"); a.href = p.link || o.link; a.target = "_blank"; a.rel = "noopener";
+        var deger, aciklama;
+        if (p.kaynak === "Steam kullanıcıları") { deger = "%" + p.yuzde; aciklama = p.etiket + " · " + sayiBicim.format(p.adet) + " inceleme"; }
+        else if (p.kaynak === "Metacritic") { deger = String(p.puan); aciklama = "Eleştirmen puanı, 100 üzerinden"; }
+        else { deger = String(p.puan).replace(".", ",") + "/5"; aciklama = sayiBicim.format(p.adet) + " değerlendirme"; }
+        var kaynakAdi = p.kaynak + (o.magaza !== "steam" && p.kaynak !== "GOG kullanıcıları" ? " (Steam sürümü)" : "");
+        a.append(el("b", null, deger), el("span", null, kaynakAdi), el("small", null, aciklama));
+        li.append(a); pl.append(li);
+      });
+      govde.append(pl);
+    }
+
+    var dip = el("div", "r-b-dip");
+    var kaynakYazi = "Fiyat: " + o.dogrulama + (d.kaynak ? " · Ayrıntılar: " + d.kaynak : "");
+    dip.append(el("span", "r-b-kaynak", kaynakYazi));
+    var al = el("a", "btn primary r-al", "Mağazada aç "); al.href = o.link; al.target = "_blank"; al.rel = "noopener";
+    al.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11V3ZM4 5h5v2H5v8h8v-4h2v6H3V5h1Z"/></svg>');
+    dip.append(al);
+    govde.append(dip);
+    kok.append(govde);
+    return kok;
+  }
+
+  function buyukAc(kart) {
+    if (buyukKart === kart) return;
+    buyukKapat(true);
+    var o = kart._oyun; if (!o) return;
+    buyukKart = kart;
+    var r = kart.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var genislik = Math.min(760, vw - 24);
+    var sol = Math.max(12, Math.min(r.left + r.width / 2 - genislik / 2, vw - genislik - 12));
+
+    var arka = el("div", "r-b-arka");
+    buyuk = el("div", "r-buyuk");
+    buyuk.setAttribute("role", "dialog");
+    buyuk.setAttribute("aria-label", o.baslik + " ayrıntıları");
+    buyuk.append(buyukIcerik(o));
+    buyuk.style.width = genislik + "px";
+    buyuk.style.left = "-9999px"; buyuk.style.top = "0px";
+    document.body.append(arka, buyuk);
+    var yukseklik = Math.min(buyuk.scrollHeight, vh - 24);
+    var ust = Math.max(12, Math.min(r.top - 20, vh - yukseklik - 12));
+
+    // Kartın kendi yerinden ve boyutundan başla, hedefe büyü
+    buyuk.style.left = r.left + "px"; buyuk.style.top = r.top + "px";
+    buyuk.style.width = r.width + "px"; buyuk.style.height = r.height + "px";
+    buyuk.classList.add("basla");
+    kart.classList.add("acik");
+    buyuk.getBoundingClientRect();
+    requestAnimationFrame(function () {
+      buyuk.classList.remove("basla");
+      buyuk.style.left = sol + "px"; buyuk.style.top = ust + "px";
+      buyuk.style.width = genislik + "px"; buyuk.style.height = yukseklik + "px";
+      arka.classList.add("gorunur");
+    });
+    buyuk._hedefYukseklik = yukseklik;
+    buyuk.addEventListener("transitionend", function bit(e) {
+      if (e.propertyName !== "height" || !buyuk) return;
+      buyuk.style.height = "auto"; buyuk.style.maxHeight = (vh - 24) + "px";
+      buyuk.classList.add("acildi");
+      buyuk.removeEventListener("transitionend", bit);
+    });
+    buyuk.addEventListener("mouseleave", function (e) {
+      if (dokunmatik.matches) return;
+      if (e.relatedTarget && kart.contains(e.relatedTarget)) return;
+      buyukKapat();
+    });
+    arka.addEventListener("click", function () { buyukKapat(); });
+    buyukSaat = setInterval(function () {
+      if (!buyuk) return;
+      var g = buyuk.querySelector(".r-b-geri[data-bitis]");
+      if (g) g.textContent = kalanYazi(new Date(g.dataset.bitis) - Date.now());
+    }, 1000);
+    if (dokunmatik.matches) buyuk.querySelector(".r-b-kapat").focus({ preventScroll: true });
+  }
+
+  function buyukKapat(hemen) {
+    clearTimeout(niyetId); niyetId = null;
+    clearInterval(buyukSaat);
+    if (!buyuk) return;
+    var p = buyuk, k = buyukKart, arka = document.querySelector(".r-b-arka");
+    buyuk = null; buyukKart = null;
+    if (k) k.classList.remove("acik");
+    if (hemen || !k || !document.body.contains(k)) { p.remove(); if (arka) arka.remove(); return; }
+    var r = k.getBoundingClientRect();
+    p.style.height = p.getBoundingClientRect().height + "px"; p.style.maxHeight = "none";
+    p.classList.remove("acildi");
+    p.getBoundingClientRect();
+    p.classList.add("kapaniyor");
+    p.style.left = r.left + "px"; p.style.top = r.top + "px";
+    p.style.width = r.width + "px"; p.style.height = r.height + "px";
+    if (arka) arka.classList.remove("gorunur");
+    setTimeout(function () { p.remove(); if (arka) arka.remove(); }, 320);
+  }
+
+  // Masaüstü: üzerine gelince kısa bir bekleyişle aç (fare kartların üstünden geçip giderken açılmasın)
+  document.addEventListener("mouseover", function (e) {
+    if (dokunmatik.matches) return;
+    var kart = e.target.closest(".r-kart");
+    if (!kart || kart === buyukKart) return;
+    clearTimeout(niyetId);
+    niyetId = setTimeout(function () { if (kart.matches(":hover")) buyukAc(kart); }, 350);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var kart = e.target.closest(".r-kart");
+    if (kart && !kart.contains(e.relatedTarget)) { clearTimeout(niyetId); niyetId = null; }
+  });
+  // Dokunmatik ve klavye: karta dokun / Enter
+  document.addEventListener("click", function (e) {
+    var kart = e.target.closest(".r-kart");
+    if (!kart) return;
+    // "Mağazada aç" ve puan rozetleri her zaman kendi bağlantısına gider.
+    // Dokunmatikte kapak görseline dokunmak da ayrıntıları açar (mağazaya atmaz).
+    if (e.target.closest(".r-al, .r-rozet, button")) return;
+    if (e.target.closest("a") && !dokunmatik.matches) return;
+    e.preventDefault();
+    buyukAc(kart);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && buyuk) { var k = buyukKart; buyukKapat(); if (k) k.focus(); }
+    if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("r-kart")) buyukAc(document.activeElement);
+  });
+  window.addEventListener("scroll", function () { if (buyuk && !dokunmatik.matches) buyukKapat(); }, { passive: true });
+  window.addEventListener("resize", function () { if (buyuk) buyukKapat(true); });
 
   document.addEventListener("click", function (e) {
     var c = e.target.closest(".r-cip");
