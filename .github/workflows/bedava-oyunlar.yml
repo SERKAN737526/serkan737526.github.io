@@ -34,9 +34,17 @@ jobs:
           mkdir -p cikti
           python3 araclar/bedava_oyunlar.py cikti/veri.json
 
-      - name: Önceki çevirileri al
+      - name: Önceki çevirileri ve arşivi al
         run: |
-          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/${VERI_DALI}/ceviri-onbellek.json" -o cikti/ceviri-onbellek.json || echo "{}" > cikti/ceviri-onbellek.json
+          # Veri dalını git ile al (raw önbelleği eski kopya verebilir).
+          # Dal varsa ama alınamazsa iş durur: arşiv sıfırlanmasın.
+          if git ls-remote --exit-code --heads origin "${VERI_DALI}" >/dev/null; then
+            git fetch -q --depth=1 origin "${VERI_DALI}"
+            git show FETCH_HEAD:ceviri-onbellek.json > cikti/ceviri-onbellek.json 2>/dev/null || echo "{}" > cikti/ceviri-onbellek.json
+            git show FETCH_HEAD:arsiv.json > cikti/arsiv.json 2>/dev/null || echo "ARSIV_YENI=1" >> "$GITHUB_ENV"
+          else
+            echo "{}" > cikti/ceviri-onbellek.json
+          fi
           if python3 araclar/cevir.py --gerekli-mi cikti/veri.json cikti/ceviri-onbellek.json; then
             echo "CEVIRI=1" >> "$GITHUB_ENV"
           fi
@@ -66,12 +74,15 @@ jobs:
             python3 araclar/cevir.py cikti/veri.json cikti/ceviri-onbellek.json
           fi
 
+      - name: Arşivi güncelle (kaçırdıkların, kaç kez bedava oldu)
+        run: python3 araclar/arsiv.py cikti/veri.json cikti/arsiv.json
+
       - name: Veri dalına yaz
         run: |
           cd cikti
           git init -q -b "${VERI_DALI}"
           git config user.name "bedava-oyun-radari"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add veri.json ceviri-onbellek.json
+          git add veri.json ceviri-onbellek.json arsiv.json
           git commit -q -m "Bedava oyun verisi $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${VERI_DALI}"

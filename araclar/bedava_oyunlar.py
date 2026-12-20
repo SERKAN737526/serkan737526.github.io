@@ -540,6 +540,84 @@ def itch_dogrula(magaza_url: str, ipucu: dict) -> dict | None:
     }
 
 
+# ----------------------------------------------------------------- indirimler (%75 ve üstü)
+INDIRIM_ESIGI = 75
+
+
+def steam_indirimleri(sayfa_sayisi: int = 3) -> list[dict]:
+    """Steam'in kendi indirim araması: en çok incelenen indirimli oyunlardan %75 ve üstü olanlar."""
+    cikti, gorulen = [], set()
+    for sayfa in range(sayfa_sayisi):
+        v = getir_json("https://store.steampowered.com/search/results/?" + urllib.parse.urlencode({
+            "query": "", "start": sayfa * 100, "count": 100, "specials": 1, "category1": 998,
+            "sort_by": "Reviews_DESC", "infinite": 1, "cc": "tr", "l": "turkish"}))
+        h = v.get("results_html", "")
+        for r in re.split(r'(?=<a href="https://store\.steampowered\.com/app/)', h)[1:]:
+            app = re.search(r'data-ds-appid="(\d+)"', r)
+            pct = re.search(r'data-discount="(\d+)"', r)
+            son = re.search(r'data-price-final="(\d+)"', r)
+            if not (app and pct and son) or int(pct[1]) < INDIRIM_ESIGI or app[1] in gorulen:
+                continue
+            gorulen.add(app[1])
+            yuzde = int(pct[1]); son_fiyat = int(son[1]) / 100
+            ilk = re.search(r'discount_original_price">\$?([\d.,]+)', r)
+            normal = float(ilk[1].replace(",", "")) if ilk else round(son_fiyat / (1 - yuzde / 100), 2)
+            if son_fiyat <= 0:
+                continue  # bedava olanlar zaten ana listede
+            baslik = re.search(r'<span class="title">([^<]+)', r)
+            img = re.search(r'<img src="([^"]+)"', r)
+            puanlar = []
+            ipucu = re.search(r'search_review_summary[^"]*" data-tooltip-html="([^"]+)"', r)
+            if ipucu:
+                t = html.unescape(ipucu[1])
+                m = re.search(r"^([^<]+)<br>.*?([\d.,]+) adet kullanıcı incelemesinden %(\d+)", t)
+                if m:
+                    puanlar.append({"kaynak": "Steam kullanıcıları", "etiket": m[1].strip(), "yuzde": int(m[3]),
+                                    "adet": int(re.sub(r"[.,]", "", m[2])), "link": f"https://store.steampowered.com/app/{app[1]}/#app_reviews_hash"})
+            cikti.append({
+                "magaza": "steam", "baslik": html.unescape(baslik[1]) if baslik else f"Steam #{app[1]}",
+                "gorsel": img[1].replace("shared.fastly.", "shared.akamai.").split("?")[0] if img else None,
+                "link": f"https://store.steampowered.com/app/{app[1]}/",
+                "indirim": yuzde,
+                "normal_fiyat": fiyat(normal, "USD", kaynak="Steam (Türkiye bölgesi)"),
+                "simdiki_fiyat": fiyat(son_fiyat, "USD", kaynak="Steam (Türkiye bölgesi)"),
+                "puanlar": puanlar,
+            })
+        time.sleep(0.5)
+    return cikti
+
+
+def gog_indirimleri() -> list[dict]:
+    """GOG kataloğundaki trend indirimli oyunlardan %75 ve üstü olanlar (Türkiye, TL fiyat)."""
+    v = getir_json("https://catalog.gog.com/v1/catalog?" + urllib.parse.urlencode({
+        "limit": 100, "order": "desc:trending", "discounted": "eq:true", "productType": "in:game,pack",
+        "countryCode": "TR", "locale": "en-US", "currencyCode": "TRY"}))
+    cikti = []
+    for p in v.get("products") or []:
+        fp = p.get("price") or {}
+        m = re.match(r"-(\d+)%", fp.get("discount") or "")
+        if not m or int(m[1]) < INDIRIM_ESIGI:
+            continue
+        son = float((fp.get("finalMoney") or {}).get("amount") or 0)
+        normal = float((fp.get("baseMoney") or {}).get("amount") or 0)
+        if son <= 0 or normal <= 0:
+            continue
+        puanlar = []
+        if p.get("reviewsCount"):
+            puanlar.append({"kaynak": "GOG kullanıcıları", "puan": round(p["reviewsRating"] / 10, 1), "olcek": 5,
+                            "adet": p["reviewsCount"], "link": f"https://www.gog.com/en/game/{p.get('slug')}#reviews"})
+        cikti.append({
+            "magaza": "gog", "baslik": p.get("title"), "gorsel": p.get("coverHorizontal"),
+            "link": f"https://www.gog.com/en/game/{p.get('slug')}",
+            "indirim": int(m[1]),
+            "normal_fiyat": fiyat(normal, "TRY", kaynak="GOG (Türkiye)"),
+            "simdiki_fiyat": fiyat(son, "TRY", kaynak="GOG (Türkiye)"),
+            "turler": ", ".join(g.get("name", "") for g in (p.get("genres") or [])[:3]),
+            "puanlar": puanlar,
+        })
+    return cikti
+
+
 # ----------------------------------------------------------------- birleştirme
 MAGAZA_ADI = {
     "store.steampowered.com": "steam", "store.epicgames.com": "epic", "www.gog.com": "gog",
@@ -690,8 +768,10 @@ def main(cikti_yolu: str) -> int:
 
     # Bitiş tarihine göre sırala (en yakın biten üstte)
     dogrulandi.sort(key=lambda o: o.get("bitis") or "9999")
+    indirimler = (guvenli("Steam indirimleri", steam_indirimleri, varsayilan=[]) or []) + (guvenli("GOG indirimleri", gog_indirimleri, varsayilan=[]) or [])
     paket = {
         "surum": 1,
+        "indirimler": indirimler,
         "son_kontrol": iso(SIMDI),
         "kur": kur,
         "dogrulandi": dogrulandi,
@@ -702,7 +782,7 @@ def main(cikti_yolu: str) -> int:
     }
     with open(cikti_yolu, "w", encoding="utf-8") as f:
         json.dump(paket, f, ensure_ascii=False, indent=1)
-    print(f"doğrulandı={len(dogrulandi)} yakında={len(epic_yakinda)} doğrulanamadı={len(dogrulanamadi)} uyarı={len(UYARILAR)}")
+    print(f"doğrulandı={len(dogrulandi)} yakında={len(epic_yakinda)} doğrulanamadı={len(dogrulanamadi)} indirim={len(indirimler)} uyarı={len(UYARILAR)}")
     for u in UYARILAR:
         print("  uyarı:", u)
     # Hiçbir mağazadan veri gelmediyse eski veriyi ezmemek için hata kodu ver

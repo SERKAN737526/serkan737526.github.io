@@ -13,9 +13,9 @@
   <link rel="canonical" href="https://serkan737526.github.io/bedava-oyunlar/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=5">
-  <link rel="stylesheet" href="bedava.css?v=3">
+  <link rel="stylesheet" href="bedava.css?v=4">
   <script src="../assets/site.js" defer></script>
-  <script src="uygulama.js?v=3" defer></script>
+  <script src="uygulama.js?v=4" defer></script>
 </head>
 <body class="radar">
   <header class="nav">
@@ -36,7 +36,14 @@
       <div class="r-izgara" aria-hidden="true"></div>
       <div class="wrap r-hero-ic">
         <p class="crumbs"><a href="../#projeler">Projeler</a> / Bedava Oyun Radarı</p>
-        <div class="r-canli" id="canli"><span class="r-nabiz" aria-hidden="true"></span><span id="canli-yazi">Veriler yükleniyor…</span></div>
+        <div class="r-ust-satir">
+          <div class="r-canli" id="canli"><span class="r-nabiz" aria-hidden="true"></span><span id="canli-yazi">Veriler yükleniyor…</span></div>
+          <div class="r-epic" id="epic-sayac" hidden>
+            <span class="r-epic-ikon" aria-hidden="true">?</span>
+            <span><small>Sonraki Epic bedava oyunu</small><b id="epic-geri">–</b></span>
+            <em id="epic-ne"></em>
+          </div>
+        </div>
         <h1>Bedava Oyun <span>Radarı</span></h1>
         <p class="lead">Normalde ücretli olan, şu an <strong>sınırlı süre bedava</strong> alıp kütüphanende sonsuza kadar tutabileceğin PC oyunları. Bir oyunu buraya koymadan önce fiyatının gerçekten 0 olduğunu <strong>mağazanın kendi verisinden</strong> kontrol ediyoruz.</p>
 
@@ -50,17 +57,38 @@
     </div>
 
     <div class="wrap">
-      <div class="r-arac" role="toolbar" aria-label="Süzgeçler">
-        <div class="r-cipler" id="magaza-cipleri" role="group" aria-label="Mağazaya göre süz"></div>
-        <label class="r-sirala">Sırala
-          <select id="sirala">
-            <option value="bitis">Önce bitecekler</option>
-            <option value="deger">En pahalı önce</option>
-            <option value="yeni">En yeni</option>
-          </select>
-        </label>
+      <div class="r-sekmeler" role="tablist" aria-label="Listeler">
+        <button type="button" role="tab" class="r-sekme" data-sekme="bedava" aria-selected="true">Şu an bedava <b id="sk-bedava">–</b></button>
+        <button type="button" role="tab" class="r-sekme" data-sekme="indirim" aria-selected="false">%75 ve üstü indirim <b id="sk-indirim">–</b></button>
+        <button type="button" role="tab" class="r-sekme" data-sekme="arsiv" aria-selected="false">Kaçırdıkların <b id="sk-arsiv">–</b></button>
       </div>
 
+      <div class="r-arac" role="toolbar" aria-label="Süzgeçler">
+        <div class="r-cipler" id="magaza-cipleri" role="group" aria-label="Mağazaya göre süz"></div>
+        <div class="r-secimler">
+          <label class="r-sirala" id="tur-kutu">Tür
+            <select id="tur"><option value="">Hepsi</option></select>
+          </label>
+          <label class="r-sirala">Puan
+            <select id="puan">
+              <option value="0">Hepsi</option>
+              <option value="70">%70 ve üstü</option>
+              <option value="80">%80 ve üstü</option>
+              <option value="90">%90 ve üstü</option>
+            </select>
+          </label>
+          <label class="r-sirala">Sırala
+            <select id="sirala">
+              <option value="bitis">Önce bitecekler</option>
+              <option value="deger">En pahalı önce</option>
+              <option value="puan">En yüksek puan</option>
+              <option value="yeni">En yeni</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="panel-bedava" role="tabpanel">
       <section class="r-bolum" aria-labelledby="h-simdi">
         <h2 id="h-simdi">Şu an bedava</h2>
         <div class="r-kartlar" id="kartlar" aria-live="polite">
@@ -85,6 +113,26 @@
           <ul class="r-supheli-liste" id="supheli"></ul>
         </details>
       </section>
+
+      </div>
+
+      <div id="panel-indirim" role="tabpanel" hidden>
+        <section class="r-bolum" aria-labelledby="h-indirim">
+          <h2 id="h-indirim">%75 ve üstü indirimdeki oyunlar</h2>
+          <p class="sub">Bedava değil ama neredeyse bedava. Steam'in ve GOG'un kendi indirim listelerinden, en çok beğenilenler. Steam Türkiye'de dolar kullandığı için yanında yaklaşık TL karşılığı var; GOG fiyatı doğrudan TL.</p>
+          <div class="r-indirimler" id="indirimler"></div>
+          <p class="r-bos" id="indirim-bos" hidden>Bu süzgeçlere uyan indirim yok.</p>
+        </section>
+      </div>
+
+      <div id="panel-arsiv" role="tabpanel" hidden>
+        <section class="r-bolum" aria-labelledby="h-arsiv">
+          <h2 id="h-arsiv">Kaçırdıkların</h2>
+          <p class="sub" id="arsiv-alt">Süresi biten bedava oyunlar. Silinmez, burada tarihiyle kalır.</p>
+          <ol class="r-arsiv" id="arsiv"></ol>
+          <p class="r-bos" id="arsiv-bos" hidden>Henüz süresi biten bir bedava oyun kaydı yok. Kayıt tutmaya başladığımız günden beri biten oyunlar burada birikecek.</p>
+        </section>
+      </div>
 
       <section class="r-bolum r-nasil" aria-labelledby="h-nasil">
         <h2 id="h-nasil">Nasıl doğruluyoruz?</h2>
@@ -118,6 +166,7 @@
         <p class="r-ana"></p>
         <div class="r-rozetler"></div>
         <p class="r-aciklama"></p>
+        <p class="r-gecmis"></p>
 
         <dl class="r-bilgi">
           <div class="r-fiyat">

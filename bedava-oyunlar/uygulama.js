@@ -23,7 +23,7 @@
   // Genel bir "oyun kolu" simgesi: mağaza logolarını kopyalamamak için hepsinde aynı biçim, mağaza rengiyle.
   var SIMGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.3 7l-1.2 4.3a2.6 2.6 0 0 1-4.4 1.1L14 16h-4l-2.2 2.4a2.6 2.6 0 0 1-4.4-1.1L2.2 13A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5V12H7v1.5h1.5V12H10v-1.5H8.5V9H7Zm9.8.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm-2 2.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg>';
 
-  var durum = { veri: null, magaza: "hepsi", sirala: "bitis" };
+  var durum = { veri: null, magaza: "hepsi", sirala: "bitis", sekme: "bedava", tur: "", puan: 0 };
   var $ = function (s) { return document.querySelector(s); };
 
   var tlBicim = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 });
@@ -154,6 +154,7 @@
       ac.prepend(mc);
     }
     rozetleriCiz(t.querySelector(".r-rozetler"), o);
+    t.querySelector(".r-gecmis").textContent = gecmisYazi(o);
 
     var f = fiyatYazisi(o.normal_fiyat);
     t.querySelector(".r-eski").textContent = f.eski;
@@ -215,25 +216,176 @@
     if (!kutu.children.length) kutu.remove();
   }
 
+  // Türler farklı mağazalardan farklı dilde gelir: hepsini Steam'in Türkçe adlarına çevir
+  var TUR_TR = { action: "Aksiyon", adventure: "Macera", strategy: "Strateji", indie: "Bağımsız", rpg: "RYO", "role-playing": "RYO",
+    simulation: "Simülasyon", puzzle: "Bulmaca", horror: "Korku", "analog-horror": "Korku", "psychological-horror": "Korku", casual: "Basit Eğlence",
+    fantasy: "Fantastik", platformer: "Platform", shooter: "Nişancı", "first-person": "Birinci Şahıs", racing: "Yarış", sports: "Spor",
+    "real-time": "Gerçek Zamanlı", "turn-based": "Sıra Tabanlı", survival: "Hayatta Kalma", "visual novel": "Görsel Roman",
+    sandbox: "Sandbox", "open world": "Açık Dünya", atmospheric: "Atmosferik", "sci-fi": "Bilim Kurgu", clicker: "Tıklama", "3d": null, "2d": null };
+  function turleri(o) {
+    return (Array.isArray(o.turler) ? o.turler : String(o.turler || "").split(",")).map(function (t) {
+      var ham = String(t || "").trim(); if (!ham) return null;
+      var k = ham.toLowerCase();
+      return Object.prototype.hasOwnProperty.call(TUR_TR, k) ? TUR_TR[k] : ham.charAt(0).toLocaleUpperCase("tr") + ham.slice(1);
+    }).filter(Boolean);
+  }
+  // Oyunun en güvenilir puanı, 100 üzerinden: önce Steam kullanıcı yüzdesi, sonra GOG (5 üzerinden ×20), sonra Metacritic
+  function puanYuzde(o) {
+    var p = o.puanlar || [], b;
+    b = p.filter(function (x) { return x.kaynak === "Steam kullanıcıları"; })[0]; if (b) return b.yuzde;
+    b = p.filter(function (x) { return x.kaynak === "GOG kullanıcıları"; })[0]; if (b) return Math.round(b.puan * 20);
+    b = p.filter(function (x) { return x.kaynak === "Metacritic"; })[0]; if (b) return b.puan;
+    return null;
+  }
+
   function sirala(liste) {
     var k = liste.slice();
-    if (durum.sirala === "deger") k.sort(function (a, b) { return (tlKarsiligi(b.normal_fiyat) || 0) - (tlKarsiligi(a.normal_fiyat) || 0); });
+    var deger = function (o) { return tlKarsiligi(o.normal_fiyat) || 0; };
+    if (durum.sirala === "deger") k.sort(function (a, b) { return deger(b) - deger(a); });
+    else if (durum.sirala === "puan") k.sort(function (a, b) { return (puanYuzde(b) || -1) - (puanYuzde(a) || -1); });
     else if (durum.sirala === "yeni") k.sort(function (a, b) { return (b.baslangic || "") < (a.baslangic || "") ? -1 : 1; });
+    else if (durum.sekme === "indirim") k.sort(function (a, b) { return b.indirim - a.indirim || deger(b) - deger(a); });
     else k.sort(function (a, b) { return (a.bitis || "9999") < (b.bitis || "9999") ? -1 : 1; });
     return k;
   }
 
-  function kartlariCiz() {
+  function sekmeListesi() {
+    if (durum.sekme === "indirim") return durum.veri.indirimler || [];
+    if (durum.sekme === "arsiv") return durum.veri.arsiv || [];
+    return gecerliOyunlar();
+  }
+
+  function suz(liste) {
+    return liste.filter(function (o) {
+      if (durum.magaza !== "hepsi" && o.magaza !== durum.magaza) return false;
+      if (durum.tur && turleri(o).indexOf(durum.tur) < 0) return false;
+      if (durum.puan && !((puanYuzde(o) || 0) >= durum.puan)) return false;
+      return true;
+    });
+  }
+
+  function turSeceneginiCiz(liste) {
+    var say = {};
+    liste.forEach(function (o) { turleri(o).forEach(function (t) { say[t] = (say[t] || 0) + 1; }); });
+    var turler = Object.keys(say).sort(function (a, b) { return say[b] - say[a] || a.localeCompare(b, "tr"); });
+    if (durum.tur && !say[durum.tur]) durum.tur = "";
+    var sec = $("#tur");
+    sec.innerHTML = "";
+    var h = document.createElement("option"); h.value = ""; h.textContent = "Hepsi"; sec.append(h);
+    turler.forEach(function (t) { var op = document.createElement("option"); op.value = t; op.textContent = t + " (" + say[t] + ")"; sec.append(op); });
+    sec.value = durum.tur;
+    $("#tur-kutu").hidden = !turler.length;
+  }
+
+  function epicSayaciCiz() {
+    var yk = (durum.veri.yakinda || []).filter(function (o) { return o.magaza === "epic" && new Date(o.baslangic) > Date.now(); })
+      .sort(function (a, b) { return a.baslangic < b.baslangic ? -1 : 1; })[0];
+    $("#epic-sayac").hidden = !yk;
+    if (!yk) return;
+    $("#epic-sayac").dataset.hedef = yk.baslangic;
+    $("#epic-ne").textContent = yk.gizemli ? "Gizemli oyun, açılınca belli olacak" : yk.baslik;
+    var ik = $("#epic-sayac .r-epic-ikon");
+    ik.style.backgroundImage = yk.gorsel && !yk.gizemli ? 'url("' + yk.gorsel.replace(/["\\]/g, "") + '")' : "";
+    ik.classList.toggle("resimli", !!(yk.gorsel && !yk.gizemli));
+    $("#epic-geri").textContent = kalanYazi(new Date(yk.baslangic) - Date.now());
+  }
+
+  function ciz() {
     if (typeof buyukKapat === "function") buyukKapat(true);
-    var hepsi = gecerliOyunlar();
-    ozetCiz(hepsi);
+    var bedava = gecerliOyunlar();
+    ozetCiz(bedava);
+    $("#sk-bedava").textContent = bedava.length;
+    $("#sk-indirim").textContent = (durum.veri.indirimler || []).length;
+    $("#sk-arsiv").textContent = (durum.veri.arsiv || []).length;
+    document.querySelectorAll(".r-sekme").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.sekme === durum.sekme)); });
+    ["bedava", "indirim", "arsiv"].forEach(function (k) { $("#panel-" + k).hidden = k !== durum.sekme; });
+    var sirala2 = $("#sirala");
+    sirala2.querySelector('option[value="bitis"]').textContent = durum.sekme === "indirim" ? "En büyük indirim" : durum.sekme === "arsiv" ? "En son biten" : "Önce bitecekler";
+    epicSayaciCiz();
+
+    var hepsi = sekmeListesi();
     cipleriCiz(hepsi);
-    var liste = sirala(hepsi.filter(function (o) { return durum.magaza === "hepsi" || o.magaza === durum.magaza; }));
-    var kutu = $("#kartlar");
-    kutu.innerHTML = "";
-    liste.forEach(function (o, i) { kutu.append(kartCiz(o, i)); });
-    $("#bos").hidden = liste.length > 0;
+    turSeceneginiCiz(hepsi);
+    var liste = suz(hepsi);
+    if (durum.sekme === "indirim") indirimleriCiz(sirala(liste));
+    else if (durum.sekme === "arsiv") arsiviCiz(durum.sirala === "bitis" ? liste : sirala(liste));
+    else {
+      var kutu = $("#kartlar");
+      kutu.innerHTML = "";
+      sirala(liste).forEach(function (o, i) { kutu.append(kartCiz(o, i)); });
+      $("#bos").hidden = liste.length > 0;
+      $("#bos").textContent = bedava.length ? "Bu süzgeçlere uyan bedava oyun yok." : "Şu an doğrulanmış bedava oyun yok. Bir sonraki kontrolde yeniden bakılacak.";
+    }
     saatiIslet();
+  }
+  var kartlariCiz = ciz;
+
+  function fiyatSatiri(o) {
+    var d = document.createElement("div"); d.className = "r-i-fiyat";
+    var eski = document.createElement("s"); eski.textContent = fiyatYazisi(o.normal_fiyat).eski;
+    var yeni = document.createElement("b");
+    var sf = o.simdiki_fiyat;
+    yeni.textContent = sf.para === "TRY" ? tlBicim.format(sf.tutar) : usdBicim.format(sf.tutar);
+    d.append(eski, yeni);
+    if (sf.para !== "TRY") { var tl = tlKarsiligi(sf); if (tl) { var k = document.createElement("small"); k.textContent = "≈ " + tlBicim.format(tl); d.append(k); } }
+    return d;
+  }
+
+  function indirimleriCiz(liste) {
+    var kutu = $("#indirimler"); kutu.innerHTML = "";
+    liste.slice(0, 90).forEach(function (o, i) {
+      var a = document.createElement("a");
+      a.className = "r-indirim"; a.href = o.link; a.target = "_blank"; a.rel = "noopener";
+      a.dataset.magaza = o.magaza; a.style.setProperty("--sira", Math.min(i, 20));
+      var g = document.createElement("div"); g.className = "r-i-gorsel";
+      var im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+      im.addEventListener("error", function () { g.classList.add("yedek"); g.dataset.ad = o.baslik; }, { once: true });
+      if (o.gorsel) im.src = o.gorsel; else { g.classList.add("yedek"); g.dataset.ad = o.baslik; }
+      var yuzde = document.createElement("span"); yuzde.className = "r-i-yuzde"; yuzde.textContent = "-%" + o.indirim;
+      var mz = document.createElement("span"); mz.className = "r-magaza"; mz.innerHTML = SIMGE; mz.append((MAGAZA[o.magaza] || MAGAZA.diger).ad);
+      g.append(im, yuzde, mz);
+      var gv = document.createElement("div"); gv.className = "r-i-govde";
+      var h = document.createElement("h3"); h.textContent = o.baslik;
+      var rz = document.createElement("div"); rz.className = "r-rozetler"; gv.append(h, rz); rozetleriCiz(rz, o);
+      gv.append(fiyatSatiri(o));
+      a.append(g, gv); kutu.append(a);
+    });
+    $("#indirim-bos").hidden = liste.length > 0;
+  }
+
+  var gunBicim = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" });
+  function arsiviCiz(liste) {
+    var kutu = $("#arsiv"); kutu.innerHTML = "";
+    if (durum.veri.arsiv_baslangic) $("#arsiv-alt").textContent = "Süresi biten bedava oyunlar. Silinmez, burada tarihiyle kalır. Kayıtlar " + gunBicim.format(new Date(durum.veri.arsiv_baslangic)) + " tarihinden beri tutuluyor.";
+    liste.forEach(function (o) {
+      var li = document.createElement("li"); li.dataset.magaza = o.magaza;
+      var im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
+      if (o.gorsel) im.src = o.gorsel;
+      else im.style.visibility = "hidden";
+      im.addEventListener("error", function () { im.style.visibility = "hidden"; }, { once: true });
+      var d = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = o.baslik;
+      var sp = document.createElement("span");
+      var parca = [(MAGAZA[o.magaza] || MAGAZA.diger).ad];
+      if (o.normal_fiyat && typeof o.normal_fiyat === "object" && o.normal_fiyat.tutar) { var f = fiyatYazisi(o.normal_fiyat); parca.push("normalde " + f.eski + (o.normal_fiyat.para !== "TRY" && tlKarsiligi(o.normal_fiyat) ? " (≈ " + tlYuvarlak.format(tlKarsiligi(o.normal_fiyat)) + ")" : "")); }
+      if (o.toplam_sayi > 1) parca.push("kayıtlarımızda " + o.toplam_sayi + " kez bedava oldu");
+      sp.textContent = parca.join(" · ");
+      d.append(b, sp);
+      var t = document.createElement("time"); t.dateTime = o.bitti; t.textContent = gunBicim.format(new Date(o.bitti)) + "'de bitti";
+      var a = document.createElement("a"); a.href = o.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Mağaza sayfası →";
+      li.append(im, d, t, a); kutu.append(li);
+    });
+    $("#arsiv-bos").hidden = liste.length > 0;
+  }
+
+  function gecmisYazi(o) {
+    var g = o.gecmis;
+    if (!g) return "";
+    if (!g.onceki_sayi) {
+      var bas = durum.veri && durum.veri.arsiv_baslangic;
+      return bas ? gunBicim.format(new Date(bas)) + " tarihinden beri tuttuğumuz kayıtlarda önceki bedavası yok." : "";
+    }
+    return "Kayıtlarımıza göre daha önce " + g.onceki_sayi + " kez bedava oldu" + (g.son ? " (son: " + gunBicim.format(new Date(g.son)) + ")" : "") + ".";
   }
 
   function yakindaCiz() {
@@ -292,6 +444,11 @@
       else cubuk.parentElement.hidden = true;
     });
     document.querySelectorAll(".r-yk-geri").forEach(function (el) { el.textContent = kalanYazi(new Date(el.dataset.hedef) - simdi); });
+    var es = $("#epic-sayac");
+    if (es && !es.hidden && es.dataset.hedef) {
+      var kal = new Date(es.dataset.hedef) - simdi;
+      if (kal <= 0) { bitenVar = true; } else $("#epic-geri").textContent = kalanYazi(kal);
+    }
     var ilk = $("#oz-ilk");
     if (ilk.dataset.bitis) ilk.textContent = kalanYazi(new Date(ilk.dataset.bitis) - simdi);
     if (durum.veri) $("#canli-yazi").textContent = "Canlı · son kontrol " + oncedenYazi(durum.veri.son_kontrol);
@@ -313,7 +470,7 @@
       $("#canli").classList.remove("hata");
       var sk = new Date(v.son_kontrol);
       $("#son-kontrol").textContent = "Son kontrol: " + tarihBicim.format(sk) + (v.kur ? " · 1 $ = " + v.kur.USD_TRY.toLocaleString("tr-TR") + " TL (TCMB, " + v.kur.tarih + ")" : "");
-      kartlariCiz(); yakindaCiz(); supheliCiz();
+      ciz(); yakindaCiz(); supheliCiz();
       // Veri 3 saatten eskiyse dürüstçe söyle
       if (Date.now() - sk.getTime() > 3 * 3600 * 1000) {
         $("#canli").classList.add("hata");
@@ -428,6 +585,7 @@
     satir("Platform", (d.platformlar || []).join(", "));
     if (o.diller) satir("Türkçe", o.diller.turkce ? (o.diller.seslendirme ? "Arayüz, altyazı ve seslendirme" : "Var (arayüz / altyazı)") : "Yok");
     satir("Mağaza", m.ad);
+    if (o.gecmis) satir("Geçmiş", o.gecmis.onceki_sayi ? "Daha önce " + o.gecmis.onceki_sayi + " kez bedava oldu" : "Kayıtlarımızda ilk kez");
     if (kunye.children.length) govde.append(kunye);
 
     // Puanların ayrıntısı
@@ -564,9 +722,18 @@
     var c = e.target.closest(".r-cip");
     if (!c) return;
     durum.magaza = c.dataset.magaza;
-    kartlariCiz();
+    ciz();
   });
-  $("#sirala").addEventListener("change", function (e) { durum.sirala = e.target.value; kartlariCiz(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".r-sekme");
+    if (!t || !durum.veri) return;
+    durum.sekme = t.dataset.sekme; durum.magaza = "hepsi"; durum.tur = "";
+    durum.sirala = "bitis"; $("#sirala").value = "bitis";
+    ciz();
+  });
+  $("#sirala").addEventListener("change", function (e) { durum.sirala = e.target.value; ciz(); });
+  $("#tur").addEventListener("change", function (e) { durum.tur = e.target.value; ciz(); });
+  $("#puan").addEventListener("change", function (e) { durum.puan = +e.target.value; ciz(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) yukle(); });
 
   yukle();
