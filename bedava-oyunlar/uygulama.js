@@ -142,9 +142,15 @@
     if (o.turler) ana.push(o.turler);
     t.querySelector(".r-ana").textContent = ana.join(" · ");
     var ac = t.querySelector(".r-aciklama");
-    ac.textContent = o.aciklama || "";
-    if (o.aciklama_dil === "en" || (o.magaza !== "steam" && o.magaza !== "epic")) ac.lang = "en";
-    if (o.talep_notu) ac.textContent = (o.aciklama ? o.aciklama + " " : "") + o.talep_notu;
+    ac.textContent = (o.aciklama || "") + (o.talep_notu ? (o.aciklama ? " " : "") + o.talep_notu : "");
+    if (o.aciklama_dil === "en") ac.lang = "en";
+    if (o.makine_cevirisi) {
+      var mc = document.createElement("span");
+      mc.className = "r-mc"; mc.textContent = "Otomatik çeviri"; mc.tabIndex = 0;
+      mc.title = "Açık kaynak bir modelle otomatik çevrildi. Orijinal: " + (o.aciklama_orijinal || "");
+      ac.prepend(mc);
+    }
+    rozetleriCiz(t.querySelector(".r-rozetler"), o);
 
     var f = fiyatYazisi(o.normal_fiyat);
     t.querySelector(".r-eski").textContent = f.eski;
@@ -169,6 +175,41 @@
     var al = t.querySelector(".r-al");
     al.href = o.link;
     return t;
+  }
+
+  var sayiBicim = new Intl.NumberFormat("tr-TR");
+  function rozet(etiket, metin, sinif, link, ipucu) {
+    var el = document.createElement(link ? "a" : "span");
+    el.className = "r-rozet " + (sinif || "");
+    if (link) { el.href = link; el.target = "_blank"; el.rel = "noopener"; }
+    if (ipucu) el.title = ipucu;
+    if (etiket) { var b = document.createElement("b"); b.textContent = etiket; el.append(b); }
+    el.append(document.createTextNode(metin));
+    return el;
+  }
+
+  function rozetleriCiz(kutu, o) {
+    var d = o.diller;
+    if (d) {
+      var kaynak = "Kaynak: " + d.kaynak + (d.kaynak === "Steam sürümüne göre" ? " (bu mağazadaki sürüm farklı olabilir)" : "");
+      if (d.turkce) kutu.append(rozet("TR", d.seslendirme ? "Türkçe + seslendirme" : "Türkçe var", "tr-var", null, kaynak));
+      else kutu.append(rozet("TR", "Türkçe yok", "tr-yok", null, kaynak));
+    }
+    (o.puanlar || []).forEach(function (p) {
+      var karsilik = o.magaza !== "steam" && p.kaynak !== "GOG kullanıcıları" ? " · Steam sürümünün puanı" : "";
+      if (p.kaynak === "Steam kullanıcıları") {
+        var sinif = p.yuzde >= 80 ? "iyi" : p.yuzde >= 70 ? "orta-iyi" : p.yuzde >= 40 ? "orta" : "kotu";
+        kutu.append(rozet("%" + p.yuzde, p.etiket, "puan " + sinif, p.link,
+          "Steam kullanıcı incelemeleri: " + sayiBicim.format(p.adet) + " incelemenin %" + p.yuzde + "'i olumlu" + karsilik));
+      } else if (p.kaynak === "Metacritic") {
+        var s2 = p.puan >= 75 ? "iyi" : p.puan >= 50 ? "orta" : "kotu";
+        kutu.append(rozet(String(p.puan), "Metacritic", "mc " + s2, p.link, "Metacritic eleştirmen puanı (100 üzerinden)" + karsilik));
+      } else if (p.kaynak === "GOG kullanıcıları") {
+        kutu.append(rozet("★ " + String(p.puan).replace(".", ",") + "/5", "GOG", "puan gog", p.link,
+          "GOG kullanıcı puanı, " + sayiBicim.format(p.adet) + " değerlendirme"));
+      }
+    });
+    if (!kutu.children.length) kutu.remove();
   }
 
   function sirala(liste) {

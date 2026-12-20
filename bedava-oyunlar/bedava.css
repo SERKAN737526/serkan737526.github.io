@@ -96,6 +96,26 @@
 .r-ana { margin: -6px 0 0; font-size: .84rem; color: var(--accent-2); }
 .r-ana:empty { display: none; }
 .r-aciklama { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.r-rozetler { display: flex; flex-wrap: wrap; gap: 6px; }
+.r-rozet { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 8px; font-size: .76rem; font-weight: 600;
+  color: var(--text); background: rgba(14,16,21,.6); border: 1px solid var(--line); line-height: 1.5; white-space: nowrap; }
+a.r-rozet:hover { text-decoration: none; border-color: #4a536a; }
+.r-rozet b { padding: 0 6px; border-radius: 5px; font-weight: 800; font-size: .74rem; color: #0d1016; background: #9aa3b5; font-variant-numeric: tabular-nums; }
+.r-rozet.tr-var b { background: #e30a17; color: #fff; }
+.r-rozet.tr-var { border-color: rgba(227,10,23,.45); }
+.r-rozet.tr-yok { color: var(--muted); }
+.r-rozet.tr-yok b { background: #3a4152; color: #c5cbd8; }
+.r-rozet.iyi b { background: #66c0f4; }
+.r-rozet.orta-iyi b { background: #8fc7e8; }
+.r-rozet.orta b { background: #b9a074; }
+.r-rozet.kotu b { background: #c35c4a; color: #fff; }
+.r-rozet.mc.iyi b { background: #00ce7a; }
+.r-rozet.mc.orta b { background: #ffbd3f; }
+.r-rozet.mc.kotu b { background: #ff6874; }
+.r-rozet.gog b { background: var(--gog); color: #1a0d2a; }
+.r-mc { position: relative; display: inline-block; font-size: .64rem; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 1px 6px; margin-right: 6px; border-radius: 4px;
+  color: var(--accent-2); border: 1px solid rgba(79,209,197,.4); vertical-align: 1px; cursor: help; }
+.r-aciklama:has(.r-mc) { -webkit-line-clamp: 4; }
 .r-aciklama[lang="en"]::before { content: "EN"; font-size: .64rem; font-weight: 800; letter-spacing: .5px; padding: 1px 5px; margin-right: 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
 
 .r-bilgi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 0; }

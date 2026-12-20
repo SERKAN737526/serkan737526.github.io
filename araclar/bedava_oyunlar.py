@@ -111,6 +111,7 @@ def metin_kisalt(s: str | None, n: int = 260) -> str:
     if not s:
         return ""
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    s = re.sub(r"([a-z0-9][.!?])([A-Z])", r"\1 \2", s)  # "game.All" -> "game. All"
     s = re.sub(r"\s+", " ", s).strip()
     if len(s) <= n:
         return s
@@ -145,6 +146,16 @@ def tcmb_kuru() -> dict | None:
 def gamerpower_listesi() -> list[dict]:
     veri = getir_json("https://www.gamerpower.com/api/giveaways?platform=pc&type=game")
     return veri if isinstance(veri, list) else []
+
+
+REKLAM_CUMLESI = re.compile(r"(free to keep|for free|free via|free on|giveaway|limited time|right now|claim it|grab it|check it out|give it a try)", re.I)
+
+
+def gp_aciklama(metin: str | None) -> str:
+    """GamerPower açıklamasından 'şimdi bedava al!' gibi tanıtım cümlelerini ayıklar, oyunu anlatan kısmı bırakır."""
+    cumleler = re.split(r"(?<=[.!?])\s+", html.unescape(metin or "").strip())
+    kalan = [c for c in cumleler if c and not REKLAM_CUMLESI.search(c)]
+    return metin_kisalt(" ".join(kalan) or metin)
 
 
 def gp_dolar(worth: str | None) -> float | None:
@@ -203,6 +214,7 @@ def epic_oyunlari() -> tuple[list[dict], list[dict], set[str]]:
             "magaza": "epic",
             "baslik": baslik,
             "aciklama": metin_kisalt(e.get("description")),
+            "aciklama_dil": "tr" if turkce_mi(e.get("description") or "") else "en",
             "gorsel": _epic_gorsel(e),
             "link": f"https://store.epicgames.com/tr/p/{slug}" if slug and not gizemli else "https://store.epicgames.com/tr/free-games",
             "tur": "Eklenti" if e.get("offerType") in ("ADD_ON", "DLC") else "Oyun",
@@ -226,6 +238,7 @@ def epic_oyunlari() -> tuple[list[dict], list[dict], set[str]]:
                 if gizemli:
                     o["baslik"] = "Gizemli oyun"
                     o["aciklama"] = "Epic hangi oyun olduğunu açılış anında gösteriyor."
+                    o["aciklama_dil"] = "tr"
                 o["normal_fiyat"] = fiyat(orijinal, para, kaynak="Epic Games Store") if orijinal > 0 else None
                 yakinda.append(o)
     return simdi, yakinda, sluglar
@@ -243,8 +256,98 @@ def steam_arama_adaylari() -> set[int]:
     return {int(x) for x in re.findall(r'data-ds-appid="(\d+)"', veri.get("results_html", ""))}
 
 
+_STEAM_SAYFA: dict[tuple[int, str], str] = {}
+_STEAM_DETAY: dict[int, dict] = {}
+
+
+def _steam_sayfa(appid: int, dil: str = "turkish") -> str:
+    k = (appid, dil)
+    if k not in _STEAM_SAYFA:
+        _STEAM_SAYFA[k] = getir(f"https://store.steampowered.com/app/{appid}/?cc=tr&l={dil}", cerez=STEAM_CEREZ).decode("utf-8", "ignore")
+    return _STEAM_SAYFA[k]
+
+
+def _steam_detay(appid: int) -> dict:
+    if appid not in _STEAM_DETAY:
+        v = getir_json(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=tr&l=turkish")
+        kayit = v.get(str(appid)) or {}
+        _STEAM_DETAY[appid] = (kayit.get("data") or {}) if kayit.get("success") else {}
+    return _STEAM_DETAY[appid]
+
+
+TR_KELIMELER = {"ve", "bir", "bu", "için", "ile", "olan", "oyun", "oyunu", "daha", "gibi", "her", "çok", "sen", "sizi"}
+
+
+def turkce_mi(metin: str) -> bool:
+    kelimeler = re.findall(r"\w+", (metin or "").lower())
+    if not kelimeler:
+        return False
+    tr = sum(1 for k in kelimeler if k in TR_KELIMELER) + 2 * len(re.findall(r"[ğışĞİŞ]", metin))
+    return tr / len(kelimeler) > 0.08
+
+
+def steam_diller(d: dict) -> dict | None:
+    """appdetails 'supported_languages' alanından Türkçe desteğini okur (l=turkish ile Türkçe gelir)."""
+    ham = d.get("supported_languages")
+    if not ham:
+        return None
+    parcalar = [p.strip() for p in re.split(r",|<br>", ham) if p.strip()]
+    for p in parcalar:
+        temiz = re.sub(r"<[^>]+>", "", p).replace("*", "").strip()
+        if temiz in ("Türkçe", "Turkish"):
+            return {"turkce": True, "seslendirme": "*" in p, "kaynak": "Steam"}
+    return {"turkce": False, "seslendirme": False, "kaynak": "Steam"}
+
+
+def steam_puanlari(appid: int, d: dict) -> list[dict]:
+    puanlar = []
+    sayfa = guvenli(f"steam sayfa {appid}", _steam_sayfa, appid, varsayilan="") or ""
+    # Mağaza sayfasındaki "Tüm incelemeler" satırı: "Bu oyun için yazılan 5,542 adet kullanıcı incelemesinden %95 kadarı olumlu."
+    for m in re.finditer(r'user_reviews_summary_row"[^>]*data-tooltip-html="([^"]+)"(.*?)</a>', sayfa, re.S):
+        ipucu = html.unescape(m.group(1))
+        t = re.search(r"Bu oyun için yazılan ([\d.,]+) adet kullanıcı incelemesinden %(\d+)", ipucu)
+        ozet = re.search(r'game_review_summary[^"]*"[^>]*>([^<]+)<', m.group(2))
+        if t and ozet:
+            puanlar.append({"kaynak": "Steam kullanıcıları", "etiket": ozet.group(1).strip(), "yuzde": int(t.group(2)),
+                            "adet": int(re.sub(r"[.,]", "", t.group(1))), "link": f"https://store.steampowered.com/app/{appid}/#app_reviews_hash"})
+            break
+    mc = d.get("metacritic") or {}
+    if mc.get("score"):
+        puanlar.append({"kaynak": "Metacritic", "puan": int(mc["score"]), "olcek": 100, "link": (mc.get("url") or "").split("?")[0] or None})
+    return puanlar
+
+
+def steam_zenginlestir(appid: int, *, karsilik: bool = False) -> dict:
+    """Bir Steam oyunu için Türkçe açıklama, Türkçe dil desteği ve puanları toplar."""
+    d = guvenli(f"steam detay {appid}", _steam_detay, appid, varsayilan={}) or {}
+    if not d:
+        return {}
+    acik = metin_kisalt(d.get("short_description"))
+    ek = {"diller": steam_diller(d), "puanlar": steam_puanlari(appid, d)}
+    if acik:
+        ek["aciklama"] = acik
+        ek["aciklama_dil"] = "tr" if turkce_mi(acik) else "en"
+    if karsilik:
+        ek["steam_karsiligi"] = {"appid": appid, "ad": d.get("name"), "link": f"https://store.steampowered.com/app/{appid}/"}
+        if ek.get("diller"):
+            ek["diller"]["kaynak"] = "Steam sürümüne göre"
+    return ek
+
+
+def steam_karsiligi_bul(baslik: str) -> int | None:
+    """Epic/GOG/itch oyununun Steam'deki aynı adlı sürümünü bulur (puan ve Türkçe bilgisi için)."""
+    if not baslik:
+        return None
+    v = getir_json("https://store.steampowered.com/api/storesearch/?" + urllib.parse.urlencode({"term": baslik, "cc": "tr", "l": "turkish"}))
+    hedef = normal_ad(baslik)
+    for o in v.get("items") or []:
+        if o.get("type") == "app" and normal_ad(o.get("name", "")) == hedef:
+            return int(o["id"])
+    return None
+
+
 def _steam_bitis(appid: int) -> datetime | None:
-    sayfa = getir(f"https://store.steampowered.com/app/{appid}/?cc=tr&l=english", cerez=STEAM_CEREZ).decode("utf-8", "ignore")
+    sayfa = _steam_sayfa(appid, "english")
     # 1. tercih: sayfaya gömülü satın alma verisindeki kesin zaman damgası
     damgalar = [int(x) for x in re.findall(r"free_to_keep_ends(?:&quot;|\")\s*:\s*(\d{9,11})", sayfa)]
     damgalar = [d for d in damgalar if d > SIMDI.timestamp()]
@@ -269,11 +372,9 @@ def _steam_bitis(appid: int) -> datetime | None:
 
 
 def steam_dogrula(appid: int, ipucu: dict | None = None) -> dict | None:
-    v = getir_json(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc=tr&l=turkish")
-    kayit = v.get(str(appid)) or {}
-    if not kayit.get("success"):
+    d = _steam_detay(appid)
+    if not d:
         return None
-    d = kayit.get("data") or {}
     po = d.get("price_overview") or {}
     if not (po.get("discount_percent") == 100 and (po.get("initial") or 0) > 0):
         return None  # mağaza şu an %100 indirim göstermiyor: ücretsiz deme
@@ -285,7 +386,7 @@ def steam_dogrula(appid: int, ipucu: dict | None = None) -> dict | None:
     return {
         "magaza": "steam",
         "baslik": d.get("name") or (ipucu or {}).get("baslik") or f"Steam #{appid}",
-        "aciklama": metin_kisalt(d.get("short_description")),
+        **steam_zenginlestir(appid),
         "turler": turler,
         "tur": "Eklenti" if d.get("type") == "dlc" else "Oyun",
         "ana_oyun": ana,
@@ -332,6 +433,16 @@ def gog_hediyesi() -> dict | None:
                         normal = fiyat(int(t.group(1)) / 100, "TRY", kaynak="GOG (Türkiye)")
             aciklama = ((ayrinti.get("description") or {}).get("lead")) or ((ayrinti.get("description") or {}).get("full"))
             slug = urun.get("slug")
+            diller = None
+            if isinstance(ayrinti.get("languages"), dict):
+                diller = {"turkce": "tr" in ayrinti["languages"], "seslendirme": None, "kaynak": "GOG"}
+            puanlar = []
+            katalog = guvenli("gog puan", getir_json, "https://catalog.gog.com/v1/catalog?" + urllib.parse.urlencode(
+                {"limit": 10, "query": "like:" + (urun.get("title") or ""), "countryCode": "TR", "locale": "en-US", "currencyCode": "USD"}), varsayilan={}) or {}
+            for k in katalog.get("products") or []:
+                if str(k.get("id")) == str(pid) and k.get("reviewsCount"):
+                    puanlar.append({"kaynak": "GOG kullanıcıları", "puan": round(k["reviewsRating"] / 10, 1), "olcek": 5,
+                                    "adet": k["reviewsCount"], "link": f"https://www.gog.com/en/game/{slug}#reviews"})
             return {
                 "magaza": "gog",
                 "baslik": urun.get("title"),
@@ -341,6 +452,9 @@ def gog_hediyesi() -> dict | None:
                 "gorsel": urun.get("coverHorizontal"),
                 "link": f"https://www.gog.com/en/game/{slug}" if slug else "https://www.gog.com/en/",
                 "talep_notu": "GOG ana sayfasındaki hediye kutusundan alınır.",
+                "aciklama_dil": "tr" if turkce_mi(aciklama or "") else "en",
+                "diller": diller,
+                "puanlar": puanlar,
                 "normal_fiyat": normal,
                 "simdiki_fiyat": fiyat(0, "TRY", kaynak="GOG hediye bölümü"),
                 "bitis": iso(bitis),
@@ -375,6 +489,7 @@ def itch_dogrula(magaza_url: str, ipucu: dict) -> dict | None:
         "magaza": "itch",
         "baslik": d.get("title") or ipucu.get("baslik"),
         "aciklama": ipucu.get("aciklama", ""),
+        "aciklama_dil": "en",
         "turler": ", ".join((d.get("tags") or [])[:3]),
         "tur": "Oyun",
         "gorsel": d.get("cover_image") or ipucu.get("gorsel"),
@@ -423,8 +538,19 @@ def main(cikti_yolu: str) -> int:
             if usd:
                 o["normal_fiyat"] = fiyat(usd, "USD", kaynak="GamerPower (ABD fiyatı)", yaklasik=True)
         if gp and (not o.get("aciklama") or normal_ad(o["aciklama"]) == normal_ad(o["baslik"] or "")):
-            o["aciklama"] = metin_kisalt(gp.get("description"))
+            o["aciklama"] = gp_aciklama(gp.get("description"))
             o["aciklama_dil"] = "en"
+        if o["magaza"] != "steam":
+            appid = guvenli("steam karşılığı", steam_karsiligi_bul, o["baslik"])
+            if appid:
+                ek = steam_zenginlestir(appid, karsilik=True)
+                o["steam_karsiligi"] = ek.get("steam_karsiligi")
+                o["puanlar"] = (o.get("puanlar") or []) + [p for p in ek.get("puanlar") or [] if p["kaynak"] not in {q["kaynak"] for q in o.get("puanlar") or []}]
+                if not o.get("diller") and ek.get("diller"):
+                    o["diller"] = ek["diller"]
+                # Mağazanın kendi açıklaması Türkçe değilse Steam'in (varsa Türkçe) açıklamasını tercih et
+                if ek.get("aciklama") and (o.get("aciklama_dil") != "tr") and (ek.get("aciklama_dil") == "tr" or o["magaza"] in ("epic", "itch")):
+                    o["aciklama"], o["aciklama_dil"] = ek["aciklama"], ek["aciklama_dil"]
         if gp:
             o["gamerpower"] = gp.get("gamerpower_url")
             o.setdefault("baslangic", iso(_gp_tarih(gp.get("published_date"))))
@@ -463,7 +589,7 @@ def main(cikti_yolu: str) -> int:
         magaza = magaza_bul(hedef)
         ipucu = {
             "gp": g, "baslik": re.sub(r"\s*\((?:[^)]*)\)\s*(Key\s*)?Giveaway\s*$", "", g.get("title", "")).strip(),
-            "aciklama": metin_kisalt(g.get("description")), "gorsel": g.get("image") or g.get("thumbnail"),
+            "aciklama": gp_aciklama(g.get("description")), "gorsel": g.get("image") or g.get("thumbnail"),
         }
         if magaza == "steam":
             m = re.search(r"/app/(\d+)", hedef or "")
