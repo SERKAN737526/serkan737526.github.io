@@ -7,7 +7,6 @@
   var panel = document.getElementById("panel");
   var rapor = document.getElementById("rapor");
   var sifre = null;
-  var OYUNLAR = { "/metro/": "Temelden Şehre", "/dental-reality/": "Dentist Simulator", "/bir-hayat-bir-sehir/": "Bir Hayat, Bir Şehir", "/streetline-anatolia/": "Streetline Anatolia", "/fotoform-dene/": "Fotoform denemesi" };
 
   function oku(d) { try { return d.getItem(ANAHTAR); } catch (e) { return null; } }
   function yaz(d, v) { try { if (v) d.setItem(ANAHTAR, v); else d.removeItem(ANAHTAR); } catch (e) {} }
