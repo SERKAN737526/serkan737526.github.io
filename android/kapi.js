@@ -53,8 +53,11 @@ async function kapidanGec() {
 	// Hatirlanmayan (ya da eski anahtara ait) kayit silinir.
 	await kasa("readwrite", (s) => s.delete(KAYIT)).catch(() => {});
 	const form = $("kapiForm"), giris = $("sifre"), hata = $("kapiHata"), dugme = form.querySelector("button");
-	const cihaz = bilgi.cihaz ? (await kasa("readonly", (s) => s.get(CIHAZ)).catch(() => undefined))?.anahtar : null;
-	if (bilgi.cihaz && !cihaz) {
+	// Kilitler: cihaz anahtari isteyen (kisa sifre) ve istemeyen (uzun sifre). Bu tarayicida
+	// cihaz anahtari yoksa yalnizca cihazsiz kilitler denenir.
+	const cihaz = (await kasa("readonly", (s) => s.get(CIHAZ)).catch(() => undefined))?.anahtar ?? null;
+	const kilitler = (bilgi.kilitler ?? [bilgi]).filter((k) => !k.cihaz || cihaz);
+	if (!kilitler.length) {
 		giris.disabled = true; dugme.disabled = true; $("hatirla").disabled = true;
 		hata.textContent = "Bu tarayıcı henüz tanıtılmamış. Sayfayı, size verilen özel kısayolla bir kez açın.";
 		return new Promise(() => { /* kilitli kalir */ });
@@ -68,12 +71,15 @@ async function kapidanGec() {
 			hata.textContent = "Denetleniyor…";
 			(async () => {
 				const ham = await crypto.subtle.importKey("raw", new TextEncoder().encode(giris.value.trim()), "PBKDF2", false, ["deriveBits"]);
-				let k = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: onaltiCoz(bilgi.tuz), iterations: bilgi.tur, hash: "SHA-256" }, ham, 256);
-				if (cihaz) k = await crypto.subtle.sign("HMAC", cihaz, k);
-				const kek = await crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]);
-				const s = onaltiCoz(bilgi.sarili);
 				let dek;
-				try { dek = await crypto.subtle.decrypt({ name: "AES-GCM", iv: s.subarray(0, 12) }, kek, s.subarray(12)); } catch { return false; }
+				for (const kilit of kilitler) {
+					let k = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: onaltiCoz(kilit.tuz), iterations: kilit.tur, hash: "SHA-256" }, ham, 256);
+					if (kilit.cihaz) k = await crypto.subtle.sign("HMAC", cihaz, k);
+					const kek = await crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]);
+					const s = onaltiCoz(kilit.sarili);
+					try { dek = await crypto.subtle.decrypt({ name: "AES-GCM", iv: s.subarray(0, 12) }, kek, s.subarray(12)); break; } catch { /* bu kilit degil */ }
+				}
+				if (!dek) return false;
 				const anahtar = await crypto.subtle.importKey("raw", dek, "AES-GCM", false, ["decrypt"]);
 				await kasa("readwrite", (kutu) => kutu.put({ kimlik: bilgi.kimlik, anahtar }, KAYIT));
 				// "Bu bilgisayarda hatirla": bu tarayicida bir daha sorulmaz; isaretli degilse yalnizca bu sekme.
