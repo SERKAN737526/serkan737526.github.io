@@ -12,7 +12,12 @@
 //    derleyip yanitlar; indirilen (sifreli) parcalari tarayicinin kalici onbelleginde tutar.
 const KAPSAM = new URL(self.registration.scope);
 const IMAJ = new URL("../android-imaj/", KAPSAM).href;
-const DISKLER = { sistem: "sistem-2", veri: "veri-2" };
+// Kayit ayri bir depoda durur: GitHub Pages bir siteyi yaklasik 1 GB ile sinirlar.
+const KAYIT = new URL("../android-kayit/", KAPSAM).href;
+const kok = (ad) => (ad === "anlik" ? KAYIT : IMAJ);
+// "anlik": acik bir telefonun kaydi (anlik goruntu); varsa sayfa telefonu bastan acmak
+// yerine bu kayittan surdurur. Disk degil ama ayni parcali, sifreli bicimde durur.
+const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-1" };
 const ONBELLEK = "android-imaj-3";
 // Sifresiz dosyalar (kapi). "deneme" ile baslayanlar yalnizca yerel sinamada vardir.
 const ACIK = new Set(["", "index.html", "sw.js", "kapi.js", "anahtar.json", ".nojekyll"]);
@@ -134,7 +139,7 @@ const listeler = new Map(); // ad -> Promise<liste>
 function liste(ad) {
 	let p = listeler.get(ad);
 	if (!p) {
-		p = fetch(`${IMAJ}${DISKLER[ad]}/liste.json`, { cache: "no-cache" }).then((y) => {
+		p = fetch(`${kok(ad)}${DISKLER[ad]}/liste.json`, { cache: "no-cache" }).then((y) => {
 			if (!y.ok) throw new Error(`${ad} listesi: HTTP ${y.status}`);
 			return y.json();
 		});
@@ -201,7 +206,9 @@ async function parcaAl(ad, l, i) {
 	const uzunluk = Math.min(l.parca, l.boyut - i * l.parca);
 	const d = l.durum[i];
 	if (d === "0") return uzunluk <= SIFIR.length ? SIFIR.subarray(0, uzunluk) : new Uint8Array(uzunluk);
-	const { y, hazir } = await indir(`${IMAJ}${DISKLER[ad]}/p${String(i).padStart(6, "0")}.bin`);
+	// Kayit ayni klasor adiyla yenilenebilir: adresine icerik ozeti eklenir ki tarayicidaki eski kopya kullanilmasin.
+	const ek = ad === "anlik" && l.sha256 ? `?v=${l.sha256.slice(0, 16)}` : "";
+	const { y, hazir } = await indir(`${kok(ad)}${DISKLER[ad]}/p${String(i).padStart(6, "0")}.bin${ek}`);
 	let ham = new Uint8Array(await y.arrayBuffer());
 	// Ayni parca bellekten dusup yeniden okunursa ikinci kez sayilmaz.
 	const k = `${ad}/${i}`;
@@ -228,6 +235,10 @@ async function disk(ad, istek) {
 			"accept-ranges": "bytes",
 			"cache-control": "no-store",
 		};
+		// Sabit etiket: motor, yazilabilir diski kayda (anlik goruntu) baglayabilmek icin her
+		// araligin ayni icerikten geldigini bu etiketle denetler. Icerigin SHA-256'sidir.
+		if (l.sha256) basliklar.etag = `"${l.sha256}"`;
+		if (l.ek) basliklar["x-liste-ek"] = JSON.stringify({ ...l.ek, indirme: l.dosyaBayt });
 		if (istek.method === "HEAD") return new Response(null, { status: 206, headers: basliklar });
 		if (istekler.length < 20000) { istekler.push([ad, a, b]); bildir(); }
 		const P = l.parca, i0 = Math.floor(a / P), i1 = Math.floor(b / P);
