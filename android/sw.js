@@ -14,10 +14,14 @@ const KAPSAM = new URL(self.registration.scope);
 const IMAJ = new URL("../android-imaj/", KAPSAM).href;
 // Kayit ayri bir depoda durur: GitHub Pages bir siteyi yaklasik 1 GB ile sinirlar.
 const KAYIT = new URL("../android-kayit/", KAPSAM).href;
-const kok = (ad) => (ad === "anlik" ? KAYIT : IMAJ);
+// "hafif": az bellekli bilgisayarlar icin ikinci, kucuk kayit (1024 MB, 2 islemci).
+const KAYITLAR = new Set(["anlik", "hafif"]);
+const kok = (ad) => (KAYITLAR.has(ad) ? KAYIT : IMAJ);
 // "anlik": acik bir telefonun kaydi (anlik goruntu); varsa sayfa telefonu bastan acmak
 // yerine bu kayittan surdurur. Disk degil ama ayni parcali, sifreli bicimde durur.
-const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-1" };
+// anlik-3: 22 Aralik 2026'da yeniden alindi (Turkce, animasyonlar kapali, Turkce harf tuslari yuklu).
+// anlik-1 (Ingilizce, hazirliksiz ilk kayit) artik kullanilmiyor.
+const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-3", hafif: "anlik-2" };
 const ONBELLEK = "android-imaj-3";
 // Sifresiz dosyalar (kapi). "deneme" ile baslayanlar yalnizca yerel sinamada vardir.
 const ACIK = new Set(["", "index.html", "sw.js", "kapi.js", "anahtar.json", ".nojekyll"]);
@@ -212,7 +216,7 @@ async function parcaAl(ad, l, i) {
 	const d = l.durum[i];
 	if (d === "0") return uzunluk <= SIFIR.length ? SIFIR.subarray(0, uzunluk) : new Uint8Array(uzunluk);
 	// Kayit ayni klasor adiyla yenilenebilir: adresine icerik ozeti eklenir ki tarayicidaki eski kopya kullanilmasin.
-	const ek = ad === "anlik" && l.sha256 ? `?v=${l.sha256.slice(0, 16)}` : "";
+	const ek = KAYITLAR.has(ad) && l.sha256 ? `?v=${l.sha256.slice(0, 16)}` : "";
 	const { y, hazir } = await indir(`${kok(ad)}${DISKLER[ad]}/p${String(i).padStart(6, "0")}.bin${ek}`);
 	let ham = new Uint8Array(await y.arrayBuffer());
 	// Ayni parca bellekten dusup yeniden okunursa ikinci kez sayilmaz.
