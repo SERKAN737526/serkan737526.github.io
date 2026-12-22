@@ -26,6 +26,10 @@ const YALITIM = {
 	"cross-origin-opener-policy": "same-origin",
 	"cross-origin-resource-policy": "same-origin",
 };
+// Sayfalarimiz baska sitelerin cercevesinde (iframe) acilmasin. GitHub Pages baslik ayarlatmadigi
+// icin bunu da isci ekler; yalnizca belge (sayfa) yanitlarina konur.
+const CERCEVE = { "content-security-policy": "frame-ancestors 'self'", "x-frame-options": "SAMEORIGIN" };
+const belgeMi = (istek) => istek.mode === "navigate" || istek.destination === "document";
 const GOVDESIZ = [101, 204, 205, 304];
 const TURLER = {
 	js: "text/javascript", mjs: "text/javascript", wasm: "application/wasm", json: "application/json",
@@ -58,6 +62,7 @@ async function yalit(istek) {
 	if (y.status === 0) return y; // yonlendirme vb.: oldugu gibi
 	const b = new Headers(y.headers);
 	for (const [k, v] of Object.entries(YALITIM)) b.set(k, v);
+	if (belgeMi(istek)) for (const [k, v] of Object.entries(CERCEVE)) b.set(k, v);
 	return new Response(GOVDESIZ.includes(y.status) ? null : y.body, { status: y.status, statusText: y.statusText, headers: b });
 }
 
@@ -119,7 +124,7 @@ async function sifreli(yol, istek) {
 			for (const [k, d] of Object.entries(YALITIM)) b.set(k, d);
 			return new Response(GOVDESIZ.includes(v.status) ? null : await v.clone().arrayBuffer(), { status: v.status, statusText: v.statusText, headers: b });
 		}
-		const basliklar = { ...YALITIM, "content-type": TURLER[(/\.([a-z0-9]+)$/i.exec(yol) || [])[1]] || "application/octet-stream", "accept-ranges": "bytes" };
+		const basliklar = { ...YALITIM, ...(belgeMi(istek) ? CERCEVE : {}), "content-type": TURLER[(/\.([a-z0-9]+)$/i.exec(yol) || [])[1]] || "application/octet-stream", "accept-ranges": "bytes" };
 		const r = /^bytes=(\d+)-(\d*)$/.exec(aralik ?? "");
 		if (r) {
 			const a = Number(r[1]), b = Math.min(v.length - 1, r[2] === "" ? v.length - 1 : Number(r[2]));
