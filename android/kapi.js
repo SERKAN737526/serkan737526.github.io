@@ -136,13 +136,25 @@ function sorun(baslik, metin) {
 	const adres = new URL(GIRIS, location.href).href;
 	try { await import(adres); }
 	catch (h) {
-		// 23 Aralik 2026'da bir kez goruldu, yeniden uretilemedi: sayfa kodu "Invalid or unexpected
-		// token" ile yuklenemedi (isci o an cozulmemis icerik vermis olabilir). Kod AYRISTIRILAMADIYSA
-		// hicbir satiri calismamistir; bir kez, baska adresle (tarayici ilk sonucu saklar) yeniden denenir.
-		if (!(h instanceof SyntaxError)) throw h;
-		await new Promise((r) => setTimeout(r, 700));
-		await import(`${adres}?yeniden=1`);
+		if (h instanceof SyntaxError) {
+			// 23 Aralik 2026'da bir kez goruldu, yeniden uretilemedi: sayfa kodu "Invalid or unexpected
+			// token" ile yuklenemedi (isci o an cozulmemis icerik vermis olabilir). Kod AYRISTIRILAMADIYSA
+			// hicbir satiri calismamistir; bir kez, baska adresle (tarayici ilk sonucu saklar) yeniden denenir.
+			await new Promise((r) => setTimeout(r, 700));
+			await import(`${adres}?yeniden=1`);
+		} else {
+			// Kod dosyasi BULUNAMADI: tarayici sayfanin eski kopyasini saklamis, site ise guncellenmis
+			// olabilir (eski kod dosyasi artik yok; yerelde 23 Aralik 2026'da boyle goruldu). Sayfa bir kez,
+			// tarayicinin sakladigi kopya atlanarak yeniden yuklenir.
+			let denendi = true;
+			try { denendi = sessionStorage.getItem("ak-eski") === "1"; sessionStorage.setItem("ak-eski", "1"); } catch { /* depolama kapali: yeniden deneme yok */ }
+			if (denendi) throw h;
+			try { await fetch(location.href, { cache: "reload" }); } catch { /* ag yoksa yeniden yukleme de bir sey degistirmez */ }
+			location.reload();
+			return;
+		}
 	}
+	try { sessionStorage.removeItem("ak-eski"); } catch { /* onemli degil */ }
 })().catch((h) => {
 	document.body.classList.remove("kilitli");
 	sorun("Sayfa açılamadı", h instanceof Error ? h.message : String(h));
