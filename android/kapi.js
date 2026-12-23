@@ -133,7 +133,16 @@ function sorun(baslik, metin) {
 		return;
 	}
 	if (!GIRIS) throw new Error("sayfa kodu adresi bulunamadı");
-	await import(new URL(GIRIS, location.href).href);
+	const adres = new URL(GIRIS, location.href).href;
+	try { await import(adres); }
+	catch (h) {
+		// 23 Aralik 2026'da bir kez goruldu, yeniden uretilemedi: sayfa kodu "Invalid or unexpected
+		// token" ile yuklenemedi (isci o an cozulmemis icerik vermis olabilir). Kod AYRISTIRILAMADIYSA
+		// hicbir satiri calismamistir; bir kez, baska adresle (tarayici ilk sonucu saklar) yeniden denenir.
+		if (!(h instanceof SyntaxError)) throw h;
+		await new Promise((r) => setTimeout(r, 700));
+		await import(`${adres}?yeniden=1`);
+	}
 })().catch((h) => {
 	document.body.classList.remove("kilitli");
 	sorun("Sayfa açılamadı", h instanceof Error ? h.message : String(h));

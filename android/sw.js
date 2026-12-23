@@ -46,6 +46,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
 	for (const ad of await caches.keys()) if (ad.startsWith("android-imaj-") && ad !== ONBELLEK) await caches.delete(ad);
 	await self.clients.claim();
+	void onbellekTemizle();
 })()));
 self.addEventListener("message", (e) => { if (e.data && e.data.tur === "anahtar") anahtarSozu = undefined; });
 
@@ -178,6 +179,32 @@ function bildir() {
 	});
 }
 
+// Kullanilmayan parcalari kalici onbellekten siler (inceleme bulgusu, 23 Aralik 2026): artik
+// kullanilmayan klasorler (or. eski kayit anlik-1) ve ayni klasorun eski surumu (?v= farkli).
+// Yoksa her kayit yenilemesinde ziyaretcinin tarayicisinda yuzlerce MB birikir, kota dolunca da
+// hicbir sey saklanamaz. Yalnizca imaj ve kayit depolarinin adresleri ele alinir.
+let temizlendi = false;
+async function onbellekTemizle() {
+	temizlendi = true;
+	const c = await caches.open(ONBELLEK).catch(() => null);
+	if (!c) return;
+	const gecerli = Object.keys(DISKLER).map((ad) => `${kok(ad)}${DISKLER[ad]}/`);
+	const surum = new Map(); // klasor adresi -> gecerli "?v=..." (listesi okunabilen kayitlar icin)
+	for (const ad of KAYITLAR) {
+		const l = await liste(ad).catch(() => null);
+		if (l && l.sha256) surum.set(`${kok(ad)}${DISKLER[ad]}/`, `?v=${l.sha256.slice(0, 16)}`);
+	}
+	let silinen = 0;
+	for (const istek of await c.keys().catch(() => [])) {
+		const u = istek.url;
+		if (!u.startsWith(IMAJ) && !u.startsWith(KAYIT)) continue;
+		const klasor = gecerli.find((g) => u.startsWith(g));
+		const v = klasor && surum.get(klasor);
+		if (!klasor || (v && !u.endsWith(v))) { await c.delete(istek).catch(() => false); silinen++; }
+	}
+	if (silinen) console.log(`[sw] onbellekten ${silinen} eski parca silindi`);
+}
+
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 async function indir(adres) {
 	const c = await caches.open(ONBELLEK).catch(() => null);
@@ -217,7 +244,18 @@ async function parcaAl(ad, l, i) {
 	if (d === "0") return uzunluk <= SIFIR.length ? SIFIR.subarray(0, uzunluk) : new Uint8Array(uzunluk);
 	// Kayit ayni klasor adiyla yenilenebilir: adresine icerik ozeti eklenir ki tarayicidaki eski kopya kullanilmasin.
 	const ek = KAYITLAR.has(ad) && l.sha256 ? `?v=${l.sha256.slice(0, 16)}` : "";
-	const { y, hazir } = await indir(`${kok(ad)}${DISKLER[ad]}/p${String(i).padStart(6, "0")}.bin${ek}`);
+	const adres = `${kok(ad)}${DISKLER[ad]}/p${String(i).padStart(6, "0")}.bin${ek}`;
+	try { return await parcaCoz(ad, l, i, d, uzunluk, await indir(adres)); }
+	catch (h) {
+		// Cozulemeyen ya da boyu tutmayan parca onbellekte KALMAZ (yoksa o ziyaretci her seferinde
+		// ayni bozuk parcayi okur). Bir kez de agdan yeniden denenir.
+		const c = await caches.open(ONBELLEK).catch(() => null);
+		if (c) await c.delete(adres).catch(() => false);
+		try { return await parcaCoz(ad, l, i, d, uzunluk, await indir(adres)); }
+		catch (h2) { if (c) await c.delete(adres).catch(() => false); throw h2; }
+	}
+}
+async function parcaCoz(ad, l, i, d, uzunluk, { y, hazir }) {
 	let ham = new Uint8Array(await y.arrayBuffer());
 	// Ayni parca bellekten dusup yeniden okunursa ikinci kez sayilmaz.
 	const k = `${ad}/${i}`;
@@ -230,6 +268,7 @@ async function parcaAl(ad, l, i) {
 
 async function disk(ad, istek) {
 	try {
+		if (!temizlendi) void onbellekTemizle(); // isci yeniden baslatildiysa bir kez daha
 		const l = await liste(ad);
 		const r = /^bytes=(\d+)-(\d*)$/.exec(istek.headers.get("range") ?? "");
 		if (!r) return new Response("Range gerekli", { status: 400, headers: YALITIM });
