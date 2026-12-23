@@ -17,6 +17,15 @@
 .sy-renkler button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; transition: transform .2s; }
 .sy-renkler button:hover { transform: scale(1.1); }
 .sy-renkler button[aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 3px var(--accent); }
+.sy-galeri { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sy-galeri button { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; width: 64px; height: 64px; cursor: pointer; background: none; }
+.sy-galeri button::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; color: #fff; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .2s; }
+.sy-galeri button:hover::after, .sy-galeri button:focus-visible::after { opacity: 1; }
+.sy-galeri img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sy-form label.sy-dosya { margin: 0; color: var(--text); cursor: pointer; position: relative; overflow: hidden; }
+.sy-form label.sy-dosya input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; padding: 0; }
+.sy-git { display: none; }
+
 .sy-onizleme { position: sticky; top: 76px; }
 .sy-cubuk { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .sy-cihaz { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
@@ -64,4 +73,4 @@
 .sy-sorun details p, .sy-sorun details ul { color: var(--muted); }
 @media (max-width: 860px) { .sy-adim > li { grid-template-columns: minmax(0, 1fr); padding: 62px 16px 16px; } }
 @media (prefers-reduced-motion: reduce) { .sy-hedef { animation: none; } }
-@media (max-width: 860px) { .sy-alan { grid-template-columns: minmax(0, 1fr); } .sy-onizleme { position: static; } .sy-cerceve { height: 70vh; } }
+@media (max-width: 860px) { .sy-git { display: block; position: sticky; bottom: 12px; text-align: center; z-index: 5; margin: 12px 0; } .sy-onizleme { scroll-margin-top: 80px; } .sy-alan { grid-template-columns: minmax(0, 1fr); } .sy-onizleme { position: static; } .sy-cerceve { height: 70vh; } }

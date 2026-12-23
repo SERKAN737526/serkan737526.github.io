@@ -13,10 +13,10 @@
   <link rel="canonical" href="https://serkan737526.github.io/site-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=7">
-  <link rel="stylesheet" href="stil.css?v=2">
+  <link rel="stylesheet" href="stil.css?v=3">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script src="rehber.js?v=1" defer></script>
 </head>
 <body>
@@ -43,6 +43,9 @@
         <fieldset><legend>1. Ne için?</legend><div id="sablonlar" class="sy-secim"></div></fieldset>
         <fieldset><legend>2. Görünüm</legend>
           <div id="temalar" class="sy-renkler"></div>
+          <label>Sayfa düzeni
+            <select name="duzen"><option value="orta">Ortalanmış</option><option value="kapak">Renkli kapak</option><option value="yan">Fotoğraf solda</option></select>
+          </label>
           <label>Yazı tipi
             <select name="yazi"><option value="sade">Sade</option><option value="klasik">Klasik (serifli)</option><option value="yumusak">Yumuşak</option></select>
           </label>
@@ -52,21 +55,30 @@
           <label><span id="e-alt">Kısa açıklama</span><input name="alt" maxlength="120"></label>
           <label>Fotoğraf ya da logo (isteğe bağlı)<input type="file" id="foto" accept="image/*"></label>
           <button class="btn sy-kucuk" type="button" id="foto-sil" hidden>Fotoğrafı kaldır</button>
+          <label>Galeri: en çok 6 fotoğraf (ürün, iş, anı)<input type="file" id="galeri" accept="image/*" multiple></label>
+          <div id="galeri-liste" class="sy-galeri"></div>
           <label>Hakkında<textarea name="hakkinda" rows="4" maxlength="1200"></textarea></label>
           <label><span id="e-liste-ad">Liste başlığı</span><input name="listeAd" maxlength="40"></label>
           <label><span id="e-liste">Liste (her satıra bir tane: Ad | açıklama)</span><textarea name="liste" rows="5" maxlength="2000"></textarea></label>
         </fieldset>
         <fieldset><legend>4. İletişim</legend>
           <p class="sy-not">Buraya yazdığın her şey yayınlanınca herkese açık olur. Ev adresi ya da kimlik bilgisi yazma.</p>
+          <label>Adres (işletme ya da etkinlik yeri; “Yol tarifi” düğmesi çıkar)<input name="adres" maxlength="160"></label>
+          <label>Çalışma saatleri (her satıra: Gün | saat)<textarea name="saat" rows="3" maxlength="400" placeholder="Pazartesi - Cumartesi | 09.00 - 19.00"></textarea></label>
           <label>E-posta<input name="eposta" type="email" maxlength="80"></label>
           <label>Telefon / WhatsApp (ülke koduyla, ör. 90…)<input name="tel" inputmode="tel" maxlength="20"></label>
           <label>Bağlantılar (her satıra: Ad | adres)<textarea name="baglanti" rows="3" maxlength="1000" placeholder="Instagram | https://instagram.com/…"></textarea></label>
           <label class="sy-onay"><input type="checkbox" name="imza" checked> Altta “Site Yap ile yapıldı” yazsın</label>
         </fieldset>
-        <button class="btn" type="button" id="sifirla">Baştan başla</button>
+        <div class="btns">
+          <button class="btn" type="button" id="sasirt">🎲 Görünümü karıştır</button>
+          <label class="btn sy-dosya">📂 Eski sayfamı aç<input type="file" id="ac" accept=".html,text/html"></label>
+          <button class="btn" type="button" id="sifirla">Baştan başla</button>
+        </div>
+        <p class="sy-not">Daha önce indirdiğin <code>index.html</code> dosyasını açıp kaldığın yerden düzenleyebilirsin.</p>
       </form>
 
-      <div class="sy-onizleme">
+      <div class="sy-onizleme" id="onizleme-alani">
         <div class="sy-cubuk">
           <div class="sy-cihaz" role="group" aria-label="Önizleme genişliği">
             <button type="button" class="sy-acik" data-cihaz="genis">Bilgisayar</button>
@@ -81,6 +93,8 @@
         <p id="durum" class="sy-not" role="status"></p>
       </div>
     </div>
+
+    <a class="btn primary sy-git" href="#onizleme-alani">Önizleme ve indir ↓</a>
 
     <section id="yayinla">
       <h2>GitHub'da nasıl yayınlanır?</h2>
