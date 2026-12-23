@@ -132,27 +132,43 @@ function sorun(baslik, metin) {
 		sorun("Bu tarayıcıda çalışmıyor", "Bu tarayıcı gereken özelliği (servis işçisi) sunmuyor; gizli pencere olabilir. Masaüstü Chrome ya da Edge'in normal penceresinde deneyin.");
 		return;
 	}
+	// Isci GERCEKTEN araya giriyor mu? Yalitim basligini yalnizca isci ekler. Yerelde 23 Aralik 2026'da
+	// yakalandi: isci "etkin" gorundugu halde istekler ona ugramadan dogrudan sunucuya gitti; sayfa
+	// sifreli dosyalari cozulmemis aldi ("Invalid or unexpected token"). Sayfa yenilenince duzeldi.
+	// Bu yuzden once denetlenir; isci yanit vermiyorsa sayfa bir kez kendiliginden yeniden yuklenir.
+	const birKezYenile = async (onbellekAtla) => {
+		let denendi = true;
+		try { denendi = sessionStorage.getItem("ak-eski") === "1"; sessionStorage.setItem("ak-eski", "1"); } catch { /* depolama kapali: yeniden deneme yok */ }
+		if (denendi) return false;
+		if (onbellekAtla) { try { await fetch(location.href, { cache: "reload" }); } catch { /* ag yoksa yeniden yukleme de bir sey degistirmez */ } }
+		location.reload();
+		return true;
+	};
+	const isciSaglikli = async () => {
+		for (let i = 0; i < 4; i++) {
+			try {
+				const y = await fetch(`./anahtar.json?saglik=${Date.now()}`, { cache: "no-store" });
+				if (y.headers.get("cross-origin-embedder-policy")) return true;
+			} catch { /* yeniden dene */ }
+			await new Promise((r) => setTimeout(r, 350 * (i + 1)));
+		}
+		return false;
+	};
+	if (!(await isciSaglikli())) {
+		if (await birKezYenile(false)) return;
+		sorun("Sayfa hazırlanamadı", "Tarayıcının arka plan işçisi yanıt vermiyor. Sayfayı yenileyin (F5); düzelmezse sekmeyi kapatıp yeniden açın.");
+		return;
+	}
 	if (!GIRIS) throw new Error("sayfa kodu adresi bulunamadı");
 	const adres = new URL(GIRIS, location.href).href;
 	try { await import(adres); }
 	catch (h) {
-		if (h instanceof SyntaxError) {
-			// 23 Aralik 2026'da bir kez goruldu, yeniden uretilemedi: sayfa kodu "Invalid or unexpected
-			// token" ile yuklenemedi (isci o an cozulmemis icerik vermis olabilir). Kod AYRISTIRILAMADIYSA
-			// hicbir satiri calismamistir; bir kez, baska adresle (tarayici ilk sonucu saklar) yeniden denenir.
-			await new Promise((r) => setTimeout(r, 700));
-			await import(`${adres}?yeniden=1`);
-		} else {
-			// Kod dosyasi BULUNAMADI: tarayici sayfanin eski kopyasini saklamis, site ise guncellenmis
-			// olabilir (eski kod dosyasi artik yok; yerelde 23 Aralik 2026'da boyle goruldu). Sayfa bir kez,
-			// tarayicinin sakladigi kopya atlanarak yeniden yuklenir.
-			let denendi = true;
-			try { denendi = sessionStorage.getItem("ak-eski") === "1"; sessionStorage.setItem("ak-eski", "1"); } catch { /* depolama kapali: yeniden deneme yok */ }
-			if (denendi) throw h;
-			try { await fetch(location.href, { cache: "reload" }); } catch { /* ag yoksa yeniden yukleme de bir sey degistirmez */ }
-			location.reload();
-			return;
-		}
+		// Kod dosyasi yuklenemedi. Iki bilinen neden var ve ikisinde de kodun hicbir satiri calismamistir:
+		// (1) isci araya girmedi, dosya cozulmemis geldi (SyntaxError); (2) tarayici sayfanin eski
+		// kopyasini saklamis, site ise guncellenmis: eski kod dosyasi artik yok. Sayfa bir kez,
+		// tarayicinin sakladigi kopya atlanarak yeniden yuklenir.
+		if (await birKezYenile(true)) return;
+		throw h;
 	}
 	try { sessionStorage.removeItem("ak-eski"); } catch { /* onemli degil */ }
 })().catch((h) => {

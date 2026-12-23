@@ -20,8 +20,10 @@ const kok = (ad) => (KAYITLAR.has(ad) ? KAYIT : IMAJ);
 // "anlik": acik bir telefonun kaydi (anlik goruntu); varsa sayfa telefonu bastan acmak
 // yerine bu kayittan surdurur. Disk degil ama ayni parcali, sifreli bicimde durur.
 // anlik-3: 22 Aralik 2026'da yeniden alindi (Turkce, animasyonlar kapali, Turkce harf tuslari yuklu).
+// anlik-4 (olagan) ve anlik-5 (hafif): 23 Aralik 2026'da AG KARTIYLA yeniden alindi (kart kapali
+// halde); internet isteyen ziyaretcide sayfa karti acar, telefon 3-4 saniyede internete cikar.
 // anlik-1 (Ingilizce, hazirliksiz ilk kayit) artik kullanilmiyor.
-const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-3", hafif: "anlik-2" };
+const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-4", hafif: "anlik-5" };
 const ONBELLEK = "android-imaj-3";
 // Sifresiz dosyalar (kapi). "deneme" ile baslayanlar yalnizca yerel sinamada vardir.
 const ACIK = new Set(["", "index.html", "sw.js", "kapi.js", "anahtar.json", ".nojekyll"]);
