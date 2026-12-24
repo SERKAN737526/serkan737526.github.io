@@ -1,8 +1,8 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Tak-çıkar sürüm: figürü ayrı boyanacak parçalara böler, her birleşme yerine pim ve yuva açar.
 // Temel işlem "kes": B parçası takılırken geçtiği bütün yol A'dan oyulur; böylece her parça yerine gerçekten girer.
-import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=6";
-import { luluParcali, ALT } from "./model.js?v=6";
+import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=7";
+import { luluParcali, ALT } from "./model.js?v=7";
 
 export const PARCA_AD = {
   kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Orta kol, sağ", ortaSol: "Orta kol, sol",
