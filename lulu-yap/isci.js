@@ -1,0 +1,80 @@
+// © 2026 Serkan A. Tüm hakları saklıdır.
+// Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
+import { derle, izgaraKur, isle, temizle, agYap, denetle } from "./sdf.js";
+import { lulu } from "./model.js";
+import { stlYaz, ucmfYaz } from "./dosya.js";
+
+const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
+let sonIs = 0;
+const nefes = () => new Promise((c) => setTimeout(c, 0));
+
+function katmanlar(m) {
+  return lulu(m.secim, m.yazi).map((k) => ({ id: k.id, renk: k.renk, ops: k.ops, anahtar: k.id + JSON.stringify(k.ops, (a, v) => a === "bit" ? v.metin + v.px : v) }));
+}
+const birlesikKutu = (l) => l.map((k) => k.d.box).reduce((a, b) => a.map((v, i) => i < 3 ? Math.min(v, b[i]) : Math.max(v, b[i])));
+
+async function onizle(m) {
+  const l = katmanlar(m);
+  postMessage({ tur: "liste", no: m.no, l: l.map((k) => ({ id: k.id, renk: k.renk, anahtar: k.anahtar })) });
+  for (const h of m.adimlar) {
+    for (const k of l) {
+      const a = h + k.anahtar;
+      if (m.varOlan.includes(k.anahtar)) continue;
+      let ag = onbellek.get(a);
+      if (!ag) {
+        const d = derle(k.ops);
+        ag = agYap(isle(izgaraKur(d.box, h), d), d);
+        onbellek.set(a, ag);
+        if (onbellek.size > 160) onbellek.delete(onbellek.keys().next().value);
+        await nefes();
+        if (m.no !== sonIs) return;
+      }
+      postMessage({ tur: "ag", no: m.no, id: k.id, anahtar: k.anahtar, h, son: h === m.adimlar[m.adimlar.length - 1], p: ag.p, n: ag.n, t: ag.t });
+    }
+    postMessage({ tur: "adim", no: m.no, h });
+    await nefes();
+    if (m.no !== sonIs) return;
+  }
+  const g = await butun(l, 0.7, () => m.no !== sonIs);
+  if (!g) return;
+  const r = denetle(g), d = g.d;
+  let ust = 0;
+  for (let i = d.length - 1; i >= 0; i--) if (d[i] < 0) { ust = g.o[2] + Math.floor(i / (g.n[0] * g.n[1])) * g.h; break; }
+  postMessage({ tur: "olcum", no: m.no, hacim: r.hacim, yuzey: r.yuzey, sarkan: r.sarkan, ada: r.ada, ust });
+}
+
+async function butun(l, h, dur) {
+  for (const k of l) k.d = derle(k.ops);
+  const g = izgaraKur(birlesikKutu(l), h);
+  for (const k of l) { isle(g, k.d); await nefes(); if (dur()) return null; }
+  temizle(g);
+  return g;
+}
+
+async function dosya(m) {
+  const l = katmanlar(m), h = m.h / m.olcek, ilerle = (o) => postMessage({ tur: "ilerleme", oran: o });
+  if (m.bicim === "stl") {
+    for (const k of l) k.d = derle(k.ops);
+    const g = izgaraKur(birlesikKutu(l), h);
+    for (let i = 0; i < l.length; i++) { isle(g, l[i].d); ilerle((i + 1) / l.length * 0.7); }
+    temizle(g); ilerle(0.8);
+    const veri = stlYaz(agYap(g), m.olcek);
+    postMessage({ tur: "dosya", bicim: "stl", ad: m.ad, veri }, [veri]);
+  } else {
+    const parca = [];
+    for (let i = 0; i < l.length; i++) {
+      const d = derle(l[i].ops), ag = agYap(isle(izgaraKur(d.box, h), d));
+      if (ag.t.length) parca.push({ ad: l[i].id, renk: l[i].renk, ...ag });
+      ilerle((i + 1) / l.length * 0.8);
+    }
+    const veri = await ucmfYaz(parca, m.olcek);
+    postMessage({ tur: "dosya", bicim: "3mf", ad: m.ad, veri }, [veri]);
+  }
+}
+
+onmessage = async (e) => {
+  const m = e.data;
+  try {
+    if (m.tur === "onizle") { sonIs = m.no; await onizle(m); } else await dosya(m);
+  } catch (hata) { postMessage({ tur: "hata", is: m.tur, metin: String(hata && hata.message || hata) }); }
+};
