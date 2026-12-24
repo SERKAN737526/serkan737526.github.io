@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://altyazi-sefi-istek.blue737526.workers.dev; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>PLAKA 81 - Tarayıcı demosu</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #050508;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	<script src="../assets/js/sayac.js" defer></script>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<div id="bilgi" style="position:absolute;left:0;right:0;bottom:15%;text-align:center;font:18px Arial,sans-serif;color:#ddd;z-index:2;pointer-events:none">PLAKA 81 yükleniyor… İlk açılışta yaklaşık 135 MB iner.</div>
+		<script>
+// Paket iki sıkıştırılmış parça halinde durur; burada birleştirilip açılır.
+(function () {
+	const asil = window.fetch.bind(window), N = 2;
+	window.fetch = function (u, o) {
+		const ad = String(u && u.url ? u.url : u).split('?')[0];
+		if (!/index\.pck$/.test(ad)) { return asil(u, o); }
+		let i = 0, oku = null;
+		const akis = new ReadableStream({ async pull(c) {
+			for (;;) {
+				if (!oku) {
+					if (i >= N) { c.close(); return; }
+					const y = await asil('index.pck.gz.' + i++);
+					if (!y.ok) { throw new Error('Oyun dosyası indirilemedi.'); }
+					oku = y.body.getReader();
+				}
+				const r = await oku.read();
+				if (r.done) { oku = null; continue; }
+				c.enqueue(r.value); return;
+			}
+		} });
+		return Promise.resolve(new Response(akis.pipeThrough(new DecompressionStream('gzip')), { status: 200 }));
+	};
+	// Grafik programlarini oyunun kendi baglaminda, hepsi ayni anda derletir; oyun ayni kaynagi isteyince hazir olani verir.
+	window.golgeHazirla = async function (yaz) {
+		if (/hazirsiz/.test(location.search)) { return; }
+		const g = document.getElementById('canvas').getContext('webgl2', { alpha: false, depth: true, stencil: false, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false });
+		if (!g) { return; }
+		g.getSupportedExtensions().filter((e) => ['ANGLE_instanced_arrays', 'EXT_blend_minmax', 'EXT_disjoint_timer_query', 'EXT_frag_depth', 'EXT_shader_texture_lod', 'EXT_sRGB', 'OES_element_index_uint', 'OES_fbo_render_mipmap', 'OES_standard_derivatives', 'OES_texture_float', 'OES_texture_half_float', 'OES_texture_half_float_linear', 'OES_vertex_array_object', 'WEBGL_color_buffer_float', 'WEBGL_depth_texture', 'WEBGL_draw_buffers', 'EXT_color_buffer_float', 'EXT_conservative_depth', 'EXT_disjoint_timer_query_webgl2', 'EXT_texture_norm16', 'NV_shader_noperspective_interpolation', 'WEBGL_clip_cull_distance', 'EXT_clip_control', 'EXT_color_buffer_half_float', 'EXT_depth_clamp', 'EXT_float_blend', 'EXT_polygon_offset_clamp', 'EXT_texture_compression_bptc', 'EXT_texture_compression_rgtc', 'EXT_texture_filter_anisotropic', 'KHR_parallel_shader_compile', 'OES_texture_float_linear', 'WEBGL_blend_func_extended', 'WEBGL_compressed_texture_astc', 'WEBGL_compressed_texture_etc', 'WEBGL_compressed_texture_etc1', 'WEBGL_compressed_texture_s3tc', 'WEBGL_compressed_texture_s3tc_srgb', 'WEBGL_multi_draw', 'WEBGL_polygon_mode'].includes(e)).forEach((e) => g.getExtension(e)); g.getExtension('OVR_multiview2');
+		const K = g.getExtension('KHR_parallel_shader_compile');
+		if (!K) { return; }
+		const y = await asil('golge.bin');
+		if (!y.ok) { return; }
+		const d = await new Response(y.body.pipeThrough(new DecompressionStream('gzip'))).json();
+		const anahtar = (v, f, t) => v + '|' + f + '|' + (t ? t.join() : '');
+		const no = new Map(d.s.map((k, i) => [k, i])), hazir = new Map(), sh = {};
+		const al = (i, t) => { const k = i + '_' + t; if (!sh[k]) { sh[k] = g.createShader(t); g.shaderSource(sh[k], d.s[i]); g.compileShader(sh[k]); } return sh[k]; };
+		const bek = (t) => new Promise((r) => setTimeout(r, t)), son = performance.now() + 150000;
+		const kuyruk = d.p.slice(); let acik = [], bitti = 0;
+		while ((kuyruk.length || acik.length) && performance.now() < son) {
+			while (kuyruk.length && acik.length < 24) {
+				const q = kuyruk.shift(), p = g.createProgram();
+				g.attachShader(p, al(q[0], g.VERTEX_SHADER)); g.attachShader(p, al(q[1], g.FRAGMENT_SHADER));
+				if (q[2]) { g.transformFeedbackVaryings(p, q[2], q[3]); }
+				g.linkProgram(p); acik.push([p, anahtar(q[0], q[1], q[2])]);
+			}
+			g.flush(); await bek(30);
+			acik = acik.filter(([p, k]) => { if (!g.getProgramParameter(p, K.COMPLETION_STATUS_KHR)) { return true; } if (g.getProgramParameter(p, g.LINK_STATUS)) { hazir.set(k, p); } bitti++; return false; });
+			yaz(bitti, d.p.length);
+		}
+		Object.values(sh).forEach((x) => g.deleteShader(x));
+		// oyunun cagrilarini hazir programlara yonlendir
+		const P = WebGL2RenderingContext.prototype, A = {}, golge = new WeakMap(), prog = new WeakMap(), es = new WeakMap(), say = { hazir: 0, yeni: 0 }; window.golgeSay = say;
+		['createShader', 'shaderSource', 'compileShader', 'getShaderParameter', 'getShaderInfoLog', 'attachShader', 'transformFeedbackVaryings', 'linkProgram', 'deleteProgram'].forEach((a) => { A[a] = P[a]; });
+		P.createShader = function (t) { const x = A.createShader.call(this, t); golge.set(x, { t: t }); return x; };
+		P.shaderSource = function (x, k) { const e = golge.get(x); if (e) { e.k = k; e.i = no.get(k); } A.shaderSource.call(this, x, k); };
+		P.compileShader = function (x) { const e = golge.get(x); if (e && e.i !== undefined) { e.bekle = true; return; } A.compileShader.call(this, x); };
+		P.getShaderParameter = function (x, n) { const e = golge.get(x); if (e && e.bekle && n === this.COMPILE_STATUS) { return true; } return A.getShaderParameter.call(this, x, n); };
+		P.getShaderInfoLog = function (x) { const e = golge.get(x); return e && e.bekle ? '' : A.getShaderInfoLog.call(this, x); };
+		P.attachShader = function (p, x) { const e = prog.get(p) || {}, h = golge.get(x); if (h) { e[h.t === this.VERTEX_SHADER ? 'v' : 'f'] = [x, h]; } prog.set(p, e); A.attachShader.call(this, p, x); };
+		P.transformFeedbackVaryings = function (p, v, m) { const e = prog.get(p) || {}; e.tf = Array.from(v); prog.set(p, e); A.transformFeedbackVaryings.call(this, p, v, m); };
+		P.linkProgram = function (p) {
+			const e = prog.get(p), k = e && e.v && e.f ? anahtar(e.v[1].i, e.f[1].i, e.tf) : '';
+			if (hazir.has(k)) { es.set(p, hazir.get(k)); hazir.delete(k); say.hazir++; return; }
+			if (e) { ['v', 'f'].forEach((n) => { if (e[n] && e[n][1].bekle) { e[n][1].bekle = false; A.compileShader.call(this, e[n][0]); } }); }
+			say.yeni++; A.linkProgram.call(this, p);
+		};
+		P.deleteProgram = function (p) { if (p && es.has(p)) { A.deleteProgram.call(this, es.get(p)); es.delete(p); } A.deleteProgram.call(this, p); };
+		['useProgram', 'getProgramParameter', 'getProgramInfoLog', 'getUniformLocation', 'getUniformBlockIndex', 'uniformBlockBinding', 'getActiveUniform', 'getActiveUniformBlockParameter', 'getActiveUniformBlockName', 'getActiveUniforms', 'getUniformIndices', 'getActiveAttrib', 'getAttribLocation', 'getFragDataLocation', 'validateProgram', 'getUniform', 'getTransformFeedbackVarying'].forEach((a) => {
+			const o = P[a]; P[a] = function (p, x, z, w) { const q = p && es.get(p) || p; switch (arguments.length) { case 1: return o.call(this, q); case 2: return o.call(this, q, x); case 3: return o.call(this, q, x, z); default: return o.call(this, q, x, z, w); } };
+		});
+		console.log('GOLGE hazir ' + hazir.size + '/' + d.p.length + ' ' + Math.round(performance.now()) + ' ms');
+	};
+	if (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches) {
+		document.getElementById('bilgi').textContent = 'Bu demo klavye ister, telefonda oynanamaz. Lütfen bilgisayardan açın.';
+	}
+}());
+		</script>
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":136541184,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		setStatusMode('progress');
+		const bilgi = document.getElementById('bilgi');
+		window.golgeHazirla((a, b) => { bilgi.textContent = 'Grafikler hazırlanıyor… ' + a + ' / ' + b + ' (yalnız ilk açılışta uzun sürer)'; statusProgress.value = a; statusProgress.max = b; }).catch((e) => console.warn(e)).then(() => { bilgi.textContent = 'PLAKA 81 yükleniyor… İlk açılışta yaklaşık 135 MB iner.'; return engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}); }).then(() => {
+			setStatusMode('hidden');
+			document.getElementById('bilgi').remove();
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
