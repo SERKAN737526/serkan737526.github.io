@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data: https://altyazi-sefi-istek.blue737526.workers.dev; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Son Sinyal · Tarayıcı demosu</title>
+  <meta name="description" content="Son Sinyal'in ilk görevi Kar Körü, tarayıcıda. Klavye ve fare gerekir.">
+  <meta name="theme-color" content="#04060a">
+  <link rel="canonical" href="https://serkan737526.github.io/projeler/son-sinyal.html">
+  <link rel="icon" type="image/png" href="index.icon.png">
+  <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #04060a; color: #e9eef2; overflow: hidden; font: 400 17px/1.5 system-ui, "Segoe UI", sans-serif; }
+    #canvas { display: block; }
+    #canvas:focus { outline: none; }
+    #ekran { position: fixed; inset: 0; overflow: auto; background: #04060a url(kapak.jpg) right center / auto 100% no-repeat; }
+    #ekran::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, #04060a 38%, rgba(4, 6, 10, .82) 60%, rgba(4, 6, 10, .3)); }
+    .ic { position: relative; min-height: 100%; box-sizing: border-box; max-width: 620px; padding: 6vh 6vw; display: flex; flex-direction: column; justify-content: center; }
+    .ust { color: #ff8a2a; font-weight: 600; letter-spacing: .3em; margin: 0; }
+    h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; letter-spacing: .01em; margin: .1em 0 .3em; }
+    p { margin: 0 0 1em; }
+    .soluk { color: #a9b4bd; font-size: 15px; }
+    button, .geri { align-self: flex-start; font: inherit; }
+    button { background: #ff8a2a; color: #140a02; border: 0; padding: .7em 1.6em; font-weight: 700; cursor: pointer; margin-bottom: 1.2em; }
+    button:hover { background: #ffa355; }
+    button:disabled { opacity: .55; cursor: wait; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    a { color: #ffb37a; }
+    progress { width: 100%; height: 8px; appearance: none; border: 0; background: #1a222a; }
+    progress::-webkit-progress-bar { background: #1a222a; }
+    progress::-webkit-progress-value { background: #ff8a2a; }
+    progress::-moz-progress-bar { background: #ff8a2a; }
+    [hidden] { display: none !important; }
+  </style>
+  <script src="../assets/js/sayac.js" defer></script>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0">Tarayıcınız bu oyunu desteklemiyor.</canvas>
+  <main id="ekran">
+    <div class="ic">
+      <p class="ust">KUZGUN TİMİ</p>
+      <h1>SON SİNYAL</h1>
+      <p>Birinci görev: Kar Körü. Karadağ Geçidi'ndeki radar üssüne sız, elektriği kes ve sinyalin kaynağını bul.</p>
+      <p id="uyari" hidden></p>
+      <button id="basla" type="button" disabled>Demoyu yükle (yaklaşık 133 MB)</button>
+      <div id="yuk" hidden>
+        <progress id="cubuk" max="100"></progress>
+        <p id="durum" role="status">İndiriliyor</p>
+      </div>
+      <p class="soluk">Klavye, fare ve ekran kartı olan bir bilgisayar gerekir. Hareket W A S D, eğilme C, koşma Shift, şarjör R, etkileşim F, gece görüşü N. Fareyi bırakmak için Esc.</p>
+      <a class="geri" href="../projeler/son-sinyal.html">Oyunun tanıtım sayfası</a>
+      <noscript><p>Oyun için JavaScript açık olmalı.</p></noscript>
+    </div>
+  </main>
+  <script src="index.js"></script>
+  <script src="oyun.js"></script>
+</body>
+</html>

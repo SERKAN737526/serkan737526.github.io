@@ -7,7 +7,7 @@
   var panel = document.getElementById("panel");
   var rapor = document.getElementById("rapor");
   var sifre = null;
-  var OYUNLAR = { "/metro/": "Temelden Şehre", "/dental-reality/": "Dentist Simulator", "/streetline-anatolia/": "Streetline Anatolia", "/maden-baronu/": "Maden Baronu", "/yildiz-kacisi/": "Yıldız Kaçışı", "/fotoform-dene/": "Fotoform denemesi" };
+  var OYUNLAR = { "/son-sinyal/": "Son Sinyal", "/metro/": "Temelden Şehre", "/dental-reality/": "Dentist Simulator", "/streetline-anatolia/": "Streetline Anatolia", "/maden-baronu/": "Maden Baronu", "/yildiz-kacisi/": "Yıldız Kaçışı", "/fotoform-dene/": "Fotoform denemesi" };
 
   function oku(d) { try { return d.getItem(ANAHTAR); } catch (e) { return null; } }
   function yaz(d, v) { try { if (v) d.setItem(ANAHTAR, v); else d.removeItem(ANAHTAR); } catch (e) {} }

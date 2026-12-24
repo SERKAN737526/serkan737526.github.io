@@ -28,6 +28,7 @@ PROJELER = [
     ("projeler/plaka-81.html", "PLAKA 81", "Türkiye sokaklarında araba yarışı, tarayıcı demosu.", "plaka-81-1.jpg", "VideoGame"),
     ("projeler/temelden-sehre.html", "Temelden Şehre", "Metro inşaatı ve iş makinesi simülasyonu.", "ameleden-yol.jpg", "VideoGame"),
     ("lulu-yap/", "Lülü Atölyesi", "Karakterini tasarla, 3D yazıcıda bas.", "lulu-atolyesi.jpg", "WebApplication"),
+    ("projeler/son-sinyal.html", "Son Sinyal", "Hikâyeli birinci şahıs nişancı oyunu.", "son-sinyal-1.jpg", "VideoGame"),
     ("projeler/yildiz-kacisi.html", "Yıldız Kaçışı", "Uzay temalı nişancı oyunu.", "yildiz-kacisi-1.jpg", "VideoGame"),
     ("projeler/dentist-simulator.html", "Dentist Simulator", "Tarayıcıda oynanan diş hekimliği simülasyonu.", "dentist-simulator-1.jpg", "VideoGame"),
     ("site-yap/", "Site Yap", "Kod bilmeden web siteni kur, ücretsiz yayınla.", "site-yap.jpg", "WebApplication"),
