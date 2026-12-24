@@ -118,7 +118,7 @@
           if (i >= PARCA) { son = true; if (hazirMetin) durum.textContent = "Görüntü hazırlanıyor: " + hazirMetin; return hazir.then(function () { k.close(); }); }
           i += 1;
           return asil("son-sinyal." + i + ".bin").then(function (y) {
-            if (!y.ok) throw new Error("Dosya indirilemedi (" + y.status + ")");
+            if (!y.ok) throw new Error("Dosya yüklenemedi (" + y.status + ")");
             okur = y.body.getReader(); return sonraki();
           });
         }
@@ -147,7 +147,7 @@
       onProgress: function (su, top) {
         if (!(su > 0 && top > 0)) return;
         var y = Math.min(100, Math.floor(su * 100 / top)); cubuk.value = y;
-        if (!son || y >= 100) durum.textContent = y < 100 ? "İndiriliyor: %" + y : "Oyun hazırlanıyor. Bu birkaç saniye sürebilir.";
+        if (!son || y >= 100) durum.textContent = y < 100 ? "Yükleniyor: %" + y : "Oyun hazırlanıyor. Bu birkaç saniye sürebilir.";
       }
     }).then(function () { ekran.remove(); al("canvas").focus(); }, function (e) {
       console.error(e); hata("Oyun açılamadı. Bağlantıyı denetleyip sayfayı yenileyin. Ayrıntı: " + (e && e.message ? e.message : e));
