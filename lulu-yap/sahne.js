@@ -4,7 +4,7 @@
 import * as THREE from "../deneme/lib/three.module.js";
 import { OrbitControls } from "../deneme/lib/OrbitControls.js";
 
-const PARLAK = { goz: 0.12, bebek: 0.1, iris: 0.25, baret: 0.3, "y-dis": 0.28, sirit: 0.25, kanat: 0.38, ten: 0.46, tas: 0.15, "y-top": 0.35, "y-besgen": 0.35 };
+const PARLAK = { goz: 0.12, bebek: 0.1, iris: 0.25, baret: 0.3, "y-dis": 0.28, sirit: 0.25, kanat: 0.38, kalkan: 0.36, ten: 0.44, yuz: 0.42, isilti: 0.05, tas: 0.15, "y-top": 0.35, "y-besgen": 0.35 };
 const METAL = { "#c4ccd2": 0.85, "#aeb7be": 0.85, "#8b949b": 0.8, "#c9cfd4": 0.7, "#c9d0d5": 0.8, "#e8b92e": 0.75, "#d9b13b": 0.75 };
 
 export class Sahne {
@@ -50,7 +50,7 @@ export class Sahne {
   }
   malzeme(id, renk) {
     const t = this.tek || renk;
-    return new THREE.MeshPhysicalMaterial({ color: t, roughness: this.tek ? 0.5 : METAL[renk] ? 0.28 : PARLAK[id] ?? 0.62, metalness: this.tek ? 0 : METAL[renk] || 0, clearcoat: this.tek ? 0.15 : /goz|bebek|dis|kanat|ten/.test(id) ? 0.45 : 0, clearcoatRoughness: 0.3 });
+    return new THREE.MeshPhysicalMaterial({ color: t, roughness: this.tek ? 0.5 : METAL[renk] ? 0.28 : PARLAK[id] ?? 0.62, metalness: this.tek ? 0 : METAL[renk] || 0, clearcoat: this.tek ? 0.15 : /goz|bebek|dis|kanat|kalkan|yuz|ten/.test(id) ? 0.45 : 0, clearcoatRoughness: 0.3 });
   }
   liste(l) {
     const kalan = new Set(l.map((k) => k.id));
