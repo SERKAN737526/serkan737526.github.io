@@ -23,7 +23,9 @@ const kok = (ad) => (KAYITLAR.has(ad) ? KAYIT : IMAJ);
 // anlik-4 (olagan) ve anlik-5 (hafif): 23 Aralik 2026'da AG KARTIYLA yeniden alindi (kart kapali
 // halde); internet isteyen ziyaretcide sayfa karti acar, telefon 3-4 saniyede internete cikar.
 // anlik-1 (Ingilizce, hazirliksiz ilk kayit) artik kullanilmiyor.
-const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-4", hafif: "anlik-5" };
+// anlik-6 (olagan) ve anlik-7 (hafif): 24 Aralik 2026'da 540x960 (240 dpi) EKRANLA yeniden alindi
+// (yazilim ciziminde kaydirma ~%55 daha akici); ag karti yine kapali halde icinde.
+const DISKLER = { sistem: "sistem-2", veri: "veri-2", anlik: "anlik-6", hafif: "anlik-7" };
 const ONBELLEK = "android-imaj-3";
 // Sifresiz dosyalar (kapi). "deneme" ile baslayanlar yalnizca yerel sinamada vardir.
 const ACIK = new Set(["", "index.html", "sw.js", "kapi.js", "anahtar.json", ".nojekyll"]);
