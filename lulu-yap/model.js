@@ -1,23 +1,25 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri } from "./sdf.js";
+import { topla, fark, carp, birim, egri } from "./sdf.js?v=2";
+
+export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 
 // ---------- seçenekler ----------
 export const SECENEK = {
   kiyafet: [["onluk", "Önlük"], ["asci", "Aşçı ceketi"], ["tulum", "Tulum"], ["yelek", "İşçi yeleği"], ["forma", "Forma"], ["takim", "Takım elbise"], ["yok", "Kıyafetsiz"]],
-  sapka: [["yok", "Şapkasız"], ["asci", "Aşçı şapkası"], ["baret", "Baret"], ["kep", "Mezuniyet kepi"], ["kasket", "Kasket"], ["hasir", "Hasır şapka"], ["yilbasi", "Yılbaşı şapkası"], ["tac", "Taç"]],
-  esya: [["yok", "Boş el"], ["firca", "Fırça"], ["kepce", "Kepçe"], ["anahtar", "İngiliz anahtarı"], ["cekic", "Çekiç"], ["mikrofon", "Mikrofon"], ["cicek", "Papatya"], ["kalem", "Dev kalem"], ["kupa", "Kupa"]],
-  yan: [["yok", "Boş"], ["dis", "Dev diş"], ["top", "Futbol topu"], ["kitap", "Kitaplar"], ["canta", "Alet çantası"], ["hediye", "Hediye paketi"], ["demlik", "Çaydanlık"], ["kaktus", "Kaktüs"]],
+  sapka: [["yok", "Şapkasız"], ["asci", "Aşçı şapkası"], ["baret", "Baret"], ["kep", "Mezuniyet kepi"], ["kasket", "Kasket"], ["hasir", "Hasır şapka"], ["yilbasi", "Yılbaşı şapkası"], ["tac", "Taç"], ["bere", "Ressam beresi"], ["kaptan", "Kaptan şapkası"]],
+  esya: [["yok", "Boş el"], ["firca", "Fırça"], ["kepce", "Kepçe"], ["anahtar", "İngiliz anahtarı"], ["cekic", "Çekiç"], ["mikrofon", "Mikrofon"], ["cicek", "Papatya"], ["kalem", "Dev kalem"], ["kupa", "Kupa"], ["telefon", "Telefon"], ["dondurma", "Dondurma"], ["tarak", "Tarak"]],
+  yan: [["yok", "Boş"], ["dis", "Dev diş"], ["top", "Futbol topu"], ["kitap", "Kitaplar"], ["canta", "Alet çantası"], ["hediye", "Hediye paketi"], ["demlik", "Çaydanlık"], ["kaktus", "Kaktüs"], ["kedi", "Kedi"], ["gitar", "Gitar"], ["tablo", "Tablo"], ["bavul", "Bavul"], ["bilgisayar", "Bilgisayar"]],
   durus: [["klasik", "Klasik"], ["selam", "Selam veren"], ["zafer", "Kollar havada"], ["belde", "El belde"], ["dusun", "Düşünceli"]],
   ifade: [["siritan", "Sırıtan"], ["gulen", "Gülümseyen"], ["saskin", "Şaşkın"], ["kirpan", "Göz kırpan"], ["uykulu", "Uykulu"]],
   kaide: [["koseli", "Köşeli"], ["oval", "Oval"]],
 };
-export const AKSESUAR = [["gozluk", "Gözlük"], ["biyik", "Pala bıyık"], ["papyon", "Papyon"]];
+export const AKSESUAR = [["gozluk", "Gözlük"], ["biyik", "Pala bıyık"], ["papyon", "Papyon"], ["stetoskop", "Stetoskop"], ["kulaklik", "Kulaklık"]];
 
 export const VARSAYILAN = {
   kiyafet: "onluk", sapka: "yok", esya: "firca", yan: "dis", durus: "klasik", ifade: "siritan", kaide: "koseli",
-  gozluk: false, biyik: false, papyon: false, yazi: "", bocek: "#a35a26", ust: "#f4f4f0", aksan: "#8d949c", taban: "#3d6f8e",
+  gozluk: false, biyik: false, papyon: false, stetoskop: false, kulaklik: false, yazi: "", bocek: "#a35a26", ust: "#f4f4f0", aksan: "#8d949c", taban: "#3d6f8e",
 };
 
 export const HAZIR = [
@@ -33,6 +35,12 @@ export const HAZIR = [
   ["yilbasi", "Yılbaşı", { kiyafet: "yok", sapka: "yilbasi", esya: "yok", yan: "hediye", durus: "selam", papyon: true, ust: "#c62828", aksan: "#1f8a4c", taban: "#dfe8ee" }],
   ["kral", "Kral", { kiyafet: "yok", sapka: "tac", esya: "kupa", yan: "yok", durus: "belde", biyik: true, papyon: true, aksan: "#6d2c91", taban: "#6d2c91" }],
   ["dusunur", "Düşünür", { kiyafet: "onluk", esya: "kalem", yan: "kitap", durus: "dusun", gozluk: true, ifade: "uykulu", aksan: "#54708f", taban: "#4a4a55" }],
+  ["doktor", "Doktor", { esya: "yok", yan: "kitap", durus: "selam", stetoskop: true, ifade: "gulen", aksan: "#5f9ea0", taban: "#2f7f86" }],
+  ["yazilimci", "Yazılımcı", { kiyafet: "forma", esya: "telefon", yan: "bilgisayar", gozluk: true, kulaklik: true, ust: "#2c3440", aksan: "#4fd1c5", taban: "#23262e" }],
+  ["ressam", "Ressam", { kiyafet: "tulum", sapka: "bere", esya: "firca", yan: "tablo", biyik: true, ust: "#e9e4d6", aksan: "#2f4f7a", taban: "#7a5a3c" }],
+  ["gitarist", "Gitarist", { kiyafet: "tulum", esya: "mikrofon", yan: "gitar", ifade: "kirpan", ust: "#2b3a55", aksan: "#a8322d", taban: "#4a2f22" }],
+  ["kaptan", "Kaptan", { kiyafet: "takim", sapka: "kaptan", esya: "yok", yan: "bavul", durus: "klasik", biyik: true, ust: "#1f2d4d", aksan: "#d3a02c", taban: "#4d6f94" }],
+  ["berber", "Berber", { kiyafet: "asci", esya: "tarak", yan: "kedi", biyik: true, ust: "#7fc4c0", aksan: "#22343a", taban: "#8a4a3c" }],
 ];
 
 // Bilinmeyen değerleri eler (paylaşım bağlantısından gelen veri de buradan geçer)
@@ -94,10 +102,10 @@ function acikEl(m) {
 const dayaliEl = (dz) => [       // yandaki eşyanın üstünde duran el
   top([22.9, -5, 40.4 + dz], [9.6, 7.6, 5.6], 1.2), top([22.9, -4.4, 38 + dz], [8.4, 5.4, 6], 0.8),
   ...[[19.6, 18.9, 18.2, -8.9, -11], [22.9, 22.85, 22.8, -10, -13.2], [26.2, 26.8, 27.4, -9.1, -11.4]].flatMap(([a, b, c, y1, y2]) => [
-    kol([[a, -6, 40.4 + dz], [b, y1, 40 + dz], [c, y2, 37.1 + dz]], [3.5, 3.1, 2.4], 0.4), top([b, y1 + 0.1, 40.1 + dz], 3.7, 0.25)]),
-  kol([[19.4, -3, 40.4 + dz], [15.6, -5.6, 37.4 + dz], [15, -8, 34.6 + dz]], [3.4, 2.9, 2.3], 0.5),
+    kol([[a, -6, 40.4 + dz], [b, y1, 40 + dz], [c, y2, 36.3 + dz]], [3.5, 3.1, 2.4], 0.4), top([b, y1 + 0.1, 40.1 + dz], 3.7, 0.25)]),
+  kol([[19.4, -3, 40.4 + dz], [15.6, -5.6, 37.4 + dz], [15.4, -8, 34 + dz]], [3.4, 2.9, 2.3], 0.5),
 ];
-const YAN_YUKSEKLIK = { dis: 0, top: -0.6, kitap: 0, canta: 0.4, hediye: 0, demlik: 1, kaktus: 0 };
+const YAN_YUKSEKLIK = { dis: 0, top: -0.6, kitap: 0, canta: -0.6, hediye: 0, demlik: -0.4, kaktus: 0, kedi: -2.4, gitar: 0.6, tablo: 0, bavul: -0.4, bilgisayar: 0 };
 
 // ---------- duruşlar ----------
 function durus(s) {
@@ -164,8 +172,8 @@ function ten(s, D) {
     const m = (p) => y > 0 ? p : ayna(p), d = y > 0 ? [-1.4, 2.4, 0.4] : [0, 0, 0], u = topla(U, d);
     o.push(kol([m([9, 4, 40]), m(M)], [5.2, 4], 1), top(m(M), 4.9, 0.4), kol([m(M), m(u)], [3.8, 3.4], 0.6));
     for (const t of [0.25, 0.6]) { const p = ara(M, u, t); o.push(diken(m(p), m(topla(p, [2.6, 1.9, 2.9])))); }
-    o.push(kol([m(topla(U, [0.4, 0.6, 0.6], 1).map((v, i) => v + d[i])), m(topla(u, [1.7, -3, -0.4])), m(topla(u, [0.9, -3.6, -3.4]))], [3, 2.5, 2], 0.3));
-    o.push(kol([m(topla(u, [0.4, 0.6, 0.6])), m(topla(u, [-1.6, -3, -0.4])), m(topla(u, [-2.4, -3.6, -3.4]))], [3, 2.5, 2], 0.3));
+    o.push(kol([m(topla(U, [0.4, 0.6, 0.6], 1).map((v, i) => v + d[i])), m(topla(u, [1.7, -3, -0.4])), m(topla(u, [0.8, -2.3, -3.6]))], [3, 2.5, 2], 0.3));
+    o.push(kol([m(topla(u, [0.4, 0.6, 0.6])), m(topla(u, [-1.6, -3, -0.4])), m(topla(u, [-2.2, -2.3, -3.6]))], [3, 2.5, 2], 0.3));
   }
   // Üst kollar ve eller
   for (const [y, K] of [[-1, D.R], [1, D.L]]) {
@@ -356,6 +364,11 @@ function kiyafet(s, D) {
       on([[8, 44], [11, 44.4], [10.4, 47], [9.4, 45.8], [8.6, 46.8]], 1.2)]));
     if (!s.papyon) ekle("kravat", a, kol([[0, -8.2, 50.2], [0, -8.7, 48.4]], [4.2, 3.2]), obek([kol([[0, 0.2, 30], [0, -0.3, 40], [0, -0.5, 50]], [[22, 19, 5], [19.5, 18, 9], [16.5, 15.5, 6]]), levha([[-1.2, 49], [1.2, 49], [2.7, 36], [0, 33], [-2.7, 36]], [-30, 0], 0.3, 0.3, "keep"), [38, 41.4, 44.8].map((z) => oyuk([[-3, z - 1.2], [3, z + 1.2]], 0.7))].flat(), 0.2));
   }
+  if (s.stetoskop) {
+    const y = { onluk: -9.6, takim: -9.6, asci: -11, tulum: -10, yelek: -10.6, forma: -10, yok: -8.4 }[s.kiyafet];
+    ekle("hortum", "#22252b", kol([[6.4, -3.6, 53.4], [6.4, y + 1.2, 49.4], [4, y, 44], [0, y - 0.8, 40.6]], 1.9), kol([[-6.4, -3.6, 53.4], [-6.4, y + 1.2, 49.4], [-4, y, 44], [0, y - 0.8, 40.6]], 1.9), kol([[0, y - 0.8, 40.8], [0.4, y - 1.4, 37], [2.4, y - 1.4, 34]], 2));
+    ekle("uc", "#c4ccd2", kol([[2.6, y - 0.4, 32.6], [2.6, y - 2, 32.6]], [4.8, 4.8]), top([0, y - 0.8, 40.8], 2.8));
+  }
   if (s.papyon) {
     const y0 = { onluk: -9, takim: -9, asci: -10.6, tulum: -9, yelek: -9.4, forma: -9.6, yok: -7.4 }[s.kiyafet];
     ekle("papyon", a, cift((y) => obek([levha([[0, 1.1], [6.4 * y, 3.6], [7 * y, 0], [6.4 * y, -3.6], [0, -1.1]], [-1.4, 1.4], 0.9), oyuk([[1.4 * y, 0.3], [4.4 * y, 1.2]], 0.7, 0), oyuk([[1.4 * y, -0.4], [4.2 * y, -1.3]], 0.7, 0)], 0.2, { at: [0, y0, 48.4], turn: [0, 0, 14 * y] })), top([0, y0 - 0.6, 48.4], [3.4, 3.6, 3.8], 0.2),
@@ -397,6 +410,18 @@ function sapka(s, D) {
     ekle("sapka", "#e8b92e", { t: "rev", c: E, p: [[8.4, 24.6], [8.7, 30]], r: 1 }, { t: "rev", c: E, p: [[8.6, 26.2], [8.6, 26.3]], r: 1.5, k: 0.2 },
       [...Array(n)].map((_, i) => kol([[8.7 * Math.cos(q(i)), 2.6 + 8.7 * Math.sin(q(i)), 29.6], [9.6 * Math.cos(q(i)), 2.6 + 9.6 * Math.sin(q(i)), 34.6]], [4.4, 1.6], 0.4)), [...Array(n)].map((_, i) => top([9.7 * Math.cos(q(i)), 2.6 + 9.7 * Math.sin(q(i)), 35.2], 2.4, 0.2)));
     ekle("tas", "#c21f3a", [...Array(n)].map((_, i) => top([9.4 * Math.cos(q(i) + Math.PI / n), 2.6 + 9.4 * Math.sin(q(i) + Math.PI / n), 28.7], [2.4, 2.4, 2.6])));
+  }
+  if (s.sapka === "bere") ekle("sapka", "#9e2b33", top([2.4, 3, 28.4], [28, 25, 9.4]), top([0, 2.6, 25.6], [18.6, 18.6, 5], 1.5), { t: "half", n: [0, 0, -1], o: -24, op: "keep", k: 0.4 }, kol([[2.6, 3, 32.4], [3, 3, 35.4]], [2.2, 1.7], 0.6),
+    oyuk([[-9, 29], [0, 30.6], [12, 29.4]], [0.5, 1, 0.5], 0, 0.4, 0.5));
+  else if (s.sapka === "kaptan") {
+    ekle("sapka", "#fbfaf5", { t: "lathe", c: E, poly: [[0, 27], [9, 27], [12.6, 32], [12, 34], [0, 35]], r: 0.6 });
+    ekle("bant", "#1f2d4d", { t: "lathe", c: E, poly: [[0, 23.4], [9, 23.4], [9.2, 28.4], [0, 28.4]], r: 0.4 }, kol([[0, 1, 24.6], [0, -5, 25], [0, -11.4, 26.6]], [[18.6, 10, 2.6], [18.6, 9, 2.4], [13, 5, 2]], 0.4));
+    ekle("arma", "#e8b92e", kol([[-7, -5.2, 26.4], [0, -7.6, 26.2], [7, -5.2, 26.4]], 1.5), top([0, -8.4, 30], [4, 2.8, 4.6]), cift((y) => kol([[1 * y, -8.2, 29], [4.4 * y, -7.6, 31]], [1.8, 1.1], 0.3)));
+  }
+  if (s.kulaklik) {
+    const g = [...Array(13)].map((_, i) => { const q = Math.PI * (0.03 + 0.94 * i / 12); return [13.2 * Math.cos(q), 4.4, 16.6 + 14 * Math.sin(q)]; });
+    ekle("kulaklik", "#25282e", kol(g, 3), cift((y) => kol([[11 * y, 4, 16], [14.4 * y, 4, 16]], [9, 8.4])));
+    ekle("kulaklik2", s.aksan, cift((y) => kol([[14.2 * y, 4, 16], [15.4 * y, 4, 16]], [6.2, 5.6])));
   }
   if (s.gozluk) ekle("gozluk", "#1d1f24", cift((y) => kol([...Array(25)].map((_, i) => [8.4 * y + 5.7 * Math.cos(i * Math.PI / 12), -10.7 + 0.5 * Math.abs(Math.cos(i * Math.PI / 12)), 20 + 5.7 * Math.sin(i * Math.PI / 12)]), 1.7)),
     kol([[-3, -11, 20.8], [0, -11.4, 21.6], [3, -11, 20.8]], 1.7), cift((y) => kol([[13.8 * y, -9.8, 20.6], [13.6 * y, -4, 20.4], [11.6 * y, 3, 19.6]], [1.8, 1.7, 1.6])));
@@ -441,6 +466,16 @@ function esya(s, D) {
     ekle("odun", "#e8c893", { t: "lathe", poly: [[0, 15.6], [2.35, 15.6], [1, 21], [0, 21]] });
     ekle("uc", "#26282d", { t: "lathe", poly: [[0, 20.4], [1.15, 20.4], [0.35, 23.4], [0, 23.4]], r: 0.2 });
     ekle("silgi", "#e58b93", { t: "lathe", poly: [[0, a - 0.4], [2.3, a - 0.4], [2.3, a + 4], [0, a + 4]], r: 0.2 });
+  } else if (s.esya === "telefon") {
+    ekle("telefon", "#1c1e23", kutu([0, 0, 4], [8, 2.6, 17], 0.9), kol([[0, 0, a], [0, 0, -3]], [3, 3.4], 0.6));
+    ekle("ekran", "#4fb3e8", kutu([0, -1.1, 4.6], [6.4, 1.2, 14], 0.4), kabart(levha([[-1.6, 9.2], [0, 7.6], [1.6, 9.2], [0.9, 10.2], [0, 9.6], [-0.9, 10.2]], [-9, 0]), 0.5, 0.2));
+  } else if (s.esya === "dondurma") {
+    ekle("kulah", "#d9a35a", kol([[0, 0, a], [0, 0, a * 0.4]], [2.6, 2.8]), { t: "lathe", poly: [[0, a * 0.5], [1.4, a * 0.5], [2.2, 2], [4.8, 11], [0, 11]], r: 0.3, k: 0.6 }, { t: "rev", p: [[4.7, 10.6], [4.8, 11.2]], r: 0.7, k: 0.2 },
+      [-1, 1].flatMap((y) => [...Array(5)].map((_, i) => oyuk([[-6, 1 + i * 2.6 - 4 * y], [6, 1 + i * 2.6 + 4 * y]], 0.6, 0, 0.3, 0.2))));
+    ekle("top1", "#f3a5b8", top([0, 0, 14], 10.4), [...Array(7)].map((_, i) => { const q = i * 2 * Math.PI / 7; return top([4 * Math.cos(q), 4 * Math.sin(q), 11.8], 3.2, 0.6); }));
+    ekle("top2", "#f7ecc9", top([0, 0, 20], 8.6)); ekle("top3", "#6b3d24", top([0, 0, 25], 6.6)); ekle("kiraz", "#c21f3a", top([0, 0, 28.8], 3));
+  } else if (s.esya === "tarak") {
+    ekle("tarak", "#e0a63a", kol([[0, 0, a], [0, 0, -2]], [3, 3.6]), kutu([1.4, 0, 12], [3.2, 2.6, 19], 0.8, 0.6), [...Array(7)].map((_, i) => kol([[1, 0, 4.6 + i * 2.45], [-4.6, 0, 6 + i * 2.45]], [1.8, 1.5])));
   } else if (s.esya === "kupa") {
     ekle("kupa", "#e8b92e", sap(3.4, 9), { t: "lathe", poly: [[0, 7], [2.2, 7.4], [3.6, 10], [5.8, 13], [6.6, 17], [6.9, 21], [5.6, 21], [4.6, 17], [0, 15.4]], r: 0.3, k: 1 }, { t: "rev", p: [[6.6, 21], [6.7, 21.1]], r: 0.9, k: 0.3 },
       cift((y) => kol([[5.2 * y, 0, 12.4], [8.6 * y, 0, 15], [9 * y, 0, 18.4], [6.4 * y, 0, 19.6]], 1.9, 0.4)),
@@ -502,6 +537,34 @@ function yan(s) {
     ekle("kaktus", "#4f9a4b", obek([kol([[0, 0, 17], [0, 0, 27], [0, 0, 32]], [10.4, 12, 10]), dilim(0, 0, 6.2, 10)].flat()), kol([[4, -0.4, 21.6], [9, -1, 23.6], [9.6, -1, 28.4]], [4, 4.6, 4], 0.6), kol([[-4, 0, 19.6], [-8.8, 0.4, 22], [-9.2, 0.4, 25.4]], [3.8, 4.2, 3.6], 0.6));
     ekle("cicek", "#e2568c", [...Array(6)].map((_, i) => { const q = i * Math.PI / 3; return top([9.6 + 1.7 * Math.cos(q), -1 + 1.7 * Math.sin(q), 31], [2.5, 2.5, 2.4]); }), top([9.6, -1, 31.6], 2.4));
   }
+  else if (s.yan === "kedi") {
+    const kedi = "#e08a3c";
+    ekle("kedi", kedi, kol([[0, 2, 9.6], [0, 1.4, 14], [0, 0, 20]], [[14.4, 15, 6], [13.6, 13.4, 8], [9.4, 9, 6]]), top([0, -1.4, 26.4], [14, 12.6, 11.8], 1.6), top([0, -6.4, 25], [6.4, 4.4, 4.4], 1.2),
+      cift((y) => obek([kol([[4.2 * y, -0.6, 30.4], [5.3 * y, -0.6, 35.4]], [[6, 4, 5], [1.3, 1.3, 1.6]]), levha([[3 * y, 30], [6.6 * y, 30.6], [5.3 * y, 34]], [-6, -1.6], 0.2, 0.2, "cut")], 0.5)),
+      cift((y) => kol([[3.2 * y, -4, 19], [3.2 * y, -5.6, 13], [3.2 * y, -7, 9]], [5, 4.2, 4.4], 1)), cift((y) => top([5 * y, 0.6, 11], [6.4, 11, 8], 1.2)), kol([[4, 7, 9.6], [9, 6, 9.8], [10.6, 0, 9.8], [9.4, -5, 9.8]], [4.4, 4.2, 4, 3.2], 0.6),
+      [16, 19, 22].map((z) => oyuk([[-7, z + 1.4], [0, z], [7, z + 1.4]], 0.9, 1, 0.45)), oyuk([[-1.6, 23.2], [0, 24], [1.6, 23.2]], 0.6, -1, 0.5));
+    ekle("kedi2", "#1d1f24", cift((y) => top([3 * y, -7, 27.8], [2.4, 1.8, 3.2])), top([0, -8.6, 25.6], [2, 1.4, 1.4]));
+    ekle("tasma", "#2f6d8f", { t: "rev", c: [0, -0.4, 0], p: [[4.7, 20.8], [4.8, 21]], r: 1 }); ekle("cingirak", "#e8b92e", top([0, -5.8, 19.8], 3));
+  } else if (s.yan === "gitar") {
+    ekle("govde", "#c46a24", kol([[0, 0, 13.4], [0, 0, 15.2]], [[17, 5.6, 13], [15, 5.4, 11]]), top([0, 0, 22.6], [12.6, 5.4, 10], 1.6), levha(daire(0, 18.8, 2.3), [-9, -1.6], 0, 0.2, "cut"), kutu([0, 0, 8.6], [8, 5, 2.4], 0.8, 1.5));
+    ekle("kenar", "#4a2713", kol([[0, -0.3, 24], [0, -0.3, 34]], [[3.6, 4, 3.6], [3.2, 3.6, 3.2]]), kutu([0, -0.3, 35], [4.6, 3.2, 5], 0.8), kutu([0, -2.6, 12.4], [6, 1.4, 1.8], 0.4), top([0, -0.8, 18.8], [4.4, 2, 4.4]));
+    ekle("tel", "#e9e3d2", cift((y) => kol([[0.8 * y, -3.4, 12.6], [0.7 * y, -3, 19], [0.6 * y, -2.5, 34]], 0.8)), cift((y) => [33.8, 35.8].map((z) => top([2.7 * y, -0.4, z], 1.7))));
+  } else if (s.yan === "tablo") {
+    ekle("sehpa", "#a87442", cift((y) => kol([[8 * y, -3, 8], [5 * y, 0.4, 24], [2.4 * y, 2.4, 35]], [3.6, 3.2, 3])), kol([[0, 8.4, 8], [0, 3, 33]], [3.4, 3]), kutu([0, -3.2, 13], [19, 4.4, 2.4], 0.6), kol([[0, 2.4, 34], [0, 2.4, 36]], 5));
+    ekle("tuval", "#f4eee0", obek([kutu([0, 0, 0], [19, 2.6, 18.6], 0.5)], 0, { at: [0, -2, 23.4], turn: [-11, 0, 0] }));
+    ekle("resim", "#4aa3df", obek([kutu([0, -1.3, 0], [16.4, 1, 16], 0.2)], 0, { at: [0, -2, 23.4], turn: [-11, 0, 0] }));
+    ekle("tepe", "#4f9a4b", obek([levha([[-8, -7.8], [8, -7.8], [8, -3], [4.6, -0.6], [1, -3.6], [-3.4, 0.8], [-8, -3.4]], [-2.4, -1], 0.2)], 0, { at: [0, -2, 23.4], turn: [-11, 0, 0] }));
+    ekle("gunes", "#f2b51d", obek([levha(daire(4, 4.4, 2.3), [-2.5, -1], 0.2)], 0, { at: [0, -2, 23.4], turn: [-11, 0, 0] }));
+  } else if (s.yan === "bavul") {
+    ekle("bavul", "#8a5230", kutu([0, 0, 19], [19.6, 10.6, 22.4], 2), oyuk([[-12, 19], [12, 19]], 0.8, 0, 0.5));
+    ekle("kayis", "#d9a35a", cift((y) => kutu([5.8 * y, 0, 19], [2.6, 11.6, 23.2], 0.8)), cift((y) => cift((z) => top([9 * y, -4.6, 19 + 9.4 * z], 4))));
+    ekle("sap", "#3a2417", kol([[-4.6, 0, 29.4], [-4, 0, 33], [-1.8, 0, 34.8], [1.8, 0, 34.8], [4, 0, 33], [4.6, 0, 29.4]], 3)); ekle("etiket", "#e2504a", levha(daire(0, 24.4, 2.6), [-6, -4], 0.2)); ekle("etiket2", "#4aa3df", levha([[-2.8, 12], [2.8, 12], [2.8, 15.4], [-2.8, 15.4]], [-6, -4], 0.2));
+  } else if (s.yan === "bilgisayar") {
+    ekle("masa", "#b98a55", kutu([0, 0, 12.4], [19.4, 14.6, 9.8], 0.7), [10.8, 14].map((z) => oyuk([[-12, z], [12, z]], 0.7, 0, 0.45)));
+    ekle("kasa", "#c3c9cf", kutu([0, -1.2, 18], [18.6, 11.6, 1.8], 0.5), obek([kutu([0, 0, 9], [18.6, 2, 18], 0.7)], 0, { at: [0, 3.6, 18], turn: [-10, 0, 0] }));
+    ekle("ekran", "#1c2a3a", obek([kutu([0, -0.8, 9.6], [16.4, 1, 14.4], 0.2)], 0, { at: [0, 3.6, 18], turn: [-10, 0, 0] }), kutu([0, -1.6, 18.8], [15.4, 6, 1], 0.2));
+    ekle("kod", "#4fd1c5", obek([[14, -6.4, 1], [11.6, -5, 4.6], [9.2, -5, 2], [6.8, -6.4, -1.6]].map(([z, x0, x1]) => kol([[x0, -1.4, z], [x1, -1.4, z]], 1.3)), 0, { at: [0, 3.6, 18], turn: [-10, 0, 0] }));
+  }
   return c;
 }
 // Futbol topunun beşgenlerinden biri öne-yukarı baksın
@@ -512,9 +575,10 @@ function donme(V) {
 
 // ---------- kaide ----------
 function kaide(s, yaziBiti) {
-  const taban = (pay, z0, z1, pah, altPah) => ({ t: "plaka", c: [0, -1.5], h: s.kaide === "oval" ? [39 + pay, 25.5 + pay] : [37 + pay, 23.5 + pay], r: 9 + pay, oval: s.kaide === "oval", z0, z1, pah, altPah });
-  const c = [{ id: "kaide", renk: s.taban, ops: [taban(0, 0, 8, 1.2, 0.4)] }];
-  if (yaziBiti) c.push({ id: "yazi", renk: parlaklik(s.taban) > 0.6 ? "#23262e" : "#ffffff", ops: [obek([taban(0.9, 0.2, 7.2, 0, 0), { t: "text", c: [0, 0, 3.7], y: -12, bit: yaziBiti, op: "keep" }])] });
+  const dar = s.yan === "yok", en = dar ? 28 : 37, mx = dar ? -1.5 : 0;     // yanında eşya yoksa kaide küçülür
+  const taban = (pay, z0, z1, pah, altPah) => ({ t: "plaka", c: [mx, -1.5], h: s.kaide === "oval" ? [en + 2 + pay, 25.5 + pay] : [en + pay, 23.5 + pay], r: 9 + pay, oval: s.kaide === "oval", z0, z1, pah, altPah });
+  const c = [{ id: "kaide", renk: s.taban, ops: [taban(0, ALT, 8, 1.1, 0.4)] }];
+  if (yaziBiti) c.push({ id: "yazi", renk: parlaklik(s.taban) > 0.6 ? "#23262e" : "#ffffff", ops: [obek([taban(0.9, ALT + 0.2, 7.4, 0, 0), { t: "text", c: [mx, 0, 4.4], y: -12, bit: yaziBiti, op: "keep" }])] });
   return c;
 }
 

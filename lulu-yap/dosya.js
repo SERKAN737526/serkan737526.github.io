@@ -1,7 +1,7 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // STL (tek parça) ve 3MF (her renk ayrı parça) yazıcıları. Ek kütüphane yok.
 
-export function stlYaz({ p, t }, s = 1) {
+export function stlYaz({ p, t }, s = 1, alt = 0) {
   const n = t.length / 3, b = new ArrayBuffer(84 + n * 50), v = new DataView(b);
   "Lulu Atolyesi - serkan737526.github.io/lulu-yap".split("").forEach((c, i) => v.setUint8(i, c.charCodeAt(0)));
   v.setUint32(80, n, true);
@@ -10,7 +10,7 @@ export function stlYaz({ p, t }, s = 1) {
     const ux = p[c] - p[a], uy = p[c + 1] - p[a + 1], uz = p[c + 2] - p[a + 2], wx = p[d] - p[a], wy = p[d + 1] - p[a + 1], wz = p[d + 2] - p[a + 2];
     const x = uy * wz - uz * wy, y = uz * wx - ux * wz, z = ux * wy - uy * wx, l = Math.hypot(x, y, z) || 1;
     [x / l, y / l, z / l].forEach((q, j) => v.setFloat32(o + 4 * j, q, true));
-    [a, c, d].forEach((k, j) => { for (let e = 0; e < 3; e++) v.setFloat32(o + 12 + 12 * j + 4 * e, p[k + e] * s, true); });
+    [a, c, d].forEach((k, j) => { for (let e = 0; e < 3; e++) v.setFloat32(o + 12 + 12 * j + 4 * e, (p[k + e] - (e === 2 ? alt : 0)) * s, true); });
   }
   return b;
 }
@@ -37,13 +37,13 @@ async function zip(dosyalar) {
   return new Blob([...parca, ...dizin, new Uint8Array(son.buffer)]).arrayBuffer();
 }
 
-export function ucmfYaz(parcalar, s = 1) {
+export function ucmfYaz(parcalar, s = 1, alt = 0) {
   const y = (v) => (v * s).toFixed(3), x = ['<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="tr" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Lülü</metadata><resources><basematerials id="1">'];
   parcalar.forEach((k) => x.push(`<base name="${k.ad}" displaycolor="${k.renk.toUpperCase()}FF"/>`));
   x.push("</basematerials>");
   parcalar.forEach((k, i) => {
     const v = [], u = [];
-    for (let j = 0; j < k.p.length; j += 3) v.push(`<vertex x="${y(k.p[j])}" y="${y(k.p[j + 1])}" z="${y(k.p[j + 2])}"/>`);
+    for (let j = 0; j < k.p.length; j += 3) v.push(`<vertex x="${y(k.p[j])}" y="${y(k.p[j + 1])}" z="${y(k.p[j + 2] - alt)}"/>`);
     for (let j = 0; j < k.t.length; j += 3) u.push(`<triangle v1="${k.t[j]}" v2="${k.t[j + 1]}" v3="${k.t[j + 2]}"/>`);
     x.push(`<object id="${i + 2}" name="${k.ad}" type="model" pid="1" pindex="${i}"><mesh><vertices>`, v.join(""), "</vertices><triangles>", u.join(""), "</triangles></mesh></object>");
   });

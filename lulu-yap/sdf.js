@@ -350,7 +350,10 @@ function deger(l, x, y, z) {
   let d = UZAK;
   const act = l.act;
   for (let i = 0; i < act.length; i++) {
-    const o = act[i];
+    const o = act[i], q = o.box;
+    // Kutusu bile etki alanının dışındaysa asıl hesaba hiç girme
+    const g = Math.max(q[0] - x, x - q[3], q[1] - y, y - q[4], q[2] - z, z - q[5]);
+    if (g > 0 && ((o.tur === 0 && g > d + o.k) || (o.tur === 1 && g > o.k - d) || (o.tur === 3 && g > o.s))) continue;
     let v;
     if (o.alt) {
       const m = o.m;
@@ -554,7 +557,7 @@ export function agYap(g, l) {
 // Altında hiçbir şey olmadan havada başlayan adacıkları, hacmi ve yüzey alanını ölçer
 export function denetle(g) {
   const { d, o, h, n: [nx, ny, nz] } = g, nxy = nx * ny, ada = [];
-  let hacim = 0, yuzey = 0, sarkan = 0;
+  let hacim = 0, yuzey = 0, sarkan = 0, dik = 0, dip = -1;
   const goz = new Uint8Array(nxy), yigin = new Int32Array(nxy);
   for (let z = 0; z < nz; z++) {
     goz.fill(0);
@@ -563,9 +566,16 @@ export function denetle(g) {
       if (d[t + i] >= 0) continue;
       hacim++;
       if (d[t + i + 1] >= 0) yuzey++; if (d[t + i - 1] >= 0) yuzey++; if (d[t + i + nx] >= 0) yuzey++; if (d[t + i - nx] >= 0) yuzey++;
-      if (z && d[alt + i] >= 0) sarkan++;
+      if (z > dip + 1 && dip >= 0 && d[alt + i] >= 0) {
+        sarkan++;
+        // 45 dereceden yatık: altındaki komşuların hiçbiri dolu değil
+        let var_ = false;
+        for (let b = -1; b < 2 && !var_; b++) for (let c = -1; c < 2; c++) if (d[alt + i + b * nx + c] < 0) { var_ = true; break; }
+        if (!var_) dik++;
+      }
       if (goz[i]) continue;
-      let u = 0, say = 0, bagli = o[2] + z * h < h * 1.5, sx = 0, sy = 0; yigin[u++] = i; goz[i] = 1;
+      if (dip < 0) dip = z;
+      let u = 0, say = 0, bagli = z <= dip + 1, sx = 0, sy = 0; yigin[u++] = i; goz[i] = 1;
       while (u) {
         const j = yigin[--u]; say++; sx += j % nx; sy += (j / nx) | 0;
         if (!bagli && z && (d[alt + j] < 0 || d[alt + j - 1] < 0 || d[alt + j + 1] < 0 || d[alt + j - nx] < 0 || d[alt + j + nx] < 0)) bagli = true;
@@ -574,7 +584,32 @@ export function denetle(g) {
       if (!bagli) ada.push({ x: +(o[0] + sx / say * h).toFixed(1), y: +(o[1] + sy / say * h).toFixed(1), z: +(o[2] + z * h).toFixed(1), alan: +(say * h * h).toFixed(2) });
     }
   }
-  return { ada, hacim: hacim * h ** 3, yuzey: yuzey * h * h, sarkan: sarkan * h * h };
+  return { ada, hacim: hacim * h ** 3, yuzey: yuzey * h * h, sarkan: sarkan * h * h, dik: dik * h * h };
+}
+
+// Havada başlayan küçük noktaları en yakın dolu yere eğik bir payandayla bağlar (yazıcı desteği azalır)
+export function payanda(g, enUzun = 6) {
+  const { d, o, h, n: [nx, ny, nz] } = g, nxy = nx * ny, eklenen = [];
+  for (let tur = 0; tur < 4; tur++) {
+    const ada = denetle(g).ada.filter((a) => a.alan > 0.25);
+    let is = 0;
+    for (const a of ada) {
+      const X = Math.round((a.x - o[0]) / h), Y = Math.round((a.y - o[1]) / h), Z = Math.round((a.z - o[2]) / h), R = Math.ceil(enUzun / h);
+      let en = 1e9, b = null;
+      for (let z = Math.max(0, Z - R); z < Z; z++) for (let y = Math.max(0, Y - R); y <= Math.min(ny - 1, Y + R); y++) for (let x = Math.max(0, X - R); x <= Math.min(nx - 1, X + R); x++) {
+        if (d[(z * ny + y) * nx + x] >= 0) continue;
+        const yatay = Math.hypot(x - X, y - Y), dik = Z - z;
+        if (yatay > dik * 1.15) continue;                    // yataya yakın payanda basılamaz
+        const u = yatay * yatay + dik * dik; if (u < en) { en = u; b = [x, y, z]; }
+      }
+      if (!b || Math.sqrt(en) * h > enUzun) continue;
+      const r = Math.min(1.5, Math.max(0.75, Math.sqrt(a.alan / Math.PI) + 0.15)), p = [o[0] + X * h, o[1] + Y * h, o[2] + Z * h + r * 0.7], q = [o[0] + b[0] * h, o[1] + b[1] * h, o[2] + b[2] * h];
+      const op = { t: "limb", p: [q, p], d: [2 * r * 1.15, 2 * r] };
+      eklenen.push(op); isle(g, derle([op])); is++;
+    }
+    if (!is) break;
+  }
+  return eklenen;
 }
 
 // Ağ gerçekten kapalı mı: her kenar tam iki üçgende, ters yönlerde geçmeli

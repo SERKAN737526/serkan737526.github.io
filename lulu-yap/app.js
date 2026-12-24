@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü Atölyesi arayüzü: seçimler, önizleme, süre tahmini, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js";
-import { Sahne } from "./sahne.js";
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=2";
+import { Sahne } from "./sahne.js?v=2";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "1";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "2";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
@@ -45,9 +45,11 @@ function yaziBiti(metin) {
   metin = metin.trim(); if (!metin) return null;
   const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true }), P = 64, font = `800 ${P}px Inter, "Segoe UI", Arial, sans-serif`;
   x.font = font;
-  const en = x.measureText(metin).width, mm = Math.min(6.4, 58 / (en / P)), px = mm / P;     // px: mm/piksel
-  const gw = c.width = Math.ceil(en + 24), gh = c.height = Math.ceil(P * 1.5);
-  x.font = font; x.fillStyle = "#000"; x.textBaseline = "alphabetic"; x.fillText(metin, 12, P * 1.1);
+  // Harflerin gerçek mürekkep sınırına göre sığdır: Ğ'nin şapkası da Ç'nin çengeli de kaidede kalır
+  const o = x.measureText(metin), sol = o.actualBoundingBoxLeft, en = sol + o.actualBoundingBoxRight, ust = o.actualBoundingBoxAscent, dik = ust + o.actualBoundingBoxDescent;
+  const px = Math.min(6.4 / P, (secim.yan === "yok" ? 42 : 58) / en, 5.1 / dik), K = 12;                    // mm/piksel
+  const gw = c.width = Math.ceil(en + 2 * K), gh = c.height = Math.ceil(dik + 2 * K);
+  x.font = font; x.fillStyle = "#000"; x.textBaseline = "alphabetic"; x.fillText(metin, K + sol, K + ust);
   const v = x.getImageData(0, 0, gw, gh).data, ic = new Float32Array(gw * gh), dis = new Float32Array(gw * gh);
   for (let i = 0; i < gw * gh; i++) { const a = v[4 * i + 3] / 255; ic[i] = a > 0.5 ? 0 : 1e9; dis[i] = a > 0.5 ? 1e9 : 0; }
   uzaklik(ic, gw, gh); uzaklik(dis, gw, gh);
@@ -64,37 +66,42 @@ function uzaklik(f, w, h) {
   for (let x = 0; x < w; x++) satir(x, w, h); for (let y = 0; y < h; y++) satir(y * w, 1, w);
 }
 let yaziOn = { metin: "", bit: null };
-const yaziAl = () => { if (yaziOn.metin !== secim.yazi) yaziOn = { metin: secim.yazi, bit: yaziBiti(secim.yazi) }; return yaziOn.bit; };
+const yaziAl = () => { const m = secim.yazi + (secim.yan === "yok"); if (yaziOn.metin !== m) yaziOn = { metin: m, bit: yaziBiti(secim.yazi) }; return yaziOn.bit; };
 
 // ---------- önizleme ----------
-let sahne = null, isci = null, dosyaIsci = null, ilk = true;
+let sahne = null, isciler = [], adimlar = {}, dosyaIsci = null, ilk = true;
 const cozunur = new Map();   // katman kimliği -> { anahtar, h }
 function durumYaz(t, hata) { const d = $("durum"); if (t) d.textContent = t; d.classList.toggle("bos", !t); d.classList.toggle("hata", !!hata); }
 let bekle = 0;
-function iste() { clearTimeout(bekle); bekle = setTimeout(() => { no++; olcum = null; durumYaz("Şekil veriliyor…"); olcumYaz(); isci.postMessage({ tur: "onizle", no, secim, yazi: yaziAl(), adimlar: telefon ? [1, 0.55] : [1, 0.42], varOlan: [...cozunur.values()].filter((k) => k.son).map((k) => k.anahtar) }); }, 40); }
+function iste() { clearTimeout(bekle); bekle = setTimeout(() => { no++; olcum = null; durumYaz("Şekil veriliyor…"); olcumYaz(); adimlar = {}; isciler.forEach((w, dilim) => w.postMessage({ tur: "onizle", no, dilim, secim, yazi: yaziAl(), adimlar: telefon ? [1, 0.55] : [1, 0.42], varOlan: [...cozunur.values()].filter((k) => k.son).map((k) => k.anahtar) })); }, 40); }
 
 function isciKur() {
-  isci = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
-  isci.onerror = () => durumYaz("Bu tarayıcı 3D hesaplamayı açamadı. Güncel Chrome, Edge, Firefox veya Safari dene.", true);
   let liste = [];
-  isci.onmessage = ({ data: m }) => {
+  const mesaj = ({ data: m }) => {
     if (m.tur === "hata") return durumYaz("Model hazırlanamadı: " + m.metin, true);
     if (m.no !== no) return;
     if (m.tur === "liste") { liste = m.l; sahne.liste(liste); for (const id of cozunur.keys()) if (!liste.some((k) => k.id === id)) cozunur.delete(id); }
     else if (m.tur === "ag") {
       const v = cozunur.get(m.id); if (v && v.anahtar === m.anahtar && v.h <= m.h) return;
-      sahne.ag(m.id, liste.find((k) => k.id === m.id).renk, m.p, m.n, m.t); cozunur.set(m.id, { anahtar: m.anahtar, h: m.h, son: m.son });
-    } else if (m.tur === "adim") { if (m.h === 1) { if (!azHareket && !ilk) sahne.sekme(); ilk = false; durumYaz("Ayrıntılar işleniyor…"); } else durumYaz(""); }
-    else if (m.tur === "olcum") { olcum = m; ustu = m.ust; olcumYaz(); }
+      sahne.ag(m.id, m.renk, m.p, m.n, m.t); cozunur.set(m.id, { anahtar: m.anahtar, h: m.h, son: m.son });
+    } else if (m.tur === "adim") {
+      adimlar[m.h] = (adimlar[m.h] || 0) + 1; if (adimlar[m.h] < isciler.length) return;
+      if (m.h === 1) { if (!azHareket && !ilk) sahne.sekme(); ilk = false; durumYaz("Ayrıntılar işleniyor…"); } else durumYaz("");
+    } else if (m.tur === "olcum") { olcum = m; ustu = m.ust; olcumYaz(); }
   };
+  for (let i = 0; i < 2; i++) {
+    const w = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
+    w.onerror = () => durumYaz("Bu tarayıcı 3D hesaplamayı açamadı. Güncel Chrome, Edge, Firefox veya Safari dene.", true);
+    w.onmessage = mesaj; isciler.push(w);
+  }
 }
 
 // ---------- süre, filament, destek ----------
 // Katsayılar PrusaSlicer'da Ender-3 ayarıyla (0,16 / 0,20 / 0,24 mm, 3 duvar, %15, ağaç destek) dilimlenen örneklerden çıkarıldı.
-function tahmin() {
-  const s = boy / ustu, V = olcum.hacim * s ** 3 / 1000, A = olcum.yuzey * s * s / 100, kabuk = Math.min(V * 0.92, A * 0.125);
+function tahmin(b = boy, k = katman) {
+  const s = b / ustu, V = olcum.hacim * s ** 3 / 1000, A = olcum.yuzey * s * s / 100, kabuk = Math.min(V * 0.92, A * 0.125);
   const g = (kabuk + (V - kabuk) * 0.17) * 1.57;   // plastik yoğunluğu 1,24; destek ve kenar payı dahil
-  return { gram: g, dk: (g * 7 + 40) * { 0.16: 1, 0.2: 0.86, 0.24: 0.77 }[katman] };
+  return { gram: g, dk: (g * 7 + 40) * { 0.16: 1, 0.2: 0.86, 0.24: 0.77 }[k] };
 }
 const sureYaz = (dk) => { dk = Math.round(dk / 5) * 5; const s = Math.floor(dk / 60), d = dk % 60; return (s ? s + " sa " : "") + (d ? d + " dk" : ""); };
 function olcumYaz() {
@@ -103,8 +110,8 @@ function olcumYaz() {
   if (!olcum) { for (const i of ["sure", "gram", "destek"]) $(i).textContent = "…"; return; }
   const t = tahmin(), s = boy / ustu, ada = olcum.ada.filter((a) => a.alan * s * s > 0.8);
   $("sure").textContent = "yaklaşık " + sureYaz(t.dk); $("gram").textContent = "yaklaşık " + Math.round(t.gram) + " g";
-  $("destek").textContent = ada.length ? `Ağaç, ${ada.length} küçük nokta` : "Gerekmez";
-  $("destekAyar").textContent = ada.length ? "Ağaç / Organic, her yerden / Everywhere" : "Kapalı / Disabled";
+  // Kolların, çenenin ve parmakların altı yatık olduğu için ağaç destek her figürde önerilir
+  $("destek").textContent = ada.length ? "Ağaç, her yerden" : "Ağaç, az";
 }
 
 // ---------- panel ----------
@@ -168,7 +175,13 @@ const bas = (d) => { const a = d.getAttribute("aria-pressed") !== "true"; d.setA
 $("don").onclick = (e) => { sahne.c.autoRotate = bas(e.currentTarget); };
 $("tek").onclick = (e) => sahne.tekRenk(bas(e.currentTarget) ? "#b9bfc6" : null);
 document.querySelectorAll("[data-bak]").forEach((b) => { b.onclick = () => sahne.bak(b.dataset.bak); });
-document.querySelectorAll('[name="hiz"]').forEach((r) => { r.onchange = () => { katman = +r.value; $("katman").textContent = katman.toFixed(2).replace(".", ",") + " mm"; olcumYaz(); }; });
+document.querySelectorAll('[name="hiz"]').forEach((r) => { r.onchange = () => { hizSec(+r.value); olcumYaz(); }; });
+const hizSec = (k) => { katman = k; document.querySelectorAll('[name="hiz"]').forEach((r) => { r.checked = +r.value === k; }); $("katman").textContent = k.toFixed(2).replace(".", ",") + " mm"; };
+$("sigdir").onclick = () => {
+  if (!olcum) return;
+  let b = 120; while (b > 70 && tahmin(b, 0.24).dk > 240) b -= 5;       // kopmayacak en küçük boy 7 cm
+  boy = b; $("boy").value = b; hizSec(0.24); olcumYaz();
+};
 $("boy").oninput = (e) => { boy = +e.target.value; olcumYaz(); };
 
 const ascii = (t) => t.toLowerCase().replace(/[çğıöşü]/g, (h) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[h]).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");

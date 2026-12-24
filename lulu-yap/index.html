@@ -16,10 +16,10 @@
   <link rel="canonical" href="https://serkan737526.github.io/lulu-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=7">
-  <link rel="stylesheet" href="stil.css?v=1">
+  <link rel="stylesheet" href="stil.css?v=2">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script type="module" src="app.js?v=1"></script>
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <header class="nav">
@@ -69,6 +69,7 @@
         <div class="lu-hiz" role="radiogroup" aria-label="Baskı hızı">
           <label><input type="radio" name="hiz" value="0.24"><span>Hızlı</span></label><label><input type="radio" name="hiz" value="0.2" checked><span>Dengeli</span></label><label><input type="radio" name="hiz" value="0.16"><span>Ayrıntılı</span></label>
         </div>
+        <button type="button" class="lu-bag" id="sigdir">4 saate sığacak boyu seç</button>
       </div>
       <dl class="lu-olcum">
         <div><dt>Baskı süresi</dt><dd id="sure">…</dd></div>
@@ -91,8 +92,8 @@
         <ol>
           <li>STL'yi indir ve dilimleyicinde aç: Cura, PrusaSlicer, Bambu Studio veya tarayıcıda çalışan <a href="https://www.printables.com/slice" rel="noopener">Prusa EasyPrint</a>.</li>
           <li>Kaidenin altı tablaya gelsin. Dosya zaten doğru yönde açılır, çevirme.</li>
-          <li>Yandaki ayarları gir, dilimle ve bas.</li>
-          <li>Destekleri soğuyunca küçük parçalar hâlinde kopar. Antenler incedir, figürü kaidesinden tut.</li>
+          <li>Tablodaki ayarları gir, dilimle ve bas. Havada başlayan küçük noktalara dosyada ince payandalar eklenir; önizlemede görünmezler.</li>
+          <li>Destek kullandıysan soğuyunca küçük parçalar hâlinde kopar. Antenler incedir, figürü kaidesinden tut.</li>
           <li>Tek renk bastıysan akrilik boya ile boyayabilirsin; "Tek renk" düğmesi boyasız hâlini gösterir.</li>
         </ol>
         <table>
