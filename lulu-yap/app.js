@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü Atölyesi arayüzü: seçimler, önizleme, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=7";
-import { Sahne } from "./sahne.js?v=7";
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=8";
+import { Sahne } from "./sahne.js?v=8";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "7";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "8";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
@@ -113,8 +113,8 @@ function olcumYaz() {
 }
 
 // ---------- tak-çıkar sürüm ----------
-const NASIL = { ust: "İlk parça bu. Önlük, ceket ya da forma kollarıyla birlikte.", elSag: "Köşeli pimi yene girer.", elSol: "Köşeli pimi yene girer.", ortaSag: "Pimi yandaki yuvaya girer.", ortaSol: "Pimi yandaki yuvaya girer.", alt: "Gövde alttan kıyafetin içine girer.", kanat: "Arkadan iki pime takılır.", kafa: "Boyundaki kalın pim üstten girer.", kulaklik: "Tepeden, kafadaki yuvaya.", sapka: "İçindeki pim kafanın tepesine girer.", antenSag: "Pimi alnındaki yuvaya girer.", antenSol: "Pimi alnındaki yuvaya girer.", esya: "Sapı avucun içinden aşağı kaydır; arkası düzdür, dönmez.", kaide: "En son figürü üstten indir: ayakların ve kanat uçlarının altı yuvalara girer.", yan: "Kaidedeki kendi yuvasına oturur. Figürden önce tak." };
-const PARCA_AD = { kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Sağ orta kol", ortaSol: "Sol orta kol", elSag: "Sağ el", elSol: "Sol el", kanat: "Kanat", kafa: "Kafa", sapka: "Şapka", kulaklik: "Kulaklık", antenSag: "Sağ anten", antenSol: "Sol anten", esya: "Eldeki eşya" };
+const NASIL = { ust: "İlk parça bu. Önlük, ceket ya da forma kollarıyla birlikte.", elSag: "Köşeli pimi yene girer.", elSol: "Köşeli pimi yene girer.", ortaSag: "Pimi yandaki yuvaya girer.", ortaSol: "Pimi yandaki yuvaya girer.", alt: "Gövde alttan kıyafetin içine girer.", kanat: "Arkadan iki pime takılır.", kafa: "Boyundaki kalın pim üstten girer.", kulaklik: "Tepeden, kafadaki yuvaya.", sapka: "İçindeki pim kafanın tepesine girer.", antenSag: "Pimi alnındaki yuvaya girer.", antenSol: "Pimi alnındaki yuvaya girer.", esya: "Sapı avucun içinden aşağı kaydır; arkası düzdür, dönmez.", kaide: "En son figürü üstten indir: ayakların ve sırt kabuğunun altı yuvalara girer.", yan: "Kaidedeki kendi yuvasına oturur. Figürden önce tak." };
+const PARCA_AD = { kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Sağ orta kol", ortaSol: "Sol orta kol", elSag: "Sağ el", elSol: "Sol el", kanat: "Sırt kabuğu", kafa: "Kafa", sapka: "Şapka", kulaklik: "Kulaklık", antenSag: "Sağ anten", antenSol: "Sol anten", esya: "Eldeki eşya" };
 const YAPI = {
   tek: "Kaidesiyle birlikte tek seferde basılır.",
   soket: "Her parça pim ve yuvayla takılır, yapıştırıcısız sökülür. Birleşme çizgisi 0,1 mm, pim boşluğunu aşağıda seçebilirsin.",
@@ -129,17 +129,16 @@ function parcaIste() {
       if (m.tur === "hata") return durumYaz("Parçalar hazırlanamadı: " + m.metin, true);
       if (m.no !== parcaNo || yapi === "tek") return;
       sahne.parcalar(m.l); sahne.ayir(+$("ayir").value / 100); durumYaz("");
-      $("parcaListe").replaceChildren(...m.l.map((k) => el("li", {}, el("b", {}, PARCA_AD[k.ad] || k.ad), el("span", {}, k.ad === "alt" && m.l[0].ad === "alt" ? "İlk parça bu; kollar gövdeyle bir." : NASIL[k.ad] || ""))));
-      $("parcaSayi").textContent = m.l.length;
+      $("parcaListe").replaceChildren(...m.l.map((k) => el("li", {}, el("b", {}, PARCA_AD[k.ad] || k.ad), el("button", { type: "button", class: "lu-tekindir", "data-parca": k.ad, "aria-label": `${PARCA_AD[k.ad] || k.ad}: ayrı indir` }, "İndir"), el("span", {}, k.ad === "alt" && m.l[0].ad === "alt" ? "İlk parça bu; kollar gövdeyle bir." : NASIL[k.ad] || ""))));
+      $("parcaSayi").textContent = m.l.length; if (!$("indirDugme").disabled) bicimSec(bicim);
     };
   }
   parcaNo++; durumYaz("Parçalara ayrılıyor…");
   parcaIsci.postMessage({ tur: "parca", no: parcaNo, secim, yazi: yaziAl(), h: telefon ? 0.55 : 0.42, gecme: gecme(), olcek: boy / ustu });
 }
 function yapiSec(y) {
-  yapi = y; const p = y !== "tek"; $("yapiNot").textContent = YAPI[y]; $("parcaBolum").hidden = $("ayirKutu").hidden = $("zipSec").hidden = !p; $("sikilikKutu").hidden = y !== "soket"; $("parcaSatir").hidden = !p;
+  yapi = y; const p = y !== "tek"; $("yapiNot").textContent = YAPI[y]; $("parcaBolum").hidden = $("ayirKutu").hidden = !p; $("sikilikKutu").hidden = y !== "soket"; $("parcaSatir").hidden = !p;
   $("boy").min = p ? 100 : 70; if (p && boy < 100) { boy = 100; $("boy").value = 100; }
-  if (!p && bicim === "zip") document.querySelector('[name="bicim"][value="stl"]').click();
   olcumYaz(); bicimSec(bicim); if (p) { if (olcum) parcaIste(); } else sahne.parcaSil();
 }
 document.querySelectorAll('[name="yapi"]').forEach((r) => { r.onchange = () => yapiSec(r.value); });
@@ -220,26 +219,38 @@ const BICIM = {
   "3mf": ["model/3mf", "Her renk ayrı parçadır. Çok renkli yazıcılar ve Bambu Studio, PrusaSlicer, OrcaSlicer için."],
   obj: ["model/obj", "Blender gibi 3D programlarda düzenlemek için. Renkler dosyanın içindedir; bazı programlar göstermez."],
   glb: ["model/gltf-binary", "Renkli görüntü dosyası: web sayfası, oyun, sunum ve telefonda 3D bakmak için. Baskı için STL ya da 3MF seç."],
-  zip: ["application/zip", "Her parça ayrı bir STL dosyası; ZIP içinde sıra numarasıyla gelir. Her rengi kendi filamentiyle basmak için."],
   ply: ["application/octet-stream", "Renkli tek model. MeshLab, Blender ve renkli baskı servisleri için."],
 };
-function bicimSec(b) { bicim = b; $("indirDugme").textContent = b.toUpperCase() + " indir"; $("indirDugme").dataset.sayac = `Lülü ${b.toUpperCase()} indir`; $("dosyaNot").textContent = yapi === "tek" || b === "zip" ? BICIM[b][1] : b === "glb" ? "Renkli görüntü dosyası, parçalar takılı durur. Baskı için STL ya da 3MF seç." : b === "stl" ? "Bütün parçalar tablaya dizili, tek dosyada gelir." : "Parçalar tablaya dizili ve renkli gelir."; if (b === "zip") $("indirDugme").textContent = "Ayrı STL'leri indir"; }
-function dosyaIste(deneme) {
+let duzen = "ayri";
+const ayriMi = () => yapi !== "tek" && bicim !== "glb" && duzen === "ayri";
+function bicimSec(b) {
+  bicim = b; const B = b.toUpperCase(), parcali = yapi !== "tek", sayi = +$("parcaSayi").textContent;
+  $("duzenSec").hidden = !parcali || b === "glb";
+  $("indirDugme").textContent = ayriMi() ? `${sayi ? sayi + " p" : "P"}arçayı ayrı ayrı indir` : B + " indir"; $("indirDugme").dataset.sayac = `Lülü ${B} indir`;
+  $("dosyaNot").textContent = !parcali ? BICIM[b][1] : b === "glb" ? "Renkli görüntü dosyası, parçalar takılı durur. Baskı için STL ya da 3MF seç."
+    : ayriMi() ? `Her parça kendi ${B} dosyasında, bir ZIP içinde sıra numarasıyla gelir. Tek bir parça için aşağıdaki listeden indir.`
+    : b === "stl" ? "Bütün parçalar yan yana dizili, tek STL. Hepsini bir seferde aynı renkte basmak için." : "Bütün parçalar yan yana dizili, tek dosyada ama ayrı nesneler hâlinde gelir.";
+  document.querySelectorAll(".lu-tekindir").forEach((d) => { d.textContent = b === "glb" ? "STL indir" : B + " indir"; });
+}
+document.querySelectorAll('[name="duzen"]').forEach((r) => { r.onchange = () => { duzen = r.value; bicimSec(bicim); }; });
+function dosyaIste(deneme, tek) {
   if (!dosyaIsci) dosyaIsci = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
-  const kilit = (k) => { $("indirDugme").disabled = $("deneme").disabled = k; document.querySelectorAll('[name="bicim"]').forEach((r) => { r.disabled = k; }); $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
+  const kilit = (k) => { $("indirDugme").disabled = $("deneme").disabled = k; document.querySelectorAll('[name="bicim"], [name="duzen"], .lu-tekindir').forEach((r) => { r.disabled = k; }); $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
   const bitti = (t) => { kilit(false); $("dosyaNot").textContent = t; };
   const cok = () => { dosyaIsci = null; bitti("Dosya hazırlanamadı. Cihazın belleği yetmemiş olabilir; diğer sekmeleri kapatıp yeniden dene."); };
   dosyaIsci.onerror = cok;
   dosyaIsci.onmessage = ({ data: m }) => {
     if (m.tur === "ilerleme") $("cubuk").firstElementChild.style.width = Math.round(m.oran * 100) + "%";
     else if (m.tur === "hata") cok();
-    else if (m.tur === "dosya") { kaydet(m.veri, m.ad, BICIM[m.bicim][0]); const cokTabla = m.tabla > 1 ? ` Parçalar ${m.tabla} tablaya bölündü ve üst üste görünür; bu boyda ayrı ayrı indir.` : ""; bitti(`${m.ad} indirildi (${(m.veri.byteLength / 1048576).toFixed(1).replace(".", ",")} MB).${cokTabla}${m.bicim === "glb" || deneme ? "" : " Baskı ayarları aşağıda."}`); }
+    else if (m.tur === "dosya") { kaydet(m.veri, m.ad, m.ad.endsWith(".zip") ? "application/zip" : BICIM[m.bicim][0]); const cokTabla = m.tabla > 1 ? ` Parçalar ${m.tabla} tablaya bölündü ve üst üste görünür; bu boyda \"Her parça ayrı dosya\" seç.` : m.ad.endsWith(".zip") ? ` İçinde ${m.adet} ayrı dosya var.` : ""; bitti(`${m.ad} indirildi (${(m.veri.byteLength / 1048576).toFixed(1).replace(".", ",")} MB).${cokTabla}${m.bicim === "glb" || deneme ? "" : " Baskı ayarları aşağıda."}`); }
   };
+  const tur = tek && bicim === "glb" ? "stl" : bicim, kok = dosyaAdi() + (yapi === "tek" ? "" : yapi === "soket" ? "_soketli" : "_yapistirmali"), ayri = !tek && ayriMi();
   kilit(true); $("dosyaNot").textContent = deneme ? "Deneme parçası hazırlanıyor…" : "Lülü örülüyor, birkaç saniye sürer…";
-  dosyaIsci.postMessage(deneme ? { tur: "dosya", bicim: "stl", gecme: "soket", deneme: true, ad: "lulu_deneme_parcasi.stl" } : { tur: "dosya", gecme: yapi === "tek" ? "" : gecme(), bicim, secim, yazi: yaziAl(), h: bicim === "stl" ? 0.36 : 0.45, olcek: boy / ustu, ad: dosyaAdi() + (yapi === "tek" ? "" : yapi === "soket" ? "_soketli" : "_yapistirmali") + "." + bicim });
+  dosyaIsci.postMessage(deneme ? { tur: "dosya", bicim: "stl", gecme: "soket", deneme: true, ad: "lulu_deneme_parcasi.stl" } : { tur: "dosya", gecme: yapi === "tek" ? "" : gecme(), bicim: tur, secim, yazi: yaziAl(), h: tur === "stl" ? 0.36 : 0.45, olcek: boy / ustu, tek, ayri, kok, ad: ayri ? `${kok}_${tur}.zip` : `${kok}.${tur}` });
 }
 $("indirDugme").onclick = () => dosyaIste(false);
 $("deneme").onclick = () => dosyaIste(true);
+$("parcaListe").onclick = (e) => { const d = e.target.closest("[data-parca]"); if (d) dosyaIste(false, d.dataset.parca); };
 document.querySelectorAll('[name="bicim"]').forEach((r) => { r.onchange = () => bicimSec(r.value); if (r.checked) bicimSec(r.value); });
 $("resim").onclick = () => sahne.resim(1600, 1600, "#232936").toBlob((b) => kaydet(b, dosyaAdi() + ".png"), "image/png");
 addEventListener("hashchange", () => { const s = baglantidan(); if (s) { degistir({ ...VARSAYILAN, ...s }); panelCiz(); } });
