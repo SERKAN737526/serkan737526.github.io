@@ -106,3 +106,49 @@
 .sy-form [hidden], .sy-cubuk [hidden] { display: none !important; }
 .sy-git.sakli { visibility: hidden; }
 @media (max-width: 860px) { #tam { display: none; } }
+.y-kitap { font-family: Georgia, serif; }
+.y-daktilo { font-family: ui-monospace, Consolas, monospace; }
+.sy-secenek em { width: 40px; height: 22px; border: 2px solid var(--accent); }
+.sy-secenek .k-y { border-radius: 7px; }
+.sy-secenek .k-t { border-radius: 99px; }
+.sy-secenek b > span { display: inline; padding: 0; border: 0; background: none; font-size: inherit; }
+.sy-form details { border-top: 1px solid var(--line); }
+.sy-form summary { padding: 12px 0; cursor: pointer; font-weight: 600; font-size: .95rem; }
+.sy-form details[open] { padding-bottom: 14px; }
+.sy-form .sy-kodyaz { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.sy-cihaz button { padding: 6px 12px; }
+.sy-kod { display: flex; flex-direction: column; height: min(72vh, 720px); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #0b0d13; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.sy-kod[hidden] { display: none; }
+.sy-kodbas { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--card); }
+#kod-dosyalar { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; font: .8rem ui-monospace, Consolas, monospace; max-height: 96px; overflow: auto; }
+#kod-dosyalar > *, #kopyala { padding: 5px 9px; border: 0; border-radius: 7px; background: none; color: var(--muted); font: inherit; }
+#kod-dosyalar button, #kopyala { cursor: pointer; color: var(--text); }
+#kod-dosyalar span { opacity: .6; }
+#kod-dosyalar button:hover, #kod-dosyalar [aria-pressed=true], #kopyala { background: var(--bg-2); }
+#kod-dosyalar [aria-pressed=true] { color: var(--accent); }
+#kopyala { font-size: .85rem; }
+.sy-kodmetin { flex: 1; overflow: auto; counter-reset: satir; padding: 12px 0; font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; color: #d6dbe8; tab-size: 2; }
+.sy-kodmetin > div { counter-increment: satir; position: relative; padding: 0 16px 0 58px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sy-kodmetin > div::before { content: counter(satir); position: absolute; left: 0; width: 42px; text-align: right; color: #566079; user-select: none; }
+.sy-kodmetin .yeni { animation: sy-yeni 1.6s ease-out; }
+@keyframes sy-yeni { from { background: rgba(245, 184, 61, .3); } }
+.k-not { color: #7d89a6; font-style: italic; }
+.k-et { color: #7fc8ff; }
+.k-oz { color: #f5b83d; }
+.k-deger { color: #9fdca4; }
+.sy-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.sy-ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 48px; }
+.sy-ikili h3 { margin-top: 0; }
+.sy-ikili p { color: var(--muted); }
+.sy-ikili b { color: var(--text); }
+.sy-adsor { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sy-kisisel .sy-adsor input { flex: 1 1 180px; width: auto; max-width: 300px; }
+.sy-adsonuc { margin: 10px 0 0; font-weight: 600; }
+.sy-adsonuc:empty { display: none; }
+.sy-adsonuc.olur { color: var(--accent-2); }
+.sy-adsonuc.olmaz { color: #ff9b8a; }
+.sy-sorun ol { color: var(--muted); padding-left: 20px; }
+.sy-pre { overflow-x: auto; padding: 12px 14px; border-radius: 10px; background: var(--bg-2); font: .85rem/1.6 ui-monospace, Consolas, monospace; }
+.cevrimdisi #cevrimdisi { display: none; }
+@media (max-width: 860px) { .sy-kod { height: 70vh; } }
+.sy-sorun { grid-template-columns: minmax(0, 1fr); }

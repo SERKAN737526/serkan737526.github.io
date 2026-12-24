@@ -26,8 +26,23 @@
   }
   function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) {} uygula(); }
 
+  // Ad boş mu? Yalnızca yazılan ad GitHub'ın herkese açık adresine sorulur.
+  var sonuc = document.getElementById("ad-sonuc");
+  function goster(t, sinif) { sonuc.textContent = t; sonuc.className = "sy-adsonuc " + (sinif || ""); }
+  document.getElementById("ad-bak").addEventListener("click", function () {
+    var ad = giris.value.trim();
+    if (!/^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i.test(ad)) { goster("Yalnızca harf (ç, ğ, ı, ö, ş, ü olmaz), rakam ve arada tek tire kullan.", "olmaz"); return; }
+    goster("Bakılıyor…");
+    fetch("https://api.github.com/users/" + ad, { referrerPolicy: "no-referrer", credentials: "omit" }).then(function (r) {
+      if (giris.value.trim() !== ad) return;
+      if (r.status === 404) goster(ad.toLowerCase() + " boş görünüyor. Aşağıdaki 2. adımda bu adla hesap aç.", "olur");
+      else if (r.ok) goster("Bu ad alınmış. Senin hesabınsa devam et; değilse sonuna meslek, şehir ya da sayı ekle.", "olmaz");
+      else goster("Şu an bakılamadı. Hesap açarken GitHub sana söyler.");
+    }).catch(function () { goster("Bağlanılamadı. Hesap açarken GitHub sana söyler."); });
+  });
+
   giris.value = durum.ad || "";
-  giris.addEventListener("input", function () { durum.ad = giris.value.trim(); sakla(); });
+  giris.addEventListener("input", function () { durum.ad = giris.value.trim(); goster(""); sakla(); });
   kutular.forEach(function (k) {
     k.addEventListener("change", function () {
       durum.bitti = Array.prototype.filter.call(kutular, function (x) { return x.checked; }).map(function (x) { return x.dataset.bitti; });

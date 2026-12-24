@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://altyazi-sefi-istek.blue737526.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://altyazi-sefi-istek.blue737526.workers.dev https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Site Yap: kendi web siteni 5 dakikada kur · Serkan A.</title>
   <meta name="description" content="Kod bilmeden kendi web sayfanı hazırla, indir ve GitHub Pages ile ücretsiz yayınla. Her şey tarayıcında kalır.">
@@ -13,11 +13,13 @@
   <link rel="canonical" href="https://serkan737526.github.io/site-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=7">
-  <link rel="stylesheet" href="stil.css?v=4">
+  <link rel="stylesheet" href="stil.css?v=5">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script src="app.js?v=4" defer></script>
-  <script src="rehber.js?v=1" defer></script>
+  <script src="tasarim.js?v=5" defer></script>
+  <script src="kod.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="rehber.js?v=5" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -25,7 +27,8 @@
       <a class="brand" href="../"><span class="sig"><span class="s">S</span>erkan <span class="a">A</span>.</span></a>
       <nav aria-label="Ana menü"><ul>
         <li><a href="../#projeler">Projeler</a></li>
-        <li><a href="#yayinla">Nasıl yayınlanır?</a></li>
+        <li><a href="#adresal">Adres al</a></li>
+        <li><a href="#yayinla">Yayınla</a></li>
       </ul></nav>
     </div>
   </header>
@@ -34,7 +37,7 @@
     <section class="sy-giris">
       <p class="eyebrow">Ücretsiz · Kod gerekmez · Üyelik yok</p>
       <h1>Site Yap</h1>
-      <p class="sub">Formu doldur, sayfanı yanında canlı gör, indir ve GitHub'da ücretsiz yayınla. Yazdıkların ve fotoğrafın hiçbir yere gönderilmez; yalnızca bu tarayıcıda kalır.</p>
+      <p class="sub">Formu doldur, siten ve kodu yanında canlı oluşsun. Düzenli HTML ve CSS dosyaları olarak indir; istersen kendi bilgisayarında aç, istersen ücretsiz yayınla. Yazdıkların ve fotoğrafların hiçbir yere gönderilmez.</p>
       <div class="btns"><button class="btn" type="button" data-share="./" data-title="Site Yap">Paylaş</button></div>
     </section>
 
@@ -52,8 +55,18 @@
           <div class="sy-secenek" role="radiogroup" aria-label="Yazı tipi"><p>Yazı tipi</p>
             <label><input type="radio" name="yazi" value="sade" checked><span><b>Ağ</b>Modern</span></label>
             <label><input type="radio" name="yazi" value="klasik"><span><b class="y-klasik">Ağ</b>Klasik</span></label>
+            <label><input type="radio" name="yazi" value="karma"><span><b><span class="y-klasik">A</span>ğ</b>Karma</span></label>
             <label><input type="radio" name="yazi" value="yumusak"><span><b class="y-yumusak">Ağ</b>Yumuşak</span></label>
+            <label><input type="radio" name="yazi" value="kitap"><span><b class="y-kitap">Ağ</b>Kitap</span></label>
+            <label><input type="radio" name="yazi" value="daktilo"><span><b class="y-daktilo">Ağ</b>Daktilo</span></label>
           </div>
+          <div class="sy-secenek" role="radiogroup" aria-label="Köşeler"><p>Köşeler</p>
+            <label><input type="radio" name="kose" value="keskin"><span><em></em>Keskin</span></label>
+            <label><input type="radio" name="kose" value="yumusak" checked><span><em class="k-y"></em>Yumuşak</span></label>
+            <label><input type="radio" name="kose" value="yuvarlak"><span><em class="k-t"></em>Yuvarlak</span></label>
+          </div>
+          <label class="sy-onay"><input type="checkbox" name="menu"> Üstte menü olsun (bölümlere götürür)</label>
+          <label>Düğme ve başlıkların dili<select name="dil"><option value="tr">Türkçe</option><option value="en">İngilizce</option></select></label>
           <button class="btn sy-kucuk" type="button" id="sasirt">Görünümü karıştır</button>
         </fieldset>
         <fieldset><legend>3. Yazılar</legend>
@@ -61,60 +74,98 @@
           <label><span id="e-alt">Kısa açıklama</span><input name="alt" maxlength="120"></label>
           <label>Fotoğraf ya da logo (isteğe bağlı)<input type="file" id="foto" accept="image/*"></label>
           <button class="btn sy-kucuk" type="button" id="foto-sil" hidden>Fotoğrafı kaldır</button>
-          <label>Galeri: en çok 6 fotoğraf (ürün, iş, anı)<input type="file" id="galeri" accept="image/*" multiple></label>
+          <label>Galeri: en çok 12 fotoğraf (ürün, iş, anı)<input type="file" id="galeri" accept="image/*" multiple></label>
           <div id="galeri-liste" class="sy-galeri"></div>
           <label>Hakkında<textarea name="hakkinda" rows="4" maxlength="1200"></textarea></label>
           <label><span id="e-liste-ad">Liste başlığı</span><input name="listeAd" maxlength="40"></label>
           <div class="sy-liste"><p><span id="e-liste">Liste</span></p><div id="satir-liste"></div><textarea name="liste" hidden></textarea><button type="button" class="sy-ekle" data-ekle="liste">+ Satır ekle</button></div>
         </fieldset>
-        <fieldset><legend>4. İletişim</legend>
+        <fieldset><legend>4. Ek bölümler</legend>
+          <p class="sy-not">İstediğini doldur; boş kalan bölüm sitende görünmez.</p>
+          <details><summary>İkinci liste (eğitim, hizmet, proje)</summary><label>Liste başlığı<input name="liste2Ad" maxlength="40"></label><div class="sy-liste"><p>Satırlar</p><div id="satir-liste2"></div><textarea name="liste2" hidden></textarea><button type="button" class="sy-ekle" data-ekle="liste2">+ Satır ekle</button></div></details>
+          <details><summary>Beceriler ya da etiketler</summary><label>Virgülle ayır<input name="beceri" maxlength="400" placeholder="Photoshop, İngilizce, Ehliyet (B)"></label></details>
+          <details><summary>Rakamlarla</summary><div class="sy-liste"><p>Ör. “12 yıl | deneyim”</p><div id="satir-rakam"></div><textarea name="rakam" hidden></textarea><button type="button" class="sy-ekle" data-ekle="rakam">+ Rakam ekle</button></div></details>
+          <details><summary>Yorumlar</summary><p class="sy-not">Yalnızca gerçekten söylenmiş yorumları, izin alarak yaz.</p><div class="sy-liste"><p>Yorumlar</p><div id="satir-yorum"></div><textarea name="yorum" hidden></textarea><button type="button" class="sy-ekle" data-ekle="yorum">+ Yorum ekle</button></div></details>
+          <details><summary>Sık sorulan sorular</summary><div class="sy-liste"><p>Sorular</p><div id="satir-sss"></div><textarea name="sss" hidden></textarea><button type="button" class="sy-ekle" data-ekle="sss">+ Soru ekle</button></div></details>
+          <details><summary>Kendi CSS kodun (isteyene)</summary><label>Stil dosyasının sonuna eklenir<textarea name="ekcss" class="sy-kodyaz" rows="5" maxlength="4000" spellcheck="false" placeholder="h1 { text-transform: uppercase; }"></textarea></label></details>
+        </fieldset>
+        <fieldset><legend>5. İletişim</legend>
           <p class="sy-not">Buraya yazdığın her şey yayınlanınca herkese açık olur. Ev adresi ya da kimlik bilgisi yazma.</p>
           <label>Adres (işletme ya da etkinlik yeri; “Yol tarifi” düğmesi çıkar)<input name="adres" maxlength="160"></label>
           <div class="sy-liste"><p>Çalışma saatleri</p><div id="satir-saat"></div><textarea name="saat" hidden></textarea><button type="button" class="sy-ekle" data-ekle="saat">+ Gün ekle</button></div>
           <label>E-posta<input name="eposta" type="email" maxlength="80"></label>
           <label>Telefon / WhatsApp (ülke koduyla, ör. 90…)<input name="tel" inputmode="tel" maxlength="20"></label>
           <div class="sy-liste"><p>Bağlantılar</p><div id="satir-baglanti"></div><textarea name="baglanti" hidden></textarea><button type="button" class="sy-ekle" data-ekle="baglanti">+ Bağlantı ekle</button></div>
-          <label class="sy-onay"><input type="checkbox" name="imza" checked> Altta “Site Yap ile yapıldı” yazsın</label>
+          <label class="sy-onay"><input type="checkbox" name="imza"> Altta “Site Yap ile yapıldı” yazsın</label>
         </fieldset>
         <div class="btns">
-          <label class="btn sy-dosya">Eski sayfamı aç<input type="file" id="ac" accept=".html,text/html"></label>
+          <label class="btn sy-dosya">Eski sitemi aç<input type="file" id="ac" accept=".zip,.html"></label>
           <button class="btn" type="button" id="sifirla">Baştan başla</button>
         </div>
-        <p class="sy-not">Daha önce indirdiğin <code>index.html</code> dosyasını açıp kaldığın yerden düzenleyebilirsin.</p>
+        <p class="sy-not">Daha önce indirdiğin <code>web-sitem.zip</code> ya da <code>index.html</code> dosyasını açıp kaldığın yerden düzenleyebilirsin.</p>
       </form>
 
       <div class="sy-onizleme" id="onizleme-alani">
         <div class="sy-cubuk">
-          <div class="sy-cihaz" role="group" aria-label="Önizleme genişliği">
+          <div class="sy-cihaz" role="group" aria-label="Görünüm">
+            <button type="button" class="sy-acik" data-gorunum="sayfa" aria-pressed="true">Sayfa</button>
+            <button type="button" data-gorunum="kod" aria-pressed="false">Kod</button>
+          </div>
+          <div class="sy-cihaz" id="cihazlar" role="group" aria-label="Önizleme genişliği">
             <button type="button" class="sy-acik" data-cihaz="genis">Bilgisayar</button>
             <button type="button" data-cihaz="dar">Telefon</button>
+            <button type="button" id="tam">Tam ekran</button>
           </div>
-          <div class="btns">
-            <button class="btn" type="button" id="tam">Tam ekran</button>
-            <button class="btn" type="button" id="kopyala">Kodu kopyala</button>
-            <button class="btn primary" type="button" id="indir" data-sayac="Site Yap indirme">index.html indir</button>
-          </div>
+          <button class="btn primary" type="button" id="indir" data-sayac="Site Yap indirme">Siteni indir (ZIP)</button>
         </div>
         <div id="cerceve" class="sy-cerceve"><iframe id="onizleme" title="Sayfanın önizlemesi" sandbox="allow-same-origin"></iframe></div>
+        <div id="kod" class="sy-kod" hidden>
+          <div class="sy-kodbas"><div id="kod-dosyalar"></div><button type="button" id="kopyala">Kopyala</button></div>
+          <div id="kod-metin" class="sy-kodmetin" tabindex="0" role="region" aria-label="Sitenin kodu"></div>
+        </div>
+        <p class="sy-not">Telefondan yayınlayacaksan her şeyi içinde taşıyan <button type="button" class="sy-link" id="indir-tek" data-sayac="Site Yap tek dosya">tek dosyayı (index.html) indir</button>.</p>
         <p id="durum" class="sy-not" role="status"></p>
       </div>
     </div>
 
     <a class="btn primary sy-git" href="#onizleme-alani">Önizleme ve indir ↓</a>
 
+    <section id="bilgisayarda">
+      <h2>Kendi bilgisayarında çalıştır</h2>
+      <div class="sy-ikili">
+        <div><h3>Siteni aç</h3><p>ZIP dosyasına sağ tıkla, <b>Tümünü ayıkla</b> de, <code>index.html</code> dosyasına çift tıkla. İnternet, kurulum ya da hesap gerekmez.</p><p>Kodunu değiştirmek için <code>css/stil.css</code> dosyasını Not Defteri ile aç; renkler en üstte. Kaydet, tarayıcıda yenile.</p></div>
+        <div><h3>Bu aracı da çevrimdışı kullan</h3><p>Site Yap'ın kendisini tek dosya olarak indir. Çift tıklayınca internet olmadan çalışır; USB ile başkasına da verebilirsin.</p><button class="btn" type="button" id="cevrimdisi" data-sayac="Site Yap çevrimdışı">Çevrimdışı sürümü indir</button><p id="cevrimdisi-durum" class="sy-not" role="status"></p></div>
+      </div>
+    </section>
+
+    <section id="adresal">
+      <h2>Ücretsiz adresini al</h2>
+      <p class="sub">Sitenin adresi GitHub kullanıcı adın olur. Beğendiğin adı yaz, boş mu bakalım.</p>
+      <div class="sy-kisisel">
+        <label for="gh">İstediğin ad (zaten GitHub hesabın varsa kullanıcı adın)</label>
+        <div class="sy-adsor"><input id="gh" maxlength="39" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullaniciadin"><span>.github.io</span><button class="btn primary" type="button" id="ad-bak">Boş mu?</button></div>
+        <p id="ad-sonuc" class="sy-adsonuc" role="status"></p>
+        <p class="sy-not">Düğmeye basınca yalnızca bu ad GitHub'a sorulur.</p>
+      </div>
+      <div class="sy-sorun">
+        <details><summary>En az adımlı yol: Cloudflare Pages (siten.pages.dev)</summary><p>Ücretsiz planı yeterli; ZIP dosyasını olduğu gibi bırakabilirsin.</p><ol><li><a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a> adresinde ücretsiz hesap aç.</li><li><b>Workers &amp; Pages › Create application › Get started › Drag and drop your files</b> yolunu izle. (Pages bağlantısı sayfanın altında küçük durabilir.)</li><li>Proje adını yaz; adresin <code>projeadı.pages.dev</code> olur.</li><li><code>web-sitem.zip</code> dosyasını kutuya sürükle ve <b>Deploy site</b> de.</li></ol><p>Ücretli plan ya da kart isteyen bir ekran çıkarsa o adımı geç; bu iş için gerekmez.</p></details>
+        <details><summary>Yazılımla uğraşıyorsan: adın.is-a.dev</summary><p>Yazılımcıların kişisel siteleri ve ticari olmayan yazılım projeleri içindir; dükkân ya da davet sayfası kabul edilmez. Önce siteni GitHub'da yayınla. Sonra <a href="https://docs.is-a.dev/" target="_blank" rel="noopener">docs.is-a.dev</a> adımlarıyla <code>domains/adin.json</code> dosyasını ekleyip istek (pull request) gönder:</p><pre class="sy-pre">{
+  "owner": { "username": "<span data-ad>kullaniciadin</span>" },
+  "records": { "CNAME": "<span data-ad>kullaniciadin</span>.github.io" }
+}</pre><p>İnsanlar inceler, onay birkaç gün sürebilir. Onaylanınca adresi depondaki <b>Settings › Pages › Custom domain</b> kutusuna yaz.</p></details>
+        <details><summary>Zaten bir alan adım var (.com, .com.tr)</summary><p>.com gibi adlar yıllık ücretlidir ve şart değildir. Elinde varsa:</p><ol><li>Depoda <b>Settings › Pages › Custom domain</b> kutusuna alan adını yaz, <b>Save</b> de.</li><li>Alan adını aldığın yerin DNS ayarına şunları ekle: <br><code>www</code> için <b>CNAME</b>: <code><span data-ad>kullaniciadin</span>.github.io</code><br><code>@</code> için dört <b>A</b> kaydı: <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code></li><li>Yerleşmesi 24 saati bulabilir. Sonra <b>Enforce HTTPS</b> kutusunu işaretle.</li></ol></details>
+      </div>
+    </section>
+
     <section id="yayinla">
       <h2>GitHub'da nasıl yayınlanır?</h2>
       <p class="sub">İlk kez yapıyorsan 10-15 dakika sürer. Ücretsizdir, kredi kartı istemez. GitHub'ın ekranları İngilizcedir; basacağın yazılar aşağıda aynen verildi.</p>
-      <div class="sy-kisisel">
-        <label for="gh">GitHub kullanıcı adını yaz, adımlar sana göre dolsun</label>
-        <input id="gh" maxlength="39" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kullaniciadin">
-        <p class="sy-ilerleme"><span id="ilerleme">0 / 6 adım tamam</span><progress id="cubuk" max="6" value="0"></progress></p>
-      </div>
+      <p class="sy-ilerleme"><span id="ilerleme">0 / 6 adım tamam</span><progress id="cubuk" max="6" value="0"></progress></p>
       <ol class="sy-adim">
         <li data-adim="1">
-          <div class="sy-metin"><strong>Sayfanı indir</strong><p>Yukarıda formu doldur ve <b>index.html indir</b> düğmesine bas. Dosya bilgisayarında genelde <b>İndirilenler</b> klasörüne, telefonda <b>Dosyalar › İndirilenler</b> içine gider.</p><p>Dosyanın adı tam olarak <code>index.html</code> olmalı. <code>index (1).html</code> olduysa adını düzelt.</p>
+          <div class="sy-metin"><strong>Sayfanı indir</strong><p><b>Bilgisayarda:</b> yukarıdan <b>Siteni indir (ZIP)</b> de. Dosyaya sağ tıkla, <b>Tümünü ayıkla</b> de.</p><p><b>Telefonda:</b> tek dosyayı (<code>index.html</code>) indir. Adı tam olarak böyle olmalı; <code>index (1).html</code> olduysa düzelt.</p>
             <label class="sy-bitti"><input type="checkbox" data-bitti="1"> Bu adımı yaptım</label></div>
-          <figure class="sy-ekran" aria-hidden="true"><div class="sy-adres"><i></i><i></i><i></i><span>İndirilenler</span></div><div class="sy-govde"><div class="sy-satir sy-hedef">📄 index.html</div></div></figure>
+          <figure class="sy-ekran" aria-hidden="true"><div class="sy-adres"><i></i><i></i><i></i><span>İndirilenler</span></div><div class="sy-govde"><div class="sy-satir sy-hedef">📁 web-sitem</div><div class="sy-satir">&nbsp;&nbsp; 📄 index.html</div><div class="sy-satir">&nbsp;&nbsp; 📁 css &nbsp; 📁 resimler</div></div></figure>
         </li>
         <li data-adim="2">
           <div class="sy-metin"><strong>GitHub hesabı aç (ücretsiz)</strong><p><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> adresine git. E-posta, şifre ve bir <b>kullanıcı adı</b> yaz, e-postana gelen kodu gir.</p><p>Kullanıcı adın site adresin olacak, kısa ve düzgün seç. Ücretli plan seçme; <b>Free</b> yeterli.</p>
@@ -127,7 +178,7 @@
           <figure class="sy-ekran" aria-hidden="true"><div class="sy-adres"><i></i><i></i><i></i><span>github.com/new</span></div><div class="sy-govde"><div class="sy-etiket">Repository name</div><div class="sy-kutu sy-hedef"><span data-ad>kullaniciadin</span>.github.io</div><div class="sy-satir">◉ Public &nbsp; ○ Private</div><div class="sy-dugme sy-yesil">Create repository</div></div></figure>
         </li>
         <li data-adim="4">
-          <div class="sy-metin"><strong>Dosyanı yükle</strong><p>Depo açılınca ortadaki <b>uploading an existing file</b> bağlantısına bas. Görmüyorsan <b>Add file › Upload files</b> yolunu kullan.</p><p><code>index.html</code> dosyanı kutuya sürükle ya da <b>choose your files</b> ile seç.</p>
+          <div class="sy-metin"><strong>Dosyanı yükle</strong><p>Depo açılınca ortadaki <b>uploading an existing file</b> bağlantısına bas. Görmüyorsan <b>Add file › Upload files</b> yolunu kullan.</p><p>Ayıkladığın klasörü aç, <b>içindekilerin hepsini</b> seçip kutuya sürükle (klasörün kendisini değil). Telefonda <b>choose your files</b> ile <code>index.html</code> dosyanı seç.</p>
             <label class="sy-bitti"><input type="checkbox" data-bitti="4"> Bu adımı yaptım</label></div>
           <figure class="sy-ekran" aria-hidden="true"><div class="sy-adres"><i></i><i></i><i></i><span>github.com/<span data-ad>kullaniciadin</span>/<span data-ad>kullaniciadin</span>.github.io</span></div><div class="sy-govde"><div class="sy-satir">Quick setup — … <u class="sy-hedef">uploading an existing file</u></div><div class="sy-birak">⬆ Drag files here<br><small>choose your files</small></div></div></figure>
         </li>
@@ -145,7 +196,7 @@
       <h3>Takıldıysan</h3>
       <div class="sy-sorun">
         <details><summary>“404” ya da “There isn’t a GitHub Pages site here” yazıyor</summary><p>Önce 2-5 dakika bekleyip yenile. Sonra şunlara bak:</p><ul><li>Depo adı tam olarak <code><span data-ad>kullaniciadin</span>.github.io</code> mu?</li><li>Dosyanın adı <code>index.html</code> mi ve bir klasörün içinde değil, en üstte mi?</li><li>Depoda <b>Settings › Pages</b> bölümüne gir; <b>Source: Deploy from a branch</b>, <b>Branch: main</b> ve <b>/ (root)</b> seç, <b>Save</b>.</li></ul></details>
-        <details><summary>Sayfayı değiştirmek istiyorum</summary><p>Bu araçta yazıyı değiştir, yeniden indir, deponda <b>Add file › Upload files</b> ile aynı adla yükle ve <b>Commit changes</b> de. Eskisinin yerine geçer. Tarayıcı eskisini gösteriyorsa <b>Ctrl+F5</b> yap.</p></details>
+        <details><summary>Sayfayı değiştirmek istiyorum</summary><p>Bu araçta değiştirip yeniden indir ya da dosyayı kendin düzenle. Deponda <b>Add file › Upload files</b> ile aynı adla yükle ve <b>Commit changes</b> de. Eskisinin yerine geçer. Tarayıcı eskisini gösteriyorsa <b>Ctrl+F5</b> yap.</p></details>
         <details><summary>Yazdıklarım kayboldu mu?</summary><p>Aynı cihaz ve tarayıcıda taslağın saklanır. Gizli sekmede ya da tarayıcı verisi silinirse gider; indirdiğin dosyayı sakla.</p></details>
         <details><summary>Siteyi kaldırmak istiyorum</summary><p>Depoda <b>Settings</b> sayfasının en altındaki <b>Delete this repository</b> ile silebilirsin. Geri alınması zordur.</p></details>
       </div>
