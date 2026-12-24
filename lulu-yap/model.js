@@ -573,12 +573,30 @@ function donme(V) {
   return V.map((v) => { const l = [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]]; return [n[0] * l[0] + n[1] * l[1] + n[2] * l[2], n[3] * l[0] + n[4] * l[1] + n[5] * l[2], n[6] * l[0] + n[7] * l[1] + n[8] * l[2]]; });
 }
 
+// ---------- imza: her Lülü'nün arkasında yazan numara ----------
+// Harf tuvaline bağlı değil, çizgilerden kurulur; bu yüzden önizlemede de dosyada da hep aynıdır.
+const IMZA = "737526";
+const yay = (cx, cz, rx, rz, a0, a1, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cz + rz * Math.sin(a)]; });
+const RAKAM = {          // merkez çizgisi, 0..1 genişlik ve yükseklik
+  2: [[...yay(0.5, 0.7, 0.5, 0.3, 165, -25), [0, 0], [1, 0]]],
+  3: [[...yay(0.46, 0.76, 0.46, 0.24, 160, -90), ...yay(0.46, 0.26, 0.54, 0.26, 90, -160)]],
+  5: [[[0.94, 1], [0.12, 1], [0.05, 0.56], ...yay(0.46, 0.32, 0.54, 0.32, 115, -155)]],
+  6: [[[0.8, 1], [0.35, 0.76], ...yay(0.5, 0.31, 0.5, 0.31, 165, 525, 20)]],
+  7: [[[0, 1], [1, 1], [0.36, 0]]],
+};
+function imza(mx) {      // arkadan bakınca soldan sağa okunsun diye x ters
+  const en = 3.3, boy = 4.0, adim = 5.4, z = 2.65, d = 1.1;
+  return [...IMZA].flatMap((r, i) => RAKAM[r].map((p) => ({ t: "line", duz: true, d, yan: 1, y: 12, p: p.map(([u, v]) => [mx - ((i - (IMZA.length - 1) / 2) * adim + (u - 0.5) * en), z + v * boy]) })));
+}
+
 // ---------- kaide ----------
 function kaide(s, yaziBiti) {
   const dar = s.yan === "yok", en = dar ? 28 : 37, mx = dar ? -1.5 : 0;     // yanında eşya yoksa kaide küçülür
   const taban = (pay, z0, z1, pah, altPah) => ({ t: "plaka", c: [mx, -1.5], h: s.kaide === "oval" ? [en + 2 + pay, 25.5 + pay] : [en + pay, 23.5 + pay], r: 9 + pay, oval: s.kaide === "oval", z0, z1, pah, altPah });
   const c = [{ id: "kaide", renk: s.taban, ops: [taban(0, ALT, 8, 1.1, 0.4)] }];
-  if (yaziBiti) c.push({ id: "yazi", renk: parlaklik(s.taban) > 0.6 ? "#23262e" : "#ffffff", ops: [obek([taban(0.9, ALT + 0.2, 7.4, 0, 0), { t: "text", c: [mx, 0, 4.4], y: -12, bit: yaziBiti, op: "keep" }])] });
+  const renk = parlaklik(s.taban) > 0.6 ? "#23262e" : "#ffffff";
+  c.push({ id: "imza", renk, ops: [obek([taban(0.9, ALT + 0.2, 7.6, 0, 0), { ...obek(imza(mx)), op: "keep" }])] });
+  if (yaziBiti) c.push({ id: "yazi", renk, ops: [obek([taban(0.9, ALT + 0.2, 7.4, 0, 0), { t: "text", c: [mx, 0, 4.4], y: -12, bit: yaziBiti, op: "keep" }])] });
   return c;
 }
 

@@ -16,10 +16,10 @@
   <link rel="canonical" href="https://serkan737526.github.io/lulu-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=7">
-  <link rel="stylesheet" href="stil.css?v=2">
+  <link rel="stylesheet" href="stil.css?v=3">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <header class="nav">
@@ -66,23 +66,18 @@
         <label for="boy">Boy <output id="boyYazi" for="boy">10 cm</output></label>
         <input type="range" id="boy" min="70" max="180" step="5" value="100">
         <p class="lu-not" id="boyNot"></p>
-        <div class="lu-hiz" role="radiogroup" aria-label="Baskı hızı">
-          <label><input type="radio" name="hiz" value="0.24"><span>Hızlı</span></label><label><input type="radio" name="hiz" value="0.2" checked><span>Dengeli</span></label><label><input type="radio" name="hiz" value="0.16"><span>Ayrıntılı</span></label>
-        </div>
-        <button type="button" class="lu-bag" id="sigdir">4 saate sığacak boyu seç</button>
       </div>
       <dl class="lu-olcum">
-        <div><dt>Baskı süresi</dt><dd id="sure">…</dd></div>
         <div><dt>Filament</dt><dd id="gram">…</dd></div>
         <div><dt>Destek</dt><dd id="destek">…</dd></div>
       </dl>
       <div class="lu-dugme">
-        <button type="button" class="btn primary" id="stl" data-sayac="Lülü STL indir">STL indir</button>
-        <button type="button" class="btn" id="ucmf" data-sayac="Lülü 3MF indir">Renkli 3MF</button>
+        <div class="lu-hiz" role="radiogroup" aria-label="Dosya türü"><label><input type="radio" name="bicim" value="stl" checked><span>STL</span></label><label><input type="radio" name="bicim" value="3mf"><span>3MF</span></label><label><input type="radio" name="bicim" value="obj"><span>OBJ</span></label><label><input type="radio" name="bicim" value="glb"><span>GLB</span></label><label><input type="radio" name="bicim" value="ply"><span>PLY</span></label></div>
+        <p class="lu-not" id="dosyaNot">Her dilimleyicide açılır. Tek parça ve renksizdir; tek renk baskı için en kolayı.</p>
+        <button type="button" class="btn primary" id="indirDugme" data-sayac="Lülü STL indir">STL indir</button>
         <button type="button" class="btn" id="resim" data-sayac="Lülü resim">Resmini kaydet</button>
         <button type="button" class="btn" id="paylas" data-share="./" data-title="Benim Lülü'm">Bu Lülü'yü paylaş</button>
         <div class="lu-cubuk" id="cubuk" hidden><i></i></div>
-        <p class="lu-not" id="dosyaNot">STL her dilimleyicide açılır. 3MF'de renkler ayrı parçadır; çok renkli yazıcılar içindir.</p>
       </div>
     </section>
 
@@ -90,7 +85,7 @@
       <h2>Nasıl basılır?</h2>
       <div class="lu-iki">
         <ol>
-          <li>STL'yi indir ve dilimleyicinde aç: Cura, PrusaSlicer, Bambu Studio veya tarayıcıda çalışan <a href="https://www.printables.com/slice" rel="noopener">Prusa EasyPrint</a>.</li>
+          <li>STL ya da 3MF'yi indir ve dilimleyicinde aç: Cura, PrusaSlicer, Bambu Studio veya tarayıcıda çalışan <a href="https://www.printables.com/slice" rel="noopener">Prusa EasyPrint</a>.</li>
           <li>Kaidenin altı tablaya gelsin. Dosya zaten doğru yönde açılır, çevirme.</li>
           <li>Tablodaki ayarları gir, dilimle ve bas. Havada başlayan küçük noktalara dosyada ince payandalar eklenir; önizlemede görünmezler.</li>
           <li>Destek kullandıysan soğuyunca küçük parçalar hâlinde kopar. Antenler incedir, figürü kaidesinden tut.</li>
@@ -99,7 +94,7 @@
         <table>
           <caption>0,4 mm uç ve PLA için başlangıç ayarları</caption>
           <tbody>
-            <tr><th scope="row">Katman / Layer height</th><td id="katman">0,20 mm</td></tr>
+            <tr><th scope="row">Katman / Layer height</th><td>0,20 mm; daha ince ayrıntı için 0,16</td></tr>
             <tr><th scope="row">Duvar / Walls</th><td>3</td></tr>
             <tr><th scope="row">Dolgu / Infill</th><td>Izgara / Grid, %15</td></tr>
             <tr><th scope="row">Üst ve alt / Top, bottom</th><td>4 ve 3 katman</td></tr>
@@ -108,7 +103,7 @@
           </tbody>
         </table>
       </div>
-      <p class="lu-not">Süre ve filament tahmindir; gerçek değeri dilimleyicin söyler. Figür süs içindir: ince parçaları kopabilir, küçük çocuklara oyuncak olarak verme. PLA 55-60 °C'de yumuşar, güneşteki arabada bırakma. Tasarımın bu cihazda hazırlanır, hiçbir yere gönderilmez.</p>
+      <p class="lu-not">Filament miktarı tahmindir; gerçek değeri ve süreyi dilimleyicin söyler. Figür süs içindir: ince parçaları kopabilir, küçük çocuklara oyuncak olarak verme. PLA 55-60 °C'de yumuşar, güneşteki arabada bırakma. Tasarımın bu cihazda hazırlanır, hiçbir yere gönderilmez. Kaidenin arkasındaki 737526, tasarımın yapımcısının imzasıdır.</p>
     </section>
   </main>
 
