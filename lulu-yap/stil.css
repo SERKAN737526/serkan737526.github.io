@@ -104,13 +104,16 @@
 .lu-yapi { margin: 0 0 4px; } .lu-boy .lu-yapi + .lu-not { margin: 8px 0 18px; }
 .lu-ayir { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-radius: 999px; background: rgb(14 16 21 / .78); font-size: .86rem; font-weight: 600; white-space: nowrap; }
 .lu-ayir input { width: clamp(110px, 18vw, 220px); accent-color: var(--accent); }
-.lu-ayir[hidden], .lu-parca[hidden], .lu-hiz label[hidden] { display: none; }
+.lu-ayir[hidden], .lu-parca[hidden], .lu-hiz[hidden] { display: none; }
 .lu-ana .lu-parca { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; padding: 44px 0 0; }
 .lu-parca h2 { font-size: 1.5rem; margin: 0 0 14px; } .lu-parca h3 { font-size: 1rem; margin: 24px 0 10px; }
 .lu-parca p { color: var(--muted); margin: 0 0 16px; }
 .lu-parca ol { list-style: none; margin: 0; padding: 0; counter-reset: p; }
-.lu-parca ol li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.lu-parca ol li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .lu-parca ol li::before { content: counter(p); grid-row: span 2; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lu-parca ol b { grid-column: 2; } .lu-parca ol span { grid-column: 2; grid-row: 2; }
+.lu-tekindir { grid-column: 3; grid-row: 1 / span 2; align-self: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--accent); font: 600 .85rem/1 inherit; font-family: inherit; cursor: pointer; white-space: nowrap; transition: border-color .15s, transform .15s; }
+.lu-tekindir:hover { border-color: var(--accent); } .lu-tekindir:active { transform: scale(.96); } .lu-tekindir:disabled { opacity: .45; cursor: default; }
 .lu-parca ol span { color: var(--muted); font-size: .9rem; }
 .lu-ipucu { margin: 24px 0 0; padding-left: 20px; color: var(--muted); font-size: .94rem; } .lu-ipucu li { margin: 0 0 8px; }
 @media (max-width: 860px) { .lu-ana .lu-parca { grid-template-columns: 1fr; } .lu-ayir { bottom: auto; top: 58px; left: 14px; transform: none; padding: 6px 14px; } .lu-ayir input { width: 110px; } .lu-dugme .lu-hiz span { font-size: .82rem; padding: 9px 2px; } }

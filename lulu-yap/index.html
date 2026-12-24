@@ -16,10 +16,10 @@
   <link rel="canonical" href="https://serkan737526.github.io/lulu-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=8">
-  <link rel="stylesheet" href="stil.css?v=7">
+  <link rel="stylesheet" href="stil.css?v=8">
   <script src="../assets/site.js?v=8" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script type="module" src="app.js?v=7"></script>
+  <script type="module" src="app.js?v=8"></script>
 <!-- bakim:bilgi -->
   <meta property="og:site_name" content="Serkan A.">
   <meta property="og:locale" content="tr_TR">
@@ -86,7 +86,8 @@
         <div><dt>Destek</dt><dd id="destek">…</dd></div>
       </dl>
       <div class="lu-dugme">
-        <div class="lu-hiz" role="radiogroup" aria-label="Dosya türü"><label><input type="radio" name="bicim" value="stl" checked><span>STL</span></label><label><input type="radio" name="bicim" value="3mf"><span>3MF</span></label><label><input type="radio" name="bicim" value="obj"><span>OBJ</span></label><label><input type="radio" name="bicim" value="glb"><span>GLB</span></label><label><input type="radio" name="bicim" value="ply"><span>PLY</span></label><label id="zipSec" hidden><input type="radio" name="bicim" value="zip"><span>Ayrı ayrı</span></label></div>
+        <div class="lu-hiz" role="radiogroup" aria-label="Dosya türü"><label><input type="radio" name="bicim" value="stl" checked><span>STL</span></label><label><input type="radio" name="bicim" value="3mf"><span>3MF</span></label><label><input type="radio" name="bicim" value="obj"><span>OBJ</span></label><label><input type="radio" name="bicim" value="glb"><span>GLB</span></label><label><input type="radio" name="bicim" value="ply"><span>PLY</span></label></div>
+        <div class="lu-hiz" id="duzenSec" role="radiogroup" aria-label="Parçalar nasıl insin" hidden><label><input type="radio" name="duzen" value="ayri" checked><span>Her parça ayrı dosya</span></label><label><input type="radio" name="duzen" value="tabla"><span>Hepsi tek tablada</span></label></div>
         <p class="lu-not" id="dosyaNot">Her dilimleyicide açılır. Tek parça ve renksizdir; tek renk baskı için en kolayı.</p>
         <button type="button" class="btn primary" id="indirDugme" data-sayac="Lülü STL indir">STL indir</button>
         <button type="button" class="btn" id="resim" data-sayac="Lülü resim">Resmini kaydet</button>
@@ -121,7 +122,7 @@
       <h2>Nasıl basılır?</h2>
       <div class="lu-iki">
         <ol>
-          <li>STL ya da 3MF'yi indir ve dilimleyicinde aç: Cura, PrusaSlicer, Bambu Studio veya tarayıcıda çalışan <a href="https://www.printables.com/slice" rel="noopener">Prusa EasyPrint</a>.</li>
+          <li>STL ya da 3MF'yi indir ve dilimleyicinde aç: Cura, PrusaSlicer, Bambu Studio veya tarayıcıda çalışan <a href="https://www.printables.com/slice" rel="noopener">Prusa EasyPrint</a>. Soketli ya da yapıştırmalı seçtiysen önce ZIP dosyasını aç; her parça içinde ayrı durur.</li>
           <li>Kaidenin altı tablaya gelsin. Dosya zaten doğru yönde açılır, çevirme.</li>
           <li>Tablodaki ayarları gir, dilimle ve bas. Havada başlayan küçük noktalara dosyada ince payandalar eklenir; önizlemede görünmezler.</li>
           <li>Destek kullandıysan soğuyunca küçük parçalar hâlinde kopar. Antenler incedir, figürü kaidesinden tut.</li>

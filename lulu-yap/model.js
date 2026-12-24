@@ -1,7 +1,7 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=7";
+import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=8";
 
 export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 

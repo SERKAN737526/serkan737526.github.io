@@ -1,9 +1,9 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=7";
-import { lulu, ALT } from "./model.js?v=7";
-import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=7";
-import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=7";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=8";
+import { lulu, ALT } from "./model.js?v=8";
+import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=8";
+import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=8";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
@@ -88,15 +88,24 @@ const birlestir = (l) => {
   for (const k of l) { p.set(k.p, a); for (let i = 0; i < k.t.length; i++) t[b + i] = k.t[i] + a / 3; a += k.p.length; b += k.t.length; }
   return { p, t };
 };
+let sonParca = null;
 async function parcaDosya(m) {
   const ilerle = (o) => postMessage({ tur: "ilerleme", oran: o });
-  const parca = m.deneme ? denemeParcasi() : parcala(m.secim, m.yazi, m.h / m.olcek, m.gecme, m.olcek, ilerle).parca, olcek = m.deneme ? 1 : m.olcek;
-  const l = parca.map((p) => { const a = renkliAg(p); return m.bicim === "glb" ? { ...a, ad: p.ad } : yatir(p, a, olcek); });
-  let veri, tabla = 1;
-  if (m.bicim === "zip") veri = await zip(l.map((k, i) => [`${i + 1}_${dosyaAdi(k.ad)}.stl`, stlYaz(k)]));
+  // Parçalar bir kez hazırlanır; sırayla indirilen her parça için yeniden hesaplanmaz (yazının metni seçimin içindedir)
+  const anahtar = m.deneme ? "" : JSON.stringify([m.secim, m.h, m.gecme, m.olcek]);
+  if (m.deneme || !sonParca || sonParca.anahtar !== anahtar) {
+    const parca = m.deneme ? denemeParcasi() : parcala(m.secim, m.yazi, m.h / m.olcek, m.gecme, m.olcek, ilerle).parca;
+    sonParca = { anahtar, l: parca.map((p) => [p, renkliAg(p)]) };
+  }
+  const olcek = m.deneme ? 1 : m.olcek, l = sonParca.l.map(([p, a]) => m.bicim === "glb" ? { ...a, ad: p.ad } : yatir(p, a, olcek));
+  const isim = (i) => `${String(i + 1).padStart(2, "0")}_${dosyaAdi(l[i].ad)}.${m.bicim}`;
+  const yaz = (k) => m.bicim === "stl" ? stlYaz(k) : m.bicim === "3mf" ? ucmfYaz([k], 1, 0, true) : RENKLI[m.bicim]([k]);
+  let veri, tabla = 1, ad = m.ad;
+  if (m.tek !== undefined) { const i = l.findIndex((k) => k.ad === m.tek); veri = await yaz(l[i]); ad = `${m.kok}_${isim(i)}`; }
+  else if (m.ayri) { const d = []; for (let i = 0; i < l.length; i++) d.push([isim(i), await yaz(l[i])]); veri = await zip(d); }
   else if (m.bicim === "glb") veri = glbYaz(l, olcek, ALT);
   else { tabla = diz(l); veri = m.bicim === "stl" ? stlYaz(birlestir(l)) : m.bicim === "3mf" ? await ucmfYaz(l, 1, 0, true) : await RENKLI[m.bicim](l); }
-  postMessage({ tur: "dosya", bicim: m.bicim, ad: m.ad, veri, tabla, adet: l.length }, [veri]);
+  postMessage({ tur: "dosya", bicim: m.bicim, ad, veri, tabla, adet: l.length }, [veri]);
 }
 
 onmessage = async (e) => {

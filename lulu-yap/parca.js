@@ -1,14 +1,14 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Tak-çıkar sürüm: figürü ayrı boyanacak parçalara böler, her birleşme yerine pim ve yuva açar.
 // Temel işlem "kes": B parçası takılırken geçtiği bütün yol A'dan oyulur; böylece her parça yerine gerçekten girer.
-import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=7";
-import { luluParcali, ALT } from "./model.js?v=7";
+import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=8";
+import { luluParcali, ALT } from "./model.js?v=8";
 
 export const PARCA_AD = {
   kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Orta kol, sağ", ortaSol: "Orta kol, sol",
-  elSag: "El, sağ", elSol: "El, sol", kanat: "Kanat", kafa: "Kafa", sapka: "Şapka", kulaklik: "Kulaklık", antenSag: "Anten, sağ", antenSol: "Anten, sol", esya: "Eldeki eşya",
+  elSag: "El, sağ", elSol: "El, sol", kanat: "Sırt kabuğu", kafa: "Kafa", sapka: "Şapka", kulaklik: "Kulaklık", antenSag: "Anten, sağ", antenSol: "Anten, sol", esya: "Eldeki eşya",
 };
-const DOSYA = { kaide: "kaide", yan: "yandaki_esya", alt: "bacaklar", ust: "ust_govde", ortaSag: "orta_kol_sag", ortaSol: "orta_kol_sol", elSag: "el_sag", elSol: "el_sol", kanat: "kanat", kafa: "kafa", sapka: "sapka", kulaklik: "kulaklik", antenSag: "anten_sag", antenSol: "anten_sol", esya: "eldeki_esya" };
+const DOSYA = { kaide: "kaide", yan: "yandaki_esya", alt: "bacaklar", ust: "ust_govde", ortaSag: "orta_kol_sag", ortaSol: "orta_kol_sol", elSag: "el_sag", elSol: "el_sol", kanat: "sirt_kabugu", kafa: "kafa", sapka: "sapka", kulaklik: "kulaklik", antenSag: "anten_sag", antenSol: "anten_sol", esya: "eldeki_esya" };
 export const dosyaAdi = (ad) => DOSYA[ad];
 // Boşluklar mm: pim = pim ile yuva arasında kenar başına, dikis = dıştan görünen birleşme çizgisi, dip = yuvanın dibinde kalan pay
 export const GECME = { siki: { pim: 0.14, dikis: 0.08, dip: 0.4 }, soket: { pim: 0.2, dikis: 0.1, dip: 0.4 }, bol: { pim: 0.28, dikis: 0.12, dip: 0.5 }, yapistir: { pim: 0.12, dikis: 0.04, dip: 0.8 } };
