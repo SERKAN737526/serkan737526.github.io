@@ -18,10 +18,10 @@ export function stlYaz({ p, t }, s = 1, alt = 0) {
 const CRC = Uint32Array.from({ length: 256 }, (_, i) => { for (let k = 0; k < 8; k++) i = i & 1 ? 0xedb88320 ^ (i >>> 1) : i >>> 1; return i; });
 const crc = (u) => { let c = -1; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
 
-async function zip(dosyalar) {
+export async function zip(dosyalar) {
   const parca = [], dizin = []; let konum = 0;
   for (const [ad, metin] of dosyalar) {
-    const ham = new TextEncoder().encode(metin), isim = new TextEncoder().encode(ad), sikis = typeof CompressionStream !== "undefined";
+    const ham = typeof metin === "string" ? new TextEncoder().encode(metin) : new Uint8Array(metin), isim = new TextEncoder().encode(ad), sikis = typeof CompressionStream !== "undefined";
     const veri = sikis ? new Uint8Array(await new Response(new Blob([ham]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()) : ham;
     const ortak = new DataView(new ArrayBuffer(26));
     [[0, 20], [2, 0x800], [4, sikis ? 8 : 0], [6, 0], [8, 0x5a21]].forEach(([o, d]) => ortak.setUint16(o, d, true));
@@ -37,18 +37,24 @@ async function zip(dosyalar) {
   return new Blob([...parca, ...dizin, new Uint8Array(son.buffer)]).arrayBuffer();
 }
 
-export function ucmfYaz(parcalar, s = 1, alt = 0) {
+// Noktadaki renk numarası varsa onu, yoksa parçanın tek rengini verir
+const renkOku = (k) => k.renk instanceof Uint8Array ? (i) => k.renkler[k.renk[i]] : () => k.renk;
+
+// "ayri": parçalar tek nesnede birleşmez, tablada ayrı ayrı durur (tak-çıkar sürüm)
+export function ucmfYaz(parcalar, s = 1, alt = 0, ayri = false) {
+  const palet = [...new Set(parcalar.flatMap((k) => k.renkler && k.renk instanceof Uint8Array ? k.renkler : [k.renk]))];
   const y = (v) => (v * s).toFixed(3), x = ['<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="tr" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Lülü</metadata><resources><basematerials id="1">'];
-  parcalar.forEach((k) => x.push(`<base name="${k.ad}" displaycolor="${k.renk.toUpperCase()}FF"/>`));
+  palet.forEach((r, i) => x.push(`<base name="renk${i + 1}" displaycolor="${r.toUpperCase()}FF"/>`));
   x.push("</basematerials>");
   parcalar.forEach((k, i) => {
-    const v = [], u = [];
+    const v = [], u = [], cok = k.renk instanceof Uint8Array, no = cok ? k.renkler.map((r) => palet.indexOf(r)) : null, ana = cok ? no[0] : palet.indexOf(k.renk);
     for (let j = 0; j < k.p.length; j += 3) v.push(`<vertex x="${y(k.p[j])}" y="${y(k.p[j + 1])}" z="${y(k.p[j + 2] - alt)}"/>`);
-    for (let j = 0; j < k.t.length; j += 3) u.push(`<triangle v1="${k.t[j]}" v2="${k.t[j + 1]}" v3="${k.t[j + 2]}"/>`);
-    x.push(`<object id="${i + 2}" name="${k.ad}" type="model" pid="1" pindex="${i}"><mesh><vertices>`, v.join(""), "</vertices><triangles>", u.join(""), "</triangles></mesh></object>");
+    for (let j = 0; j < k.t.length; j += 3) u.push(`<triangle v1="${k.t[j]}" v2="${k.t[j + 1]}" v3="${k.t[j + 2]}"${cok && no[k.renk[k.t[j]]] !== ana ? ` pid="1" p1="${no[k.renk[k.t[j]]]}"` : ""}/>`);
+    x.push(`<object id="${i + 2}" name="${k.ad}" type="model" pid="1" pindex="${ana}"><mesh><vertices>`, v.join(""), "</vertices><triangles>", u.join(""), "</triangles></mesh></object>");
   });
   const ana = parcalar.length + 2;
-  x.push(`<object id="${ana}" name="Lulu" type="model"><components>`, ...parcalar.map((_, i) => `<component objectid="${i + 2}"/>`), `</components></object></resources><build><item objectid="${ana}"/></build></model>`);
+  if (ayri) x.push("</resources><build>", ...parcalar.map((_, i) => `<item objectid="${i + 2}"/>`), "</build></model>");
+  else x.push(`<object id="${ana}" name="Lulu" type="model"><components>`, ...parcalar.map((_, i) => `<component objectid="${i + 2}"/>`), `</components></object></resources><build><item objectid="${ana}"/></build></model>`);
   return zip([
     ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'],
     ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'],
@@ -62,8 +68,8 @@ const rgb = (r) => [1, 3, 5].map((i) => parseInt(r.slice(i, i + 2), 16));
 export function objYaz(parcalar, s = 1, alt = 0) {
   const x = ["# Lulu Atolyesi - serkan737526.github.io/lulu-yap - 737526\n# birim: mm\n"]; let ilk = 1;
   for (const k of parcalar) {
-    const { p, t } = k, renk = rgb(k.renk).map((v) => (v / 255).toFixed(3)).join(" "), l = [`o ${k.ad}`];
-    for (let j = 0; j < p.length; j += 3) l.push(`v ${(p[j] * s).toFixed(3)} ${(p[j + 1] * s).toFixed(3)} ${((p[j + 2] - alt) * s).toFixed(3)} ${renk}`);
+    const { p, t } = k, oku = renkOku(k), onb = {}, renk = (i) => { const r = oku(i); return onb[r] ||= rgb(r).map((v) => (v / 255).toFixed(3)).join(" "); }, l = [`o ${k.ad}`];
+    for (let j = 0; j < p.length; j += 3) l.push(`v ${(p[j] * s).toFixed(3)} ${(p[j + 1] * s).toFixed(3)} ${((p[j + 2] - alt) * s).toFixed(3)} ${renk(j / 3)}`);
     for (let j = 0; j < t.length; j += 3) l.push(`f ${t[j] + ilk} ${t[j + 1] + ilk} ${t[j + 2] + ilk}`);
     ilk += p.length / 3; x.push(l.join("\n"), "\n");
   }
@@ -75,11 +81,11 @@ export function plyYaz(parcalar, s = 1, alt = 0) {
   const bas = new TextEncoder().encode(`ply\nformat binary_little_endian 1.0\ncomment Lulu Atolyesi 737526, birim mm\nelement vertex ${nv}\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nelement face ${nt}\nproperty list uchar int vertex_indices\nend_header\n`);
   const b = new ArrayBuffer(bas.length + nv * 15 + nt * 13), v = new DataView(b); new Uint8Array(b).set(bas);
   let o = bas.length, ilk = 0;
-  for (const { p, renk } of parcalar) {
-    const c = rgb(renk);
+  for (const k of parcalar) {
+    const { p } = k, oku = renkOku(k);
     for (let j = 0; j < p.length; j += 3, o += 15) {
       v.setFloat32(o, p[j] * s, true); v.setFloat32(o + 4, p[j + 1] * s, true); v.setFloat32(o + 8, (p[j + 2] - alt) * s, true);
-      c.forEach((q, i) => v.setUint8(o + 12 + i, q));
+      rgb(oku(j / 3)).forEach((q, i) => v.setUint8(o + 12 + i, q));
     }
   }
   for (const { p, t } of parcalar) {
@@ -99,7 +105,8 @@ export function glbYaz(parcalar, s = 1, alt = 0) {
     return j.accessors.length - 1;
   };
   const m = s / 1000, dogrusal = (q) => { q /= 255; return +(q <= 0.04045 ? q / 12.92 : ((q + 0.055) / 1.055) ** 2.4).toFixed(5); };
-  parcalar.forEach(({ ad, renk, p, n, t }, i) => {
+  parcalar.forEach((k0, i) => {
+    const { ad, p, n, t } = k0, cok = k0.renk instanceof Uint8Array;
     const q = new Float32Array(p.length), u = new Float32Array(p.length), min = [1e9, 1e9, 1e9], max = [-1e9, -1e9, -1e9];
     for (let k = 0; k < p.length; k += 3) {
       q[k] = p[k] * m; q[k + 1] = (p[k + 2] - alt) * m; q[k + 2] = -p[k + 1] * m;
@@ -110,8 +117,13 @@ export function glbYaz(parcalar, s = 1, alt = 0) {
     const ucgen = Uint32Array.from(t), say = p.length / 3;
     const POSITION = ekle(q, 34962, { componentType: 5126, count: say, type: "VEC3", min, max }), NORMAL = ekle(u, 34962, { componentType: 5126, count: say, type: "VEC3" });
     const indices = ekle(ucgen, 34963, { componentType: 5125, count: ucgen.length, type: "SCALAR" });
-    j.materials.push({ name: ad, pbrMetallicRoughness: { baseColorFactor: [...rgb(renk).map(dogrusal), 1], metallicFactor: 0, roughnessFactor: 0.55 } });
-    j.meshes.push({ name: ad, primitives: [{ attributes: { POSITION, NORMAL }, indices, material: i }] });
+    let COLOR = {};
+    if (cok) {
+      const c = new Float32Array(p.length), r = k0.renkler.map((q) => rgb(q).map(dogrusal)); k0.renk.forEach((q, k) => c.set(r[q], 3 * k));
+      COLOR = { COLOR_0: ekle(c, 34962, { componentType: 5126, count: say, type: "VEC3" }) };
+    }
+    j.materials.push({ name: ad, pbrMetallicRoughness: { baseColorFactor: cok ? [1, 1, 1, 1] : [...rgb(k0.renk).map(dogrusal), 1], metallicFactor: 0, roughnessFactor: 0.55 } });
+    j.meshes.push({ name: ad, primitives: [{ attributes: { POSITION, NORMAL, ...COLOR }, indices, material: i }] });
     j.nodes.push({ name: ad, mesh: i }); j.nodes[0].children.push(i + 1);
   });
   j.buffers.push({ byteLength: boy });
