@@ -143,6 +143,13 @@ def tcmb_kuru() -> dict | None:
 
 
 # ----------------------------------------------------------------- GamerPower
+def yedek_kur() -> dict | None:
+    """TCMB'ye ulaşılamazsa: Avrupa Merkez Bankası günlük kuru (Frankfurter; ücretsiz, anahtarsız)."""
+    v = getir_json("https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY")
+    gun = datetime.strptime(v["date"], "%Y-%m-%d").strftime("%d.%m.%Y")
+    return {"USD_TRY": round(float(v["rates"]["TRY"]), 4), "tarih": gun, "kaynak": "Avrupa Merkez Bankası kuru"}
+
+
 def gamerpower_listesi() -> list[dict]:
     veri = getir_json("https://www.gamerpower.com/api/giveaways?platform=pc&type=game")
     return veri if isinstance(veri, list) else []
@@ -639,7 +646,7 @@ def magaza_bul(url: str | None) -> str:
 
 
 def main(cikti_yolu: str) -> int:
-    kur = guvenli("TCMB", tcmb_kuru)
+    kur = guvenli("TCMB", tcmb_kuru) or guvenli("Yedek kur", yedek_kur)
     dogrulandi: list[dict] = []
     dogrulanamadi: list[dict] = []
     anahtarlar: set[str] = set()

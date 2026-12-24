@@ -75,6 +75,11 @@
   }
 
   // ---------------------------------------------------------------- çizim
+  function kurKaynagi() {
+    var k = (durum.veri && durum.veri.kur && durum.veri.kur.kaynak) || "TCMB";
+    return /^TCMB/.test(k) ? "TCMB" : "Avrupa Merkez Bankası";
+  }
+
   function ozetCiz(liste) {
     $("#oz-adet").textContent = liste.length;
     var toplam = 0, yaklasik = false;
@@ -84,7 +89,7 @@
     });
     $("#oz-deger").innerHTML = "";
     $("#oz-deger").append(toplam ? tlYuvarlak.format(toplam) : "–");
-    if (yaklasik) { var s = document.createElement("small"); s.textContent = "yaklaşık, TCMB kuruyla"; $("#oz-deger").append(s); }
+    if (yaklasik) { var s = document.createElement("small"); s.textContent = "yaklaşık, " + kurKaynagi() + " kuruyla"; $("#oz-deger").append(s); }
 
     var bitenler = liste.filter(function (o) { return o.bitis; }).sort(function (a, b) { return a.bitis < b.bitis ? -1 : 1; });
     $("#oz-ilk").textContent = bitenler.length ? kalanYazi(new Date(bitenler[0].bitis) - Date.now()) : "–";
@@ -451,7 +456,7 @@
     }
     var ilk = $("#oz-ilk");
     if (ilk.dataset.bitis) ilk.textContent = kalanYazi(new Date(ilk.dataset.bitis) - simdi);
-    if (durum.veri) $("#canli-yazi").textContent = "Canlı · son kontrol " + oncedenYazi(durum.veri.son_kontrol);
+    if (durum.veri) $("#canli-yazi").textContent = "Mağazalar " + oncedenYazi(durum.veri.son_kontrol) + " kontrol edildi";
     if (bitenVar) kartlariCiz(); // süresi dolan kart anında kalksın
   }
   function saatiIslet() { if (!saatId) saatId = setInterval(tik, 1000); tik(); }
@@ -469,10 +474,10 @@
       durum.veri = v;
       $("#canli").classList.remove("hata");
       var sk = new Date(v.son_kontrol);
-      $("#son-kontrol").textContent = "Son kontrol: " + tarihBicim.format(sk) + (v.kur ? " · 1 $ = " + v.kur.USD_TRY.toLocaleString("tr-TR") + " TL (TCMB, " + v.kur.tarih + ")" : "");
+      $("#son-kontrol").textContent = "Son kontrol: " + tarihBicim.format(sk) + (v.kur ? " · 1 $ = " + v.kur.USD_TRY.toLocaleString("tr-TR") + " TL (" + kurKaynagi() + ", " + v.kur.tarih + ")" : "");
       ciz(); yakindaCiz(); supheliCiz();
-      // Veri 3 saatten eskiyse dürüstçe söyle
-      if (Date.now() - sk.getTime() > 3 * 3600 * 1000) {
+      // GitHub'ın ücretsiz zamanlayıcısı taramayı 3-10 saatte bir çalıştırabiliyor; daha eskisi gerçekten sorun demektir
+      if (Date.now() - sk.getTime() > 14 * 3600 * 1000) {
         $("#canli").classList.add("hata");
       }
     }).catch(function () {

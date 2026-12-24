@@ -17,13 +17,26 @@
   <meta property="og:image:alt" content="Serkan A. · Medikal Operasyon ve Teknik Destek Profesyoneli">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://serkan737526.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://serkan737526.github.io/">
+  <link rel="alternate" hreflang="en" href="https://serkan737526.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://serkan737526.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=7">
-  <script src="assets/site.js" defer></script>
+  <script src="assets/js/tema.js?v=1"></script>
+  <link rel="stylesheet" href="assets/style.css?v=8">
+  <script src="assets/site.js?v=8" defer></script>
   <script src="assets/js/sayac.js" defer></script>
   <script src="assets/js/asistan.js?v=2" defer></script>
+<!-- bakim:bilgi -->
+  <meta property="og:site_name" content="Serkan A.">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="theme-color" content="#0e1015">
+  <link rel="apple-touch-icon" href="assets/img/simge-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": "https://serkan737526.github.io/", "inLanguage": "tr", "mainEntity": {"@type": "Person", "name": "Serkan A.", "url": "https://serkan737526.github.io/", "jobTitle": "Saha Operasyon Sorumlusu", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Gazi Üniversitesi"}, "sameAs": ["https://github.com/SERKAN737526"]}}]}</script>
+<!-- /bakim:bilgi -->
 </head>
 <body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="./"><span class="sig"><span class="s">S</span>erkan <span class="a">A</span>.</span></a>
@@ -32,28 +45,31 @@
           <li><a href="#profil">Profil</a></li>
           <li><a href="#ozgecmis">Özgeçmiş</a></li>
           <li><a href="#projeler">Projeler</a></li>
+          <li><a href="en/" hreflang="en" lang="en" title="English version">EN</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="icerik">
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
+          <p class="baski-ad">Serkan A.<small>Saha Operasyon Sorumlusu · Cerrahi Asistan · Bağımsız Yazılım Geliştirici — serkan737526.github.io</small></p>
           <p class="eyebrow">Yazılım · Medikal operasyon · Teknik destek</p>
           <h1>Merhaba, ben <span class="sig"><span class="s">S</span>erkan</span>.</h1>
           <p class="lead">Cerrahi asistanlık, klinik koordinasyon ve medikal depo yönetiminde 7 yılı aşkın deneyime sahibim. Operasyonel süreçleri düzenli ve izlenebilir biçimde yönetiyor; teknik becerilerimi kendi geliştirdiğim oyun ve yazılımlarda kullanıyorum.</p>
           <div class="btns">
             <a class="btn primary" href="#ozgecmis">Özgeçmişi incele</a>
-            <a class="btn" href="#projeler">Projeler</a>
+            <a class="btn" href="#projeler" data-suz="hepsi">Projeler</a>
+            <a class="btn" href="#projeler" data-suz="hemen">Tarayıcıda dene</a>
             <button class="btn" type="button" data-share="./" data-title="Serkan A. · Özgeçmiş ve Projeler">Paylaş</button>
           </div>
           <dl class="stats">
             <div><dt>Deneyim</dt><dd>7+ yıl</dd></div>
             <div><dt>Eğitim</dt><dd>Gazi Üniversitesi</dd></div>
             <div><dt>Sertifika</dt><dd>15</dd></div>
-            <div><dt>Yazılım projesi</dt><dd>10</dd></div>
+            <div><dt>Yazılım projesi</dt><dd>12</dd></div>
           </dl>
         </div>
         <figure class="amblem" aria-hidden="true">
@@ -209,6 +225,7 @@
                   <li><a href="projeler/dentist-simulator.html">Dentist Simulator</a>: tarayıcıda ve Android'de çalışan diş hekimliği simülasyonu (geliştiriliyor; tarayıcıda ücretsiz demo).</li>
                   <li><a href="projeler/altyazi-sefi.html">Altyazı Şefi</a>: yabancı altyazı ve konuşmayı Türkçeye çeviren web ve Android uygulaması (yayında).</li>
                   <li><a href="site-yap/">Site Yap</a>: formdan düzenli HTML ve CSS kodu üreten, çevrimdışı da çalışan ve ücretsiz yayınlamayı öğreten web sitesi aracı (JavaScript; yayında).</li>
+                  <li><a href="lulu-yap/">Lülü Atölyesi</a>: tarayıcıda karakter tasarlayıp 3D yazıcı dosyası (STL, 3MF) indirten araç (JavaScript; yayında).</li>
                   <li><a href="bedava-oyunlar/">Bedava Oyun Radarı</a>: Steam, Epic, GOG ve itch.io'da şu an bedava olan oyunları normal fiyatıyla gösteren web sitesi (Python, JavaScript; yayında).</li>
                   <li><a href="projeler/streetline-anatolia.html">Streetline: Anatolia</a>: Unity ile Ankara'da geçen açık dünya sürüş oyunu.</li>
                   <li><a href="projeler/foto3d-studyo.html">Fotoform</a>: fotoğraftan 3D model üreten Windows uygulaması (Python).</li>
@@ -216,6 +233,7 @@
                   <li><a href="projeler/maden-baronu.html">Maden Baronu</a>: Godot ile Android ve tarayıcı için 2B maden şirketi yönetim oyunu (tarayıcıda oynanabilir).</li>
                   <li><a href="projeler/yildiz-kacisi.html">Yıldız Kaçışı</a>: Android için uzay temalı nişancı oyunu (Kotlin; tarayıcıda oynanabilir).</li>
                   <li><a href="projeler/ekran-cevirici.html">Türkçe Perde</a> (eski adı Ekran Çevirici): ekrandaki İngilizce yazıları anlık Türkçeye çeviren Windows aracı (Python).</li>
+                  <li><a href="android/">Tarayıcıda Android</a>: tarayıcı sekmesinde açılan Android telefonu (deneme aşamasında; şifreyle girilir).</li>
                 </ul>
               </li>
             </ol>
@@ -282,12 +300,21 @@
     <section id="projeler">
       <div class="wrap">
         <h2>Projeler</h2>
-        <p class="sub">Kendi geliştirdiğim oyun ve programlar. Her projenin kendi sayfası var; bağlantısını doğrudan gönderebilirsiniz.</p>
+        <p class="sub">Kendi geliştirdiğim oyun ve programlar. Çoğunu indirmeden, doğrudan tarayıcıda deneyebilirsiniz.</p>
 
+        <div class="suzgec" role="group" aria-label="Projeleri süz" hidden>
+          <button type="button" data-suz="hepsi" aria-pressed="true">Hepsi</button>
+          <button type="button" data-suz="hemen" aria-pressed="false">Tarayıcıda dene</button>
+          <button type="button" data-suz="oyun" aria-pressed="false">Oyunlar</button>
+          <button type="button" data-suz="uygulama" aria-pressed="false">Uygulamalar</button>
+          <button type="button" data-suz="arac" aria-pressed="false">Web araçları</button>
+        </div>
+
+        <div class="grup one-cikan">
         <h3 class="group-title">Öne çıkanlar</h3>
         <div class="grid">
-          <article class="card">
-            <a href="projeler/altyazi-sefi.html"><img class="thumb" src="assets/img/altyazi-sefi-1.jpg" alt="YouTube videosunun üzerinde Altyazı Şefi'nin gösterdiği Türkçe altyazı" loading="lazy" width="960" height="437"></a>
+          <article class="card" data-tur="uygulama">
+            <a href="projeler/altyazi-sefi.html"><img class="thumb" src="assets/img/kucuk/altyazi-sefi-1.webp" alt="YouTube videosunun üzerinde Altyazı Şefi'nin gösterdiği Türkçe altyazı" loading="lazy" width="720" height="328"></a>
             <div class="body">
               <div class="tags"><span class="tag status">Yayında</span><span class="tag">Uygulama</span><span class="tag">JavaScript</span><span class="tag">Tarayıcı</span><span class="tag">Android</span></div>
               <h3><a href="projeler/altyazi-sefi.html">Altyazı Şefi</a></h3>
@@ -299,8 +326,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="bedava-oyunlar/"><img class="thumb" src="assets/img/bedava-oyunlar-1.jpg" alt="Bedava Oyun Radarı: şu an bedava olan oyunların kartları, normal fiyatları ve kalan süreleri" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="arac hemen">
+            <a href="bedava-oyunlar/"><img class="thumb" src="assets/img/kucuk/bedava-oyunlar-1.webp" alt="Bedava Oyun Radarı: şu an bedava olan oyunların kartları, normal fiyatları ve kalan süreleri" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status">Yayında</span><span class="tag">Web</span><span class="tag">Python</span><span class="tag">JavaScript</span></div>
               <h3><a href="bedava-oyunlar/">Bedava Oyun Radarı</a></h3>
@@ -312,21 +339,22 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/streetline-anatolia.html"><img class="thumb" src="assets/img/streetline-1.jpg" alt="Streetline: Anatolia oyunundan yağmurlu gecede kaputu açık bir sedan" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="oyun hemen">
+            <a href="projeler/streetline-anatolia.html"><img class="thumb" src="assets/img/kucuk/streetline-1.webp" alt="Streetline: Anatolia oyunundan yağmurlu gecede kaputu açık bir sedan" loading="lazy" width="720" height="405"></a>
             <div class="body">
-              <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Unity</span><span class="tag">Windows</span></div>
+              <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Unity</span><span class="tag">Windows</span><span class="tag">Tarayıcı</span></div>
               <h3><a href="projeler/streetline-anatolia.html">Streetline: Anatolia</a></h3>
               <p>Ankara'nın tamamında geçen, çevrimdışı, gerçekçi açık dünya sürüş oyunu. Hasar, yakıt, bakım, trafik ve hava durumu sistemleri.</p>
               <div class="btns">
                 <a class="btn primary" href="projeler/streetline-anatolia.html">İncele</a>
+                <a class="btn" href="streetline-anatolia/">Oyna</a>
                 <button class="btn" type="button" data-share="projeler/streetline-anatolia.html" data-title="Streetline: Anatolia">Paylaş</button>
               </div>
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/temelden-sehre.html"><img class="thumb" src="assets/img/ameleden-yol.jpg" alt="Temelden Şehre oyunundan şantiyeden çıkan yüklü hafriyat kamyonu" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="oyun hemen">
+            <a href="projeler/temelden-sehre.html"><img class="thumb" src="assets/img/kucuk/ameleden-yol.webp" alt="Temelden Şehre oyunundan şantiyeden çıkan yüklü hafriyat kamyonu" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Godot</span><span class="tag">Android</span><span class="tag">Tarayıcı</span></div>
               <h3><a href="projeler/temelden-sehre.html">Temelden Şehre</a></h3>
@@ -340,10 +368,13 @@
           </article>
         </div>
 
+        </div>
+
+        <div class="grup diger">
         <h3 class="group-title">Diğer projeler</h3>
         <div class="grid">
-          <article class="card">
-            <a href="lulu-yap/"><img class="thumb" src="assets/img/lulu-atolyesi.jpg" alt="Lülü Atölyesi: futbolcu, aşçı, diş teknisyeni, inşaat ustası ve mezun kılığında beş hamam böceği figürü" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="arac hemen">
+            <a href="lulu-yap/"><img class="thumb" src="assets/img/kucuk/lulu-atolyesi.webp" alt="Lülü Atölyesi: futbolcu, aşçı, diş teknisyeni, inşaat ustası ve mezun kılığında beş hamam böceği figürü" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status">Yayında</span><span class="tag">Web</span><span class="tag">3D baskı</span><span class="tag">Ücretsiz</span></div>
               <h3><a href="lulu-yap/">Lülü Atölyesi</a></h3>
@@ -355,8 +386,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="site-yap/"><img class="thumb" src="assets/img/site-yap.svg" alt="Site Yap: solda form, sağda oluşan web sayfasının önizlemesi" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="arac hemen">
+            <a href="site-yap/"><img class="thumb" src="assets/img/kucuk/site-yap.webp" alt="Site Yap aracı: solda şablon ve renk seçimi, sağda oluşan web sayfası" loading="lazy" width="720" height="375"></a>
             <div class="body">
               <div class="tags"><span class="tag status">Yayında</span><span class="tag">Web</span><span class="tag">JavaScript</span><span class="tag">Ücretsiz</span></div>
               <h3><a href="site-yap/">Site Yap</a></h3>
@@ -368,8 +399,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/yildiz-kacisi.html"><img class="thumb" src="assets/img/yildiz-kacisi-1.jpg" alt="Yıldız Kaçışı oyunundan ana menü, mayınlar ve patron" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="oyun hemen">
+            <a href="projeler/yildiz-kacisi.html"><img class="thumb" src="assets/img/kucuk/yildiz-kacisi-1.webp" alt="Yıldız Kaçışı oyunundan ana menü, mayınlar ve patron" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status">Yayında</span><span class="tag">Oyun</span><span class="tag">Kotlin</span><span class="tag">Android</span></div>
               <h3><a href="projeler/yildiz-kacisi.html">Yıldız Kaçışı</a></h3>
@@ -382,8 +413,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/dentist-simulator.html"><img class="thumb" src="assets/img/dentist-simulator-1.jpg" alt="Dentist Simulator: su spreyli aeratör ve elmas frezle bir azı dişinde çalışma" loading="lazy" width="1260" height="708"></a>
+          <article class="card" data-tur="oyun hemen">
+            <a href="projeler/dentist-simulator.html"><img class="thumb" src="assets/img/kucuk/dentist-simulator-1.webp" alt="Dentist Simulator: su spreyli aeratör ve elmas frezle bir azı dişinde çalışma" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">WebGL</span><span class="tag">Tarayıcı</span><span class="tag">Android</span></div>
               <h3><a href="projeler/dentist-simulator.html">Dentist Simulator</a></h3>
@@ -396,35 +427,36 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/maden-baronu.html"><img class="thumb" src="assets/img/maden-baronu-1.jpg" alt="Maden Baronu: yan galerilerde çalışan işçiler ve şirket paneli" loading="lazy" width="1600" height="720"></a>
+          <article class="card" data-tur="oyun hemen">
+            <a href="projeler/maden-baronu.html"><img class="thumb" src="assets/img/kucuk/maden-baronu-1.webp" alt="Maden Baronu: yan galerilerde çalışan işçiler ve şirket paneli" loading="lazy" width="720" height="324"></a>
             <div class="body">
               <div class="tags"><span class="tag status dev">Geliştiriliyor</span><span class="tag">Oyun</span><span class="tag">Godot 4</span><span class="tag">Tarayıcı</span></div>
               <h3><a href="projeler/maden-baronu.html">Maden Baronu</a></h3>
               <p>2B maden şirketi yönetim oyunu: kuyu kaz, cevher sat, işçi ve makine al, galeri aç, krediyle büyü. Tarayıcıda fareyle oynanır.</p>
               <div class="btns">
                 <a class="btn primary" href="projeler/maden-baronu.html">İncele</a>
-                <a class="btn" href="maden-baronu/">Dene</a>
+                <a class="btn" href="maden-baronu/">Oyna</a>
                 <button class="btn" type="button" data-share="projeler/maden-baronu.html" data-title="Maden Baronu">Paylaş</button>
               </div>
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/foto3d-studyo.html"><img class="thumb" src="assets/img/foto3d-1.jpg" alt="Fotoform'da parçalara ayrılmış ve etiketlenmiş bir otomobil modeli" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="uygulama hemen">
+            <a href="projeler/foto3d-studyo.html"><img class="thumb" src="assets/img/kucuk/foto3d-1.webp" alt="Fotoform'da parçalara ayrılmış ve etiketlenmiş bir otomobil modeli" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status">v0.2.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span></div>
               <h3><a href="projeler/foto3d-studyo.html">Fotoform</a></h3>
               <p>Fotoğraflardan gerçek 3D model üreten, modeli parça parça düzenleyip Unity, Unreal ve Godot'ya aktaran masaüstü uygulaması.</p>
               <div class="btns">
                 <a class="btn primary" href="projeler/foto3d-studyo.html">İncele</a>
+                <a class="btn" href="fotoform-dene/">Dene</a>
                 <button class="btn" type="button" data-share="projeler/foto3d-studyo.html" data-title="Fotoform">Paylaş</button>
               </div>
             </div>
           </article>
 
-          <article class="card">
-            <a href="projeler/ekran-cevirici.html"><img class="thumb" src="assets/img/ekran-cevirici-program-sonra.jpg?v=0.3.0" alt="Türkçe Perde ile menüleri Türkçeye çevrilmiş örnek bir program ekranı" loading="lazy" width="1600" height="900"></a>
+          <article class="card" data-tur="uygulama">
+            <a href="projeler/ekran-cevirici.html"><img class="thumb" src="assets/img/kucuk/ekran-cevirici-program-sonra.webp" alt="Türkçe Perde ile menüleri Türkçeye çevrilmiş örnek bir program ekranı" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status">v0.5.0</span><span class="tag">Uygulama</span><span class="tag">Python</span><span class="tag">Windows</span></div>
               <h3><a href="projeler/ekran-cevirici.html">Türkçe Perde</a></h3>
@@ -436,8 +468,8 @@
             </div>
           </article>
 
-          <article class="card">
-            <a href="android/"><img class="thumb" src="assets/img/tarayicida-android-1.jpg" alt="Tarayıcı sekmesinde açılan Android telefonda çalışan Maden Baronu oyununun ana menüsü" loading="lazy" width="1280" height="720"></a>
+          <article class="card" data-tur="arac">
+            <a href="android/"><img class="thumb" src="assets/img/kucuk/tarayicida-android-1.webp" alt="Tarayıcı sekmesinde açılan Android telefonda çalışan Maden Baronu oyununun ana menüsü" loading="lazy" width="720" height="405"></a>
             <div class="body">
               <div class="tags"><span class="tag status dev">Deneme</span><span class="tag">Tarayıcı</span><span class="tag">Android</span><span class="tag">Şifreli</span></div>
               <h3><a href="android/">Tarayıcıda Android</a></h3>
@@ -448,7 +480,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-tur="arac">
             <div class="body">
               <div class="tags"><span class="tag status">Deneme</span><span class="tag">Tarayıcı</span><span class="tag">3D</span><span class="tag">Şifreli</span></div>
               <h3><a href="deneme/">Deneme</a></h3>
@@ -459,6 +491,7 @@
             </div>
           </article>
         </div>
+        </div>
       </div>
     </section>
   </main>
@@ -466,6 +499,8 @@
   <footer>
     <div class="wrap">
       <span>© <span id="yil">2026</span> Serkan A.</span>
+      <a href="en/" hreflang="en" lang="en">English</a>
+      <a href="https://github.com/SERKAN737526" rel="noopener me">GitHub</a>
       <a href="#">Başa dön ↑</a>
     </div>
   </footer>
