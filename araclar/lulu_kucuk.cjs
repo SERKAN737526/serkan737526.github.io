@@ -23,13 +23,13 @@ const { chromium } = require("playwright"), fs = require("fs"), path = require("
     kiyafet: [{ ...sade, ust: "#2f5fa8", aksan: "#e6c25a" }, [[34, -140, 58], [0, -2, 38]]], sapka: [{ kiyafet: "forma", ust: "#33445c" }, [[20, -140, 104], [0, 0, 80]]], esya: [{ kiyafet: "forma", ust: "#33445c", yan: "yok" }, [[-38, -120, 66], [-20, -8, 54]]],
     yan: [{ kiyafet: "forma", ust: "#c8202f", esya: "yok", aksan: "#1f8a4c" }, [[62, -120, 48], [21, -10, 24]]], durus: [{ kiyafet: "tulum", ust: "#2f5fa8", aksan: "#d9d4c7", yan: "canta", esya: "anahtar" }, TAM], ifade: [{ ...sade, kiyafet: "forma", ust: "#33445c" }, YUZ], kaide: [{ esya: "yok" }, [[60, -190, 120], [0, -2, 34]]],
   };
-  for (const a in ayar) for (const [d] of M.S[a]) is.push([a + "-" + d, { ...ayar[a][0], [a]: d, ...(a === "kiyafet" && d === "onluk" ? { ust: "#f4f4f0", aksan: "#8d949c" } : a === "kiyafet" && d === "asci" ? { ust: "#f4f4f0", aksan: "#c62f2b" } : {}) }, ayar[a][1]]);
+  for (const a in ayar) for (const [d] of M.S[a]) is.push([a + "-" + d, { ...ayar[a][0], [a]: d, ...(d === "dizde" ? { esya: "yok", yan: "yok" } : {}), ...(a === "kiyafet" && d === "bagli" ? { ust: "#e9e4d6", aksan: "#b79f78" } : a === "kiyafet" && d === "onluk" ? { ust: "#f4f4f0", aksan: "#8d949c" } : a === "kiyafet" && d === "asci" ? { ust: "#f4f4f0", aksan: "#c62f2b" } : {}) }, ayar[a][1]]);
   for (const [d] of M.A) is.push(["aks-" + d, { ...sade, kiyafet: "forma", ust: "#33445c", aksan: "#c62f2b", [d]: true }, d === "papyon" ? [[16, -128, 72], [0, -2, 62]] : YUZ]);
   if (dilim === "kart") {
     const u = await p.evaluate(async () => {
       const o = document.createElement("canvas"); o.width = 1280; o.height = 720; const x = o.getContext("2d"), g = x.createRadialGradient(640, 300, 60, 640, 380, 820);
       g.addColorStop(0, "#46536a"); g.addColorStop(0.6, "#222936"); g.addColorStop(1, "#12151d"); x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
-      for (const [id, cx, alt, b, px] of [["futbolcu", 250, 610, 560, 60], ["mezun", 1040, 610, 560, -20], ["asci", 440, 665, 610, 40], ["insaat", 850, 665, 610, 0], ["teknisyen", 645, 712, 660, 18]]) {
+      for (const [id, cx, alt, b, px] of [["bagli", 250, 610, 560, 60], ["atletli", 1040, 610, 560, -20], ["asci", 440, 665, 610, 40], ["insaat", 850, 665, 610, 0], ["teknisyen", 645, 712, 660, 18]]) {
         const r = new Image(); r.src = window.ciz(window.M.HAZIR.find((h) => h[0] === id)[2], 900, 900, [px, -235, 82], [0, -4, 47], null, 0.42); await r.decode(); x.drawImage(r, cx - b / 2, alt - b, b, b);
       }
       return o.toDataURL("image/jpeg", 0.88);

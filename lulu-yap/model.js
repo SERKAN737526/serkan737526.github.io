@@ -1,17 +1,17 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=8";
+import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=9";
 
 export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 
 // ---------- seçenekler ----------
 export const SECENEK = {
-  kiyafet: [["onluk", "Önlük"], ["asci", "Aşçı ceketi"], ["tulum", "Tulum"], ["yelek", "İşçi yeleği"], ["forma", "Forma"], ["takim", "Takım elbise"], ["kapuson", "Kapüşonlu"], ["kaftan", "Kral kaftanı"], ["atlet", "Atlet"], ["hasta", "Hastane önlüğü"], ["yok", "Kıyafetsiz"]],
+  kiyafet: [["onluk", "Önlük"], ["asci", "Aşçı ceketi"], ["tulum", "Tulum"], ["yelek", "İşçi yeleği"], ["forma", "Forma"], ["takim", "Takım elbise"], ["kapuson", "Kapüşonlu"], ["kaftan", "Kral kaftanı"], ["atlet", "Atlet"], ["hasta", "Hastane önlüğü"], ["bagli", "Kolları bağlı gömlek"], ["yok", "Kıyafetsiz"]],
   sapka: [["yok", "Şapkasız"], ["asci", "Aşçı şapkası"], ["baret", "Baret"], ["kep", "Mezuniyet kepi"], ["kasket", "Kasket"], ["hasir", "Hasır şapka"], ["yilbasi", "Yılbaşı şapkası"], ["tac", "Taç"], ["bere", "Ressam beresi"], ["kaptan", "Kaptan şapkası"]],
   esya: [["yok", "Boş el"], ["firca", "Fırça"], ["kepce", "Kepçe"], ["anahtar", "İngiliz anahtarı"], ["cekic", "Çekiç"], ["mikrofon", "Mikrofon"], ["cicek", "Papatya"], ["kalem", "Dev kalem"], ["kupa", "Kupa"], ["telefon", "Telefon"], ["pano", "Not panosu"], ["dondurma", "Dondurma"], ["tarak", "Tarak"]],
   yan: [["yok", "Boş"], ["dis", "Dev diş"], ["top", "Futbol topu"], ["kitap", "Kitaplar"], ["canta", "Alet çantası"], ["hediye", "Hediye paketi"], ["demlik", "Çaydanlık"], ["kaktus", "Kaktüs"], ["kedi", "Kedi"], ["dumen", "Gemi dümeni"], ["gitar", "Gitar"], ["tablo", "Tablo"], ["bavul", "Bavul"], ["bilgisayar", "Bilgisayar"]],
-  durus: [["klasik", "Klasik"], ["selam", "Selam veren"], ["zafer", "Kollar havada"], ["belde", "El belde"], ["dusun", "Düşünceli"]],
+  durus: [["klasik", "Klasik"], ["selam", "Selam veren"], ["zafer", "Kollar havada"], ["belde", "El belde"], ["dusun", "Düşünceli"], ["dizde", "Eller dizde"]],
   ifade: [["dogal", "Doğal"], ["siritan", "Sırıtan"], ["gulen", "Gülümseyen"], ["saskin", "Şaşkın"], ["kirpan", "Göz kırpan"], ["uykulu", "Uykulu"], ["kizgin", "Kızgın"]],
   kaide: [["koseli", "Köşeli"], ["oval", "Oval"]],
 };
@@ -24,6 +24,8 @@ export const VARSAYILAN = {
 
 export const HAZIR = [
   ["teknisyen", "Diş teknisyeni", {}],
+  ["atletli", "Atletli Lülü", { kiyafet: "atlet", esya: "yok", yan: "yok", durus: "dizde", ifade: "kizgin", ust: "#fbfaf5", bocek: "#b8621f", taban: "#e9e6de", kaide: "oval" }],
+  ["bagli", "Kolu bağlı Lülü", { kiyafet: "bagli", esya: "yok", yan: "yok", durus: "klasik", ifade: "saskin", ust: "#e9e4d6", aksan: "#b79f78", bocek: "#94501f", taban: "#8fb3a2" }],
   ["asci", "Aşçı", { kiyafet: "asci", sapka: "asci", esya: "kepce", yan: "demlik", biyik: true, ust: "#f7f5ee", aksan: "#c62f2b", taban: "#7a3b34" }],
   ["tamirci", "Tamirci", { kiyafet: "tulum", sapka: "kasket", esya: "anahtar", yan: "canta", ifade: "kirpan", ust: "#2f5fa8", aksan: "#d9d4c7", taban: "#4a5058" }],
   ["insaat", "İnşaat ustası", { kiyafet: "yelek", sapka: "baret", esya: "cekic", yan: "canta", durus: "belde", ust: "#f07c1e", aksan: "#33445c", taban: "#6b6f73" }],
@@ -40,7 +42,6 @@ export const HAZIR = [
   ["ressam", "Ressam", { kiyafet: "tulum", sapka: "bere", esya: "firca", yan: "tablo", biyik: true, ust: "#e9e4d6", aksan: "#2f4f7a", taban: "#7a5a3c" }],
   ["gitarist", "Gitarist", { kiyafet: "atlet", esya: "mikrofon", yan: "gitar", ifade: "kirpan", ust: "#23262e", aksan: "#a8322d", taban: "#4a2f22" }],
   ["kaptan", "Kaptan", { kiyafet: "takim", sapka: "kaptan", esya: "yok", yan: "dumen", durus: "klasik", biyik: true, ust: "#1f2d4d", aksan: "#d3a02c", taban: "#4d6f94" }],
-  ["atletli", "Atletli Lülü", { kiyafet: "atlet", esya: "yok", yan: "yok", durus: "belde", ifade: "kizgin", ust: "#fbfaf5", bocek: "#b8621f", taban: "#e9e6de", kaide: "oval" }],
   ["hasta", "Lülü lü lüüğğ", { kiyafet: "hasta", esya: "yok", yan: "yok", durus: "zafer", ifade: "siritan", ust: "#cfe3dc", aksan: "#5d8f86", bocek: "#b5682a", taban: "#7fa39a" }],
   ["berber", "Berber", { kiyafet: "asci", esya: "tarak", yan: "kedi", biyik: true, ust: "#7fc4c0", aksan: "#22343a", taban: "#8a4a3c" }],
 ];
@@ -51,11 +52,12 @@ export function secimTemizle(s = {}) {
   for (const a in SECENEK) if (SECENEK[a].some(([k]) => k === s[a])) c[a] = s[a];
   for (const [a] of AKSESUAR) if (typeof s[a] === "boolean") c[a] = s[a];
   for (const a of ["bocek", "ust", "aksan", "taban"]) if (/^#[0-9a-f]{6}$/i.test(s[a] || "")) c[a] = s[a];
+  if (c.kiyafet === "bagli") { c.esya = "yok"; c.durus = "klasik"; }       // kollar gömleğe bağlı: el boş
   if (typeof s.yazi === "string") c.yazi = s.yazi.replace(/\s+/g, " ").slice(0, 18);
   return c;
 }
 
-const UZUN = { onluk: 1, takim: 1, asci: 1, kapuson: 1, kaftan: 1 };        // uzun yenli kıyafetler
+const UZUN = { onluk: 1, takim: 1, asci: 1, kapuson: 1, kaftan: 1, bagli: 1 };        // uzun yenli kıyafetler
 // ---------- tarif kısaltmaları ----------
 const kol = (p, d, k = 0, op = "add", ek) => ({ t: "limb", p, d, k, op, ...ek });
 const top = (c, d, k = 0, op = "add") => ({ t: "ball", c, r: (Array.isArray(d) ? d : [d, d, d]).map((v) => v / 2), k, op });
@@ -114,6 +116,8 @@ const YAN_YUKSEKLIK = { dumen: -0.4, dis: 0, top: -0.6, kitap: 0, canta: -0.6, h
 function durus(s) {
   const bos = s.esya === "yok", dolu = s.yan !== "yok";
   const belde = (y) => ({ E: [20.2 * y, 2.6, 40.6], W: [14.4 * y, -4.6, 33.6], tur: "bel" });
+  // El dizin üstüne iner, parmaklar dizin önünden sarkar
+  const diz = (y) => ({ E: [19.6 * y, 1, 37.4], W: y < 0 ? [-14.8, -5, 27.2] : [14, -4.6, 27.6], K: y < 0 ? [-12.4, -5, 19.4] : [11.8, -4.2, 19.8], tur: "diz" });
   const tut = { E: [-17.8, 1.4, 39.8], W: [-20, -3.8, 45.6], G: [-20, -8.2, 48], tur: "tut" };
   const d = {
     klasik: { bas: [-3, 6, -9], R: tut, L: dolu ? { E: [20.4, -0.6, 46], W: [22.4, -3.2, 42.8 + YAN_YUKSEKLIK[s.yan]], tur: "dayali" } : belde(1) },
@@ -121,8 +125,10 @@ function durus(s) {
     zafer: { bas: [-6, 0, 0], R: { E: [-20.4, 0.4, 51.5], W: [-24, -2, 60.5], G: [-24.4, -6.2, 63.6], tur: "tut", kisa: true }, L: { E: [20.4, 0.4, 51.5], W: [24.2, -2, 60.5], tur: "acik", yon: [0.3, -0.1, 1] } },
     belde: { bas: [-3, 5, 7], R: tut, L: belde(1) },
     dusun: { bas: [-1, 7, -7], R: tut, L: { E: [17.4, -5, 38.6], W: [11.6, -11.6, 44.6], tur: "cene" } },
+    dizde: { bas: [-5, 0, 0], R: tut, L: dolu ? { E: [20.4, -0.6, 46], W: [22.4, -3.2, 42.8 + YAN_YUKSEKLIK[s.yan]], tur: "dayali" } : diz(1) },
   }[s.durus];
-  if (bos) d.R = s.durus === "zafer" ? { ...d.R, tur: "yumruk" } : { ...belde(-1) };
+  if (s.kiyafet === "bagli") { const kv = (y) => ({ E: [17 * y, -3.4, 38], W: [6 * y, -12, 36], tur: "bagli" }); return { bas: [-4, 5, -6], R: kv(-1), L: kv(1) }; }
+  if (bos) d.R = s.durus === "zafer" ? { ...d.R, tur: "yumruk" } : s.durus === "dizde" ? diz(-1) : { ...belde(-1) };
   if (d.R.G) {
     // Sapın alt ucu havada başlamasın diye kıyafete (ya da kol yenine) gömülür
     const alt = d.R.kisa ? topla(d.R.E, [0.4, -1.6, 1.2]) : { onluk: [-12.4, -6.6, 28.6], kaftan: [-12.4, -6.6, 28.6], atlet: [-9.4, -5.6, 28], yok: [-8.6, -4.2, 27.4] }[s.kiyafet] || [-10, -6.6, 28];
@@ -141,6 +147,8 @@ function elYap(K, y) {
   if (K.tur === "acik") return [acikEl(cerceve(topla(K.W, birim(fark(K.W, K.E)), 1.8), K.yon, [0, -1, 0]))];
   if (K.tur === "bel") return [top(topla(K.W, [-1.2 * y, -0.6, -1.4]), [7.2, 6.4, 6.6], 1),
     ...[[2.4, 0], [0.2, -2.1], [-2, -4.2]].map(([z, q]) => kol([topla(K.W, [0.4 * y, -3, z - 0.6]), topla(K.W, [-3 * y, -4, z - 1.6]), topla(K.W, [-5.4 * y, -2.6, z - 2.6])], [3.2, 3, 2.4], 0.3))];
+  if (K.tur === "diz") { const [x, k, z] = K.K; return [top([x + 0.8 * y, k - 0.6, z + 5], [8.4, 8, 5.4], 1.2), ...[-2.7, 0, 2.7].map((q) => kol([[x + 0.5 * y + q, k - 2.4, z + 5], [x + 0.2 * y + q * 1.1, k - 5, z + 3], [x + q * 1.15, k - 5.6, z - 0.6]], [3.2, 3, 2.4], 0.3)),
+    kol([[x - 2.4 * y, k - 0.6, z + 5], [x - 5 * y, k - 2.2, z + 3], [x - 5.2 * y, k - 3.2, z + 0.4]], [3.2, 2.8, 2.3], 0.4)]; }
   if (K.tur === "cene") return [yumruk(cerceve([7.6, -14, 47.4], [-0.75, 0.1, 0.62], [-0.1, -1, 0.1]), 0.9)];
   return dayaliEl(K.W[2] - 42.8);
 }
@@ -174,21 +182,25 @@ function ten(s, D, bol) {
   const giyim = s.kiyafet !== "yok", uzun = UZUN[s.kiyafet];
   if (bol) { bol.kafa = [kafa(s, D, true)]; bol[giyim ? "ust" : "alt"] = giyim ? [boyun, ...(s.kiyafet === "atlet" ? [[-1, D.R], [1, D.L]].map(([y, K]) => kol([omuz(y), orta(y, K), ara(orta(y, K), K.E, 0.5)], [7.4, 7, 6.8], 1.5)) : [])] : (o.push(boyun), o); bol.alt = o; }
   // Orta kollar: dirsek arkada, el dizin üstünde
-  const ortak = o, M = [18.4, 3.4, 31.5], U = topla([13.6, -4, 22], paca || sort ? [0.6, -1.6, 1.8] : [0, 0, 0]);
+  const dizde = s.durus === "dizde", ortak = o, M = dizde ? [20.6, 4.6, 32] : [18.4, 3.4, 31.5], U = dizde ? [20.8, 4.6, bol ? 12.4 : 11.8] : topla([13.6, -4, 22], paca || sort ? [0.6, -1.6, 1.8] : [0, 0, 0]);
   for (const y of [1, -1]) {
     const o = bol && giyim ? (bol[y > 0 ? "ortaSol" : "ortaSag"] = []) : ortak;
-    const m = (p) => y > 0 ? p : ayna(p), d = y > 0 ? [-1.4, 2.4, 0.4] : [0, 0, 0], u = topla(U, d);
+    const m = (p) => y > 0 ? p : ayna(p), d = dizde ? [0, 0, 0] : y > 0 ? [-1.4, 2.4, 0.4] : [0, 0, 0], u = topla(U, d);
     o.push(kol([m([9, 4, 40]), m(M)], [5.2, 4], 1), top(m(M), 4.9, 0.4), kol([m(M), m(u)], [3.8, 3.4], 0.6));
-    for (const t of [0.25, 0.6]) { const p = ara(M, u, t); o.push(diken(m(p), m(topla(p, [2.6, 1.9, 2.9])))); }
+    for (const t of [0.3, 0.68]) o.push(diken(m(ara(topla(M, [0, -0.8, 0]), u, t)), m(topla(ara(M, u, t), [1.6, -2.9, 2.6]))));
+    for (const t of [0.12, 0.46, 0.8]) { const p = ara(M, u, t); o.push(diken(m(p), m(topla(p, [2.6, 1.9, 2.9])))); }
     o.push(kol([m(topla(U, [0.4, 0.6, 0.6], 1).map((v, i) => v + d[i])), m(topla(u, [1.7, -3, -0.4])), m(topla(u, [0.8, -2.3, -3.6]))], [3, 2.5, 2], 0.3));
     o.push(kol([m(topla(u, [0.4, 0.6, 0.6])), m(topla(u, [-1.6, -3, -0.4])), m(topla(u, [-2.2, -2.3, -3.6]))], [3, 2.5, 2], 0.3));
   }
   // Üst kollar ve eller
   for (const [y, K] of [[-1, D.R], [1, D.L]]) {
+    if (K.tur === "bagli") continue;
     // Uzun yende bele ve çeneye dayanan el giysiden çıkarılamaz, üst gövdede kalır; ötekiler ayrı parçadır
     const o = !bol || !giyim ? ortak : uzun && (K.tur === "bel" || K.tur === "cene") ? bol.ust : (bol[y > 0 ? "elSol" : "elSag"] = []);
     o.push(bol && giyim ? kol([ara(orta(y, K), K.E, 0.45), K.E], [6.6, 5.8]) : kol([omuz(y), orta(y, K), K.E], [7, 6.6, 5.8], 1.5), top(K.E, 6.4, 0.6), kol([K.E, K.W], [5.4, 5.4], 0.8), bol && giyim ? null : koltuk(K, y, 5.4, 4));
     o.push(elYap(K, y));
+    // Fotoğraflardaki gibi dikenli ön kol; yukarı eğik olduğu için destek istemez
+    if (!uzun && K.tur !== "dayali") for (const t of [0.26, 0.6]) { const p = ara(K.E, K.W, t); o.push(diken(p, topla(p, [4.5 * y, 1.4, 3])), diken(p, topla(p, [2 * y, 3.6, 2.8]))); }
     o.push(halka(ara(K.E, K.W, 0.45), fark(K.W, K.E), 4));
   }
   if (bol) for (const a in bol) bol[a] = bol[a].flat(9).filter(Boolean);
@@ -406,7 +418,7 @@ function kiyafet(s, D) {
     ekle("dugme", "#e8b92e", [46, 41, 36, 31].map((z) => top([0, z > 44 ? -7.6 : z > 38 ? -8.3 : z > 33 ? -8.5 : -8.7, z], [2.2, 2, 2.2])));
     const acik = [[-5.6, 62], [5.6, 62], [5, 48], [4.4, 38], [5.6, 30], [8.8, 14], [-8.8, 14], [-5.6, 30], [-4.4, 38], [-5, 48]], kap = kol([[0, 1.5, 24], [0, 1, 38], [0, 0.5, 51]], [[35, 22, 9], [27.6, 19, 14], [24, 15.4, 8]]);
     ekle("kaftan", u, kap, kolluk(D, 10, true), levha(acik, [-20, -2.6], 0, 0.6, "cut"), levha([[-7.4, 12], [7.4, 12], [5.6, 26.5], [-5.6, 26.5]], [-20, 5], 0, 0.6, "cut"), cift((y) => [oyuk([[9 * y, 33], [11 * y, 21]], 0.8, -1, 0.5), oyuk([[12.4 * y, 32], [14.6 * y, 22]], 0.8, -1, 0.5)]));
-    const yenler = [[-1, D.R], [1, D.L]].map(([y, K]) => { const uc = ara(K.E, K.W, K.tur === "cene" ? 0.5 : 0.62), n = birim(fark(K.W, K.E)); const g = K.tur === "dayali" ? 3.2 : 0; return kol([topla(uc, n, -0.8 - g), topla(uc, n, 0.8 - g)], g ? [11, 11] : [11.6, 11.8]); });
+    const yenler = [[-1, D.R], [1, D.L]].map(([y, K]) => { const uc = ara(K.E, K.W, K.tur === "cene" ? 0.5 : 0.62), n = birim(fark(K.W, K.E)); if (K.tur === "diz") return kol([topla(uc, n, -3.4), topla(uc, n, -0.4)], [11.4, 10.6]); const g = K.tur === "dayali" ? 3.2 : 0; return kol([topla(uc, n, -0.8 - g), topla(uc, n, 0.8 - g)], g ? [11, 11] : [11.6, 11.8]); });
     const kenar = (y) => [[5 * y, 48], [4.4 * y, 38], [5.6 * y, 30], [8.6 * y, 16]];
     ekle("kurk", "#fbf8ef", kol([[-5.4, -6.2, 48.4], [-8.6, -2.4, 52], [-7.6, 4, 54.6], [0, 7.4, 55.6], [7.6, 4, 54.6], [8.6, -2.4, 52], [5.4, -6.2, 48.4]], [4.6, 5.8, 6, 6, 6, 5.8, 4.6], 0.6),
       cift((y) => obek([kap, sis(1.1), { t: "line", op: "keep", p: kenar(y), d: 3.2, yan: -1, y: 0 }])), yenler);
@@ -422,6 +434,21 @@ function kiyafet(s, D) {
     ekle("hasta", u, on1, kolluk(D, 9.8, false), yirtik, kol([[-5.4, -4.6, 52], [0, -7.4, 50.4], [5.4, -4.6, 52]], [2, 2.2, 2], 0.3), oyuk([[-10, 30], [-8.4, 23]], [0.6, 1.4], -1, 0.7, 0.5), oyuk([[9.6, 32], [10.4, 23]], [0.6, 1.4], -1, 0.7, 0.5));
     const d = []; for (let i = 0; i < 8; i++) for (let j = -2; j <= 2; j++) { const x = j * 4.6 + (i % 2 ? 2.3 : 0), z = 22.4 + i * 3.6; if (Math.abs(x) < 11) d.push(levha([[x - 0.95, z], [x, z - 1.15], [x + 0.95, z], [x, z + 1.15]], [-30, -2])); }
     ekle("desen", a, obek([...on1, sis(0.2), obek(d, 0, {}, "keep")]));
+  }
+  else if (s.kiyafet === "bagli") {
+    const pay = [[0, 1.4, 25], [0, 1, 38], [0, 0.4, 50.6]], gv = (e) => kol(pay, [[31 + e, 23 + e, 8], [28 + e, 20 + e, 14], [23.6 + e, 16 + e, 8]]);
+    // Sağ kol altta, sol kol onun üstünden geçer; uçları karşı yana dolanıp kabuğun altında bağlanır
+    const alttaki = [[-9, 0, 49], [-16.6, -1.6, 41.4], [-14, -9.6, 34.2], [-3, -14, 32.8], [8, -12.2, 34.4], [15, -5.6, 36.4], [15.4, 2.6, 37]];
+    const ustteki = [[9, 0, 49], [16.8, -1.8, 43], [14, -10.6, 37.4], [4, -16, 36.4], [-6.4, -14.4, 38.4], [-14.6, -7.4, 40], [-15.6, 2, 40.4]];
+    ekle("bagli", u, gv(0), kol(alttaki, [10.2, 10.4, 9.4, 9, 8.4, 6.8, 5], 0.9), kol(ustteki, [10.2, 10.4, 9.4, 9, 8.4, 6.8, 5], 0.7),
+      kol([[-6.4, -4.8, 52.6], [-6.8, 1, 55], [0, 6.4, 56], [6.8, 1, 55], [6.4, -4.8, 52.6], [0, -8, 51]], [3.4, 3.8, 3.8, 3.8, 3.4, 3], 0.8),
+      oyuk([[-15, 24.2], [15, 24.2]], 0.8, 0, 0.4), [[-5, 41, 1], [5.4, 41.6, -1]].map(([x, z, q]) => oyuk([[x, z + 6], [x + 1.4 * q, z + 3.4], [x + 1 * q, z + 1]], [0.6, 1.2, 0.6], -1, 0.5, 0.5)),
+      // Dirsek kırışıkları
+      [[-15.4, 39.5], [-15.6, 36.6], [15.6, 41], [15.6, 38]].map(([x, z]) => oyuk([[x - 2.6, z + 0.6], [x, z], [x + 2.6, z + 0.8]], [0.5, 1.1, 0.5], -1, 0.5, 0.5)));
+    const bant = (z, h, e) => obek([gv(e), levha([[-24, z], [24, z], [24, z + h], [-24, z + h]], [-30, 30], 0, 0, "keep")]);
+    ekle("kayis", a, bant(45, 3.2, 1.5), bant(26.6, 3, 1.5), cift((y) => [obek([gv(1.5), levha(dortgen(7.4 * y, 26, 2.8, 8), [-30, 0], 0, 0, "keep")])]));
+    const toka = (x, z, y) => obek([kutu([0, 0, 0], [6.4, 2, 5], 0.7), kutu([0, -0.4, 0], [3.8, 4, 2.4], 0.3, 0, "cut"), kutu([0.6, 0, 0], [4.4, 1.5, 0.9], 0.3)], 0, { at: [x, y, z] });
+    ekle("toka", "#c4ccd2", toka(0, 46.6, -9.7), toka(0, 28.1, -11.8));
   }
   if (s.stetoskop) {
     const y = { onluk: -9.6, takim: -9.6, asci: -11, tulum: -10, yelek: -10.6, forma: -10, yok: -8.4, kaftan: -9.6, atlet: -9 }[s.kiyafet] ?? -11;
@@ -707,10 +734,10 @@ export function luluParcali(s, yaziBiti = null) {
     if (t[ad]) {
       const a = uzun ? Q.E : orta(y, Q), b = uzun ? Q.W : Q.E, f = birim(fark(b, a)), on = Math.abs(f[1]) > 0.9 ? [0, 0, 1] : [0, -1, 0];
       // Pimin dış ucu parçanın içinde, iç ucu yenin içinde kalır
-      const dis = topla(b, f, uzun ? 2.8 : 2.2), boy = 10.6;
+      const dis = topla(b, f, Q.tur === "diz" && uzun ? 0.4 : uzun ? 2.8 : 2.2), boy = 10.6;
       pim.push({ parca: ad, yuva: "ust", yon: f, m: cerceve(topla(dis, f, -boy / 2), f, on), b: [3.6, 3.6, boy] });
     }
-    const S = [9 * y, 4, 40], E = [18.4 * y, 3.4, 31.5], f = birim(fark(E, S));
+    const S = [9 * y, 4, 40], E = s.durus === "dizde" ? [20.6 * y, 4.6, 32] : [18.4 * y, 3.4, 31.5], f = birim(fark(E, S));
     // İnce üstlerde yuva için kısa bir alt yen: pimin çevresinde yeterli et kalır
     if (!uzun) l.find((k) => k.id === (s.kiyafet === "tulum" ? "tisort" : s.kiyafet === "atlet" ? "ten-ust" : s.kiyafet)).ops.push(kol([S, topla(S, f, 6.4)], [8, 7.6], 1));
     pim.push({ parca: y < 0 ? "ortaSag" : "ortaSol", yuva: "ust", yon: f, m: cerceve(topla(S, f, 4.6), f, [0, -1, 0]), b: [3.2, 3.2, 12.4] });
