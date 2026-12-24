@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü Atölyesi arayüzü: seçimler, önizleme, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=5";
-import { Sahne } from "./sahne.js?v=5";
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=6";
+import { Sahne } from "./sahne.js?v=6";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "5";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "6";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
