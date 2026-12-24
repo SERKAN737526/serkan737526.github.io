@@ -59,6 +59,8 @@
 .lu-hiz label { flex: 1; cursor: pointer; } .lu-hiz input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .lu-hiz span { display: block; text-align: center; padding: 9px 6px; font-size: .9rem; font-weight: 600; color: var(--muted); }
 .lu-hiz input:checked + span { background: var(--card); color: var(--accent); } .lu-hiz input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: -3px; }
+.lu-bag { background: none; border: 0; padding: 10px 0 0; font: inherit; font-size: .92rem; font-weight: 600; color: var(--accent); cursor: pointer; min-height: 40px; }
+.lu-bag:hover { text-decoration: underline; }
 .lu-olcum { display: grid; gap: 12px; margin: 0; }
 .lu-olcum dt { color: var(--muted); font-size: .86rem; }
 .lu-olcum dd { margin: 0; font-size: 1.12rem; font-weight: 700; font-variant-numeric: tabular-nums; }

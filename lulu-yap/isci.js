@@ -1,8 +1,8 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle } from "./sdf.js";
-import { lulu } from "./model.js";
-import { stlYaz, ucmfYaz } from "./dosya.js";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=2";
+import { lulu, ALT } from "./model.js?v=2";
+import { stlYaz, ucmfYaz } from "./dosya.js?v=2";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
@@ -14,8 +14,8 @@ function katmanlar(m) {
 const birlesikKutu = (l) => l.map((k) => k.d.box).reduce((a, b) => a.map((v, i) => i < 3 ? Math.min(v, b[i]) : Math.max(v, b[i])));
 
 async function onizle(m) {
-  const l = katmanlar(m);
-  postMessage({ tur: "liste", no: m.no, l: l.map((k) => ({ id: k.id, renk: k.renk, anahtar: k.anahtar })) });
+  const hepsi = katmanlar(m), l = hepsi.filter((k) => (k.id === "ten") === (m.dilim === 1));      // en ağır katman ikinci işçide
+  if (!m.dilim) postMessage({ tur: "liste", no: m.no, l: hepsi.map((k) => ({ id: k.id, renk: k.renk, anahtar: k.anahtar })) });
   for (const h of m.adimlar) {
     for (const k of l) {
       const a = h + k.anahtar;
@@ -29,18 +29,20 @@ async function onizle(m) {
         await nefes();
         if (m.no !== sonIs) return;
       }
-      postMessage({ tur: "ag", no: m.no, id: k.id, anahtar: k.anahtar, h, son: h === m.adimlar[m.adimlar.length - 1], p: ag.p, n: ag.n, t: ag.t });
+      postMessage({ tur: "ag", no: m.no, id: k.id, renk: k.renk, anahtar: k.anahtar, h, son: h === m.adimlar[m.adimlar.length - 1], p: ag.p, n: ag.n, t: ag.t });
     }
     postMessage({ tur: "adim", no: m.no, h });
     await nefes();
     if (m.no !== sonIs) return;
   }
-  const g = await butun(l, 0.7, () => m.no !== sonIs);
+  if (m.dilim) return;
+  const g = await butun(hepsi, 0.7, () => m.no !== sonIs);
   if (!g) return;
+  payanda(g);
   const r = denetle(g), d = g.d;
   let ust = 0;
-  for (let i = d.length - 1; i >= 0; i--) if (d[i] < 0) { ust = g.o[2] + Math.floor(i / (g.n[0] * g.n[1])) * g.h; break; }
-  postMessage({ tur: "olcum", no: m.no, hacim: r.hacim, yuzey: r.yuzey, sarkan: r.sarkan, ada: r.ada, ust });
+  for (let i = d.length - 1; i >= 0; i--) if (d[i] < 0) { ust = g.o[2] + Math.floor(i / (g.n[0] * g.n[1])) * g.h - ALT; break; }
+  postMessage({ tur: "olcum", no: m.no, hacim: r.hacim, yuzey: r.yuzey, dik: r.dik, ada: r.ada, ust });
 }
 
 async function butun(l, h, dur) {
@@ -57,17 +59,18 @@ async function dosya(m) {
     for (const k of l) k.d = derle(k.ops);
     const g = izgaraKur(birlesikKutu(l), h);
     for (let i = 0; i < l.length; i++) { isle(g, l[i].d); ilerle((i + 1) / l.length * 0.7); }
-    temizle(g); ilerle(0.8);
-    const veri = stlYaz(agYap(g), m.olcek);
+    temizle(g); payanda(g); ilerle(0.8);
+    const veri = stlYaz(agYap(g), m.olcek, ALT);
     postMessage({ tur: "dosya", bicim: "stl", ad: m.ad, veri }, [veri]);
   } else {
-    const parca = [];
+    const parca = [], g = await butun(l, 0.7, () => false), bag = payanda(g);
+    if (bag.length) l.push({ id: "payanda", renk: m.secim.bocek, ops: bag });
     for (let i = 0; i < l.length; i++) {
       const d = derle(l[i].ops), ag = agYap(isle(izgaraKur(d.box, h), d));
       if (ag.t.length) parca.push({ ad: l[i].id, renk: l[i].renk, ...ag });
       ilerle((i + 1) / l.length * 0.8);
     }
-    const veri = await ucmfYaz(parca, m.olcek);
+    const veri = await ucmfYaz(parca, m.olcek, ALT);
     postMessage({ tur: "dosya", bicim: "3mf", ad: m.ad, veri }, [veri]);
   }
 }

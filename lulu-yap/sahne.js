@@ -24,12 +24,12 @@ export class Sahne {
     const arka = new THREE.DirectionalLight("#9fd8ff", 1.5); arka.position.set(120, 150, 110);
     const dolgu = new THREE.DirectionalLight("#ffd9a8", 0.45); dolgu.position.set(160, -120, 40);
     s.add(g, g.target, arka, dolgu);
-    const yer = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.ShadowMaterial({ opacity: 0.42 })); yer.receiveShadow = true; yer.position.z = -0.05; s.add(yer);
+    const yer = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.ShadowMaterial({ opacity: 0.42 })); yer.receiveShadow = true; yer.position.z = 1.55; s.add(yer);
     this.grup = new THREE.Group(); s.add(this.grup);
-    this.agac = new Map(); this.tek = null; this.kirli = true;
+    this.orta = tuval.parentElement && tuval.parentElement.clientHeight < 480 ? 42 : 48; this.agac = new Map(); this.tek = null; this.kirli = true;
     if (!saydam) {
       const c = this.c = new OrbitControls(this.k, tuval);
-      c.target.set(0, -2, 50); c.enableDamping = true; c.dampingFactor = 0.08; c.enablePan = false; c.minDistance = 90; c.maxDistance = 420; c.maxPolarAngle = Math.PI * 0.53;
+      c.target.set(0, -2, this.orta); c.enableDamping = true; c.dampingFactor = 0.08; c.enablePan = false; c.minDistance = 90; c.maxDistance = 420; c.maxPolarAngle = Math.PI * 0.53;
       c.autoRotateSpeed = 1.6; c.addEventListener("change", () => { this.kirli = true; });
       const dongu = () => { requestAnimationFrame(dongu); if (document.hidden) return; c.update(); if (this.canli || this.kirli) { this.kirli = false; this.canlandir(); r.render(s, this.k); } };
       requestAnimationFrame(dongu);
@@ -78,7 +78,7 @@ export class Sahne {
   }
   bak(ad) {
     const v = { on: [0, -290, 85], sag: [250, -150, 100], arka: [-70, 285, 110], yuz: [22, -165, 92] }[ad];
-    if (!v) return; this.c.target.set(0, -2, ad === "yuz" ? 70 : 50); this.k.position.set(...v); this.kirli = true;
+    if (!v) return; this.c.target.set(0, -2, ad === "yuz" ? 70 : this.orta); this.k.position.set(...v); this.kirli = true;
   }
   resim(w = 1600, h = 1600, zemin = null) {
     const eski = new THREE.Vector2(), a = this.k.aspect, f = this.k.fov, pr = this.r.getPixelRatio(); this.r.getSize(eski);
