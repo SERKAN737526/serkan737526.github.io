@@ -4,10 +4,10 @@
   var ANAHTAR = "site-yap-taslak-v1", SABLON = SY.SABLON, TEMA = SY.TEMA, YAZI = SY.YAZI;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form"), iframe = $("onizleme"), durum = $("durum");
-  var ALANLAR = ["duzen", "yazi", "kose", "dil", "menu", "baslik", "alt", "hakkinda", "listeAd", "liste", "liste2Ad", "liste2", "beceri", "rakam", "yorum", "sss", "adres", "saat", "eposta", "tel", "baglanti", "ekcss", "imza"];
+  var ALANLAR = ["duzen", "yazi", "kose", "dil", "menu", "baslik", "alt", "hakkinda", "listeAd", "liste", "liste2Ad", "liste2", "beceri", "rakam", "yorum", "sss", "adres", "saat", "eposta", "tel", "baglanti", "ekcss", "imza", "tarih", "gece", "buyut", "paylas"];
   // Şablon değişince, kullanıcı dokunmadıysa örneğiyle birlikte değişen alanlar
   var ORNEKLI = ["baslik", "alt", "hakkinda", "listeAd", "liste", "liste2Ad", "liste2", "beceri", "sss", "baglanti"];
-  var BOS = { sablon: "kisisel", tema: "gece", renk: "", foto: "", galeri: [] };
+  var BOS = { sablon: "kisisel", tema: "gece", renk: "", foto: "", galeri: [], sira: [], gizli: [] };
   var s = Object.assign({}, BOS);
   var RENK = /^#[0-9a-f]{6}$/i, RESIM = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/, GALERI_EN_COK = 12;
 
@@ -67,15 +67,22 @@
   function basHarf(t) { var m = t.match(/[\p{L}\p{N}]/u); return m ? m[0].toLocaleUpperCase("tr") : "•"; }
   function simge(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + SY.CIZIM[k].replace(/(\.\d*?)0+(?=\D|$)/g, "$1") + '"/></svg>'; }
 
+  var sonBolumler = [];
+  function etkinlik() { var d = new Date(deger("tarih")); return deger("tarih") && !isNaN(d) ? d : null; }
+  // Seçilen canlı özellikler
+  function canliListe() {
+    return [["tema", deger("gece")], ["buyut", deger("buyut") && s.galeri.length && s.gizli.indexOf("galeri") < 0], ["sayac", etkinlik()], ["paylas", deger("paylas")]].filter(function (x) { return x[1]; }).map(function (x) { return SY.CANLI[x[0]]; });
+  }
+
   // Sayfanın gövdesini, girintili ve açıklamalı satırlar olarak kurar.
-  function govdeKur(resim) {
+  function govdeKur(resim, takvimYolu) {
     var L = SY.DIL[secili("dil", SY.DIL, "tr")], sb = s.sablon, duzen = secili("duzen", SY.DUZEN, "orta");
     var baslik = deger("baslik") || "Sayfam", alt = deger("alt"), yer = deger("adres"), saatler = satirlar(deger("saat"));
     var h = [], g = 0, bolumler = [];
     function y(t) { h.push(t ? new Array(g + 1).join("  ") + t : ""); }
     function ac(t) { y(t); g++; }
     function kapa(t) { g--; y(t); }
-    function bag(url, ic) { return '<a href="' + kacir(url) + '"' + (/^http/.test(url) ? ' target="_blank" rel="noopener"' : "") + ">" + ic + "</a>"; }
+    function bag(url, ic) { return '<a href="' + kacir(url) + '"' + (/^http/.test(url) ? ' target="_blank" rel="noopener"' : /^data:text\/calendar|\.ics$/.test(url) ? ' download="etkinlik.ics"' : "") + ">" + ic + "</a>"; }
 
     var harita = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(yer);
     var dugmeler = [], tel = deger("tel").replace(/\D/g, ""), eposta = deger("eposta");
@@ -83,6 +90,8 @@
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) dugmeler.push([L.posta, "mailto:" + eposta, "posta"]);
     satirlar(deger("baglanti")).forEach(function (x) { var u = adres(x[1] || x[0]); if (u) dugmeler.push([x[1] && x[0] ? x[0] : u.replace(/^https?:\/\//i, ""), u, "bag"]); });
     if (yer) dugmeler.push([L.yol, harita, "yer"]);
+    var tarih = etkinlik();
+    if (tarih) dugmeler.push([L.takvim, takvimYolu(), "takvim"]);
 
     // Bölümler: [kimlik, menüdeki ad, başlık, sınıf, içerik]
     function ekle(id, ad, baslikVar, sinif, ic) { bolumler.push([id, ad, baslikVar, sinif, ic]); }
@@ -152,6 +161,11 @@
       kapa("</div>");
     });
 
+    // Kullanıcının seçtiği sıra; listede olmayan bölüm kendi yerinde kalır.
+    if (s.sira.length) bolumler = bolumler.map(function (b, i) { var n = s.sira.indexOf(b[0]); return [n < 0 ? i : n, i, b]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+    sonBolumler = bolumler.map(function (b) { return [b[0], b[1] || (b[0] === "rakamlar" ? "Rakamlar" : "Liste")]; });
+    bolumler = bolumler.filter(function (b) { return s.gizli.indexOf(b[0]) < 0; });
+
     ac("<body>"); y("");
     var menulu = bolumler.filter(function (b) { return b[1]; });
     if (deger("menu") && menulu.length && sb !== "davet") {
@@ -171,9 +185,21 @@
     y("<h1>" + (sb === "davet" ? kacir(baslik).replace(/&amp;/g, "<i>&amp;</i>") : kacir(baslik)) + "</h1>");
     if (alt) y('<p class="aciklama">' + kacir(alt) + "</p>");
     kapa("</div>");
-    if (dugmeler.length) { ac('<div class="dugmeler">'); dugmeler.forEach(function (d) { y(bag(d[1], simge(d[2]) + kacir(d[0]))); }); kapa("</div>"); }
+    var paylas = deger("paylas");
+    if (dugmeler.length || paylas) {
+      ac('<div class="dugmeler">');
+      dugmeler.forEach(function (d) { y(bag(d[1], simge(d[2]) + kacir(d[0]))); });
+      if (paylas) y('<button class="paylas" type="button" data-kopyalandi="' + L.kopyalandi + '">' + simge("paylas") + L.paylas + "</button>");
+      kapa("</div>");
+    }
     kapa("</div>"); kapa("</header>"); y("");
     ac("<main>");
+    if (tarih) {
+      var kalan = Math.max(0, Math.floor((tarih - new Date()) / 60000));
+      y("<!-- Geri sayım -->"); ac('<div class="geri-sayim" data-tarih="' + kacir(deger("tarih")) + '">');
+      [[Math.floor(kalan / 1440), L.gun], [Math.floor(kalan / 60) % 24, L.saatlik], [kalan % 60, L.dakika]].forEach(function (x) { y("<span><b>" + x[0] + "</b> " + x[1] + "</span>"); });
+      kapa("</div>"); y("");
+    }
     bolumler.forEach(function (b, i) {
       if (i) y("");
       y("<!-- " + (b[1] || "Rakamlar").replace(/--+/g, "-").replace(/[<>]/g, "") + " -->");
@@ -189,6 +215,7 @@
     if (deger("imza")) y('<p><a href="https://serkan737526.github.io/site-yap/">Site Yap</a> ile yapıldı</p>');
     kapa("</footer>");
     if (sb === "davet") { y(""); kapa("</div>"); kapa("</div>"); }
+    if (deger("gece")) { y(""); y('<button class="tema-dugmesi" type="button" aria-label="' + L.gece + '" aria-pressed="false">' + simge("ay") + "</button>"); }
     y(""); kapa("</body>");
     return h.join("\n");
   }
@@ -201,25 +228,33 @@
     return t;
   }
 
+  // onizleme=true: betik eklenmez (önizleme çerçevesinde betik çalışmaz).
   // proje=true: ayrı dosyalara bağlanan temiz kod. proje=false: her şeyi içinde taşıyan tek dosya.
-  function siteKur(proje) {
+  function siteKur(proje, onizleme) {
     var t = renkler(), sb = s.sablon, duzen = secili("duzen", SY.DUZEN, "orta"), y = YAZI[secili("yazi", YAZI, "sade")], kose = SY.KOSE[secili("kose", SY.KOSE, "yumusak")];
     var baslik = deger("baslik") || "Sayfam", alt = deger("alt"), dosyalar = [];
     var govde = govdeKur(function (veri, ad) {
       if (!proje) return veri;
       dosyalar.push({ ad: "resimler/" + ad + ".jpg", veri: SY.bayt(veri.split(",")[1]) });
       return "resimler/" + ad + ".jpg";
+    }, function () {
+      var ics = SY.takvim(baslik, deger("tarih"), deger("adres"), alt);
+      if (!proje) return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+      dosyalar.push({ ad: "etkinlik.ics", veri: ics });
+      return "etkinlik.ics";
     });
+    var canli = canliListe(), js = canli.map(function (c) { return c.js.join("\n"); }).join("\n\n\n") + "\n";
     var ikon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n  <rect width="64" height="64" rx="15" fill="' + t[4] + '"/>\n  <text x="32" y="45" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="' + t[6] + '">' + basHarf(baslik) + "</text>\n</svg>\n";
     var belge = new DOMParser().parseFromString(govde, "text/html");
     var adlar = ["zemin", "kart", "yazi", "soluk", "vurgu", "vurgu-2", "vurgu-ustu", "vurgu-yazida"];
     var kok = ":root{" + adlar.map(function (a, i) { return "--" + a + ":" + t[i]; }).join(";") + ";--cizgi:color-mix(in srgb,var(--yazi) 18%,transparent);--govde-yazisi:" + y[0] + ";--baslik-yazisi:" + y[1] + ";--dugme-kosesi:" + kose[0] + ";--kose:" + kose[1] + ";--genislik:" + SY.EN[sb] + "}";
+    if (deger("gece")) { var ters = SY.tersRenk(t, zitlik); kok += ":root[data-ters]{" + adlar.map(function (a, i) { return "--" + a + ":" + ters[i]; }).join(";") + "}"; }
     var font = fontKurallari(proje), ek = deger("ekcss");
-    var css = SY.stilYaz([["Renkler ve ölçüler: siteyi değiştirmek için önce buraya bak", kok]].concat(proje && font ? [["Yazı tipleri", font]] : [], SY.ORTAK, [SY.DUZEN[duzen], SY.TELEFON, [SY.OZEL_AD[sb], SY.OZEL[sb](duzen)], SY.HAREKET]), belge);
+    var css = SY.stilYaz([["Renkler ve ölçüler: siteyi değiştirmek için önce buraya bak", kok]].concat(proje && font ? [["Yazı tipleri", font]] : [], SY.ORTAK, [SY.DUZEN[duzen], SY.TELEFON, [SY.OZEL_AD[sb], SY.OZEL[sb](duzen)]], canli.map(function (c) { return c.css; }).filter(Boolean), [SY.HAREKET]), belge);
     if (ek) css += "\n\n/* Benim eklediklerim */\n\n" + ek.replace(/<\//g, "<\\/") + "\n";
 
     var b = ["<!doctype html>", '<html lang="' + secili("dil", SY.DIL, "tr") + '">', "<head>", '  <meta charset="utf-8">', '  <meta name="viewport" content="width=device-width, initial-scale=1">'];
-    if (!proje) b.push("  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">");
+    if (!proje) b.push("  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; " + (canli.length ? "script-src 'nonce-site'; " : "") + "base-uri 'none'; form-action 'none'\">");
     b.push("  <title>" + kacir(baslik + (alt && (baslik + alt).length < 62 ? " · " + alt : "")) + "</title>");
     if (alt) b.push('  <meta name="description" content="' + kacir(alt) + '">');
     b.push('  <meta property="og:title" content="' + kacir(baslik) + '">');
@@ -229,7 +264,8 @@
     if (proje) b.push('  <link rel="stylesheet" href="css/stil.css">');
     else b.push("  <style>\n" + css + "  </style>", font ? "  <style>" + font + "</style>" : "");
     b.push("</head>");
-    var veri = { sablon: s.sablon, tema: s.tema, renk: s.renk, a: {} };
+    if (canli.length && !onizleme) govde = govde.replace(/<\/body>$/, function () { return proje ? '  <script src="js/site.js"></scr' + "ipt>\n</body>" : '  <script nonce="site">\n' + js + "  </scr" + "ipt>\n</body>"; });
+    var veri = { sablon: s.sablon, tema: s.tema, renk: s.renk, sira: s.sira, gizli: s.gizli, a: {} };
     ALANLAR.forEach(function (ad) { veri.a[ad] = deger(ad); });
     // Tek dosyada, sonradan bu araçta açılabilsin diye form bilgisi veri olarak saklanır (çalışan kod değildir).
     if (!proje) govde = govde.replace(/<\/body>$/, function () { return '  <script type="application/json" id="site-yap">' + JSON.stringify(veri).replace(/</g, "\\u003c") + "</scr" + "ipt>\n</body>"; });
@@ -237,13 +273,14 @@
     if (!proje) return html;
 
     dosyalar.unshift({ ad: "index.html", veri: html }, { ad: "css/stil.css", veri: css });
+    if (canli.length) dosyalar.splice(2, 0, { ad: "js/site.js", veri: js });
     dosyalar.push({ ad: "resimler/simge.svg", veri: ikon });
     var fontlar = y[2].filter(function (k) { return SY.FONT[k].dosya.every(function (d) { return d in fontVeri; }); });
     fontlar.forEach(function (k) { SY.FONT[k].dosya.forEach(function (d) { dosyalar.push({ ad: "yazi-tipleri/" + d + ".woff2", veri: SY.bayt(fontVeri[d]) }); }); });
     if (fontlar.length) dosyalar.push({ ad: "yazi-tipleri/LISANS.txt", veri: fontlar.map(function (k) { return SY.FONT[k].ad; }).join(" ve ") + ": SIL Open Font License 1.1 ile ücretsiz kullanılır.\r\nLisans metni: https://openfontlicense.org\r\n" });
     dosyalar.push({ ad: "OKU-BENI.md", veri: "# " + baslik + "\n\n" + (alt ? alt + "\n\n" : "") +
       "## Bilgisayarda açmak\n\n`index.html` dosyasına çift tıkla. İnternet ya da kurulum gerekmez.\n\n" +
-      "## Dosyalar\n\n- `index.html`: sayfanın yazıları ve bölümleri\n- `css/stil.css`: renkler, yazı tipleri, düzen (renkler en üstte)\n- `resimler/`: fotoğraflar ve sekme simgesi\n- `site-yap.json`: Site Yap'ta yeniden açmak için; yayınlamak zorunda değilsin\n\n" +
+      "## Dosyalar\n\n- `index.html`: sayfanın yazıları ve bölümleri\n- `css/stil.css`: renkler, yazı tipleri, düzen (renkler en üstte)\n" + (canli.length ? "- `js/site.js`: düğmelerin ve hareketli parçaların kodu\n" : "") + "- `resimler/`: fotoğraflar ve sekme simgesi\n- `site-yap.json`: Site Yap'ta yeniden açmak için; yayınlamak zorunda değilsin\n\n" +
       "## Değiştirmek\n\nDosyaları Not Defteri ya da VS Code ile aç, değiştir, kaydet, tarayıcıda yenile.\n\n" +
       "## Yayınlamak\n\nGitHub'da `kullaniciadin.github.io` adında herkese açık (Public) bir depo oluştur, **Add file > Upload files** de ve bu klasörün **içindekilerin hepsini** sürükle.\n" });
     dosyalar.push({ ad: "site-yap.json", veri: JSON.stringify(veri, null, 2) + "\n" });
@@ -254,7 +291,7 @@
   var yuklendi = false;
   iframe.addEventListener("load", function () { yuklendi = !!(iframe.contentDocument && iframe.contentDocument.getElementById("site-yap")); });
   function onizle() {
-    var html = siteKur(false).replace("</head>", "<style>header,main{animation:none!important}html{scroll-behavior:auto!important}a{pointer-events:none}</style></head>");
+    var html = siteKur(false, true).replace("</head>", "<style>header,main{animation:none!important}html{scroll-behavior:auto!important}a{pointer-events:none}</style></head>");
     var d = iframe.contentDocument, yeni = new DOMParser().parseFromString(html, "text/html");
     var es = d ? d.querySelectorAll("style") : [], ys = yeni.querySelectorAll("style");
     if (!yuklendi || !d || !d.body || es.length !== ys.length) { yuklendi = false; iframe.srcdoc = html; return; }
@@ -285,13 +322,94 @@
     m.dataset.kod = f.veri;
   }
 
+  /* Geri al / yinele: her değişiklikten sonra formun tamamı saklanır */
+  var gecmis = [], yerimiz = -1, sonYazim = 0;
+  function ayni(a, b) {
+    return ["sablon", "tema", "renk", "foto"].every(function (k) { return a[k] === b[k]; }) && ["galeri", "sira", "gizli"].every(function (k) { return a[k].length === b[k].length && a[k].every(function (x, i) { return x === b[k][i]; }); }) && ALANLAR.every(function (k) { return a.a[k] === b.a[k]; });
+  }
+  function gecmiseYaz(d) {
+    if (yerimiz >= 0 && ayni(gecmis[yerimiz], d)) { gecmisDugme(); return; }
+    gecmis.length = yerimiz + 1;
+    // Art arda yazılan harfler tek adım sayılır.
+    if (Date.now() - sonYazim < 900 && yerimiz > 0) gecmis[yerimiz] = d; else gecmis.push(d);
+    if (gecmis.length > 40) gecmis.shift();
+    yerimiz = gecmis.length - 1; sonYazim = Date.now();
+    gecmisDugme();
+  }
+  function gecmisDugme() { $("geri").disabled = yerimiz <= 0; $("yinele").disabled = yerimiz >= gecmis.length - 1; }
+  function gecmiseGit(n) {
+    if (!gecmis[yerimiz + n]) return;
+    yerimiz += n; sonYazim = 0;
+    basla(gecmis[yerimiz]);
+  }
+
+  /* Bölümlerin sırası ve görünürlüğü */
+  function siraCiz() {
+    var kap = $("sira"), odak = document.activeElement && document.activeElement.dataset.sira;
+    kap.textContent = "";
+    sonBolumler.forEach(function (b, i) {
+      var li = document.createElement("li"), ad = document.createElement("span"), gizli = s.gizli.indexOf(b[0]) >= 0;
+      ad.textContent = b[1]; li.classList.toggle("gizli", gizli); li.appendChild(ad);
+      function dugme(kod, yazi, etiket, is, kapali) {
+        var d = document.createElement("button");
+        d.type = "button"; d.textContent = yazi; d.title = etiket; d.setAttribute("aria-label", b[1] + ": " + etiket); d.disabled = !!kapali; d.dataset.sira = b[0] + kod;
+        d.addEventListener("click", function () { is(); ciz(); });
+        li.appendChild(d);
+      }
+      function tasi(n) { var l = sonBolumler.map(function (x) { return x[0]; }); l.splice(i + n, 0, l.splice(i, 1)[0]); s.sira = l; }
+      dugme("-y", "↑", "yukarı taşı", function () { tasi(-1); }, !i);
+      dugme("-a", "↓", "aşağı taşı", function () { tasi(1); }, i === sonBolumler.length - 1);
+      dugme("-g", gizli ? "Göster" : "Gizle", gizli ? "göster" : "gizle", function () { s.gizli = gizli ? s.gizli.filter(function (x) { return x !== b[0]; }) : s.gizli.concat(b[0]); });
+      kap.appendChild(li);
+    });
+    $("sira-bos").hidden = sonBolumler.length > 0;
+    if (odak) { var o = kap.querySelector('[data-sira="' + odak + '"]'); if (o) (o.disabled ? o.parentNode.querySelector("button:not(:disabled)") : o).focus(); }
+  }
+
+  /* Yayına hazır mı? Eksikleri sıralar; basınca ilgili kutuya götürür */
+  function hazirMi() {
+    var alt = deger("alt"), kalan = ornekler(), kotu = satirlar(deger("baglanti")).filter(function (x) { return !adres(x[1] || x[0]) || !/\.[a-z]{2,}/i.test(x[1] || x[0]); });
+    var tarih = etkinlik();
+    var l = [
+      [!kalan.length, "Bütün yazılar senin", "Örnek yazı kalmış: " + kalan.map(function (k) { return ORNEK_AD[k]; }).join(", "), kalan[0]],
+      [alt.length >= 10, "Kısa açıklama var (Google'da ve paylaşımda bu görünür)", "Kısa açıklama yaz: Google'da ve paylaşımda bu görünür", "alt"],
+      [!!(deger("tel") || deger("eposta") || deger("baglanti") || deger("adres")), "Sana ulaşılabiliyor", "Ziyaretçi sana ulaşamıyor: telefon, e-posta ya da bağlantı ekle", "eposta"],
+      [!!(s.foto || s.galeri.length), "Fotoğraf var", "Fotoğraf ya da logo eklersen daha güven verir", "foto"]
+    ];
+    if (deger("eposta") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deger("eposta"))) l.push([false, "", "E-posta adresi eksik ya da hatalı", "eposta"]);
+    if (deger("tel") && !/^[1-9]\d{9,14}$/.test(deger("tel").replace(/\D/g, ""))) l.push([false, "", "Telefonu ülke koduyla yaz (Türkiye için 90 ile başlar)", "tel"]);
+    if (kotu.length) l.push([false, "", "Hatalı bağlantı: " + (kotu[0][0] || kotu[0][1]), "baglanti"]);
+    if (tarih && tarih < new Date()) l.push([false, "", "Etkinlik tarihi geçmiş", "tarih"]);
+    var tamam = l.filter(function (x) { return x[0]; }).length, kap = $("hazir-liste");
+    $("hazir-ozet").textContent = tamam === l.length ? "Yayına hazır" : "Yayına hazır mı? " + (l.length - tamam) + " eksik var";
+    $("hazir").classList.toggle("tamam", tamam === l.length);
+    kap.textContent = "";
+    l.forEach(function (x) {
+      var li = document.createElement("li");
+      if (x[0]) { li.className = "tamam"; li.textContent = x[1]; }
+      else {
+        var b = document.createElement("button"); b.type = "button"; b.className = "sy-link"; b.textContent = x[2];
+        b.addEventListener("click", function () {
+          var a = x[3] === "foto" ? $("foto") : form.elements[x[3]];
+          if (a.hidden) a = $("satir-" + x[3]).querySelector("input") || document.querySelector('[data-ekle="' + x[3] + '"]');
+          var d = a.closest("details"); if (d) d.open = true;
+          a.scrollIntoView({ block: "center" }); a.focus({ preventScroll: true });
+        });
+        li.appendChild(b);
+      }
+      kap.appendChild(li);
+    });
+  }
+
   var bekleyen = 0;
   function ciz() {
     clearTimeout(bekleyen);
     bekleyen = setTimeout(function () {
       onizle(); kodCiz();
-      var d = { sablon: s.sablon, tema: s.tema, renk: s.renk, foto: s.foto, galeri: s.galeri, a: {} };
+      siraCiz(); hazirMi();
+      var d = { sablon: s.sablon, tema: s.tema, renk: s.renk, foto: s.foto, galeri: s.galeri.slice(), sira: s.sira.slice(), gizli: s.gizli.slice(), a: {} };
       ALANLAR.forEach(function (ad) { d.a[ad] = deger(ad); });
+      gecmiseYaz(d);
       try { localStorage.setItem(ANAHTAR, JSON.stringify(d)); }
       catch (e) { durum.textContent = "Fotoğraflar taslağa sığmadı; sayfayı kapatmadan siteni indir."; }
     }, 180);
@@ -394,7 +512,7 @@
   });
 
   function basla(taslak) {
-    s = Object.assign({}, BOS, { galeri: [] });
+    s = Object.assign({}, BOS, { galeri: [], sira: [], gizli: [] });
     form.reset();
     ORNEKLI.concat(["rakam", "yorum", "saat"]).forEach(function (k) { yaz(k, SABLON.kisisel.v[k]); });
     yaz("duzen", SABLON.kisisel.duzen);
@@ -403,6 +521,7 @@
       s.renk = RENK.test(taslak.renk) ? taslak.renk : "";
       s.foto = RESIM.test(taslak.foto) ? taslak.foto : "";
       s.galeri = (Array.isArray(taslak.galeri) ? taslak.galeri : []).filter(function (g) { return RESIM.test(g); }).slice(0, GALERI_EN_COK);
+      ["sira", "gizli"].forEach(function (k) { if (Array.isArray(taslak[k])) s[k] = taslak[k].filter(function (x) { return /^[a-z0-9-]{1,20}$/.test(x); }); });
       ALANLAR.forEach(function (ad) { if (taslak.a && ad in taslak.a) yaz(ad, form.elements[ad].type === "checkbox" ? taslak.a[ad] : String(taslak.a[ad])); });
       [["duzen", SY.DUZEN, "orta"], ["yazi", YAZI, "sade"], ["kose", SY.KOSE, "yumusak"], ["dil", SY.DIL, "tr"]].forEach(function (x) { yaz(x[0], secili(x[0], x[1], x[2])); });
     }
@@ -480,12 +599,15 @@
     yaz("yazi", baska(YAZI, deger("yazi"))); yaz("duzen", baska(SY.DUZEN, deger("duzen"))); yaz("kose", baska(SY.KOSE, deger("kose")));
     isaretle(); ciz();
   });
+  $("geri").addEventListener("click", function () { gecmiseGit(-1); });
+  $("yinele").addEventListener("click", function () { gecmiseGit(1); });
   $("foto-sil").addEventListener("click", function () { s.foto = ""; $("foto").value = ""; isaretle(); ciz(); });
 
   // Örnek yazılar yanlışlıkla yayınlanmasın.
   var ORNEK_AD = { baslik: "başlık", alt: "kısa açıklama", hakkinda: "hakkında yazısı", liste: "liste", liste2: "ikinci liste", beceri: "beceriler", sss: "sorular", baglanti: "bağlantılar" };
+  function ornekler() { var v = SABLON[s.sablon].v; return Object.keys(ORNEK_AD).filter(function (a) { return v[a] && deger(a) === v[a]; }); }
   function ornekSor() {
-    var v = SABLON[s.sablon].v, k = Object.keys(ORNEK_AD).filter(function (a) { return v[a] && deger(a) === v[a]; }).map(function (a) { return ORNEK_AD[a]; });
+    var k = ornekler().map(function (a) { return ORNEK_AD[a]; });
     return !k.length || window.confirm("Şunlar hâlâ örnek yazı: " + k.join(", ") + ". Yine de indirilsin mi?");
   }
   function kaydet(blob, ad) {
@@ -525,7 +647,7 @@
     durum.textContent = ""; $("cevrimdisi-durum").textContent = "Hazırlanıyor…";
     var kok = "https://serkan737526.github.io/";
     function metin(yol) { return getir(yol).then(function (r) { return r.text(); }); }
-    var JS = ["../assets/site.js", "tasarim.js", "kod.js", "app.js", "rehber.js"];
+    var JS = ["../assets/site.js", "tasarim.js", "kod.js", "canli.js", "app.js", "rehber.js"];
     fontYukle(Object.keys(SY.FONT)).then(function () { return Promise.all([metin("./"), metin("../assets/style.css"), metin("stil.css")].concat(JS.map(metin))); }).then(function (l) {
       var css = (l[1] + "\n" + l[2]).replace(/url\("fonts\/([\w-]+)\.woff2"\)/g, function (t, ad) { return fontVeri[ad] ? "url(data:font/woff2;base64," + fontVeri[ad] + ")" : t; });
       var js = l.slice(3).map(function (k) { return k.replace(/<\/script/gi, "<\\/script"); });

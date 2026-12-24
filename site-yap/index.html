@@ -13,13 +13,14 @@
   <link rel="canonical" href="https://serkan737526.github.io/site-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=7">
-  <link rel="stylesheet" href="stil.css?v=5">
+  <link rel="stylesheet" href="stil.css?v=6">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script src="tasarim.js?v=5" defer></script>
-  <script src="kod.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
-  <script src="rehber.js?v=5" defer></script>
+  <script src="tasarim.js?v=6" defer></script>
+  <script src="kod.js?v=6" defer></script>
+  <script src="canli.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
+  <script src="rehber.js?v=6" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -89,7 +90,14 @@
           <details><summary>Sık sorulan sorular</summary><div class="sy-liste"><p>Sorular</p><div id="satir-sss"></div><textarea name="sss" hidden></textarea><button type="button" class="sy-ekle" data-ekle="sss">+ Soru ekle</button></div></details>
           <details><summary>Kendi CSS kodun (isteyene)</summary><label>Stil dosyasının sonuna eklenir<textarea name="ekcss" class="sy-kodyaz" rows="5" maxlength="4000" spellcheck="false" placeholder="h1 { text-transform: uppercase; }"></textarea></label></details>
         </fieldset>
-        <fieldset><legend>5. İletişim</legend>
+        <fieldset><legend>5. Canlı özellikler</legend>
+          <p class="sy-not">İndirdiğin sitede çalışır; kodu <code>js/site.js</code> dosyasında durur.</p>
+          <label>Etkinlik tarihi: geri sayım ve “Takvime ekle” düğmesi çıkar<input type="datetime-local" name="tarih"></label>
+          <label class="sy-onay"><input type="checkbox" name="gece"> Gece / gündüz düğmesi</label>
+          <label class="sy-onay"><input type="checkbox" name="buyut"> Galerideki fotoğraflar basınca büyüsün</label>
+          <label class="sy-onay"><input type="checkbox" name="paylas"> Paylaş düğmesi</label>
+        </fieldset>
+        <fieldset><legend>6. İletişim</legend>
           <p class="sy-not">Buraya yazdığın her şey yayınlanınca herkese açık olur. Ev adresi ya da kimlik bilgisi yazma.</p>
           <label>Adres (işletme ya da etkinlik yeri; “Yol tarifi” düğmesi çıkar)<input name="adres" maxlength="160"></label>
           <div class="sy-liste"><p>Çalışma saatleri</p><div id="satir-saat"></div><textarea name="saat" hidden></textarea><button type="button" class="sy-ekle" data-ekle="saat">+ Gün ekle</button></div>
@@ -97,6 +105,10 @@
           <label>Telefon / WhatsApp (ülke koduyla, ör. 90…)<input name="tel" inputmode="tel" maxlength="20"></label>
           <div class="sy-liste"><p>Bağlantılar</p><div id="satir-baglanti"></div><textarea name="baglanti" hidden></textarea><button type="button" class="sy-ekle" data-ekle="baglanti">+ Bağlantı ekle</button></div>
           <label class="sy-onay"><input type="checkbox" name="imza"> Altta “Site Yap ile yapıldı” yazsın</label>
+        </fieldset>
+        <fieldset><legend>7. Bölümlerin sırası</legend>
+          <ol id="sira" class="sy-sira"></ol>
+          <p id="sira-bos" class="sy-not">Bir bölüm doldurunca burada görünür.</p>
         </fieldset>
         <div class="btns">
           <label class="btn sy-dosya">Eski sitemi aç<input type="file" id="ac" accept=".zip,.html"></label>
@@ -116,13 +128,18 @@
             <button type="button" data-cihaz="dar">Telefon</button>
             <button type="button" id="tam">Tam ekran</button>
           </div>
-          <button class="btn primary" type="button" id="indir" data-sayac="Site Yap indirme">Siteni indir (ZIP)</button>
+          <div class="sy-cihaz" role="group" aria-label="Değişiklikler">
+            <button type="button" id="geri" disabled title="Geri al" aria-label="Geri al">↶</button>
+            <button type="button" id="yinele" disabled title="Yinele" aria-label="Yinele">↷</button>
+          </div>
+          <button class="btn primary" type="button" id="indir" data-sayac="Site Yap indirme">İndir (ZIP)</button>
         </div>
         <div id="cerceve" class="sy-cerceve"><iframe id="onizleme" title="Sayfanın önizlemesi" sandbox="allow-same-origin"></iframe></div>
         <div id="kod" class="sy-kod" hidden>
           <div class="sy-kodbas"><div id="kod-dosyalar"></div><button type="button" id="kopyala">Kopyala</button></div>
           <div id="kod-metin" class="sy-kodmetin" tabindex="0" role="region" aria-label="Sitenin kodu"></div>
         </div>
+        <details id="hazir" class="sy-hazir"><summary id="hazir-ozet">Yayına hazır mı?</summary><ul id="hazir-liste"></ul></details>
         <p class="sy-not">Telefondan yayınlayacaksan her şeyi içinde taşıyan <button type="button" class="sy-link" id="indir-tek" data-sayac="Site Yap tek dosya">tek dosyayı (index.html) indir</button>.</p>
         <p id="durum" class="sy-not" role="status"></p>
       </div>
@@ -163,7 +180,7 @@
       <p class="sy-ilerleme"><span id="ilerleme">0 / 6 adım tamam</span><progress id="cubuk" max="6" value="0"></progress></p>
       <ol class="sy-adim">
         <li data-adim="1">
-          <div class="sy-metin"><strong>Sayfanı indir</strong><p><b>Bilgisayarda:</b> yukarıdan <b>Siteni indir (ZIP)</b> de. Dosyaya sağ tıkla, <b>Tümünü ayıkla</b> de.</p><p><b>Telefonda:</b> tek dosyayı (<code>index.html</code>) indir. Adı tam olarak böyle olmalı; <code>index (1).html</code> olduysa düzelt.</p>
+          <div class="sy-metin"><strong>Sayfanı indir</strong><p><b>Bilgisayarda:</b> yukarıdan <b>İndir (ZIP)</b> de. Dosyaya sağ tıkla, <b>Tümünü ayıkla</b> de.</p><p><b>Telefonda:</b> tek dosyayı (<code>index.html</code>) indir. Adı tam olarak böyle olmalı; <code>index (1).html</code> olduysa düzelt.</p>
             <label class="sy-bitti"><input type="checkbox" data-bitti="1"> Bu adımı yaptım</label></div>
           <figure class="sy-ekran" aria-hidden="true"><div class="sy-adres"><i></i><i></i><i></i><span>İndirilenler</span></div><div class="sy-govde"><div class="sy-satir sy-hedef">📁 web-sitem</div><div class="sy-satir">&nbsp;&nbsp; 📄 index.html</div><div class="sy-satir">&nbsp;&nbsp; 📁 css &nbsp; 📁 resimler</div></div></figure>
         </li>

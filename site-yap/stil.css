@@ -152,3 +152,25 @@
 .cevrimdisi #cevrimdisi { display: none; }
 @media (max-width: 860px) { .sy-kod { height: 70vh; } }
 .sy-sorun { grid-template-columns: minmax(0, 1fr); }
+.sy-sira { list-style: none; margin: 0; padding: 0; }
+.sy-sira li { display: flex; align-items: center; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
+.sy-sira li:first-child { border: 0; }
+.sy-sira span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sy-sira .gizli span { opacity: .5; text-decoration: line-through; }
+.sy-sira button { min-width: 38px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: .9rem; cursor: pointer; }
+.sy-sira button:hover:not(:disabled) { background: var(--bg-2); color: var(--text); }
+.sy-sira button:disabled, .sy-cihaz button:disabled { opacity: .3; cursor: default; }
+#geri, #yinele { font-size: 1.15rem; line-height: 1; }
+.sy-hazir { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.sy-hazir summary { cursor: pointer; font-weight: 600; }
+.sy-hazir.tamam summary { color: var(--accent-2); }
+.sy-hazir ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: .92rem; }
+.sy-hazir li { padding-left: 24px; position: relative; }
+.sy-hazir li::before { content: "○"; position: absolute; left: 2px; color: var(--accent); }
+.sy-hazir li.tamam { color: var(--muted); }
+.sy-hazir li.tamam::before { content: "✓"; color: var(--accent-2); }
+.sy-hazir button { text-align: left; }
+.sy-form input[type=datetime-local] { color-scheme: dark; }
+.sy-cubuk { gap: 8px; }
+.sy-cubuk .sy-cihaz button { padding: 6px 10px; }
+.sy-cubuk .btn { padding: 9px 16px; }

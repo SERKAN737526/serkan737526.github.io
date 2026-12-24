@@ -30,8 +30,8 @@
     return l;
   }
   function kullaniliyor(secici, belge) {
-    var s = secici.replace(/::?(before|after|hover|focus-visible)/g, "").trim();
-    if (!s || /^(\*|html|body|:root|from|to|\d+%)$/.test(s)) return true;
+    var s = secici.replace(/::?(before|after|hover|focus-visible)|\[hidden\]/g, "").trim();
+    if (!s || /^(\*|html|body|:root(\[data-ters\])?|\.buyuk( img)?|from|to|\d+%)$/.test(s)) return true;
     try { return !!belge.querySelector(s); } catch (e) { return true; }
   }
   function guzel(d) {
@@ -62,7 +62,7 @@
   // Kodu satır satır renklendirir. Yalnızca metin düğümü kullanır; kod hiçbir zaman çalışmaz.
   var eskiSatir = {};
   SY.kodGoster = function (kutu, ad, kod) {
-    var css = /\.css$/.test(ad), once = eskiSatir[ad], simdi = {};
+    var css = /\.css$/.test(ad), betik = /\.js$/.test(ad), once = eskiSatir[ad], simdi = {};
     var parca = document.createDocumentFragment();
     function yaz(ust, sinif, t) {
       if (!t) return;
@@ -77,6 +77,9 @@
         if (/^\s*\/\*/.test(s)) yaz(d, "k-not", s);
         else if ((m = s.match(/^(\s+)([\w-]+)(: )(.*);$/))) { yaz(d, "", m[1]); yaz(d, "k-oz", m[2]); yaz(d, "", m[3]); yaz(d, "k-deger", m[4]); yaz(d, "", ";"); }
         else yaz(d, "k-et", s);
+      } else if (betik) {
+        if (/^\s*\/\//.test(s)) yaz(d, "k-not", s);
+        else s.split(/("[^"]*"|\b(?:const|let|function|return|if|else|try|catch|async|await|new)\b)/).forEach(function (t, i) { yaz(d, i % 2 ? (t[0] === '"' ? "k-deger" : "k-et") : "", t); });
       } else {
         var r = /(<!--.*?-->)|(<!?\/?[a-z][a-z0-9]*|\/?>)|(\s[a-z-]+)(?==")|("[^"]*")/gi, son = 0;
         while ((m = r.exec(s))) {
