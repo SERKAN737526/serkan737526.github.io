@@ -1,7 +1,7 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri } from "./sdf.js?v=2";
+import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=4";
 
 export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 
@@ -146,9 +146,11 @@ function elYap(K, y) {
 const GOVDE = [[0, 9, 14.5], [0, 6, 19.5], [0, 2.6, 27], [0, 0.8, 42]];
 const diken = (a, b) => kol([a, b], [1.9, 0.95], 0.3);
 
-function ten(s, D) {
+// bol verilirse ten renkli ops parçalara dağıtılır (parca.js); verilmezse hepsi tek katmandır
+function ten(s, D, bol) {
   const paca = { tulum: 1, takim: 1, asci: 1, yelek: 1 }[s.kiyafet], sort = s.kiyafet === "forma";
-  const o = [kol([[0, 1.6, 42], [0, 1.2, 58]], [9, 10]), kafa(s, D)];
+  const boyun = kol([[0, 1.6, 42], [0, 1.2, 58]], [9, 10]);
+  const o = bol ? [] : [boyun, kafa(s, D)];
   o.push(kol(GOVDE, [[8, 7, 6], [17, 14, 8], [21, 17, 9], [16, 12.5, 7]], 1.5));
   if (s.kiyafet === "onluk" || s.kiyafet === "yok") for (const z of [18, 21.8, 25.6, 29.4, ...(s.kiyafet === "yok" ? [33.2, 37, 40.8] : [])])
     o.push({ t: "line", op: "lift", p: [[-14, z + 1.5], [0, z], [14, z + 1.5]], d: 1.2, yan: -1, by: -0.9, s: 0.45 });
@@ -166,9 +168,12 @@ function ten(s, D) {
       o.push(halka([bal[0], bal[1] - 0.7, 17.4], [0.2 * y, 0.4, -1], 4), halka([...A, 11.9], [0.1 * y, 0.4, -1], 4));
     }
   }
+  const giyim = s.kiyafet !== "yok", uzun = { onluk: 1, takim: 1, asci: 1 }[s.kiyafet];
+  if (bol) { bol.kafa = [kafa(s, D, true)]; bol[giyim ? "ust" : "alt"] = giyim ? [boyun] : (o.push(boyun), o); bol.alt = o; }
   // Orta kollar: dirsek arkada, el dizin üstünde
-  const M = [18.4, 3.4, 31.5], U = topla([13.6, -4, 22], paca || sort ? [0.6, -1.6, 1.8] : [0, 0, 0]);
+  const ortak = o, M = [18.4, 3.4, 31.5], U = topla([13.6, -4, 22], paca || sort ? [0.6, -1.6, 1.8] : [0, 0, 0]);
   for (const y of [1, -1]) {
+    const o = bol && giyim ? (bol[y > 0 ? "ortaSol" : "ortaSag"] = []) : ortak;
     const m = (p) => y > 0 ? p : ayna(p), d = y > 0 ? [-1.4, 2.4, 0.4] : [0, 0, 0], u = topla(U, d);
     o.push(kol([m([9, 4, 40]), m(M)], [5.2, 4], 1), top(m(M), 4.9, 0.4), kol([m(M), m(u)], [3.8, 3.4], 0.6));
     for (const t of [0.25, 0.6]) { const p = ara(M, u, t); o.push(diken(m(p), m(topla(p, [2.6, 1.9, 2.9])))); }
@@ -177,11 +182,14 @@ function ten(s, D) {
   }
   // Üst kollar ve eller
   for (const [y, K] of [[-1, D.R], [1, D.L]]) {
-    o.push(kol([omuz(y), orta(y, K), K.E], [7, 6.6, 5.8], 1.5), top(K.E, 6.4, 0.6), kol([K.E, K.W], [5.4, 5.4], 0.8), koltuk(K, y, 5.4, 4));
+    // Uzun yende bele ve çeneye dayanan el giysiden çıkarılamaz, üst gövdede kalır; ötekiler ayrı parçadır
+    const o = !bol || !giyim ? ortak : uzun && (K.tur === "bel" || K.tur === "cene") ? bol.ust : (bol[y > 0 ? "elSol" : "elSag"] = []);
+    o.push(bol && giyim ? kol([ara(orta(y, K), K.E, 0.45), K.E], [6.6, 5.8]) : kol([omuz(y), orta(y, K), K.E], [7, 6.6, 5.8], 1.5), top(K.E, 6.4, 0.6), kol([K.E, K.W], [5.4, 5.4], 0.8), bol && giyim ? null : koltuk(K, y, 5.4, 4));
     o.push(elYap(K, y));
     o.push(halka(ara(K.E, K.W, 0.45), fark(K.W, K.E), 4));
   }
-  return { ops: o.flat(9) };
+  if (bol) for (const a in bol) bol[a] = bol[a].flat(9).filter(Boolean);
+  return { ops: o.flat(9).filter(Boolean) };
 }
 // Dirsekten gövdeye inen perde: dirsek havada başlamaz, desteksiz basılır
 const koltuk = (K, y, d1, d2) => kol([topla(K.E, [-0.6 * y, 0.6, -0.6]), [Math.max(Math.abs(K.E[0]) - 11, 7.5) * y, 1.8, K.E[2] - 13]], [d1, d2], 1.5);
@@ -189,7 +197,14 @@ const koltuk = (K, y, d1, d2) => kol([topla(K.E, [-0.6 * y, 0.6, -0.6]), [Math.m
 const KAFA = (D) => ({ at: [0, 0, 52.6], turn: D.bas });
 const AGIZ = cevre([[[-5.3, 10.4], [-2.8, 9.9], [0, 9.7], [2.8, 9.9], [5.3, 10.4]], [[5.3, 10.4], [4, 6.4], [0, 4.7], [-4, 6.4], [-5.3, 10.4]]]);
 
-function kafa(s, D) {
+const ANTEN = [[4.8, -5.1, 26], [6.15, -4.6, 29.75], [8.9, -3.3, 34.5], [12.8, -1.75, 39.35], [20, 0, 44.2]];
+function antenKol(y) {
+  const ps = [], ds = [];
+  egri(ANTEN, 8).slice(0, 33).forEach((p, i) => { ps.push([p[0] * y, p[1], p[2]]); ds.push(3.05 - i * 0.022 + (i % 2 ? 0.32 : -0.3)); });
+  return kol(ps, ds, 0.4, "add", { duz: true });
+}
+
+function kafa(s, D, ayri) {
   const f = s.ifade, acik = f === "siritan" || f === "kirpan" || f === "uykulu";
   const kapak = (y) => {
     const kapali = f === "kirpan" && y > 0;
@@ -201,12 +216,7 @@ function kafa(s, D) {
     if (f === "uykulu") p.push(obek([top([0, 1, 0], [10.8, 11.4, 10.8]), { t: "half", n: [0, 0.25, -1], o: -0.4, op: "keep", k: 0.4 }], 0.4));
     return obek(p, 1, { at: [8.5 * y, -7.4, 20], turn: [0, 0, 24 * y] });
   };
-  const anten = (y) => {
-    const n = 32, ps = [], ds = [];
-    const yol = egri([[4.8, -5.1, 26], [6.15, -4.6, 29.75], [8.9, -3.3, 34.5], [12.8, -1.75, 39.35], [20, 0, 44.2]], 8).slice(0, n + 1);
-    yol.forEach((p, i) => { ps.push([p[0] * y, p[1], p[2]]); ds.push(3.05 - i * 0.022 + (i % 2 ? 0.32 : -0.3)); });
-    return kol(ps, ds, 0.4, "add", { duz: true });
-  };
+  const anten = ayri ? () => null : (y) => antenKol(y);
   const o = [
     top([0, 1, 18.5], [23, 21, 19]),
     kol([[0, 0, 19], [0, -1.2, 12], [0, -2, 5], [0, -0.2, -1.4]], [[22.5, 20, 10], [22, 20.5, 9], [17.5, 17.6, 8], [10.5, 9.4, 4.4]], 3),
@@ -234,11 +244,11 @@ function kafa(s, D) {
   if (f === "saskin") o.push(
     obek([kol([...Array(17)].map((_, i) => [4 * Math.cos(i * Math.PI / 8), -10.3 - 0.25 * Math.sin(i * Math.PI / 8), 6.2 + 4.7 * Math.sin(i * Math.PI / 8)]), 2.5)], 1.2),
     obek([levha(daire(0, 0, 1).map(([x, z]) => [x * 3.1, 6.2 + z * 3.8]), [-30, 2]), top([0, -1.7, 8], [13.9, 13.4, 23.4], 0, "cut")], 0.3, {}, "cut"));
-  o.push(...cift((y) => kol([[4.3 * y, -5.3, 24], [5 * y, -5, 26.8]], [5, 3.8], 0.8)), ...cift(anten));
+  o.push(...cift((y) => kol([[4.3 * y, -5.3, 24], [5 * y, -5, 26.8]], ayri ? [6.6, 5.8] : [5, 3.8], 0.8)), ...cift(anten).filter(Boolean));
   return obek(o, 4, KAFA(D));
 }
 
-function kanat(D) {
+function kanat(D, bol) {
   const cizgi = [];
   for (let i = 0; i < 6; i++) {
     const a = 1.96 + i * 1.67, w = [1, 1.18 + i * 0.045, 1.42 + i * 0.05, 1.5 + i * 0.05, 1.47 + i * 0.04, 1.35 + i * 0.02, 1.15 - i * 0.01];
@@ -246,7 +256,7 @@ function kanat(D) {
     cizgi.push(p);
   }
   for (const [x, z] of [[2.9, 45], [2.9, 33.5], [2.9, 22], [5.2, 39.5], [5.6, 27.5], [6.8, 45], [8.6, 33.5], [8, 22], [10.8, 39.5], [11.4, 27.5], [11.6, 45], [14.4, 33.5]]) cizgi.push([[x, z], [x + 1.6, z - 2.2], [x + 2.9, z - 6]]);
-  return { ops: [
+  const tum = [
     ...cift((y) => kol([[5 * y, 6.5, 51], [9.5 * y, 10, 36], [4.5 * y, 11, 9.5]], [[13, 7, 9], [21, 7, 14], [8, 6, 6]], 0.4)),
     ...cift((y) => cizgi.map((p) => oyuk(p.map(([x, z]) => [x * y, z]), p.length > 3 ? [0.7, 0.95, 0.95, 0.95, 0.95, 0.95, 0.6] : [0.8, 0.8, 0.5], 1, 0.45, 0.2))).flat(9).map((o) => ({ ...o, y: 9 })),
     obek([
@@ -256,7 +266,9 @@ function kanat(D) {
       ...cift((y) => oyuk([[3.2 * y, 17], [5.6 * y, 12.5], [4.4 * y, 7], [2.6 * y, 4.5]], [0.6, 1, 1, 0.6], 1, 0.45)),
       oyuk([[0, 20], [0, 11], [0, 3]], [0.6, 1, 0.6], 1, 0.45),
     ], 1, KAFA(D)),
-  ] };
+  ];
+  if (bol) { bol.kafa = [tum.pop()]; bol.kanat = [kutu([0, 9.7, 31], [9, 2.4, 20], 0.8), ...cift((y) => kol([[7.6 * y, 10.4, 37], [7.6 * y, 10.6, 32], [7.6 * y, 10.4, 27]], [[5, 5, 5], [7.4, 6.2, 6], [5, 5, 5]], 1)), ...tum, { t: "half", n: [0, -1, 0], o: -8.5, op: "keep" }]; }
+  return { ops: tum };
 }
 
 function yuz(s, D) {
@@ -311,7 +323,7 @@ const gomlekYaka = [
 
 function kiyafet(s, D) {
   const u = s.ust, a = s.aksan, c = [];
-  const ekle = (id, renk, ...ops) => c.push({ id, renk, ops: ops.flat(9).filter(Boolean) });
+  const ekle = (id, renk, ...ops) => c.push({ id, renk, parca: /^(pantolon|sort)/.test(id) ? "alt" : "ust", ops: ops.flat(9).filter(Boolean) });
   const ceket = (vPoly, yaka, dugmeler) => [
     kol([[0, 1.5, 25], [0, 1, 38], [0, 0.5, 51]], [[34, 21, 8], [27, 18.5, 14], [23.5, 15, 8]]), kolluk(D, 9.6, true),
     levha(vPoly, [-20, -2.6], 0, 0.6, "cut"), cift((y) => on(yaka.map(([x, z]) => [x * y, z]), 1.1, 0.3)),
@@ -336,7 +348,8 @@ function kiyafet(s, D) {
       kol([[0, -8.8, 49.6], [-1.6, -9.6, 47.4], [-2.8, -9.7, 45]], [2.6, 3, 1.6], 0.5), kol([[0, -8.8, 49.6], [1.8, -9.6, 47.8], [3.6, -9.6, 45.8]], [2.6, 3, 1.6], 0.5), top([0, -9.2, 49.8], [3.6, 3, 3], 0.3));
   } else if (s.kiyafet === "tulum") {
     ekle("tisort", a, T(0), kolluk(D, 8.8, false), kol([[-5.4, -4.6, 52], [0, -7, 50.6], [5.4, -4.6, 52]], [2, 2.2, 2], 0.3), [30, 33.4, 36.8, 40.2, 43.6, 47].map((z) => ({ ...oyuk([[-14, z], [14, z]], 0.8, 0, 0.3) })));
-    ekle("tulum", u, pantolon(false), obek([T(1.8), levha([[-7.6, 24], [7.6, 24], [6.8, 44.6], [-6.8, 44.6]], [-30, 0], 0.6, 0.2, "keep")], 0.6),
+    ekle("pantolon", u, pantolon(false), oyuk([[0, 32], [0, 19]], 0.7));
+    ekle("tulum", u, obek([T(1.8), levha([[-7.6, 24], [7.6, 24], [6.8, 44.6], [-6.8, 44.6]], [-30, 0], 0.6, 0.2, "keep")], 0.6),
       cift((y) => obek([T(1.8), levha([[4 * y, 42], [7 * y, 42], [9.6 * y, 60], [6 * y, 60]], [-30, 30], 0.3, 0.2, "keep")])),
       on(dortgen(0, 38, 8, 6), 0.7), oyuk([[-4.1, 39.6], [4.1, 39.6]], 0.6), oyuk([[0, 39.4], [0, 35]], 0.6),
       oyuk([[-6, 28], [-5.6, 43.6], [5.6, 43.6], [6, 28]], 0.6, -1, 0.35), oyuk([[0, 32], [0, 19]], 0.7), on(dortgen(0, 31.4, 26, 2), 0.6),
@@ -355,11 +368,12 @@ function kiyafet(s, D) {
     ekle("forma", u, T(1, 27), kolluk(D, 9, false), cift((y) => oyuk([[9 * y, 50], [9.8 * y, 28]], 0.8, 0, 0.35)));
     const on10 = [obek([T(2.4, 27), levha([[-4.6, 44.8], [-3, 46.2], [-1.4, 46.2], [-1.4, 36], [-3.6, 36], [-3.6, 42.8], [-4.6, 42.2]], [-30, 0], 0, 0, "keep")]),
       obek([T(2.4, 27), levha(daire(0, 0, 1).map(([x, z]) => [2.4 + x * 2.9, 41.1 + z * 5.1]), [-30, 0], 0, 0, "keep"), levha(daire(0, 0, 1).map(([x, z]) => [2.4 + x * 1, 41.1 + z * 3.1]), [-30, 0], 0, 0, "cut")])];
-    const kolBant = [[-1, D.R], [1, D.L]].map(([y, K]) => { const M = orta(y, K), uc = ara(M, K.E, 0.45), n = birim(fark(K.E, M)); return kol([topla(uc, n, 3.2), topla(uc, n, 4)], [8.6, 8.4]); });
+    const kolBant = [[-1, D.R], [1, D.L]].map(([y, K]) => { const M = orta(y, K), uc = ara(M, K.E, 0.45), n = birim(fark(K.E, M)); return kol([topla(uc, n, 0.6), topla(uc, n, 1.4)], [9.4, 9.2]); });
     ekle("numara", a, on10, kol([[-5.6, -4.4, 52.4], [-3, -6.6, 50.8], [0, -7.5, 50], [3, -6.6, 50.8], [5.6, -4.4, 52.4]], [2, 2.3, 2.4, 2.3, 2]), kolBant);
   } else if (s.kiyafet === "takim") {
     ekle("gomlek", "#f3f1ea", kol([[0, 0.6, 30], [0, 0.2, 40], [0, 0, 50]], [[21, 17, 5], [18.5, 16, 9], [15.5, 13.5, 6]]), gomlekYaka);
-    ekle("takim", u, pantolon(false), oyuk([[0, 26], [0, 19]], 0.7), ceket([[-6.4, 62], [6.4, 62], [5.6, 50], [0.5, 36], [-0.5, 36], [-5.6, 50]], [[5, 56], [12, 53], [10.6, 49.4], [9, 49.6], [9.8, 46], [1.4, 34.6], [2.4, 42]], [
+    ekle("pantolon", u, pantolon(false), oyuk([[0, 26], [0, 19]], 0.7));
+    ekle("takim", u, ceket([[-6.4, 62], [6.4, 62], [5.6, 50], [0.5, 36], [-0.5, 36], [-5.6, 50]], [[5, 56], [12, 53], [10.6, 49.4], [9, 49.6], [9.8, 46], [1.4, 34.6], [2.4, 42]], [
       oyuk([[0.3, 35], [0.6, 28], [3, 21]], 0.8), dugme(-1.6, 33, 1.2), dugme(-1.8, 28.6, 1.2), cift((y) => on(dortgen(11.6 * y, 29.6, 8, 2), 0.8)), oyuk([[7.4, 43.6], [11.6, 44.2]], 0.8),
       on([[8, 44], [11, 44.4], [10.4, 47], [9.4, 45.8], [8.6, 46.8]], 1.2)]));
     if (!s.papyon) ekle("kravat", a, kol([[0, -8.2, 50.2], [0, -8.7, 48.4]], [4.2, 3.2]), obek([kol([[0, 0.2, 30], [0, -0.3, 40], [0, -0.5, 50]], [[22, 19, 5], [19.5, 18, 9], [16.5, 15.5, 6]]), levha([[-1.2, 49], [1.2, 49], [2.7, 36], [0, 33], [-2.7, 36]], [-30, 0], 0.3, 0.3, "keep"), [38, 41.4, 44.8].map((z) => oyuk([[-3, z - 1.2], [3, z + 1.2]], 0.7))].flat(), 0.2));
@@ -392,7 +406,7 @@ function sapka(s, D) {
   } else if (s.sapka === "kep") {
     ekle("sapka", s.kiyafet === "takim" ? s.ust : "#23262e", { t: "lathe", c: E, poly: [[0, 22.5], [8.8, 22.5], [8.4, 30], [0, 30]], r: 0.4 },
       obek([{ t: "taper", c: [0, 0], h0: 5.4, h1: 11, z0: 27.5, z1: 33.6 }, kutu([0, 0, 34.2], [23, 23, 1.8], 0.4)], 0.2, { at: [0, 2.6, 0], turn: [0, 0, 45] }));
-    ekle("puskul", s.aksan, top([0, 2.6, 35.3], [2.8, 2.8, 1.8]), kol([[0, 2.6, 35.2], [-6, -2.6, 35.3], [-9.6, -5.6, 34.6]], 1.4, 0.3), kol([[-9.6, -5.6, 34.6], [-10.2, -5.9, 31], [-10.4, -5.6, 26.4], [-9.6, -4.4, 22.6]], [1.8, 2, 2.6, 3], 0.3));
+    ekle("puskul", s.aksan, top([0, 2.6, 35.3], [2.8, 2.8, 1.8]), kol([[0, 2.6, 35.2], [-7, 4, 35.4], [-14.4, 3.4, 34.9]], 1.5, 0.3), kol([[-14.4, 3.4, 34.9], [-15.9, 3, 31.4], [-15.9, 2.8, 27], [-15.2, 2.6, 23]], [1.8, 2, 2.6, 3.2], 0.3));
   } else if (s.sapka === "kasket") {
     ekle("sapka", "#6b6257", top([0, 2.6, 27.4], [24, 24, 11.6]), top([0, 0.4, 30], [17, 17, 7], 2.5), { t: "half", n: [0, -0.1, -1], o: -25, op: "keep", k: 0.5 },
       kol([[0, 0, 25.4], [0, -7, 25.8], [0, -13.6, 27.2]], [[19, 10, 3], [19, 9, 2.8], [13, 5, 2.4]], 0.8), top([0, 1.6, 33.6], [2.6, 2.6, 1.8], 0.2), oyuk([[0, 40], [0, 27.5]], 0.8, 0, 0.4),
@@ -606,6 +620,48 @@ export function lulu(s, yaziBiti = null) {
     ...kaide(s, yaziBiti), { id: "ten", renk: s.bocek, ...ten(s, D) }, { id: "kanat", koyu: s.bocek, renk: koyult(s.bocek), ...kanat(D) },
     ...yuz(s, D), ...kiyafet(s, D), ...sapka(s, D), ...esya(s, D), ...yan(s),
   ];
+}
+
+// Tak-çıkar sürüm: aynı katmanlar hangi parçaya ait olduklarıyla, artı birleşme yerlerinin eksenleri
+export function luluParcali(s, yaziBiti = null) {
+  const D = durus(s), t = {}, w = {}, l = [], K = KAFA(D), koyu = koyult(s.bocek), M = donusum(K.at, K.turn);
+  const ekle = (parca, k) => l.push({ ...k, parca });
+  const yon = (v) => [0, 1, 2].map((i) => M[3 * i] * v[0] + M[3 * i + 1] * v[1] + M[3 * i + 2] * v[2]), nokta = (p) => yon(p).map((v, i) => v + M[9 + i]);
+  kaide(s, yaziBiti).forEach((k) => ekle("kaide", k));
+  ten(s, D, t); kanat(D, w);
+  for (const a in t) ekle(a, { id: "ten-" + a, renk: s.bocek, ops: t[a] });
+  for (const y of [-1, 1]) ekle(y < 0 ? "antenSag" : "antenSol", { id: "anten" + y, renk: s.bocek, ops: [obek([antenKol(y)], 0, K)] });
+  ekle("kanat", { id: "kanat", renk: koyu, ops: w.kanat }); ekle("kafa", { id: "kalkan", renk: koyu, ops: w.kafa });
+  yuz(s, D).forEach((k) => ekle("kafa", k));
+  const giyim = s.kiyafet !== "yok";
+  kiyafet(s, D).forEach((k) => ekle(giyim ? k.parca : "alt", k));
+  sapka(s, D).forEach((k) => ekle(/^(gozluk|biyik)/.test(k.id) ? "kafa" : /^kulaklik/.test(k.id) ? (s.sapka === "yok" ? "kulaklik" : "kafa") : "sapka", k));
+  if (s.sapka === "tac") ekle("sapka", { id: "tacDolgu", renk: "#9e2b33", ops: [obek([{ t: "lathe", c: [0, 2.6, 0], poly: [[0, 27], [8.4, 27], [8, 30.4], [0, 31.2]], r: 0.4 }], 0, K)] });
+  esya(s, D).forEach((k) => ekle("esya", k)); yan(s).forEach((k) => ekle("yan", k));
+  // Pimler: m = yerel eksen (z pimin takıldığı parçadan çıkış yönü), b = en, derinlik, boy
+  const pim = [], tepe = birim(yon([0, 0, 1])), govde = giyim ? "ust" : "alt";
+  pim.push({ parca: "kafa", yuva: govde, yon: [0, 0, 1], m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 50.3], b: [7, 6.4, 11.4] });
+  for (const x of [-7.6, 7.6]) pim.push({ parca: govde, yuva: "kanat", yon: [0, -1, 0], m: cerceve([x, 7.8, 32.5], [0, -1, 0], [0, 0, 1]), b: [3.8, 3.8, 7.6] });
+  for (const y of [-1, 1]) {
+    const a = nokta([ANTEN[0][0] * y, ANTEN[0][1], ANTEN[0][2]]), r = birim(fark(nokta([ANTEN[1][0] * y, ANTEN[1][1], ANTEN[1][2]]), a));
+    pim.push({ parca: y < 0 ? "antenSag" : "antenSol", yuva: "kafa", yon: r, m: cerceve(topla(a, r, -0.7), r, yon([0, -1, 0])), b: [2.7, 2.7, 11.4] });
+  }
+  if (l.some((k) => k.parca === "sapka")) pim.push({ parca: "sapka", yuva: "kafa", yon: tepe, m: cerceve(nokta([0, 3, 25.6]), tepe, yon([0, -1, 0])), b: [5.4, 4.6, 8] });
+  else if (l.some((k) => k.parca === "kulaklik")) pim.push({ parca: "kulaklik", yuva: "kafa", yon: tepe, m: cerceve(nokta([0, 4.4, 26.6]), tepe, yon([0, -1, 0])), b: [4.4, 3, 7.6] });
+  const uzun = { onluk: 1, takim: 1, asci: 1 }[s.kiyafet];
+  if (giyim) for (const [y, Q, ad] of [[-1, D.R, "elSag"], [1, D.L, "elSol"]]) {
+    if (t[ad]) {
+      const a = uzun ? Q.E : orta(y, Q), b = uzun ? Q.W : Q.E, f = birim(fark(b, a)), on = Math.abs(f[1]) > 0.9 ? [0, 0, 1] : [0, -1, 0];
+      // Pimin dış ucu parçanın içinde, iç ucu yenin içinde kalır
+      const dis = topla(b, f, uzun ? 2.8 : 2.2), boy = 10.6;
+      pim.push({ parca: ad, yuva: "ust", yon: f, m: cerceve(topla(dis, f, -boy / 2), f, on), b: [3.6, 3.6, boy] });
+    }
+    const S = [9 * y, 4, 40], E = [18.4 * y, 3.4, 31.5], f = birim(fark(E, S));
+    // İnce üstlerde yuva için kısa bir alt yen: pimin çevresinde yeterli et kalır
+    if (!uzun) l.find((k) => k.id === (s.kiyafet === "tulum" ? "tisort" : s.kiyafet)).ops.push(kol([S, topla(S, f, 6.4)], [8, 7.6], 1));
+    pim.push({ parca: y < 0 ? "ortaSag" : "ortaSol", yuva: "ust", yon: f, m: cerceve(topla(S, f, 4.6), f, [0, -1, 0]), b: [3.2, 3.2, 12.4] });
+  }
+  return { l, pim, tepe, sapYon: D.R.eksen, giyim };
 }
 export function koyult(r, k = 0.55) {
   return "#" + [1, 3, 5].map((i) => Math.round(parseInt(r.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");

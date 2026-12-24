@@ -24,7 +24,7 @@ export class Sahne {
     const arka = new THREE.DirectionalLight("#9fd8ff", 1.5); arka.position.set(120, 150, 110);
     const dolgu = new THREE.DirectionalLight("#ffd9a8", 0.45); dolgu.position.set(160, -120, 40);
     s.add(g, g.target, arka, dolgu);
-    const yer = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.ShadowMaterial({ opacity: 0.42 })); yer.receiveShadow = true; yer.position.z = 1.55; s.add(yer);
+    const yer = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.ShadowMaterial({ opacity: 0.42 })); yer.receiveShadow = true; yer.position.z = 1.55; s.add(yer); this.yer = yer;
     this.grup = new THREE.Group(); s.add(this.grup);
     this.orta = tuval.parentElement && tuval.parentElement.clientHeight < 480 ? 42 : 48; this.agac = new Map(); this.tek = null; this.kirli = true;
     if (!saydam) {
@@ -68,7 +68,24 @@ export class Sahne {
     }
     m.userData.anahtar = anahtar; this.kirli = true;
   }
-  tekRenk(renk) { this.tek = renk; for (const m of this.agac.values()) this.boya(m, m.userData.renk); }
+  // Tak-çıkar görünümü: her parça ayrı ağ; "ayir" 0..1 arası parçaları takma yönünde açar
+  parcalar(l) {
+    this.parcaSil(); this.pg = new THREE.Group(); this.pg.name = "parcalar"; this.s.add(this.pg); this.grup.visible = false;
+    for (const q of l) {
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(q.p, 3)); g.setIndex(new THREE.BufferAttribute(q.t, 1)); g.computeVertexNormals();
+      const r = q.renkler.map((k) => new THREE.Color(k)), c = new Float32Array(q.p.length);
+      q.renk.forEach((a, i) => { c[3 * i] = r[a].r; c[3 * i + 1] = r[a].g; c[3 * i + 2] = r[a].b; });
+      g.setAttribute("color", new THREE.BufferAttribute(c, 3));
+      const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: !this.tek, color: this.tek || "#ffffff", roughness: 0.55, clearcoat: 0.12, clearcoatRoughness: 0.4 }));
+      m.castShadow = m.receiveShadow = true; m.userData.ayir = q.ayir; m.name = q.ad; this.pg.add(m);
+    }
+    this.ayir(this.ayirma || 0);
+  }
+  yakinlik(f) { this.k.zoom = 1 / (1 + 0.45 * f); this.k.updateProjectionMatrix(); if (this.c) this.c.target.z = this.orta - 10 * f; }
+  parcaSil() { if (!this.pg) return; this.yakinlik(0); for (const m of this.pg.children) { m.geometry.dispose(); m.material.dispose(); } this.s.remove(this.pg); this.pg = null; this.grup.visible = true; this.yer.position.z = 1.55; this.kirli = true; }
+  ayir(f) { this.ayirma = f; this.yakinlik(this.pg ? f : 0); if (this.pg) for (const m of this.pg.children) m.position.set(...m.userData.ayir.map((v) => v * f)); if (this.pg) { this.pg.visible = f > 0.001; this.grup.visible = !this.pg.visible; this.yer.position.z = 1.55 + Math.min(0, ...this.pg.children.map((m) => m.position.z)); } this.kirli = true; }
+  tekRenk(renk) { if (this.pg) for (const m of this.pg.children) { m.material.vertexColors = !renk; m.material.color.set(renk || "#ffffff"); m.material.needsUpdate = true; }
+    this.tek = renk; for (const m of this.agac.values()) this.boya(m, m.userData.renk); }
   sekme() { this.t0 = performance.now(); this.canli = true; }
   canlandir() {
     if (!this.t0) return;

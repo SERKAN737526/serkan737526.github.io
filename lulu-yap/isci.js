@@ -1,8 +1,9 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=3";
-import { lulu, ALT } from "./model.js?v=3";
-import { stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=3";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=4";
+import { lulu, ALT } from "./model.js?v=4";
+import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=4";
+import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=4";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
@@ -76,9 +77,31 @@ async function dosya(m) {
   }
 }
 
+// ---------- tak-çıkar sürüm ----------
+function parcaGoster(m) {
+  const r = parcala(m.secim, m.yazi, m.h, m.gecme, m.olcek), l = r.parca.map((p) => ({ ad: p.ad, ayir: p.ayir, ...renkliAg(p) }));
+  postMessage({ tur: "parca", no: m.no, l });
+}
+const birlestir = (l) => {
+  let nv = 0, nt = 0; for (const k of l) { nv += k.p.length; nt += k.t.length; }
+  const p = new Float32Array(nv), t = new Uint32Array(nt); let a = 0, b = 0;
+  for (const k of l) { p.set(k.p, a); for (let i = 0; i < k.t.length; i++) t[b + i] = k.t[i] + a / 3; a += k.p.length; b += k.t.length; }
+  return { p, t };
+};
+async function parcaDosya(m) {
+  const ilerle = (o) => postMessage({ tur: "ilerleme", oran: o });
+  const parca = m.deneme ? denemeParcasi() : parcala(m.secim, m.yazi, m.h / m.olcek, m.gecme, m.olcek, ilerle).parca, olcek = m.deneme ? 1 : m.olcek;
+  const l = parca.map((p) => { const a = renkliAg(p); return m.bicim === "glb" ? { ...a, ad: p.ad } : yatir(p, a, olcek); });
+  let veri, tabla = 1;
+  if (m.bicim === "zip") veri = await zip(l.map((k, i) => [`${i + 1}_${dosyaAdi(k.ad)}.stl`, stlYaz(k)]));
+  else if (m.bicim === "glb") veri = glbYaz(l, olcek, ALT);
+  else { tabla = diz(l); veri = m.bicim === "stl" ? stlYaz(birlestir(l)) : m.bicim === "3mf" ? await ucmfYaz(l, 1, 0, true) : await RENKLI[m.bicim](l); }
+  postMessage({ tur: "dosya", bicim: m.bicim, ad: m.ad, veri, tabla, adet: l.length }, [veri]);
+}
+
 onmessage = async (e) => {
   const m = e.data;
   try {
-    if (m.tur === "onizle") { sonIs = m.no; await onizle(m); } else await dosya(m);
+    if (m.tur === "onizle") { sonIs = m.no; await onizle(m); } else if (m.tur === "parca") parcaGoster(m); else if (m.gecme) await parcaDosya(m); else await dosya(m);
   } catch (hata) { postMessage({ tur: "hata", is: m.tur, metin: String(hata && hata.message || hata) }); }
 };
