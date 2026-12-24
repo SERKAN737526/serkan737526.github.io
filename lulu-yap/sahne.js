@@ -21,9 +21,10 @@ export class Sahne {
     const g = new THREE.DirectionalLight("#fff1de", 2.3); g.position.set(-70, -120, 230); g.castShadow = true;
     g.shadow.mapSize.set(2048, 2048); g.shadow.radius = 5; g.shadow.bias = -0.0004; g.shadow.normalBias = 0.35;
     Object.assign(g.shadow.camera, { left: -85, right: 85, top: 95, bottom: -75, near: 40, far: 460 }); g.target.position.set(0, 0, 45);
-    const arka = new THREE.DirectionalLight("#9fd8ff", 1.5); arka.position.set(120, 150, 110);
+    const arka = new THREE.DirectionalLight("#9fd8ff", 0.9); arka.position.set(120, 150, 110);
+    const sirt = new THREE.DirectionalLight("#fff0dc", 1.5); sirt.position.set(-90, 200, 120);
     const dolgu = new THREE.DirectionalLight("#ffd9a8", 0.45); dolgu.position.set(160, -120, 40);
-    s.add(g, g.target, arka, dolgu);
+    s.add(g, g.target, arka, sirt, dolgu);
     const yer = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.ShadowMaterial({ opacity: 0.42 })); yer.receiveShadow = true; yer.position.z = 1.55; s.add(yer); this.yer = yer;
     this.grup = new THREE.Group(); s.add(this.grup);
     this.orta = tuval.parentElement && tuval.parentElement.clientHeight < 480 ? 42 : 48; this.agac = new Map(); this.tek = null; this.kirli = true;
