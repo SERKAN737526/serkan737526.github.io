@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
-// Lülü Atölyesi arayüzü: seçimler, önizleme, süre tahmini, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=2";
-import { Sahne } from "./sahne.js?v=2";
+// Lülü Atölyesi arayüzü: seçimler, önizleme, indirme ve paylaşım bağlantısı.
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=3";
+import { Sahne } from "./sahne.js?v=3";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "2";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "3";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
@@ -23,7 +23,7 @@ const baglantidan = () => {
 let kayitli = null; try { kayitli = JSON.parse(localStorage.getItem(KAYIT)); } catch { /* kayıt yoksa sorun değil */ }
 let secim = secimTemizle(baglantidan() || kayitli || {});
 const gecmis = [];
-let bolum = "hazir", no = 0, olcum = null, boy = 100, ustu = 102, katman = 0.2;
+let bolum = "hazir", no = 0, olcum = null, boy = 100, ustu = 102;
 
 function baglanti() {
   const p = new URLSearchParams();
@@ -96,20 +96,18 @@ function isciKur() {
   }
 }
 
-// ---------- süre, filament, destek ----------
-// Katsayılar PrusaSlicer'da Ender-3 ayarıyla (0,16 / 0,20 / 0,24 mm, 3 duvar, %15, ağaç destek) dilimlenen örneklerden çıkarıldı.
-function tahmin(b = boy, k = katman) {
-  const s = b / ustu, V = olcum.hacim * s ** 3 / 1000, A = olcum.yuzey * s * s / 100, kabuk = Math.min(V * 0.92, A * 0.125);
-  const g = (kabuk + (V - kabuk) * 0.17) * 1.57;   // plastik yoğunluğu 1,24; destek ve kenar payı dahil
-  return { gram: g, dk: (g * 7 + 40) * { 0.16: 1, 0.2: 0.86, 0.24: 0.77 }[k] };
+// ---------- filament, destek ----------
+// Katsayılar PrusaSlicer'da (3 duvar, %15 dolgu, ağaç destek) dilimlenen örneklerden çıkarıldı; destek ve kenar payı dahil.
+function gram() {
+  const s = boy / ustu, V = olcum.hacim * s ** 3 / 1000, A = olcum.yuzey * s * s / 100, kabuk = Math.min(V * 0.92, A * 0.125);
+  return (kabuk + (V - kabuk) * 0.17) * 1.57;
 }
-const sureYaz = (dk) => { dk = Math.round(dk / 5) * 5; const s = Math.floor(dk / 60), d = dk % 60; return (s ? s + " sa " : "") + (d ? d + " dk" : ""); };
 function olcumYaz() {
   $("boyYazi").textContent = (boy / 10).toLocaleString("tr") + " cm";
-  $("boyNot").textContent = boy < 85 ? "Bu boyda parmaklar ve antenler çok ince olur, kopabilir. 10 cm ve üstü daha rahat basılır." : boy > 150 ? "Büyük boy uzun sürer. Yazıcının yüksekliğine sığdığından emin ol." : "Kaideden antenlerin ucuna kadar.";
-  if (!olcum) { for (const i of ["sure", "gram", "destek"]) $(i).textContent = "…"; return; }
-  const t = tahmin(), s = boy / ustu, ada = olcum.ada.filter((a) => a.alan * s * s > 0.8);
-  $("sure").textContent = "yaklaşık " + sureYaz(t.dk); $("gram").textContent = "yaklaşık " + Math.round(t.gram) + " g";
+  $("boyNot").textContent = boy < 85 ? "Bu boyda parmaklar ve antenler çok ince olur, kopabilir. 10 cm ve üstü daha rahat basılır." : boy > 150 ? "Yazıcının yüksekliğine sığdığından emin ol." : "Kaideden antenlerin ucuna kadar.";
+  if (!olcum) { for (const i of ["gram", "destek"]) $(i).textContent = "…"; return; }
+  const s = boy / ustu, ada = olcum.ada.filter((a) => a.alan * s * s > 0.8);
+  $("gram").textContent = "yaklaşık " + Math.round(gram()) + " g";
   // Kolların, çenenin ve parmakların altı yatık olduğu için ağaç destek her figürde önerilir
   $("destek").textContent = ada.length ? "Ağaç, her yerden" : "Ağaç, az";
 }
@@ -175,39 +173,40 @@ const bas = (d) => { const a = d.getAttribute("aria-pressed") !== "true"; d.setA
 $("don").onclick = (e) => { sahne.c.autoRotate = bas(e.currentTarget); };
 $("tek").onclick = (e) => sahne.tekRenk(bas(e.currentTarget) ? "#b9bfc6" : null);
 document.querySelectorAll("[data-bak]").forEach((b) => { b.onclick = () => sahne.bak(b.dataset.bak); });
-document.querySelectorAll('[name="hiz"]').forEach((r) => { r.onchange = () => { hizSec(+r.value); olcumYaz(); }; });
-const hizSec = (k) => { katman = k; document.querySelectorAll('[name="hiz"]').forEach((r) => { r.checked = +r.value === k; }); $("katman").textContent = k.toFixed(2).replace(".", ",") + " mm"; };
-$("sigdir").onclick = () => {
-  if (!olcum) return;
-  let b = 120; while (b > 70 && tahmin(b, 0.24).dk > 240) b -= 5;       // kopmayacak en küçük boy 7 cm
-  boy = b; $("boy").value = b; hizSec(0.24); olcumYaz();
-};
 $("boy").oninput = (e) => { boy = +e.target.value; olcumYaz(); };
 
 const ascii = (t) => t.toLowerCase().replace(/[çğıöşü]/g, (h) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[h]).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 function dosyaAdi() {
   const h = HAZIR.find(([id]) => secili("hazir", id)), ad = ascii(secim.yazi) || (h ? h[0] : secim.kiyafet === "yok" ? "ozel" : secim.kiyafet);
-  const dk = olcum ? Math.round(tahmin().dk / 5) * 5 : 0;
-  return `1_lulu_${ad}_${boy / 10}cm`.replace(".", "-") + (dk ? `_${Math.floor(dk / 60)}sa${String(dk % 60).padStart(2, "0")}dk` : "");
+  return `lulu_${ad}_${boy / 10}cm`.replace(".", "-");
 }
 function kaydet(veri, ad, tur) { const u = URL.createObjectURL(veri instanceof Blob ? veri : new Blob([veri], { type: tur })), a = el("a", { href: u, download: ad }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-function dosyaIste(bicim) {
+const BICIM = {
+  stl: ["model/stl", "Her dilimleyicide açılır. Tek parça ve renksizdir; tek renk baskı için en kolayı."],
+  "3mf": ["model/3mf", "Her renk ayrı parçadır. Çok renkli yazıcılar ve Bambu Studio, PrusaSlicer, OrcaSlicer için."],
+  obj: ["model/obj", "Blender gibi 3D programlarda düzenlemek için. Renkler dosyanın içindedir; bazı programlar göstermez."],
+  glb: ["model/gltf-binary", "Renkli görüntü dosyası: web sayfası, oyun, sunum ve telefonda 3D bakmak için. Baskı için STL ya da 3MF seç."],
+  ply: ["application/octet-stream", "Renkli tek model. MeshLab, Blender ve renkli baskı servisleri için."],
+};
+let bicim = "stl";
+function bicimSec(b) { bicim = b; $("indirDugme").textContent = b.toUpperCase() + " indir"; $("indirDugme").dataset.sayac = `Lülü ${b.toUpperCase()} indir`; $("dosyaNot").textContent = BICIM[b][1]; }
+function dosyaIste() {
   if (!dosyaIsci) dosyaIsci = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
-  const kilit = (k) => { $("stl").disabled = $("ucmf").disabled = k; $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
+  const kilit = (k) => { $("indirDugme").disabled = k; document.querySelectorAll('[name="bicim"]').forEach((r) => { r.disabled = k; }); $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
   const bitti = (t) => { kilit(false); $("dosyaNot").textContent = t; };
   const cok = () => { dosyaIsci = null; bitti("Dosya hazırlanamadı. Cihazın belleği yetmemiş olabilir; diğer sekmeleri kapatıp yeniden dene."); };
   dosyaIsci.onerror = cok;
   dosyaIsci.onmessage = ({ data: m }) => {
     if (m.tur === "ilerleme") $("cubuk").firstElementChild.style.width = Math.round(m.oran * 100) + "%";
     else if (m.tur === "hata") cok();
-    else if (m.tur === "dosya") { kaydet(m.veri, m.ad, m.bicim === "stl" ? "model/stl" : "model/3mf"); bitti(`${m.ad} indirildi (${(m.veri.byteLength / 1048576).toFixed(1).replace(".", ",")} MB). Baskı ayarları aşağıda.`); }
+    else if (m.tur === "dosya") { kaydet(m.veri, m.ad, BICIM[m.bicim][0]); bitti(`${m.ad} indirildi (${(m.veri.byteLength / 1048576).toFixed(1).replace(".", ",")} MB).${m.bicim === "glb" ? "" : " Baskı ayarları aşağıda."}`); }
   };
-  kilit(true); $("dosyaNot").textContent = "Lülü yazıcı için örülüyor, birkaç saniye sürer…";
+  kilit(true); $("dosyaNot").textContent = "Lülü örülüyor, birkaç saniye sürer…";
   dosyaIsci.postMessage({ tur: "dosya", bicim, secim, yazi: yaziAl(), h: bicim === "stl" ? 0.36 : 0.45, olcek: boy / ustu, ad: dosyaAdi() + "." + bicim });
 }
-$("stl").onclick = () => dosyaIste("stl");
-$("ucmf").onclick = () => dosyaIste("3mf");
-$("resim").onclick = () => sahne.resim(1600, 1600, "#232936").toBlob((b) => kaydet(b, dosyaAdi().replace(/^1_/, "") + ".png"), "image/png");
+$("indirDugme").onclick = dosyaIste;
+document.querySelectorAll('[name="bicim"]').forEach((r) => { r.onchange = () => bicimSec(r.value); if (r.checked) bicimSec(r.value); });
+$("resim").onclick = () => sahne.resim(1600, 1600, "#232936").toBlob((b) => kaydet(b, dosyaAdi() + ".png"), "image/png");
 addEventListener("hashchange", () => { const s = baglantidan(); if (s) { degistir({ ...VARSAYILAN, ...s }); panelCiz(); } });
 
 // ---------- başla ----------

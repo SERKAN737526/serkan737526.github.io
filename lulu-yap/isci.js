@@ -1,11 +1,12 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=2";
-import { lulu, ALT } from "./model.js?v=2";
-import { stlYaz, ucmfYaz } from "./dosya.js?v=2";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=3";
+import { lulu, ALT } from "./model.js?v=3";
+import { stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=3";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
+const RENKLI = { "3mf": ucmfYaz, obj: objYaz, glb: glbYaz, ply: plyYaz };
 const nefes = () => new Promise((c) => setTimeout(c, 0));
 
 function katmanlar(m) {
@@ -66,12 +67,12 @@ async function dosya(m) {
     const parca = [], g = await butun(l, 0.7, () => false), bag = payanda(g);
     if (bag.length) l.push({ id: "payanda", renk: m.secim.bocek, ops: bag });
     for (let i = 0; i < l.length; i++) {
-      const d = derle(l[i].ops), ag = agYap(isle(izgaraKur(d.box, h), d));
+      const d = derle(l[i].ops), ag = agYap(isle(izgaraKur(d.box, h), d), m.bicim === "glb" ? d : undefined);
       if (ag.t.length) parca.push({ ad: l[i].id, renk: l[i].renk, ...ag });
       ilerle((i + 1) / l.length * 0.8);
     }
-    const veri = await ucmfYaz(parca, m.olcek, ALT);
-    postMessage({ tur: "dosya", bicim: "3mf", ad: m.ad, veri }, [veri]);
+    const veri = await RENKLI[m.bicim](parca, m.olcek, ALT);
+    postMessage({ tur: "dosya", bicim: m.bicim, ad: m.ad, veri }, [veri]);
   }
 }
 
