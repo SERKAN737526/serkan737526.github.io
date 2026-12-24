@@ -1,8 +1,8 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Tak-çıkar sürüm: figürü ayrı boyanacak parçalara böler, her birleşme yerine pim ve yuva açar.
 // Temel işlem "kes": B parçası takılırken geçtiği bütün yol A'dan oyulur; böylece her parça yerine gerçekten girer.
-import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=8";
-import { luluParcali, ALT } from "./model.js?v=8";
+import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=9";
+import { luluParcali, ALT } from "./model.js?v=9";
 
 export const PARCA_AD = {
   kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Orta kol, sağ", ortaSol: "Orta kol, sol",
@@ -88,6 +88,7 @@ export function parcala(secim, yazi, h, gecme, olcek = 1, ilerle = () => {}) {
   oy(ana, "kafa", Z, DIK); oy("kanat", "kafa", Z, DIK);
   for (const a of [...eller, ...ortalar]) if (P[a]) { const p = P[a].pim[0]; oy(a, "ust", ters(p.yon), DIK); }
   for (const a of ortalar) oy(a, "alt", [0, 0, -1], DIK * 3);
+  for (const a of eller) oy(a, "alt", [0, 0, -1], DIK * 2);
   for (const a of eller) for (const b of ortalar) if (P[b]) oy(b, a, ters(P[b].pim[0].yon), DIK * 3);
   if (P.kulaklik) oy("kulaklik", "kafa", ters(tepe), DIK);
   if (P.sapka) oy("sapka", "kafa", ters(tepe), DIK);

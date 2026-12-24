@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü Atölyesi arayüzü: seçimler, önizleme, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=8";
-import { Sahne } from "./sahne.js?v=8";
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=9";
+import { Sahne } from "./sahne.js?v=9";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "8";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "9";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
@@ -179,6 +179,9 @@ function panelCiz() {
     let t = 0;
     p.append(el("h3", {}, "Kaidedeki yazı"), el("input", { className: "lu-metin", type: "text", maxLength: 18, value: secim.yazi, placeholder: "İsim yaz (boş kalabilir)", "aria-label": "Kaidedeki yazı", on: { input: (e) => { clearTimeout(t); const d = e.target.value; t = setTimeout(() => degistir({ yazi: d }), 350); } } }),
       el("p", { className: "lu-not" }, "Kaidenin ön yüzüne kabartma yazılır. Kısa isimler daha okunaklı basılır."), el("h3", {}, "Şekil"), kartlar("kaide"), el("h3", {}, "Renk"), renkler("taban"));
+  } else if (secim.kiyafet === "bagli" && (bolum === "esya" || bolum === "durus")) {
+    // Bağlı kollar eşya tutamaz: boşa tıklanacak kartlar yerine çıkış yolu gösterilir
+    p.append(el("p", { className: "lu-not" }, "Bu gömlekte kollar bağlı, o yüzden el boş kalır ve duruş değişmez."), el("button", { type: "button", className: "btn", on: { click: () => { degistir({ kiyafet: "onluk" }); panelCiz(); } } }, "Kolları çöz, önlük giydir"));
   } else p.append(kartlar(bolum));
 }
 function isaretle() {
