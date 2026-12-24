@@ -1,7 +1,7 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=5";
+import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=6";
 
 export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 
@@ -268,27 +268,36 @@ const YUZ_ACIK = cevre([[[-2, 23], [0, 23.8], [2, 23]], [[2, 23], [3.5, 20], [3.
 const karis = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 
 function kanat(D, bol) {
-  const cizgi = [];
-  for (let i = 0; i < 6; i++) {
-    const a = 1.96 + i * 1.67, w = [1, 1.18 + i * 0.045, 1.42 + i * 0.05, 1.5 + i * 0.05, 1.47 + i * 0.04, 1.35 + i * 0.02, 1.15 - i * 0.01];
-    const p = [49, 44, 38, 32, 26, 20, 14.5].map((z, j) => [a * w[j], z]);
-    cizgi.push(p);
-  }
-  for (const [x, z] of [[2.9, 45], [2.9, 33.5], [2.9, 22], [5.2, 39.5], [5.6, 27.5], [6.8, 45], [8.6, 33.5], [8, 22], [10.8, 39.5], [11.4, 27.5], [11.6, 45], [14.4, 33.5]]) cizgi.push([[x, z], [x + 1.6, z - 2.2], [x + 2.9, z - 6]]);
+  // Hamam böceğinin üst üste binen iki kanadı: her biri kubbeden kesilir, soldaki sağdakinin üstüne biner.
+  // Damarlar omuzdan uca kesintisiz iner; 0,4 mm uçla temiz çıksın diye 1 mm'den ince çizgi yok.
+  const cizik = (p, d, by) => { const e = egri(p, 6); return oyuk(e, e.map(() => d), 1, by, 0.45); };
+  const kanatTek = (y, ust) => {
+    const ic = ust ? [[1.4, 6.4], [0.6, 14], [-2.6, 24], [-3.4, 34], [-1.8, 44], [0.4, 53.4]] : [[1.4, 6.4], [0.8, 14], [0.4, 24], [0, 34], [0, 44], [0.4, 53.4]];
+    const dis = [[[0.4, 53.4], [5.6, 54.4], [12, 49.6], [16.4, 41], [17.2, 32], [14.8, 21], [11, 12], [9, 6.4]], [[8.6, 6.4], [1.4, 6.4]], ic].flatMap((p) => egri(p, 16).slice(0, -1));
+    const cizgiler = [
+      [[4.4, 49.6], [4.2, 42], [3.6, 33], [3.2, 24], [3.1, 13.5]],
+      [[6.6, 48.8], [8, 41.5], [8.3, 33], [7, 23], [5.2, 12.5]],
+      [[8.7, 47], [11.4, 40.5], [12.3, 32.5], [10.4, 22.5], [7.3, 12.5]],
+    ].map((p) => cizik(p.map(([x, z]) => [x * y, z]), 1.2, 0.6));
+    // Kenar boyunca ince bir bordür kanadı çerçeveler
+    const kenar = cizik([[11.6, 44.6], [14.6, 39], [15.5, 32], [13.2, 21.6], [9.6, 12.8]].map(([x, z]) => [x * y, z]), 1.1, 0.5);
+    return obek([
+      { t: "ball", c: [2 * y, ust ? 4 : 3, 28], r: [17.4, 12.4, 31.2], k: 0, op: "add" }, levha(dis.map(([x, z]) => [x * y, z]), [7, 24], 0, 1.6, "keep"),
+      ...[...cizgiler, kenar].map((o) => ({ ...o, y: 8 })),
+    ]);
+  };
   const tum = [
-    ...cift((y) => kol([[5 * y, 6.5, 51], [9.5 * y, 10, 36], [4.5 * y, 11, 9.5]], [[13, 7, 9], [21, 7, 14], [8, 6, 6]], 0.4)),
-    ...cift((y) => cizgi.map((p) => oyuk(p.map(([x, z]) => [x * y, z]), p.length > 3 ? [0.7, 0.95, 0.95, 0.95, 0.95, 0.95, 0.6] : [0.8, 0.8, 0.5], 1, 0.45, 0.2))).flat(9).map((o) => ({ ...o, y: 9 })),
+    kanatTek(-1, false), kanatTek(1, true),
     obek([
       obek([levha(cevre([[[-8, 0], [-13.4, 2.6], [-17.2, 5.6], [-17.6, 9.4], [-14.8, 15.4], [-10.6, 21], [-6, 24.5], [0, 26], [6, 24.5], [10.6, 21], [14.8, 15.4], [17.6, 9.4], [17.2, 5.6], [13.4, 2.6], [8, 0]], [[8, 0], [-8, 0]]]), [-2, 2], 1.9),
         // Yanlardan görünen kulak gibi kanatçıklar: ortası çukur, kenarı kalkık
         ...cift((y) => oyuk([[14.6 * y, 13], [15.2 * y, 9.4], [13.6 * y, 5.6]], [2.4, 3.6, 2.2], -1, 0.7, 0.9))], 0, { at: [0, 6.6, 0], turn: [8, 0, 0] }),
       top([0, 8, 11], [23, 9, 21], 2.5),
-      ...cift((y) => oyuk([[9.5 * y, 3.6], [12 * y, 8.4], [11 * y, 13], [7.6 * y, 18]], [0.7, 1, 1, 0.7], 1, 0.45)),
-      ...cift((y) => oyuk([[3.2 * y, 17], [5.6 * y, 12.5], [4.4 * y, 7], [2.6 * y, 4.5]], [0.6, 1, 1, 0.6], 1, 0.45)),
-      oyuk([[0, 20], [0, 11], [0, 3]], [0.6, 1, 0.6], 1, 0.45),
+      // Gerçek hamam böceğindeki gibi düz kalkan, kenarında bordür
+      cizik([[-10.6, 16.5], [-12.4, 11], [-11, 5.8], [-6, 2.9], [0, 2.1], [6, 2.9], [11, 5.8], [12.4, 11], [10.6, 16.5]], 1.2, 0.6),
     ], 1, KAFA(D)),
   ];
-  if (bol) { bol.kafa = [tum.pop()]; bol.duz = tum; bol.kanat = [kutu([0, 9.7, 31], [9, 2.4, 20], 0.8), ...cift((y) => kol([[7.6 * y, 10.4, 37], [7.6 * y, 10.6, 32], [7.6 * y, 10.4, 27]], [[5, 5, 5], [7.4, 6.2, 6], [5, 5, 5]], 1)), ...tum, { t: "half", n: [0, -1, 0], o: -8.5, op: "keep" }]; }
+  if (bol) { bol.kafa = [tum.pop()]; bol.duz = tum; bol.kanat = [kutu([0, 9.7, 31], [9, 2.4, 20], 0.8), ...cift((y) => kol([[7.6 * y, 10.4, 37], [7.6 * y, 10.6, 32], [7.6 * y, 10.4, 27]], [[5, 5, 5], [7.4, 6.2, 6], [5, 5, 5]], 1)), ...tum, { t: "half", n: [0, -1, 0], o: -7.3, op: "keep" }]; }
   return { ops: tum };
 }
 
@@ -726,7 +735,7 @@ export function luluParcali(s, yaziBiti = null) {
   }
   return { l, pim, tepe, sapYon: D.R.eksen, giyim };
 }
-export function koyult(r, k = 0.55) {
+export function koyult(r, k = 0.66) {
   return "#" + [1, 3, 5].map((i) => Math.round(parseInt(r.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
 }
 const parlaklik = (r) => (0.3 * parseInt(r.slice(1, 3), 16) + 0.59 * parseInt(r.slice(3, 5), 16) + 0.11 * parseInt(r.slice(5, 7), 16)) / 255;
