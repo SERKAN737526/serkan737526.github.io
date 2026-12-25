@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var PARCA = 2;
-  var AYAR = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: false, executable: "index", experimentalVK: false, fileSizes: { "index.pck": 144265456, "index.wasm": 39514754 }, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
+  var AYAR = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: false, executable: "index", experimentalVK: false, fileSizes: { "index.pck": 144383900, "index.wasm": 39514754 }, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
   var al = function (i) { return document.getElementById(i); };
   var ekran = al("ekran"), basla = al("basla"), yuk = al("yuk"), cubuk = al("cubuk"), durum = al("durum"), uyari = al("uyari");
 
@@ -65,7 +65,7 @@
   }
   function isit() {
     var bas = performance.now();
-    return asil("golge.bin").then(function (y) {
+    return asil("golge.bin?v=2.7").then(function (y) {
       if (!y.ok) throw new Error("golge " + y.status);
       return new Response(y.body.pipeThrough(new DecompressionStream("gzip"))).json();
     }).then(function (v) {
@@ -117,7 +117,7 @@
           });
           if (i >= PARCA) { son = true; if (hazirMetin) durum.textContent = "Görüntü hazırlanıyor: " + hazirMetin; return hazir.then(function () { k.close(); }); }
           i += 1;
-          return asil("son-sinyal." + i + ".bin").then(function (y) {
+          return asil("son-sinyal." + i + ".bin?v=2.7").then(function (y) {
             if (!y.ok) throw new Error("Dosya yüklenemedi (" + y.status + ")");
             okur = y.body.getReader(); return sonraki();
           });
