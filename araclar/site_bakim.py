@@ -40,7 +40,7 @@ PROJELER = [
 EK_SAYFA = {   # projeler dışında bilgi yazılacak sayfalar: görsel
     "index.html": "paylasim-karti.jpg", "en/index.html": "paylasim-karti.jpg", "fotoform-dene/index.html": "foto3d-1.jpg",
 }
-HARITA_EK = ["", "en/", "fotoform-dene/", "baski-yardimcisi/"]
+HARITA_EK = ["", "en/", "fotoform-dene/", "baski-yardimcisi/", "projeler/karbon-kopya.html", "projeler/dip-akintisi.html", "projeler/camur.html", "oyun-serileri/"]
 
 
 def dosya(adres: str) -> pathlib.Path:
@@ -169,7 +169,7 @@ def main():
         if yol.startswith("projeler/"):
             s = siradaki(s, sira)
         f.write_text(s, encoding="utf-8", newline="\n")
-    for yol in ("404.html", "yonetim/istekler.html", "yonetim/rapor.html"):
+    for yol in ("404.html", "yonetim/istekler.html", "yonetim/rapor.html", "projeler/karbon-kopya.html", "projeler/dip-akintisi.html", "projeler/camur.html"):
         f = KOK / yol
         f.write_text(ortak(f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     harita()
