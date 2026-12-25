@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var PARCA = 2;
-  var AYAR = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: false, executable: "index", experimentalVK: false, fileSizes: { "index.pck": 144383900, "index.wasm": 39514754 }, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
+  var AYAR = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: false, executable: "index", experimentalVK: false, fileSizes: { "index.pck": 144387916, "index.wasm": 39514754 }, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
   var al = function (i) { return document.getElementById(i); };
   var ekran = al("ekran"), basla = al("basla"), yuk = al("yuk"), cubuk = al("cubuk"), durum = al("durum"), uyari = al("uyari");
 
@@ -65,7 +65,7 @@
   }
   function isit() {
     var bas = performance.now();
-    return asil("golge.bin?v=2.7").then(function (y) {
+    return asil("golge.bin?v=2.8").then(function (y) {
       if (!y.ok) throw new Error("golge " + y.status);
       return new Response(y.body.pipeThrough(new DecompressionStream("gzip"))).json();
     }).then(function (v) {
@@ -117,7 +117,7 @@
           });
           if (i >= PARCA) { son = true; if (hazirMetin) durum.textContent = "Görüntü hazırlanıyor: " + hazirMetin; return hazir.then(function () { k.close(); }); }
           i += 1;
-          return asil("son-sinyal." + i + ".bin?v=2.7").then(function (y) {
+          return asil("son-sinyal." + i + ".bin?v=2.8").then(function (y) {
             if (!y.ok) throw new Error("Dosya yüklenemedi (" + y.status + ")");
             okur = y.body.getReader(); return sonraki();
           });
@@ -139,9 +139,9 @@
   }
 
   basla.disabled = false;
+  hazir = isit();   // sayfa okunurken hazırlık başlasın, tıklayınca daha az beklensin
   basla.addEventListener("click", function () {
     basla.hidden = true; uyari.hidden = true; yuk.hidden = false;
-    hazir = isit();
     var motor = new Engine(AYAR);
     motor.startGame({
       onProgress: function (su, top) {
