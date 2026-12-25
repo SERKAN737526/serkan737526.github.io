@@ -28,6 +28,7 @@ PROJELER = [
     ("projeler/plaka-81.html", "PLAKA 81", "Türkiye sokaklarında araba yarışı, tarayıcı demosu.", "plaka-81-1.jpg", "VideoGame"),
     ("projeler/temelden-sehre.html", "Temelden Şehre", "Metro inşaatı ve iş makinesi simülasyonu.", "ameleden-yol.jpg", "VideoGame"),
     ("lulu-yap/", "Lülü Atölyesi", "Karakterini tasarla, 3D yazıcıda bas.", "lulu-atolyesi.jpg", "WebApplication"),
+    ("projeler/baski-yardimcisi.html", "Ender 3 Baskı Yardımcısı", "3D baskı ayarlarını kendisi seçen ücretsiz araç.", "baski-yardimcisi-1.jpg", "WebApplication"),
     ("projeler/son-sinyal.html", "Son Sinyal", "Hikâyeli birinci şahıs nişancı oyunu.", "son-sinyal-1.jpg", "VideoGame"),
     ("projeler/yildiz-kacisi.html", "Yıldız Kaçışı", "Uzay temalı nişancı oyunu.", "yildiz-kacisi-1.jpg", "VideoGame"),
     ("projeler/dentist-simulator.html", "Dentist Simulator", "Tarayıcıda oynanan diş hekimliği simülasyonu.", "dentist-simulator-1.jpg", "VideoGame"),
@@ -39,7 +40,7 @@ PROJELER = [
 EK_SAYFA = {   # projeler dışında bilgi yazılacak sayfalar: görsel
     "index.html": "paylasim-karti.jpg", "en/index.html": "paylasim-karti.jpg", "fotoform-dene/index.html": "foto3d-1.jpg",
 }
-HARITA_EK = ["", "en/", "fotoform-dene/"]
+HARITA_EK = ["", "en/", "fotoform-dene/", "baski-yardimcisi/"]
 
 
 def dosya(adres: str) -> pathlib.Path:
