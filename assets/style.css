@@ -56,6 +56,7 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+video { max-width: 100%; height: auto; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
