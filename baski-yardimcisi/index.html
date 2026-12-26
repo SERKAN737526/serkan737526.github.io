@@ -59,7 +59,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--mavi);margin:0}
 .dug.ana{background:var(--mavi);border-color:var(--mavi);color:var(--mavi-yazi);font-size:18px;min-height:58px;width:100%}
 .dug[disabled]{opacity:.55;cursor:default}
 .ust .bas .dug{background:#17150d;color:#ffe9a3;border-color:#17150d;min-height:50px}
-.son{display:grid;gap:3px}
+.son{display:grid;gap:3px}.indirme{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin-bottom:-8px;z-index:2}
 .son output{font-size:30px}.son span{color:var(--soluk);font-size:14px}
 #uyari{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 #uyari li{background:var(--alan2);border-radius:9px;padding:10px 12px;font-size:15px}
@@ -128,7 +128,7 @@ summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}
     <p id="duz-not" hidden><b></b>, <a href="#sorun">değiştir</a></p>
     <ul id="uyari"></ul>
     <div id="oneri"></div>
-    <div><button class="dug ana" id="indir" type="button">Orca dosyasını indir</button><p id="durum" role="status"></p></div>
+    <div class="indirme"><button class="dug ana" id="indir" type="button">Orca dosyasını indir</button><p id="durum" role="status"></p></div>
   </form>
 </div></header>
 
@@ -209,7 +209,7 @@ const Motor = (() => {
       return p;
     }
     const t = metin(u8), out = [];
-    const re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g;
+    const re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/gi;
     for (let m; (m = re.exec(t));) out.push(+m[1], +m[2], +m[3]);
     if (out.length < 9) throw new Error('Bu dosyada okunabilir bir STL modeli yok.');
     return new Float32Array(out.slice(0, out.length - out.length % 9));
@@ -278,19 +278,31 @@ const Motor = (() => {
     }
     const kok = Object.keys(D).find(a => /^3D\/[^/]+\.model$/i.test(a)) || Object.keys(D)[0];
     if (!kok) throw new Error('3MF dosyasının içinde model yok.');
-    const out = [], ol = D[kok].olcu;
+    // Basılmayacak hacimler (destek engelleyici, değiştirici, boşluk): Orca/Bambu parça listesinde, Prusa üçgen aralığında tutar
+    const atla = new Set(), aralik = {}, ayarOku = async re => { const ad = z.adlar.find(a => re.test(a)); return ad ? metin(await z.oku(ad)) : ''; };
+    for (const o of (await ayarOku(/model_settings\.config$/i)).matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/g))
+      for (const p of o[2].matchAll(/<part\b([^>]*)>/g)) { const a = oz(p[1]); if (a.subtype && a.subtype !== 'normal_part') atla.add(oz(o[1]).id + '/' + a.id); }
+    for (const o of (await ayarOku(/Slic3r_PE_model\.config$/i)).matchAll(/<object\b([^>]*)>([\s\S]*?)<\/object>/g))
+      for (const v of o[2].matchAll(/<volume\b([^>]*)>([\s\S]*?)<\/volume>/g)) if (/key="volume_type"\s+value="(?!ModelPart)/.test(v[2])) (aralik[oz(o[1]).id] ||= []).push([+oz(v[1]).firstid, +oz(v[1]).lastid]);
+    let out = []; const ol = D[kok].olcu;
     const ekle = (dosya, id, M, derin) => {
       const o = D[dosya] && D[dosya].nes[id];
-      if (!o || derin > 8) return;
-      for (const t of o.T) {
+      if (!o || derin > 8 || /support|other|surface/.test(o.tip || '')) return;
+      const yok = derin === 0 && aralik[id];
+      for (let q = 0; q < o.T.length; q++) {
+        const t = o.T[q], u = (q / 3) | 0; if (yok && yok.some(([a, b]) => u >= a && u <= b)) continue;
         const x = o.V[t * 3], y = o.V[t * 3 + 1], w = o.V[t * 3 + 2];
         for (let j = 0; j < 3; j++) out.push((x * M[j] + y * M[3 + j] + w * M[6 + j] + M[9 + j]) * ol);
       }
-      for (const k of o.K) ekle(k.path ? k.path.replace(/^\//, '') : dosya, k.objectid, carp(mat(k.transform), M), derin + 1);
+      for (const k of o.K) if (!(derin === 0 && atla.has(id + '/' + k.objectid))) ekle(k.path ? k.path.replace(/^\//, '') : dosya, k.objectid, carp(mat(k.transform), M), derin + 1);
     };
-    for (const i of D[kok].yapi) if (i.printable !== '0') ekle(i.path ? i.path.replace(/^\//, '') : kok, i.objectid, mat(i.transform), 0);
-    if (out.length < 9) throw new Error('3MF dosyasının içinde basılacak model yok.');
-    return new Float32Array(out);
+    const parca = [];
+    for (const i of D[kok].yapi) if (i.printable !== '0') { out = []; ekle(i.path ? i.path.replace(/^\//, '') : kok, i.objectid, mat(i.transform), 0); if (out.length >= 9) parca.push(new Float32Array(out)); }
+    if (!parca.length) throw new Error('3MF dosyasının içinde basılacak model yok.');
+    const hep = new Float32Array(parca.reduce((t, p) => t + p.length, 0)); let n = 0; for (const p of parca) { hep.set(p, n); n += p.length; }
+    // Birkaç tablalı projede parçalar yan yana çok uzağa düşer: tablaya sığmıyorsa her biri ayrı parça olarak dizilir
+    if (parca.length > 1) { const az = [Infinity, Infinity], ust = [-Infinity, -Infinity]; for (let i = 0; i < hep.length; i++) { const e = i % 3; if (e < 2) { if (hep[i] < az[e]) az[e] = hep[i]; if (hep[i] > ust[e]) ust[e] = hep[i]; } } if (ust[0] - az[0] > 220 || ust[1] - az[1] > 220) hep.parcalar = parca; }
+    return hep;
   }
 
   async function oku(ad, buf) {
@@ -835,7 +847,15 @@ const Motor = (() => {
     ozenli: { dis: 30, ic: 45, dolgu: 60, kati: 45, ust: 30, bosluk: 30, gezi: 130, destek: 50, ilk: 18, ilkd: 28, ivme: 500 }
   };
 
+  // Tahmindeki köşe payı hızla büyüdüğü için eklemli modellerde hızlı ayar uzun görünebiliyordu (Orca'da öyle değil)
+  const HIZ_SIRA = ['ozenli', 'normal', 'hizli', 'enhizli'];
   function karar(C, M, s) {
+    const k = karar1(C, M, s);
+    for (const hiz of HIZ_SIRA.slice(0, HIZ_SIRA.indexOf(s.hiz))) k.sn = Math.min(k.sn, karar1(C, M, { ...s, hiz }).sn);
+    return k;
+  }
+
+  function karar1(C, M, s) {
     const d = DETAY[s.detay], v = { ...HIZ[s.hiz] }, petg = s.malzeme === 'PETG', oynar = s.hareketli == null ? M.eklem > 0 : s.hareketli;
     const seri = s.hiz === 'hizli' || s.hiz === 'enhizli', H0 = C.boyut[2];
     const H = C.boyut[2], P = {}, F = {}, K = {}, ned = {}, uyari = [], oneri = [];
@@ -856,6 +876,7 @@ const Motor = (() => {
     });
     if (seri && !oynar) Object.assign(P, { inner_wall_line_width: 0.5, sparse_infill_line_width: 0.5, internal_solid_infill_line_width: 0.5 }); // görünmeyen çizgiler geniş: daha az tur
     if (v.ivme > 500) for (const k of ['x', 'y', 'extruding']) K['machine_max_acceleration_' + k] = [v.ivme, v.ivme];
+    K.machine_max_speed_z = ['5', '5']; // standart Ender 3 yazılımının Z sınırı; Orca profili 10 yazıyor
 
     // Dolgu tipi
     const y = s.dolu;
@@ -892,8 +913,10 @@ const Motor = (() => {
 
     const delik = M.delik + (s.delik || 0); if (delik) uyari.push('Modelin yüzeyinde ' + delik + ' açık yer vardı, dosyada kapatıldı. Eksik görünen bir yüz varsa modeli başka bir kaynaktan indir.');
     if (C.kapaliBos > 1) uyari.push('Modelin içinde tamamen kapalı bir boşluk var. Oraya destek konmaz, çünkü sonradan çıkarılamaz. Boşluğun tavanı biraz sarkabilir.');
+    if (M.sdz == null) { M.sdz = 0; for (let t = 0; t < M.nT; t++) if (Math.abs(M.N[t * 3 + 2]) < 0.97) { const a = M.V[M.T[t * 3] * 3 + 2], b = M.V[M.T[t * 3 + 1] * 3 + 2], c = M.V[M.T[t * 3 + 2] * 3 + 2]; M.sdz += Math.max(a, b, c) - Math.min(a, b, c); } }
+    if (M.sdz / d.h > 150000) uyari.push('Bu modelin yüzeyi çok ayrıntılı. Süre tahmini burada çok kısa kalabilir, iki katına kadar sürebilir. Kesin süreye Orca’da bak.');
     if (s.hiz === 'enhizli' && v.ivme > 1000) uyari.push('En hızlı ayarda köşelerin yanında hafif dalga izi kalabilir. Görünüşü önemli parçada “Hızlı” seçeneğini kullan.');
-    if (y < 10) uyari.push('Doluluk %10’un altında. Geniş ve düz üst yüzeyler dalgalı çıkabilir.');
+    if (y < 10) uyari.push('Doluluk %' + y + ': parçanın içi neredeyse boş, kolay kırılır ve üst yüzey dalgalı çıkabilir. Çoğu iş için %15 yeter.');
 
     // Tablaya yapışma
     const kok_ = Math.sqrt(C.temas + 1), uzun = Math.max(C.boyut[0], C.boyut[1]);
@@ -904,7 +927,11 @@ const Motor = (() => {
     if (s.kenarEn != null && (!oynar || M.nP === 1) && !yakin) kenar = s.kenarEn; // yan yana dizilen parçalarda her birinin kendi ihtiyacına bakıldı
     const tutmadi = so.has('koptu'), kenarOlur = (!oynar || M.nP === 1) && !yakin;
     if (tutmadi && kenarOlur) kenar = Math.min(12, Math.max(6, kenar + 4));
-    P.brim_type = kenar ? 'outer_only' : 'no_brim'; P.brim_width = kenar; P.brim_object_gap = kenar ? 0.1 : 0; P.skirt_loops = kenar ? 0 : 2; P.raft_layers = 0;
+    // Solda başlangıç temizleme çizgisi var (ilk 3 mm); kenarlık oraya ve tabla dışına taşmasın
+    const bos = Math.max(0, Math.floor(Math.min(107 - C.boyut[0] / 2, 109.5 - C.boyut[1] / 2)));
+    if (kenar > bos) { if (C.boyut[0] <= 220 && C.boyut[1] <= 220) uyari.push('Parça tablayı neredeyse dolduruyor, kenarlık ' + (bos ? bos + ' mm’ye indirildi.' : 'konamadı.') + ' Köşeleri kalkarsa ölçeği biraz küçült.'); kenar = bos; }
+    if (C.boyut[0] > 214 && C.boyut[0] <= 220) uyari.push('Parça tablanın sol kenarına çok yakın, başlangıç çizgisine değebilir. Parçayı yana çevir ya da ölçeği biraz küçült.');
+    P.brim_type = kenar ? 'outer_only' : 'no_brim'; P.brim_width = kenar; P.brim_object_gap = kenar ? 0.1 : 0; P.skirt_loops = kenar || Math.max(C.boyut[0], C.boyut[1]) > 208 ? 0 : 2; P.raft_layers = 0;
     const dev = oynar && !kenar && C.temas >= 5 && H / Math.sqrt(Math.min(...[...C.temasP].filter(a => a > 1), C.temas)) > 5;
     if (s.kenarEn != null ? s.devrilir || (s.kenarEn >= 5 && !kenarOlur) : dev) uyari.push((s.kenarEn != null ? 'Parçalardan biri' : 'Model') + ' yüksek ama tabanı küçük, baskı sırasında devrilebilir. Yatık bas ya da tablaya ince bir kat yapıştırıcı sür.');
     P.elefant_foot_compensation = oynar || yakin ? 0.25 : 0.15;
@@ -923,7 +950,7 @@ const Motor = (() => {
       if (pay) { P.xy_contour_compensation = -pay; }
       const olc = s.olcek || 100, yuz = Math.ceil(0.35 / M.enDar * olc / 10 - 0.05) * 10;
       if (M.enDar < 0.28 && Math.max(C.boyut[0], C.boyut[1]) * yuz / olc <= 220) oneri.push([yuz, '%' + yuz + ' boyuta büyüt']);
-      if (M.enDar < 0.28) uyari.push('Eklem boşluğu yalnızca ' + M.enDar.toFixed(2).replace('.', ',') + ' mm. Bu yazıcıda kaynama riski yüksek. ' + (Math.max(C.boyut[0], C.boyut[1]) * yuz / olc > 220 ? 'Boşluğu yeterince büyütecek ölçek bu tablaya sığmaz.' : 'Boyut bölümündeki ölçeği %' + yuz + ' yaparsan boşluk yaklaşık 0,35 mm olur.'));
+      if (M.enDar < 0.28) uyari.push('Eklemler çok sıkı (' + M.enDar.toFixed(2).replace('.', ',') + ' mm), yapışabilir. Önce 1 tane bas, soğuyunca eklemleri nazikçe oynat. ' + (so.has('yapisti') ? 'Yine yapışıyorsa bu model bu yazıcıya fazla dar; boşluğu en az 0,35 mm olan bir model ara.' : 'Yapışırsa aşağıda “Parçalar birbirine yapıştı” düğmesine basıp dosyayı yeniden indir.') + (Math.max(C.boyut[0], C.boyut[1]) * yuz / olc > 220 ? '' : ' Ya da ölçeği %' + yuz + ' yap, boşluk yaklaşık 0,35 mm olur.'));
       if (d.h > 0.2 && M.enDar < 0.5) uyari.push('Eklem boşluğu dar, 0,28 mm detay eklemi kaynatabilir. Bu modelde “Normal” detay daha güvenli.');
     }
     // Sıcaklık
@@ -945,7 +972,7 @@ const Motor = (() => {
 
     if (C.boyut[0] > 220 || C.boyut[1] > 220 || H > 250) uyari.unshift('Model yazıcıya sığmıyor. Ender 3 Pro en çok 220 × 220 × 250 mm basar. Boyutu küçült.');
     const enb = Math.max(...C.boyut); if (enb < 12 && (s.olcek || 100) === 100) for (const [y, ad] of [[2540, 'inç'], [1000, 'santimetre'], [100000, 'metre']]) if (enb * y / 100 <= 250) oneri.push([y, 'Dosya ' + ad + ' ölçüsünde, düzelt']);
-    if ((C.boyut[0] > 220 || C.boyut[1] > 220 || C.boyut[2] > 250)) { const y = Math.floor((s.olcek || 100) * Math.min(214 / C.boyut[0], 214 / C.boyut[1], 246 / C.boyut[2])); if (y >= 1) oneri.push([y, 'Tablaya sığdır, %' + y + ' boyuta küçült']); }
+    if ((C.boyut[0] > 220 || C.boyut[1] > 220 || C.boyut[2] > 250)) { const y = Math.floor((s.olcek || 100) * Math.min(210 / C.boyut[0], 210 / C.boyut[1], 246 / C.boyut[2])); if (y >= 1) oneri.push([y, 'Tablaya sığdır, %' + y + ' boyuta küçült']); }
     if (enb < 12) uyari.unshift('Model çok küçük görünüyor, en uzun yeri ' + enb.toFixed(enb < 1 ? 2 : 1).replace('.', ',') + ' mm. Gerçek boyutu buysa sorun yok. Dosya inç ise Boyut bölümünde ölçeği %2540, santimetre ise %1000, metre ise %100000 yap.');
     if (C.temas < 5) uyari.push('Modelin tablaya oturan düz bir yüzü yok. Başka bir duruş dene.');
     const kisa = [...C.temasP].filter(a => a > 0 && a < 12).length;
@@ -953,8 +980,8 @@ const Motor = (() => {
     return { P, F, K, boya, oynar, kenar, devrilir: dev, pay, destek: des, dolguAd: ad, neden: ned, uyari, oneri, duzeltme: duz, ...sure(C, P, F, v, kenar, des, s.adet || 1, oynar) };
   }
 
-  // Süre tahmini (saniye). Katsayılar 92 deneme modelinin gerçek OrcaSlicer 2.5.4 sürelerine göre ayarlandı; kesin süreyi Orca yazar.
-  const KS = { oynar: [0.179, 1.667, 0.836, 0, 1.194, 7.49, 0.165, 0.25, 0.434], sabit: [0.98, 1.02, 0.729, 1.666, 0, 3.049, 0.429, 0.087, 1.584] };
+  // Süre tahmini (saniye). Katsayılar 29 modelin 8 ayarla alınan 224 gerçek OrcaSlicer 2.5.4 süresine göre ayarlandı; kesin süreyi Orca yazar.
+  const KS = { oynar: [0.221, 0, 0.823, 0, 1.178, 2.705, 0.649, 0.442, 3.25], sabit: [0.187, 1.292, 1.066, 1.32, 0, 3.384, 1.277, 0, 2.965] };
   const KG = [0.921, 0.703, 0.83, 1.223, 0.471, 0, 6.054, 5.028];
   function sure(C, P, F, v, kenar, des, adet, oynar) {
     const h = P.layer_height, H = Math.max(C.boyut[2], 0.1), n = Math.max(1, H / h), lw = P.inner_wall_line_width || 0.45, a = v.ivme, akis = F.filament_max_volumetric_speed, wl = P.wall_loops;
@@ -968,7 +995,7 @@ const Motor = (() => {
     const Z = [yan / h / vd + yan / h * tur / vi, kati / h / lw / vk + (sey + yil) / h / lw / vs, ks * (vd + tur * vi) / a, kati / h / lw / ort * vk / a + (sey + yil) / h / lw / ort * vs / a, C.halka / h, n / Math.sqrt(adet), dh / h / 0.38 / v.destek, dc / h, (C.temas + kn) / 0.45 / v.ilkd];
     const Y = [yan * 0.45, yan * tur * lw, kati, sey, yil, dh, dc, kn * 0.2], k = KS[oynar ? 'oynar' : 'sabit'];
     const t = adet * Z.reduce((x, q, i) => x + q * k[i], 0), hac = Y.reduce((x, q, i) => x + q * KG[i], 0);
-    return { sn: Math.max(t, n * (F.slow_down_layer_time - 0.5)) + 260, gram: adet * hac * C.tek / 1000 * 1.24 };
+    return { sn: Math.max(t, n * (F.slow_down_layer_time - 0.5)) + 65, gram: adet * hac * C.tek / 1000 * 1.24 };
   }
 
   // Farklı parçaları tablaya yerleştirir. Her parça kendi en iyi duruşuna getirilir, raf düzeniyle dizilir. Sığmayanlar sonraki baskıya kalır.
@@ -1008,7 +1035,8 @@ const Motor = (() => {
   // Aynı parçadan birkaç tane: ızgara düzeni. Dönen: en çok kaç tane sığar ve yerleri (tabla ortasına göre)
   function diz(C, kenar, adet, destekVar) {
     const ara = 6 + 2 * kenar + (destekVar ? 14 : 0), // ağaç desteğin dalları yandaki kopyaya değmesin
-      gx = C.boyut[0] + ara, gy = C.boyut[1] + ara, sx = Math.max(1, Math.floor((208 + ara) / gx)), sy = Math.max(1, Math.floor((208 + ara) / gy)), en = sx * sy;
+      alan = Math.min(208, 214 - 2 * kenar), // dıştaki parçaların kenarlığı da tablaya sığsın
+      gx = C.boyut[0] + ara, gy = C.boyut[1] + ara, sx = Math.max(1, Math.floor((alan + ara) / gx)), sy = Math.max(1, Math.floor((alan + ara) / gy)), en = sx * sy;
     const n = Math.max(1, Math.min(en, adet)); let c = Math.min(sx, Math.max(1, Math.round(Math.sqrt(n * gy / gx)))); while (Math.ceil(n / c) > sy) c++;
     const r = Math.ceil(n / c), yer = []; for (let i = 0; i < n; i++) yer.push([((i % c) - (c - 1) / 2) * gx, (((i / c) | 0) - (r - 1) / 2) * gy]);
     return { en, yer };
@@ -1121,16 +1149,16 @@ if (typeof module !== 'undefined') module.exports = Motor;
   // ---------- Seçimler (tarayıcıda hatırlanır) ----------
   const S = { dolu: 15, hiz: 'hizli', detay: 'normal', malzeme: 'PLA', destek: 'oto', oynar: 'oto', durus: 'oto', ek: Motor.BIR, olcek: 100, adet: 1, sorun: [] };
   const SORUN = { yapisti: 'Parçalar birbirine yapıştı', destek: 'Destek zor çıktı', koptu: 'Köşesi kalktı ya da tabladan koptu', ip: 'İnce ipler kaldı', kirildi: 'Kolay kırıldı' };
-  try { const e = JSON.parse(localStorage.getItem('ender3') || '{}'); for (const k of ['dolu', 'hiz', 'detay', 'malzeme']) if (k in e) S[k] = e[k]; if (Array.isArray(e.sorun)) S.sorun = e.sorun.filter(k => k in SORUN); } catch { }
+  try { const e = JSON.parse(localStorage.getItem('ender3') || '{}'); for (const k of ['hiz', 'detay', 'malzeme']) if (k in e) S[k] = e[k]; if (Array.isArray(e.sorun)) S.sorun = e.sorun.filter(k => k in SORUN); } catch { }
   if (!Motor.HIZ[S.hiz]) S.hiz = 'hizli'; if (!Motor.DETAY[S.detay]) S.detay = 'normal'; if (!['PLA', 'PETG'].includes(S.malzeme)) S.malzeme = 'PLA';
   S.dolu = Math.min(100, Math.max(0, Math.round(+S.dolu / 5) * 5 || 0));
-  const sakla = () => { try { localStorage.setItem('ender3', JSON.stringify({ dolu: S.dolu, hiz: S.hiz, detay: S.detay, malzeme: S.malzeme, sorun: S.sorun })); } catch { } };
+  const sakla = () => { try { localStorage.setItem('ender3', JSON.stringify({ hiz: S.hiz, detay: S.detay, malzeme: S.malzeme, sorun: S.sorun })); } catch { } };
   const oynarDeger = () => S.oynar === 'oto' ? null : S.oynar === 'evet';
   const secim = (ek = {}) => ({ dolu: S.dolu, hiz: S.hiz, detay: S.detay, malzeme: S.malzeme, destek: S.destek, hareketli: oynarDeger(), olcek: S.olcek, adet: S.adet, sorun: S.sorun, ...(coklu && coklu.tablalar ? { kenarEn: tabla().kenar, delik: tabla().delik, devrilir: tabla().devrilir } : {}), ...ek });
   $('b-sorun').innerHTML = Object.entries(SORUN).map(([k, y]) => `<button type="button" data-v="${k}">${y}</button>`).join('');
 
   const secenek = (kap, ad, L) => { $(kap).innerHTML = L.map(([d, y, a]) => `<label><input type="radio" name="${ad}" id="${ad}-${d}" value="${d}"${S[ad] === d ? ' checked' : ''}><span>${y}<small id="${ad}-${d}-s">${a || ''}</small></span></label>`).join(''); };
-  secenek('hiz', 'hiz', [['enhizli', 'En hızlı'], ['hizli', 'Hızlı'], ['normal', 'Normal'], ['ozenli', 'Özenli']]);
+  secenek('hiz', 'hiz', [['enhizli', 'En hızlı'], ['hizli', 'Hızlı'], ['normal', 'Orta'], ['ozenli', 'Özenli']]);
   secenek('detay', 'detay', [['kaba', 'Kaba'], ['normal', 'Normal'], ['ince', 'İnce'], ['cokince', 'Çok ince']]);
   secenek('malzeme', 'malzeme', [['PLA', 'PLA', 'en kolayı'], ['PETG', 'PETG', 'ısıya dayanıklı']]);
   $('dolu').value = S.dolu;
@@ -1211,8 +1239,8 @@ if (typeof module !== 'undefined') module.exports = Motor;
 
   const bitis = yok => {
     if (!K || yok) { $('bitis').textContent = ''; return; }
-    const s = new Date(), b = new Date(Date.now() + K.sn * 1000), g = Math.round((new Date(b).setHours(12, 0, 0, 0) - new Date(s).setHours(12, 0, 0, 0)) / 864e5);
-    $('bitis').textContent = 'Şimdi başlarsan bitiş: ' + (g > 1 ? g + ' gün sonra ' : g ? 'yarın ' : 'bugün ') + String(b.getHours()).padStart(2, '0') + '.' + String(b.getMinutes()).padStart(2, '0');
+    const s = new Date(), b = new Date(Date.now() + (K.sn + 300 /* 5 dk ısınma */) * 1000), g = Math.round((new Date(b).setHours(12, 0, 0, 0) - new Date(s).setHours(12, 0, 0, 0)) / 864e5);
+    $('bitis').textContent = 'Şimdi başlarsan bitiş (ısınma dahil): ' + (g > 1 ? g + ' gün sonra ' : g ? 'yarın ' : 'bugün ') + String(b.getHours()).padStart(2, '0') + '.' + String(b.getMinutes()).padStart(2, '0');
   };
   setInterval(() => { if ($('bitis').textContent) { bitis(); yetis(); } }, 30000);
 
@@ -1249,7 +1277,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     $('duzeltme').replaceChildren(...K.duzeltme.map(u => { const l = document.createElement('li'); l.textContent = u; return l; }));
     $('duz-not').hidden = !S.sorun.length; $('duz-not').firstElementChild.textContent = S.sorun.length + ' düzeltme açık';
     const b = C.boyut;
-    $('ad').textContent = ornekMi ? 'Örnek model: telefon standı' : hamAd;
+    $('ad').textContent = ornekMi ? 'Örnek model (senin dosyan değil)' : hamAd;
     $('olculer').textContent = b.map(x => x.toLocaleString('tr-TR', { maximumFractionDigits: x < 10 ? 1 : 0 })).join(' × ') + ' mm';
     $('dolu-yaz').textContent = '%' + S.dolu;
     const sigmaz = b[0] > 220 || b[1] > 220 || b[2] > 250;
@@ -1264,11 +1292,11 @@ if (typeof module !== 'undefined') module.exports = Motor;
     $('k-oynar').textContent = K.oynar ? 'Evet' : 'Hayır';
     $('n-oynar').textContent = S.oynar !== 'oto' ? 'Bunu sen seçtin.' : K.oynar ? 'İç içe duran ' + M.nP + ' ayrı parça bulundu' + (isFinite(M.enDar) ? ', en dar eklem boşluğu ' + v1(M.enDar, 2) + ' mm' : '') + '.' : M.nP > 1 ? M.nP + ' ayrı parça var ama birbirine geçmiyor.' : 'Model tek parça.';
     const tb = coklu && coklu.tablalar.length > 1 ? coklu.tablalar : []; $('baskilar').hidden = !tb.length;
-    if (tb.length) { $('baski-not').textContent = coklu.liste.length + ' dosya tek tablaya sığmadı, ' + tb.length + ' baskıya bölündü. Her birinin dosyasını ayrı indir.'; $('b-baski').replaceChildren(...tb.map((q, i) => { const d = document.createElement('button'); d.type = 'button'; d.dataset.no = i; d.textContent = (i + 1) + '. baskı, ' + q.kim.length + ' parça'; d.setAttribute('aria-pressed', i === coklu.no); return d; })); }
+    if (tb.length) { $('baski-not').textContent = coklu.liste.length + ' parça tek tablaya sığmadı, ' + tb.length + ' baskıya bölündü. Her birinin dosyasını ayrı indir.'; $('b-baski').replaceChildren(...tb.map((q, i) => { const d = document.createElement('button'); d.type = 'button'; d.dataset.no = i; d.textContent = (i + 1) + '. baskı, ' + q.kim.length + ' parça'; d.setAttribute('aria-pressed', i === coklu.no); return d; })); }
     $('cevir').hidden = !!coklu;
     const cevrik = S.ek.some((x, i) => x !== Motor.BIR[i]);
     $('k-durus').textContent = cevrik ? 'Elle çevrildi' : coklu ? 'Yan yana dizildi' : yatirildi ? 'Yeniden yatırıldı' : 'Dosyadaki gibi';
-    $('n-durus').textContent = cevrik ? 'Otomatik düğmesi baştan seçer.' : coklu ? tabla().kim.length + ' dosya tek tablaya yerleştirildi.' + (S.durus === 'oto' ? ' Her biri kendi en uygun yüzüne yatırıldı.' : '') : yatirildi ? (K.oynar ? 'Model dik ya da yan duruyordu. Eklemler desteksiz çıksın diye yatırıldı.' : 'Daha az destek ve daha kısa süre için başka bir yüzü tablaya getirildi.') : K.oynar && S.durus === 'oto' ? 'Hareketli modellerde tasarımcının duruşu korunur.' : S.durus === 'dosya' ? 'Bunu sen seçtin.' : 'Dosyadaki duruş zaten uygun.';
+    $('n-durus').textContent = cevrik ? 'Otomatik düğmesi baştan seçer.' : coklu ? tabla().kim.length + ' parça tek tablaya yerleştirildi.' + (S.durus === 'oto' ? ' Her biri kendi en uygun yüzüne yatırıldı.' : '') : yatirildi ? (K.oynar ? 'Model dik ya da yan duruyordu. Eklemler desteksiz çıksın diye yatırıldı.' : 'Daha az destek ve daha kısa süre için başka bir yüzü tablaya getirildi.') : K.oynar && S.durus === 'oto' ? 'Hareketli modellerde tasarımcının duruşu korunur.' : S.durus === 'dosya' ? 'Bunu sen seçtin.' : 'Dosyadaki duruş zaten uygun.';
     $('k-boyut').textContent = b.map(x => x.toLocaleString('tr-TR', { maximumFractionDigits: 1 })).join(' × ') + ' mm';
     for (const [k, d] of [['destek', S.destek], ['oynar', S.oynar], ['durus', cevrik ? '' : S.durus]]) for (const q of $('b-' + k).children) q.setAttribute('aria-pressed', q.dataset.v === d);
     $('uyari').replaceChildren(...K.uyari.map(u => { const l = document.createElement('li'); l.textContent = u; return l; }));
@@ -1277,6 +1305,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     const r = []; if (K.destek.var) r.push(['#e8551c', 'destek gelecek yer (temsili)']); if (K.destek.var && C.dar > 1) r.push(['#214af2', 'destek girmesi yasak aralık']);
     $('renk').innerHTML = r.map(([a, y]) => `<span><i style="background:${a}"></i>${y}</span>`).join('') + '<span>çevirmek için yana sürükle</span>';
     $('indir').disabled = sigmaz || !$('perde').hidden;
+    $('indir').textContent = ornekMi ? 'Örnek dosyayı indir' : 'Orca dosyasını indir';
     listele();
   }
 
@@ -1295,7 +1324,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
 
   async function hesapla(bastan, yeni) {
     if (yukleniyor) return; // dosya okunurken yapılan seçim, okuma bitince hesaba katılır
-    const no = ++sira; perde('Model inceleniyor…'); $('indir').disabled = true; await nefes(); if (no !== sira) return;
+    const no = ++sira; perde(ham && ham.length > 2700000 ? 'Büyük model inceleniyor. Sayfa 10 saniye kadar donabilir, bekle…' : 'Model inceleniyor…'); $('indir').disabled = true; await nefes(); if (no !== sira) return;
     try {
       if (coklu) {
         const kop = S.sorun.includes('koptu'), b = S.durus + S.olcek + kop; if (coklu.bol !== b) { coklu.tablalar = Motor.birlestir(coklu.liste, S.durus, S.olcek / 100, kop); coklu.bol = b; coklu.no = Math.min(coklu.no, coklu.tablalar.length - 1); }
@@ -1309,15 +1338,15 @@ if (typeof module !== 'undefined') module.exports = Motor;
 
   const durum = (y, hata) => { $('durum').textContent = y; $('durum').classList.toggle('hata', !!hata); };
   async function acCok(L) {
-    if (L.length < 2) return ac(L[0]); const no = ++sira, liste = [], iyi = [], kotu = []; yukleniyor = true; durum(''); $('indir').disabled = true;
+    if (L.length < 2) return ac(L[0]); const no = ++sira, liste = [], adlar = [], iyi = [], kotu = []; yukleniyor = true; durum(''); $('indir').disabled = true;
     if (L.length > 30) { durum('En çok 30 dosya birlikte açılır. İlk 30 dosya alındı.', true); L = L.slice(0, 30); }
     for (const f of L) {
-      perde('Dosya okunuyor, ' + (liste.length + kotu.length + 1) + ' / ' + L.length + '…'); await nefes(); if (no !== sira) return;
-      try { const p = await Motor.oku(f.name, await f.arrayBuffer()); Motor.hazirla(p, 1); liste.push(p); iyi.push(f); } catch (e) { kotu.push(f.name); console.warn(f.name, e); }
+      perde('Dosya okunuyor, ' + (iyi.length + kotu.length + 1) + ' / ' + L.length + '…'); await nefes(); if (no !== sira) return;
+      try { const p = await Motor.oku(f.name, await f.arrayBuffer()), q = p.parcalar || [p]; q.forEach(x => Motor.hazirla(x, 1)); for (const x of q) { liste.push(x); adlar.push(f.name.replace(/\.[^.]+$/, '')); } iyi.push(f); } catch (e) { kotu.push(f.name); console.warn(f.name, e); }
     }
     if (no !== sira) return; yukleniyor = false;
-    if (liste.length < 2) { if (iyi.length) await ac(iyi[0]); else { perde(''); if (ham) await hesapla(true, true); } durum(kotu.join(', ') + ' açılamadı.', true); return; }
-    coklu = { liste, adlar: iyi.map(f => f.name.replace(/\.[^.]+$/, '')), no: 0, bol: '', anahtar: '' }; ornekMi = false; sifirla(); await hesapla(true, true);
+    if (iyi.length < 2) { if (iyi.length) await ac(iyi[0]); else { perde(''); if (ham) await hesapla(true, true); } durum(kotu.join(', ') + ' açılamadı.', true); return; }
+    coklu = { liste, adlar, no: 0, bol: '', anahtar: '' }; ornekMi = false; sifirla(); await hesapla(true, true);
     if (kotu.length) durum(kotu.join(', ') + ' açılamadı, ötekiler yerleştirildi.', true);
   }
   const sifirla = () => { Object.assign(S, { destek: 'oto', oynar: 'oto', durus: 'oto', ek: Motor.BIR, olcek: 100, adet: 1 }); $('olcek').value = 100; $('adet').value = 1; };
@@ -1325,6 +1354,10 @@ if (typeof module !== 'undefined') module.exports = Motor;
     if (!f) return; const no = ++sira; yukleniyor = true; perde('Dosya okunuyor…'); durum(''); $('indir').disabled = true;
     try {
       await nefes(); const b = await f.arrayBuffer(), p = await Motor.oku(f.name, b); if (no !== sira) return;
+      if (p.parcalar) { // birkaç tablalı proje
+        p.parcalar.forEach(x => Motor.hazirla(x, 1)); yukleniyor = false; const a = f.name.replace(/\.[^.]+$/, '');
+        coklu = { liste: p.parcalar, adlar: p.parcalar.map((_, i) => a + ' parça ' + (i + 1)), no: 0, bol: '', anahtar: '' }; ornekMi = false; sifirla(); await hesapla(true, true); return;
+      }
       const m = Motor.hazirla(p, 1); // hata verirse ekrandaki model bozulmadan kalır
       yukleniyor = false; coklu = null; ham = p; M0 = m; M0olcek = 100; hamAd = f.name; ornekMi = false; sifirla();
       await hesapla(false, true);
@@ -1362,11 +1395,12 @@ if (typeof module !== 'undefined') module.exports = Motor;
   $('b-sorun').addEventListener('click', e => { const k = e.target.dataset.v; if (!k) return; S.sorun = S.sorun.includes(k) ? S.sorun.filter(x => x !== k) : [...S.sorun, k]; sakla(); if (!C) return; if (coklu && k === 'koptu') hesapla(false); else goster(); });
 
   let izS = null; try { if (window.claude && claude.use) izS = Promise.resolve(claude.use('downloads')).catch(() => null); } catch { }
+  const SONRA = 'Şimdi: 1) İndirilenler klasöründen Orca penceresine sürükle, “Proje olarak aç” de. 2) “Plakayı dilimle”ye bas. 3) G-code dosyasını SD karta kaydet.';
   async function indirt(blob, dos, yaz) {
     const iz = izS && await Promise.race([izS, new Promise(r => setTimeout(r, 4000, null))]);
-    if (iz) { await iz.save({ filename: dos, data: blob }); yaz(dos + ' indirildi. Şimdi Orca penceresine sürükle.'); return; }
+    if (iz) { await iz.save({ filename: dos, data: blob }); yaz(dos + ' indirildi. ' + SONRA); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = dos; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    yaz(izS ? 'İndirme başlamadıysa bu sayfayı bilgisayarına kaydedip oradan aç.' : dos + ' indiriliyor. İndirilenler klasöründen Orca penceresine sürükle.');
+    yaz(izS ? 'İndirme başlamadıysa bu sayfayı bilgisayarına kaydedip oradan aç.' : dos + ' indiriliyor. ' + SONRA);
   }
   const inmedi = (e, yaz) => { yaz(e && e.code === 'declined' ? 'İndirme iptal edildi.' : 'Dosya indirilemedi. Biraz sonra yeniden dene.', true); console.error(e); };
   $('test-indir').addEventListener('click', async () => {
