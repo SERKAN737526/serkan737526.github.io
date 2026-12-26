@@ -1,0 +1,620 @@
+{
+ "baslangic": "2026-12-20T15:26:04Z",
+ "kayitlar": {
+  "epic:1000xresist:2026-12-20": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "epic",
+   "baslik": "1000xRESIST",
+   "link": "https://store.epicgames.com/tr/p/1000xresist-fd0537",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
+   "normal_fiyat": {
+    "tutar": 19.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-20T16:00:00Z",
+   "baslangic": "2026-12-19T16:00:00Z",
+   "aciklama": "1000xRESIST heyecan verici bir bilimkurgu macerasıdır. Yıl bilinmiyor ve bir uzaylı istilası tarafından yayılan bir hastalık sizi yeraltında tutuyor. Sen Gözetmen'sin. ALLMOTHER'e hizmet etme amacınızı titizlikle yerine getiriyorsunuz, ta ki şok edici bir sırrı keşfedene kadar...",
+   "son_goruldu": "2026-12-20T15:26:04Z"
+  },
+  "steam:vampireparty:2026-12-20": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "Vampire Party",
+   "link": "https://store.steampowered.com/app/5711280/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg?t=1797637102",
+   "normal_fiyat": {
+    "tutar": 0.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "Aksiyon, Basit Eğlence",
+   "bitis": "2026-12-20T16:00:00Z",
+   "baslangic": "2026-12-18T12:18:18Z",
+   "aciklama": "Vampire Party'ta kazalar meydana gelirken, 4 oyuncu birbirine taş atar.",
+   "son_goruldu": "2026-12-20T15:26:04Z"
+  },
+  "itch:molokaust:2026-12-20": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "itch",
+   "baslik": "MOLOKAUST",
+   "link": "https://elp3luca.itch.io/molokaust",
+   "gorsel": "https://img.itch.zone/aW1nLzI2MjU0MzkyLmpwZw==/315x250%23c/c8KbYq.jpg",
+   "normal_fiyat": {
+    "tutar": 10.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "action, atmospheric, first-person",
+   "bitis": "2026-12-20T16:18:00Z",
+   "baslangic": "2026-10-28T16:45:37Z",
+   "aciklama": "Birinci şahıs bu acımasız korku oyununda lanetli bir kasabaya adım at. Hiper gerçekçi atmosfer ve zorlu hayatta kalma mekaniklerinde, karını ve kızını kurtarmak için envanterini idareli kullanmalı, en kötü kâbuslarınla yüzleşmelisin.",
+   "son_goruldu": "2026-12-20T15:26:04Z"
+  },
+  "gog:circleempires:2026-12-21": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "gog",
+   "baslik": "Circle Empires",
+   "link": "https://www.gog.com/en/game/circle_empires",
+   "gorsel": "https://images.gog-statics.com/669488b4dde28b7b866ba292b61a28b4c87bc8e65f26fcfcc251da26cde68b4a.png",
+   "normal_fiyat": {
+    "tutar": 229.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "Indie, Fantasy, Strategy",
+   "bitis": "2026-12-21T14:00:59Z",
+   "baslangic": "2026-12-18T09:14:15Z",
+   "aciklama": "Circle Empires evreni, her biri yağmalanacak ganimetlerle ve bozguna uğratılacak düşmanlarla dolu birbirine bağlı çemberlerden oluşmaktadır. Güce ulaşma yolunda olan minik krallığınızın tanrısal liderisiniz.",
+   "son_goruldu": "2026-12-21T07:48:35Z"
+  },
+  "steam:worldofwarshipsbalangpaketiishizuchi:2026-12-25": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "World of Warships — Başlangıç Paketi: Ishizuchi",
+   "link": "https://store.steampowered.com/app/844890/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/c6b82804ac904eced60c18bbc650774f0839b6a8/header.jpg?t=1794565828",
+   "normal_fiyat": {
+    "tutar": 24.2,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Eklenti",
+   "turler": "Aksiyon, Devasa Çok Oyunculu, Simülasyon",
+   "bitis": "2026-12-25T18:00:00Z",
+   "aciklama": "World of Warships'in tehlikeli sularına ilk kez mi adım atıyorsunuz? Premium bir zırhlı, ilerlemenizi hızlandıracak bir dizi ekonomik bonus ve başka değerli kaynaklar da içeren kutularla güçlü bir başlangıç yapın.",
+   "son_goruldu": "2026-12-25T16:30:05Z"
+  },
+  "itch:rulebound:2026-12-31": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "itch",
+   "baslik": "Rulebound",
+   "link": "https://garagemonke.itch.io/rulebound",
+   "gorsel": "https://img.itch.zone/aW1nLzMyNzE3MTM0LnBuZw==/315x250%23c/3S9RMi.png",
+   "normal_fiyat": {
+    "tutar": 1.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "3d, analog-horror, clicker",
+   "bitis": "2026-12-31T17:00:00Z",
+   "baslangic": "2026-11-27T18:10:28Z",
+   "aciklama": "Rulebound, hayatta kalmanın bölünmüş dikkate bağlı olduğu gerçeküstü bir korku artırıcı oyundur. Void'de kapana kısılmış, eski bir CRT TV'de garip bir disk birleştirme oyunu oynayın. Diskleri zıplatın ve birleştirin, yükseltmeleri satın alın ve 3 Golden Discs'i şekillendirin, aynı zamanda...",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "steam:theholidayexpress:2027-01-04": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "The Holiday Express",
+   "link": "https://store.steampowered.com/app/222621/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Eklenti",
+   "turler": "Simülasyon",
+   "bitis": "2027-01-04T18:00:00Z",
+   "aciklama": "Lütfen dikkat: Train Simulator bu oyunu oynamak için gerekli değildir. Tatil Ekspresi'nin tamamı!' Noel'den önceki geceydi, evin her yerinde bir yaratık bile kıpırdamıyordu, hatta bir fare bile; Çoraplar baca tarafından özenle asılmıştıA treni...",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "steam:trainsimworld7metrolinkholidaytrainpack:2027-01-04": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "link": "https://store.steampowered.com/app/4680240/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Eklenti",
+   "turler": "Simülasyon",
+   "bitis": "2027-01-04T18:00:00Z",
+   "aciklama": "LA'yı aydınlatın ve Tren Sim World'deki San Bernardino Hattı boyunca ek hizmetler ve Scenario'lar ile tatillerde yolcuları sevindirin. Metrolink'in F125'ına tırmanın, hepsi Kaliforniya'dan tatil ruhu getirmek için şenlikli ışıklarla süslendi.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:willglowthewisp:2027-01-05": {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "itch",
+   "baslik": "Will Glow the Wisp",
+   "link": "https://parttimeindie.itch.io/will-glow-the-wisp",
+   "gorsel": "https://img.itch.zone/aW1nLzIwMTk3NjIucG5n/315x250%23c/ldPxn1.png",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, abstract, arcade",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-11T10:38:44Z",
+   "aciklama": "Elektornik ritimler eşliğinde psikedelik labirentlerde gezinin. Super Meat Boy ve Geometry Wars karışımı bir oyun hayal edin.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "epic:graveyardkeeper:2026-12-21": {
+   "ilk_goruldu": "2026-12-20T18:47:18Z",
+   "magaza": "epic",
+   "baslik": "Graveyard Keeper",
+   "link": "https://store.epicgames.com/tr/p/graveyard-keeper-fa5116",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+   "normal_fiyat": {
+    "tutar": 19.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-21T16:00:00Z",
+   "baslangic": "2026-12-20T16:00:00Z",
+   "aciklama": "Etik ikilemlerle karşı karşıya kalırken ve şüpheli kararlar verirken bir ortaçağ mezarlığı inşa edin ve yönetin. Yılın en yanlış ortaçağ mezarlık simi olan Graveyard Keeper'a hoş geldiniz.",
+   "son_goruldu": "2026-12-21T07:48:35Z"
+  },
+  "epic:demonicmahjong:2026-12-22": {
+   "ilk_goruldu": "2026-12-21T17:51:16Z",
+   "magaza": "epic",
+   "baslik": "Demonic Mahjong",
+   "link": "https://store.epicgames.com/tr/p/demonic-mahjong-b2778d",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
+   "normal_fiyat": {
+    "tutar": 16.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-22T16:00:00Z",
+   "baslangic": "2026-12-21T16:00:00Z",
+   "aciklama": "Demonic Mahjong, Mahjong'un zamansız mekaniğinden ilham alan bir Roguelike güverte inşa oyunudur. Güçlü kombinasyonlar oluşturmak, şaşırtıcı yüksek puanlara ulaşmak ve benzersiz bir şekilde size ait stratejiler geliştirmek için elinizdeki karoları ustaca kullanın!",
+   "son_goruldu": "2026-12-22T14:54:51Z"
+  },
+  "steam:avatarlegendsthefightinggametagahcharacterpack:2026-12-28": {
+   "ilk_goruldu": "2026-12-21T17:51:16Z",
+   "magaza": "steam",
+   "baslik": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "link": "https://store.steampowered.com/app/5557680/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/347e3ee36dd381a82a52a7e00eadc27d3462d88e/header.jpg?t=1797908661",
+   "normal_fiyat": {
+    "tutar": 3.75,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Eklenti",
+   "turler": "Aksiyon",
+   "bitis": "2026-12-28T17:00:00Z",
+   "aciklama": "Avatar Sonam'ın bir öğrencisi olan Tagah, hava bükücülüğü ile eski bir dönemi çağrıştırıyor. Güçlü, uzun zamandır unutulmuş teknikleri kullanan Tagah, göklere komuta eden ve çevik ve hassas bir bükme stili ile yere hakim olan sağlam bir güç merkezidir.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "epic:dungeonclawler:2026-12-23": {
+   "ilk_goruldu": "2026-12-22T20:47:24Z",
+   "magaza": "epic",
+   "baslik": "Dungeon Clawler",
+   "link": "https://store.epicgames.com/tr/p/dungeon-clawler-e9f16f",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
+   "normal_fiyat": {
+    "tutar": 14.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-23T16:00:00Z",
+   "baslangic": "2026-12-22T16:00:00Z",
+   "aciklama": "Dungeon Clawler, bir Roguelike Pençe Makinesi Deste Oluşturucudur. Desteni oluştur, düşmanlarla savaşmak için pençe makinesindeki silahları ve ögeleri kap, yenilikçi sinerjiler oluşturan güçlü avantajları keşfet ve zindanda savaşarak ilerlerken çılgın…",
+   "son_goruldu": "2026-12-23T15:43:31Z"
+  },
+  "epic:fortuneseller:2026-12-24": {
+   "ilk_goruldu": "2026-12-23T21:16:12Z",
+   "magaza": "epic",
+   "baslik": "Fortune Seller",
+   "link": "https://store.epicgames.com/tr/p/fortune-seller-218103",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-24T16:00:00Z",
+   "baslangic": "2026-12-23T16:00:00Z",
+   "aciklama": "Antika sattığınız, tarot okuduğunuz ve ezici kira artışlarında hayatta kalmak için envanterinizi yönettiğiniz gotik haydut benzeri bir mağazacılık oyunu. Garip müşterileri arzuladıkları emanetlerle eşleştirin, güçlü kartların kilidini açın ve borçtan kurtulma yolunda kumar oynayın, bir anlaşma...",
+   "son_goruldu": "2026-12-24T08:41:55Z"
+  },
+  "epic:seaofstarssunsetedition:2026-12-25": {
+   "ilk_goruldu": "2026-12-24T16:22:41Z",
+   "magaza": "epic",
+   "baslik": "Sea of Stars: Sunset Edition",
+   "link": "https://store.epicgames.com/tr/p/sea-of-stars-sunset-edition-c9cf97",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
+   "tur": "Oyun",
+   "bitis": "2026-12-25T16:00:00Z",
+   "baslangic": "2026-12-24T16:00:00Z",
+   "aciklama": "Sea of Stars, klasiklerden ilham alan sıra tabanlı bir RPG. Güneşin ve ayın güçlerini birleştirerek kötülüğün canavarca yaratımlarını savuşturabilecek tek güç olan Eclipse Magic'i gerçekleştirecek olan iki Gündönümü Çocuğu'nun hikayesini anlatıyor.",
+   "son_goruldu": "2026-12-25T08:53:00Z",
+   "normal_fiyat": {
+    "tutar": 34.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   }
+  },
+  "itch:poubellecity:2026-12-26": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Poubelle City",
+   "link": "https://rono-ok.itch.io/poubelle-city",
+   "gorsel": "https://img.itch.zone/aW1nLzI2MzI0NjEwLnBuZw==/315x250%23c/IffHrU.png",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, absurd, comedy",
+   "bitis": "2026-12-26T00:00:00Z",
+   "baslangic": "2026-12-23T11:22:34Z",
+   "aciklama": "Poubelle City, Fransa'da bulunan bir metropoldür. Otantik ve pitoresk, sizi ikonik simgelerini keşfetmeye ve DJ Aye-Aye ile efsanevi gece hayatını yaşamaya davet ediyor!",
+   "son_goruldu": "2026-12-25T21:31:36Z"
+  },
+  "itch:sagaofthemoonpriestess:2026-12-26": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Saga of the Moon Priestess",
+   "link": "https://pixel-trash.itch.io/saga-of-the-moon-priestess",
+   "gorsel": "https://img.itch.zone/aW1nLzEwNTAxMjY1LmdpZg==/original/JZbcr5.gif",
+   "normal_fiyat": {
+    "tutar": 5.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, action, adventure",
+   "bitis": "2026-12-26T04:59:00Z",
+   "baslangic": "2026-12-25T09:07:06Z",
+   "aciklama": "Klasik tepeden görünümlü tarzda mistik bir dünyayı keşfedin ve kaçırılan prensi kurtarın! Saga of the Moon Priestess, 8-bit ve 16-bit tarzdaki klasik oyunlardan ilham alan tepeden görünümlü bir retro aksiyon-macera oyunudur.",
+   "son_goruldu": "2026-12-26T01:38:13Z"
+  },
+  "epic:deathloop:2026-12-26": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "epic",
+   "baslik": "DEATHLOOP",
+   "link": "https://store.epicgames.com/tr/p/deathloop",
+   "gorsel": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
+   "normal_fiyat": {
+    "tutar": 59.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-26T16:00:00Z",
+   "baslangic": "2026-12-25T16:00:00Z",
+   "aciklama": "DEATHLOOP, Dishonored serisinin arkasındaki ödüllü stüdyo Arkane Lyon imzalı yeni nesil bir birinci şahıs nişancı oyunu. DEATHLOOP'ta, Blackreef Adası'nda aynı günü sonsuza dek tekrar etmeye mahkum olan iki rakip suikastçı var.",
+   "son_goruldu": "2026-12-26T14:51:37Z"
+  },
+  "gog:memoria:2026-12-28": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "gog",
+   "baslik": "Memoria",
+   "link": "https://www.gog.com/en/game/memoria",
+   "gorsel": "https://images.gog-statics.com/8cd8ee0340dc6ef06126ad97dadeb91206fde33fadc1371f26fe917c1e76d3e3.png",
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "Adventure, Indie, Fantasy",
+   "bitis": "2026-12-28T14:00:59Z",
+   "baslangic": "2026-12-25T09:38:18Z",
+   "aciklama": "İki hikaye, iki ana karakter, bir destansı deneyim: Memoria'ta oyuncular farklı zaman dilimleri boyunca seyahat ederken, iki farklı kahramanı takip ediyorlar: bir savaş kahramanı olmak isteyen güneyli bir prenses olan Sadja ve bir savaş kahramanı kaldırmak isteyen bir kuş yakalayıcısı olan Geron.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:nightbell:2026-12-31": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "NIGHTBELL",
+   "link": "https://truegamesstudio.itch.io/nightbell",
+   "gorsel": "https://img.itch.zone/aW1nLzI0OTMzODg3LnBuZw==/315x250%23c/iJbE6Y.png",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, atmospheric, christmas",
+   "bitis": "2026-12-31T14:57:00Z",
+   "baslangic": "2026-12-23T15:49:40Z",
+   "aciklama": "Nightbell, annesiyle evde kalan bir çocuğun gözünden anlatılan birinci şahıs Noel Arifesi korku filmidir. Zili olan bir cadı hakkında bir masaldan sonra, aynı tanıdık çınlamaya uyanır, annesinin kayıp olduğunu keşfeder ve yüz yüze gelir.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:direecho:2026-12-31": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "DIRE ECHO",
+   "link": "https://truegamesstudio.itch.io/dire-echo",
+   "gorsel": "https://img.itch.zone/aW1nLzI3NzExNzE0LnBuZw==/315x250%23c/Zzt6vC.png",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, atmospheric, creepy",
+   "bitis": "2026-12-31T14:57:00Z",
+   "baslangic": "2026-12-23T14:53:19Z",
+   "aciklama": "Dire Echo, oyuncuları terk edilmiş derin uzayın ürkütücü ve baskıcı atmosferine sokan psikolojik bir korku yürüyüş simülatörüdür.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:hotdogkillerfullgame:2027-01-01": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Hotdog Killer [Full Game]",
+   "link": "https://imranaziz.itch.io/hotdogkiller",
+   "gorsel": "https://img.itch.zone/aW1nLzI4NDU5MzMxLmpwZw==/315x250%23c/o1yq%2BW.jpg",
+   "normal_fiyat": {
+    "tutar": 3.5,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, cooking, crime",
+   "bitis": "2027-01-01T19:52:00Z",
+   "baslangic": "2026-12-25T09:37:18Z",
+   "aciklama": "Hotdog Killer kulağa geldiği kadar aptaldır. Yığına eklemek için biraz tuhaf bir indie.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:liminallane:2027-01-01": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Liminal Lane",
+   "link": "https://ravenhome.itch.io/liminal-lane",
+   "gorsel": "https://img.itch.zone/aW1nLzIwNTkyMzIzLmdpZg==/original/XUEB7j.gif",
+   "normal_fiyat": {
+    "tutar": 1.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, atmospheric, backroms",
+   "bitis": "2027-01-01T21:14:00Z",
+   "baslangic": "2026-12-23T14:20:40Z",
+   "aciklama": "Liminal Lane'a hoş geldiniz. Kısa, tek kişilik, birinci şahıs, atmosferik yürüme simülatörü. Liminal Uzayları keşfetmek için nostaljik, gerçeküstü bir deneyim. Liminal Lane'ın sırlarını ortaya çıkarın ve Lucid Dreams ve Haunting Nightmares'tan kaçının.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:liminalspaceholiday:2027-01-01": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Liminal Space Holiday",
+   "link": "https://ravenhome.itch.io/liminal-space-holiday",
+   "gorsel": "https://img.itch.zone/aW1nLzI4OTM0MjM4LmdpZg==/original/7FsKjE.gif",
+   "normal_fiyat": {
+    "tutar": 3.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, artgame, atmospheric",
+   "bitis": "2027-01-01T21:14:00Z",
+   "baslangic": "2026-12-23T09:13:46Z",
+   "aciklama": "Hayattan bir mola verin ve bir Liminal Space Holiday'ın tadını çıkarın. Güzel Atmosferik Nostaljik Mekanlar ve Sanat Eserleriyle Dolu Rahatlatıcı Bir Liminal Uzay Macerası.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:thelostpainter:2027-01-01": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "The Lost Painter",
+   "link": "https://ravenhome.itch.io/the-lost-painter",
+   "gorsel": "https://img.itch.zone/aW1nLzI1NzkxNzIyLmdpZg==/original/%2FCprmw.gif",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, atmospheric, backrooms",
+   "bitis": "2027-01-01T21:14:00Z",
+   "baslangic": "2026-12-23T08:07:10Z",
+   "aciklama": "The Lost Painter'a hoş geldiniz, tek bir oyuncu, birinci kişi, atmosferik yürüyüş simülatörü, liminal alanları keşfediyor. Resimlerinizi girin ve gizem ve korku dolu bir dünyayı keşfedin. Normandiya sahillerini fırtınalayın, Backroooms'ta kaybolun ve hayatta kalın...",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:sleepdemon:2027-01-01": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Sleep Demon",
+   "link": "https://ravenhome.itch.io/sleep-demon",
+   "gorsel": "https://img.itch.zone/aW1nLzI1Nzc3NzgyLmdpZg==/original/QEYFAg.gif",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, artgame, creepy",
+   "bitis": "2027-01-01T21:14:00Z",
+   "baslangic": "2026-07-01T20:24:19Z",
+   "aciklama": "Uyku Paralizini deneyimlemenin nasıl bir şey olduğunu hiç merak ettiniz mi? Tek bir oyuncu Phycological Horror Walking Simulator, hepsi kendi kişisel deneyimlerime dayanan Uyku Felci, Lucid rüya ve Liminal Uzay korkularını araştırıyor.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:labyrinthinedreams:2027-01-05": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Labyrinthine Dreams",
+   "link": "https://artbane.itch.io/labyrinthine-dreams",
+   "gorsel": "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE2Ny5naWY=/original/q8YWev.gif",
+   "normal_fiyat": {
+    "tutar": 5.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "atmospheric, casual, female-protagonist",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-25T09:37:18Z",
+   "aciklama": "Labyrinthine Dreams, geçmişin izlerinin üstesinden gelmek ve ezici zorluklar karşısında bile doğru yolu takip etmek hakkında kısa bir bulmaca oyunudur.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:whathappenedtosquad7:2027-01-05": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "What Happened to Squad 7",
+   "link": "https://bluescarfgames.itch.io/what-happened-to-squad-7",
+   "gorsel": "https://img.itch.zone/aW1nLzI4NTg3ODM4LnBuZw==/315x250%23c/YGsdti.png",
+   "normal_fiyat": {
+    "tutar": 1.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, anime, dark",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-25T08:37:00Z",
+   "aciklama": "Squad 7'ye olan şey, dünyanın sonucuna, oyuncu kadrosunun hangi üyelerinin yaşayıp öleceğine karar vereceğiniz askeri bir görsel roman ve Squad 7'nin Önderi Orion'dur. Emirlere uyacak mısınız? Yoksa daha derine mi ineceksin?",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:easyaspi:2027-01-05": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Easy as Pi",
+   "link": "https://snugpig.itch.io/easy-as-pi",
+   "gorsel": "https://img.itch.zone/aW1nLzg0MjQ4ODEuanBn/315x250%23c/IYuRZH.jpg",
+   "normal_fiyat": {
+    "tutar": 3.14,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, action, arcade",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-23T09:42:34Z",
+   "aciklama": "Easy as Pi, her seviyeyi yenmek için sadece 3.14 saniyenizin olduğu zorlu bir hızlı koşu oyunudur! Farklı alanlardan geçerek P.I.E.S.'yi toplayın. Pi'nin hızıyla etrafı yakınlaştırırken!",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:assassinatcrimsonkeep:2027-01-05": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Assassin at Crimson Keep",
+   "link": "https://shadowglass.itch.io/assassin-at-crimson-keep",
+   "gorsel": "https://img.itch.zone/aW1nLzE5MTIyMjE0LnBuZw==/315x250%23c/RyQVe5.png",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "adventure, casual, fantasy",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-23T09:20:43Z",
+   "aciklama": "Assassin at Crimson Keep, karanlık, yarı fantastik bir dünyada geçen kısa, nokta ve tıklama görsel bir romandır. Bozulmuş bir suikast girişiminden sonra, Kral'ı Kızıl Kale olarak bilinen inine kadar takip edersiniz. Küçük seçimlerin de büyük sonuçlar doğurabilir...",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:mazeburrow:2027-01-05": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Maze Burrow",
+   "link": "https://kimimaru.itch.io/maze-burrow",
+   "gorsel": "https://img.itch.zone/aW1nLzMxMDgwMDgucG5n/315x250%23c/Mpt6bF.png",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "16-bit, 2d, drm-free",
+   "bitis": "2027-01-05T18:00:00Z",
+   "baslangic": "2026-12-23T08:01:47Z",
+   "aciklama": "Bir echidna, bir gün, rahat yuvasının şeytani bir köstebek çetesi tarafından dev bir labirente dönüştüğünü bulmak için uyanır! Çukurda ilerlemek, köstebek çetesini yenmek ve bu Sokoban esinli bulmacacıda özgürlüğe kaçmak için bulmacaları çözün.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "itch:madnessinside:2027-12-31": {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Madness Inside",
+   "link": "https://zv-games.itch.io/madness-inside",
+   "gorsel": "https://img.itch.zone/aW1nLzE5MDkxOTg2LnBuZw==/315x250%23c/nZJRuv.png",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "3d, atmospheric, creepy",
+   "bitis": "2027-12-31T13:08:00Z",
+   "baslangic": "2026-12-23T09:03:43Z",
+   "aciklama": "\"Madness Inside\" sizi bir zamanlar korkunç deneylerin yapıldığı terk edilmiş bir psikiyatri hastanesinin karanlık derinliklerine daldırıyor. Polis Teğmeni Vic Voight, tehlikeli bir suçlunun peşinde, beklenmedik bir şekilde kendisini bu kabusun içinde bulur.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  },
+  "epic:unbeatable:2026-12-27": {
+   "ilk_goruldu": "2026-12-26T19:24:49Z",
+   "magaza": "epic",
+   "baslik": "UNBEATABLE",
+   "link": "https://store.epicgames.com/tr/p/unbeatable-e0ea49",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/d87816d1c9bf4a348d604fe9e0eadf4e/unbeatable-1cwd2.jpg",
+   "normal_fiyat": {
+    "tutar": 27.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-27T16:00:00Z",
+   "baslangic": "2026-12-26T16:00:00Z",
+   "aciklama": "UNBEATABLE, müziğin yasadışı olduğu ve suç işlediğiniz bir ritim macerasıdır. Beat ve grubunun koşudaki hikayesini, arcade-flawless ritim oyunu ile güçlendirilmiş büyük duygularla dolu bir anlatı deneyiminde izleyin.",
+   "son_goruldu": "2026-12-26T19:24:49Z"
+  }
+ }
+}

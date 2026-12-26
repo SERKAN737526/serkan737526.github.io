@@ -1,0 +1,4818 @@
+{
+ "surum": 1,
+ "indirimler": [
+  {
+   "magaza": "steam",
+   "baslik": "TOEM: A Photo Adventure",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1307580/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1307580/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 10.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.04,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 99,
+     "adet": 10727,
+     "link": "https://store.steampowered.com/app/1307580/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Moonleap",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2166050/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/2166050/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.24,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 99,
+     "adet": 1420,
+     "link": "https://store.steampowered.com/app/2166050/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Portal 2",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/bd23943dcd0280aa2cdc066e2f86d2185cfd4cce/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/620/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.19,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.43,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 14168,
+     "link": "https://store.steampowered.com/app/620/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Portal",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/400/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.19,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.43,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 4834,
+     "link": "https://store.steampowered.com/app/400/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Slime Rancher",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/433340/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 8.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.89,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 96,
+     "adet": 3049,
+     "link": "https://store.steampowered.com/app/433340/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Half-Life: Alyx",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/546560/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/546560/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 31.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 7.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 705,
+     "link": "https://store.steampowered.com/app/546560/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Room 4: Old Sins",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361320/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1361320/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.24,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 556,
+     "link": "https://store.steampowered.com/app/1361320/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Wobbledogs",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1424330/57e23aa53682bd5a48eb4f006169b2948062889e/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1424330/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 8.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.24,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 14153,
+     "link": "https://store.steampowered.com/app/1424330/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "One Finger Death Punch",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264200/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/264200/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 3.29,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.82,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 95,
+     "adet": 208,
+     "link": "https://store.steampowered.com/app/264200/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Lost in Play",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328840/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1328840/",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 4.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.71,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 8833,
+     "link": "https://store.steampowered.com/app/1328840/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Don't Escape: 4 Days to Survive",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/611760/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/611760/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.59,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 2259,
+     "link": "https://store.steampowered.com/app/611760/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Don't Escape Trilogy",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1070550/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1070550/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.74,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 796,
+     "link": "https://store.steampowered.com/app/1070550/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Garbanzo Quest",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2105910/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/2105910/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 6.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.5,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 686,
+     "link": "https://store.steampowered.com/app/2105910/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Penko Park",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/852090/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/852090/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.55,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 631,
+     "link": "https://store.steampowered.com/app/852090/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Dangeresque: The Roomisode Triungulate",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2442020/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/2442020/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 7.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 591,
+     "link": "https://store.steampowered.com/app/2442020/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Fruit Mountain",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753620/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/2753620/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.24,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 558,
+     "link": "https://store.steampowered.com/app/2753620/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Left 4 Dead 2",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/550/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.19,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.43,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 96,
+     "adet": 32588,
+     "link": "https://store.steampowered.com/app/550/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Euro Truck Simulator 2",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/227300/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 10.59,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.64,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 96,
+     "adet": 118050,
+     "link": "https://store.steampowered.com/app/227300/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Subnautica",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/264710/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 20.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 5.24,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 96,
+     "adet": 6143,
+     "link": "https://store.steampowered.com/app/264710/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "People Playground",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1118200/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1118200/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 5.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.57,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 7985,
+     "link": "https://store.steampowered.com/app/1118200/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Hades",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1145360/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 8.25,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.06,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 7674,
+     "link": "https://store.steampowered.com/app/1145360/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Half-Life 2",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220/951c6aca52bf32d7c95e9f8b3c04fa95e9a735ea/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/220/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 7.19,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.43,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 9126,
+     "link": "https://store.steampowered.com/app/220/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Resident Evil 4",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/2050650/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 29.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 7.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 5958,
+     "link": "https://store.steampowered.com/app/2050650/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Slay the Spire",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646570/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/646570/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 11.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.87,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 96,
+     "adet": 1214,
+     "link": "https://store.steampowered.com/app/646570/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "American Truck Simulator",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/270880/8809b200b3ebdd7fbcdbfdbe6c8f91b2c0ce93df/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/270880/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 10.59,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.64,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 94,
+     "adet": 6039,
+     "link": "https://store.steampowered.com/app/270880/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Resident Evil 2",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/883710/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 29.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 5.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 95,
+     "adet": 4732,
+     "link": "https://store.steampowered.com/app/883710/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Mount & Blade: Warband",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/48700/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 7.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 29408,
+     "link": "https://store.steampowered.com/app/48700/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Celeste",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/504230/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 9.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.37,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 93,
+     "adet": 2157,
+     "link": "https://store.steampowered.com/app/504230/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "INSIDE",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/304430/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 12.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.29,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 95,
+     "adet": 3168,
+     "link": "https://store.steampowered.com/app/304430/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Dishonored",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205100/4200196155ae07d085d8558abe2851fe4eb80815/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/205100/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 5.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 4765,
+     "link": "https://store.steampowered.com/app/205100/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "South Park™: The Stick of Truth™",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/213670/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/213670/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 23.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 5.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 822,
+     "link": "https://store.steampowered.com/app/213670/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "BattleBlock Theater®",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/238460/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/238460/",
+   "indirim": 87,
+   "normal_fiyat": {
+    "tutar": 18.47,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.39,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 95,
+     "adet": 497,
+     "link": "https://store.steampowered.com/app/238460/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Walking Dead",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207610/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/207610/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 7.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 2605,
+     "link": "https://store.steampowered.com/app/207610/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Phoenix Wright: Ace Attorney Trilogy",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/787480/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/787480/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 22.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 5.62,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 36753,
+     "link": "https://store.steampowered.com/app/787480/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Room",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/288160/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/288160/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.59,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 792,
+     "link": "https://store.steampowered.com/app/288160/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "STEINS;GATE",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/412830/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/412830/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 29.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 7.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 25960,
+     "link": "https://store.steampowered.com/app/412830/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Before Your Eyes",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1082430/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/1082430/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 5.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.57,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 22439,
+     "link": "https://store.steampowered.com/app/1082430/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Room Two",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/425580/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/425580/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.59,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 97,
+     "adet": 432,
+     "link": "https://store.steampowered.com/app/425580/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Gorogoa",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/557600/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/557600/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 8.29,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 2.07,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 19690,
+     "link": "https://store.steampowered.com/app/557600/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Finding Paradise",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/337340/2a52c5c8a90bb0e7cf51af41a68e2cb0eebdc9f7/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/337340/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 5.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.15,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 97,
+     "adet": 418,
+     "link": "https://store.steampowered.com/app/337340/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Super Hexagon",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221640/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/221640/",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 1.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 97,
+     "adet": 327,
+     "link": "https://store.steampowered.com/app/221640/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Last Campfire",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990630/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/990630/",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 14.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.49,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 97,
+     "adet": 349,
+     "link": "https://store.steampowered.com/app/990630/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Stronghold Crusader HD (2012)",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/40970/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/40970/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 5.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.15,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 98,
+     "adet": 764,
+     "link": "https://store.steampowered.com/app/40970/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Peggle Deluxe",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3480/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/3480/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 13178,
+     "link": "https://store.steampowered.com/app/3480/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Gunpoint",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206190/capsule_231x87.jpg",
+   "link": "https://store.steampowered.com/app/206190/",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 5.79,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 1.15,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Son Derece Olumlu",
+     "yuzde": 97,
+     "adet": 10297,
+     "link": "https://store.steampowered.com/app/206190/#app_reviews_hash"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Divinity: Original Sin 2 - Definitive Edition",
+   "gorsel": "https://images.gog-statics.com/8b875b32d64740d89f040de98b3be41148b1fcf16702e2c97c9bb5434efffea5.png",
+   "link": "https://www.gog.com/en/game/divinity_original_sin_2",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 1193.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 298.39,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Turn-based, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 3946,
+     "link": "https://www.gog.com/en/game/divinity_original_sin_2#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Dungeon Keeper™ 2",
+   "gorsel": "https://images.gog-statics.com/3f85f1590f99c8d3ff5c70321fd15e7f7b9e3db71d409bcf7549ae53934374d1.png",
+   "link": "https://www.gog.com/en/game/dungeon_keeper_2",
+   "indirim": 83,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 46.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 4372,
+     "link": "https://www.gog.com/en/game/dungeon_keeper_2#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Witcher 2: Assassins of Kings Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/8355e657a19311b158a3553a154e109199d6991c7791a20c3305af1f84d15ed7.png",
+   "link": "https://www.gog.com/en/game/the_witcher_2",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 688.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 103.25,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.7,
+     "olcek": 5,
+     "adet": 14629,
+     "link": "https://www.gog.com/en/game/the_witcher_2#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Fallout: New Vegas Ultimate Edition",
+   "gorsel": "https://images.gog-statics.com/d18b14716866d6edda0361a30661f25a4e326698561e03d3b5ac1ce15d97e884.png",
+   "link": "https://www.gog.com/en/game/fallout_new_vegas_ultimate_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 229.55,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Open World",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 2336,
+     "link": "https://www.gog.com/en/game/fallout_new_vegas_ultimate_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Elder Scrolls III: Morrowind GOTY Edition",
+   "gorsel": "https://images.gog-statics.com/408994da00dea6d8c398cdc0e0d419c386355441216f74573880155dbf4deb79.png",
+   "link": "https://www.gog.com/en/game/the_elder_scrolls_iii_morrowind_goty_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 688.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 172.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Adventure, Open World",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.7,
+     "olcek": 5,
+     "adet": 2251,
+     "link": "https://www.gog.com/en/game/the_elder_scrolls_iii_morrowind_goty_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Settlers® 2: Gold Edition",
+   "gorsel": "https://images.gog-statics.com/df8399dd08c66cee193241b63a74cc8c786ab677f6ec3f2101eb96cb222e5d71.png",
+   "link": "https://www.gog.com/en/game/the_settlers_2_gold_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.7,
+     "olcek": 5,
+     "adet": 2323,
+     "link": "https://www.gog.com/en/game/the_settlers_2_gold_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Witcher: Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/37d4a208d1f5bb0e163da540ac894ba46a7d566ede31aaaefc74bbcd46ebd190.png",
+   "link": "https://www.gog.com/en/game/the_witcher",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 343.99,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 51.59,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 14186,
+     "link": "https://www.gog.com/en/game/the_witcher#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Dungeon Keeper Gold™",
+   "gorsel": "https://images.gog-statics.com/59d47094960f0ba6b8712a046a2022ba23c8047bc4c75fda94d6c8b2304e4794.png",
+   "link": "https://www.gog.com/en/game/dungeon_keeper",
+   "indirim": 83,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 46.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 3497,
+     "link": "https://www.gog.com/en/game/dungeon_keeper#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Elder Scrolls IV: Oblivion - Game of the Year Edition Deluxe",
+   "gorsel": "https://images.gog-statics.com/437047af723933d9686fd99c53436f214bd615883298a885009e5056d0437815.png",
+   "link": "https://www.gog.com/en/game/elder_scrolls_iv_oblivion_game_of_the_year_edition_deluxe_the",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 183.65,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Adventure, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.1,
+     "olcek": 5,
+     "adet": 1415,
+     "link": "https://www.gog.com/en/game/elder_scrolls_iv_oblivion_game_of_the_year_edition_deluxe_the#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Settlers® 3: Ultimate Collection",
+   "gorsel": "https://images.gog-statics.com/4359ca2ce063d4c20fd75747b600101f19bd7ef98195a91ee15fd435d60a59f0.png",
+   "link": "https://www.gog.com/en/game/the_settlers_3_ultimate_collection",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.8,
+     "olcek": 5,
+     "adet": 1269,
+     "link": "https://www.gog.com/en/game/the_settlers_3_ultimate_collection#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Fallout 4: Game of the Year Edition",
+   "gorsel": "https://images.gog-statics.com/8b074a51347f0377d0a60ac241e8c5535d829540fe9c2e7ddf9277e4cc6d53d1.png",
+   "link": "https://www.gog.com/en/game/fallout_4_game_of_the_year_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 1285.59,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 321.39,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Open World",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.0,
+     "olcek": 5,
+     "adet": 1858,
+     "link": "https://www.gog.com/en/game/fallout_4_game_of_the_year_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Settlers® 4: Gold Edition",
+   "gorsel": "https://images.gog-statics.com/ec17bc980b3f67c8318cb8b92807b42381b2061c076ecf12ca10d6b240bc311a.png",
+   "link": "https://www.gog.com/en/game/the_settlers_4_gold_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.8,
+     "olcek": 5,
+     "adet": 806,
+     "link": "https://www.gog.com/en/game/the_settlers_4_gold_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Tomb Raider: Legend",
+   "gorsel": "https://images.gog-statics.com/098594caa6f1353366914f80006c997b7e3ffb0ef99c00824adcd5ccc559cec9.png",
+   "link": "https://www.gog.com/en/game/tomb_raider_legend",
+   "indirim": 86,
+   "normal_fiyat": {
+    "tutar": 160.29,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 22.45,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Platformer",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.0,
+     "olcek": 5,
+     "adet": 407,
+     "link": "https://www.gog.com/en/game/tomb_raider_legend#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "SimCity™ 3000 Unlimited",
+   "gorsel": "https://images.gog-statics.com/d0f66a396223fd25a9f8799d216c93c5b00d9c0b83618cbe2011069a641d461b.png",
+   "link": "https://www.gog.com/en/game/simcity_3000",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 91.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Simulation, Building, Managerial",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 612,
+     "link": "https://www.gog.com/en/game/simcity_3000#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Alpha Protocol",
+   "gorsel": "https://images.gog-statics.com/cb36244ce87f2f7039cff892b54c54a733f2cdbd6404b73ecd8211e067d968d4.png",
+   "link": "https://www.gog.com/en/game/alpha_protocol",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 229.55,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Role-playing, Espionage",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 529,
+     "link": "https://www.gog.com/en/game/alpha_protocol#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Tomb Raider: Underworld",
+   "gorsel": "https://images.gog-statics.com/93ed2f65c201ee3bb0323de19946175bb0c4e4abda5b637574064c89c0cd12af.png",
+   "link": "https://www.gog.com/en/game/tomb_raider_underworld",
+   "indirim": 89,
+   "normal_fiyat": {
+    "tutar": 206.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 22.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Platformer",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.9,
+     "olcek": 5,
+     "adet": 356,
+     "link": "https://www.gog.com/en/game/tomb_raider_underworld#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Tomb Raider GOTY",
+   "gorsel": "https://images.gog-statics.com/74ef44a280dd89f7764b2e31a3356cb7fa90f89a0227038191e2714ccfd3cbdb.png",
+   "link": "https://www.gog.com/en/game/tomb_raider_goty",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 68.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Survival",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 1705,
+     "link": "https://www.gog.com/en/game/tomb_raider_goty#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Elder Scrolls V: Skyrim Special Edition",
+   "gorsel": "https://images.gog-statics.com/7a75d49946cb5ff732f0a889f44dd49fb3bede3ad7212c84b7c34a6d29aeff77.png",
+   "link": "https://www.gog.com/en/game/the_elder_scrolls_v_skyrim_special_edition",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 1836.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 367.35,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Adventure, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 1744,
+     "link": "https://www.gog.com/en/game/the_elder_scrolls_v_skyrim_special_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "BioShock™ 2 Remastered",
+   "gorsel": "https://images.gog-statics.com/21ea45df7a589d7671a774a2748e1a0fed48dcc5b713c199b64638b539ace392.png",
+   "link": "https://www.gog.com/en/game/bioshock_2_remastered",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 91.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, FPP, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.9,
+     "olcek": 5,
+     "adet": 385,
+     "link": "https://www.gog.com/en/game/bioshock_2_remastered#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Baldur's Gate II: Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/865e412024677b4594a91ea7cc3da75077ce8114adc26d5b92cb82c7f9b4509f.png",
+   "link": "https://www.gog.com/en/game/baldurs_gate_2_enhanced_edition",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 481.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 96.35,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.1,
+     "olcek": 5,
+     "adet": 1798,
+     "link": "https://www.gog.com/en/game/baldurs_gate_2_enhanced_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Settlers® 2: 10th Anniversary",
+   "gorsel": "https://images.gog-statics.com/1914e99f5b95875fa0616047ea0857762ef8360d9b55b3ae41ec933778200634.png",
+   "link": "https://www.gog.com/en/game/the_settlers_2_10th_anniversary",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 928,
+     "link": "https://www.gog.com/en/game/the_settlers_2_10th_anniversary#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Nox™",
+   "gorsel": "https://images.gog-statics.com/319f768899cd2190b977fc0b420ccb2169b375e14a43c3d88a4f2d740d1da6e7.png",
+   "link": "https://www.gog.com/en/game/nox",
+   "indirim": 77,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 63.25,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 2458,
+     "link": "https://www.gog.com/en/game/nox#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "BioShock™ Remastered",
+   "gorsel": "https://images.gog-statics.com/d7c53ae24dda92505d853037f2f67c13dba40ab1d05a39ebb6c45ac96dd516e1.png",
+   "link": "https://www.gog.com/en/game/bioshock_remastered",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 183.65,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, FPP, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.8,
+     "olcek": 5,
+     "adet": 645,
+     "link": "https://www.gog.com/en/game/bioshock_remastered#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Sleeping Dogs: Definitive Edition",
+   "gorsel": "https://images.gog-statics.com/809c14faae9bdd30d35f5a8e75b8abc7227b33aebdd06517f56fe400cb5a24e7.png",
+   "link": "https://www.gog.com/en/game/sleeping_dogs_definitive_edition",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 137.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Open World",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 979,
+     "link": "https://www.gog.com/en/game/sleeping_dogs_definitive_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Gothic 2 Gold Edition",
+   "gorsel": "https://images.gog-statics.com/2c818838a314c168ff94d7c03cb108a75dee8a0e265b7a180eb06d636cb3d47f.png",
+   "link": "https://www.gog.com/en/game/gothic_2_gold_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 481.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 120.45,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Adventure, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 3825,
+     "link": "https://www.gog.com/en/game/gothic_2_gold_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Rayman 3: Hoodlum Havoc",
+   "gorsel": "https://images.gog-statics.com/7776ac03bba9015d3141eb5cb0f07ef3acd0abd4c04f3d70d82de074784e77f3.png",
+   "link": "https://www.gog.com/en/game/rayman_3_hoodlum_havoc",
+   "indirim": 77,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 63.25,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Platformer",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.2,
+     "olcek": 5,
+     "adet": 911,
+     "link": "https://www.gog.com/en/game/rayman_3_hoodlum_havoc#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Sid Meier's Alpha Centauri™ Planetary Pack",
+   "gorsel": "https://images.gog-statics.com/799e7f0895267fb3ba028fd57380757704f00744676541acafabdb4b2c924ddf.png",
+   "link": "https://www.gog.com/en/game/sid_meiers_alpha_centauri",
+   "indirim": 83,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 46.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Turn-based, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.8,
+     "olcek": 5,
+     "adet": 5027,
+     "link": "https://www.gog.com/en/game/sid_meiers_alpha_centauri#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Dungeons & Dragons: Enhanced Classics Ultimate Bundle",
+   "gorsel": "https://images.gog-statics.com/29a6faaf5a0dc87223a0f581d547c56bd0ff954cc70c83f85438c6574003dbf5.png",
+   "link": "https://www.gog.com/en/game/dungeons_dragons_enhanced_classics_ultimate_bundle",
+   "indirim": 87,
+   "normal_fiyat": {
+    "tutar": 3921.56,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 509.05,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Real-time, Fantasy",
+   "puanlar": []
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Mad Max",
+   "gorsel": "https://images.gog-statics.com/0c95b9a655f85c2d73032cc90854dd5a88fabcd5cd313d3f64eae157f14f77c9.png",
+   "link": "https://www.gog.com/en/game/mad_max",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 137.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Survival",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 998,
+     "link": "https://www.gog.com/en/game/mad_max#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Baldur's Gate: Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/90ba7463dae94110fd495957a6311648a6e1999bab1a0fcc2d5176b3f46141e8.png",
+   "link": "https://www.gog.com/en/game/baldurs_gate_enhanced_edition",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 481.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 96.35,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Real-time, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.1,
+     "olcek": 5,
+     "adet": 2324,
+     "link": "https://www.gog.com/en/game/baldurs_gate_enhanced_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Songs of Conquest",
+   "gorsel": "https://images.gog-statics.com/10c897b2c5811a437a39e76f7719b4bf9cd4997e2e3e4816c9df2a6d468b8656.png",
+   "link": "https://www.gog.com/en/game/songs_of_conquest",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 908.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 227.25,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Fantasy, Strategy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 844,
+     "link": "https://www.gog.com/en/game/songs_of_conquest#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Grim Dawn",
+   "gorsel": "https://images.gog-statics.com/73b321c80676bbe64152380376ca1693936a28613517aef1714ab308c40e46e8.png",
+   "link": "https://www.gog.com/en/game/grim_dawn",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 573.65,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 86.05,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Fantasy, Role-playing",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 2343,
+     "link": "https://www.gog.com/en/game/grim_dawn#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Tomb Raider: Anniversary",
+   "gorsel": "https://images.gog-statics.com/70db6adcba1b0c8347da80beeae413d56ce27475dbd69d1435e0ee1d0bf52011.png",
+   "link": "https://www.gog.com/en/game/tomb_raider_anniversary",
+   "indirim": 89,
+   "normal_fiyat": {
+    "tutar": 206.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 22.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Platformer",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.0,
+     "olcek": 5,
+     "adet": 460,
+     "link": "https://www.gog.com/en/game/tomb_raider_anniversary#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Fallout",
+   "gorsel": "https://images.gog-statics.com/6fc6210c7392910ddf30d026b5216e67a7dcdb53e07dd9670d028aa4da1244d3.png",
+   "link": "https://www.gog.com/en/game/fallout",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Turn-based, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 1181,
+     "link": "https://www.gog.com/en/game/fallout#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Middle-earth™: The Shadow Bundle",
+   "gorsel": "https://images.gog-statics.com/eac730856660ad259edd942f1facb9063cc542eeef0f0ede436292972752987f.png",
+   "link": "https://www.gog.com/en/game/middleearth_the_shadow_bundle",
+   "indirim": 91,
+   "normal_fiyat": {
+    "tutar": 3673.5,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 344.39,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Fantasy",
+   "puanlar": []
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Alan Wake",
+   "gorsel": "https://images.gog-statics.com/668c29a416dba4a030547179927b8d8abf3bc473fa642c743f05020480598180.png",
+   "link": "https://www.gog.com/en/game/alan_wake",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 688.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 68.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Horror",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.2,
+     "olcek": 5,
+     "adet": 1871,
+     "link": "https://www.gog.com/en/game/alan_wake#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Prince of Persia Bundle",
+   "gorsel": "https://images.gog-statics.com/9dc9d09dfdadcc0ebacb185fd679206b71e66ef86fb2752fccb14c8172c2b5ba.png",
+   "link": "https://www.gog.com/en/game/prince_of_persia_bundle",
+   "indirim": 82,
+   "normal_fiyat": {
+    "tutar": 1835.4,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 330.29,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Fantasy",
+   "puanlar": []
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Stronghold Crusader HD",
+   "gorsel": "https://images.gog-statics.com/1d95dd25478d99ab214ad695e18f860ddd2a958a2a8be80e0b2a2dc746351e23.png",
+   "link": "https://www.gog.com/en/game/stronghold_crusader",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 265.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 53.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Historical, Building",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 1613,
+     "link": "https://www.gog.com/en/game/stronghold_crusader#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Day of the Tentacle Remastered",
+   "gorsel": "https://images.gog-statics.com/43a2a0623cd34a36b85b6c17ade499bfdd69481324c41dda0444ef8e46652b49.png",
+   "link": "https://www.gog.com/en/game/day_of_the_tentacle_remastered",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 688.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 172.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Sci-fi, Adventure, Point-and-click",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.6,
+     "olcek": 5,
+     "adet": 965,
+     "link": "https://www.gog.com/en/game/day_of_the_tentacle_remastered#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Divinity 2: Developer's Cut",
+   "gorsel": "https://images.gog-statics.com/9002921c8dbe2d727793f78e2f483a953c252b87ace018f0ae44f508f8b50c10.png",
+   "link": "https://www.gog.com/en/game/divinity_2_developers_cut",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 527.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 52.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, TPP, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.1,
+     "olcek": 5,
+     "adet": 1005,
+     "link": "https://www.gog.com/en/game/divinity_2_developers_cut#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Far Cry® 2: Fortune's Edition",
+   "gorsel": "https://images.gog-statics.com/c6c61caa45125a5dc7916436004f5146999e52bf078aceb16ed0a07b0ecef33a.png",
+   "link": "https://www.gog.com/en/game/far_cry_2_fortunes_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, Action, Modern",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.6,
+     "olcek": 5,
+     "adet": 1212,
+     "link": "https://www.gog.com/en/game/far_cry_2_fortunes_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Total War: MEDIEVAL II – Definitive Edition",
+   "gorsel": "https://images.gog-statics.com/e71ef1a35f429ecbf99caf72f06f9c9f982052fb7de0ddbc5d341c07217acc58.png",
+   "link": "https://www.gog.com/en/game/total_war_medieval_ii_definitive_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 688.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 172.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Action, Historical",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.7,
+     "olcek": 5,
+     "adet": 154,
+     "link": "https://www.gog.com/en/game/total_war_medieval_ii_definitive_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "POSTAL 2",
+   "gorsel": "https://images.gog-statics.com/d852a13d79875678614aee8b5f534cd391eafcc51d443053d42b8210f1cb1d2a.png",
+   "link": "https://www.gog.com/en/game/postal_2",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 265.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 26.59,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, Action, Modern",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.2,
+     "olcek": 5,
+     "adet": 3196,
+     "link": "https://www.gog.com/en/game/postal_2#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "DOOM (2016)",
+   "gorsel": "https://images.gog-statics.com/82a7cd303997644e10450fad1be3a3666f5cb0cfbc1fa44b38b429e607e64426.png",
+   "link": "https://www.gog.com/en/game/doom_2016",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 550.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 110.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, FPP, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 1333,
+     "link": "https://www.gog.com/en/game/doom_2016#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Total Overdose: A Gunslinger's Tale in Mexico",
+   "gorsel": "https://images.gog-statics.com/85b9493a7f6f533468b25d171716b9f2e0b8c9dffd53ca2b11aedc70a6bb5dfd.png",
+   "link": "https://www.gog.com/en/game/total_overdose_a_gunslingers_tale_in_mexico",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 54.99,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, TPP, Modern",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 608,
+     "link": "https://www.gog.com/en/game/total_overdose_a_gunslingers_tale_in_mexico#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Hitman: Codename 47",
+   "gorsel": "https://images.gog-statics.com/e2f458e5d9f469a604aeb9438df998f74f78bc39c38b77b4c6f05e463ce800d8.png",
+   "link": "https://www.gog.com/en/game/hitman_codename_47",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 206.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 20.59,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Simulation, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.9,
+     "olcek": 5,
+     "adet": 733,
+     "link": "https://www.gog.com/en/game/hitman_codename_47#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Fallout Franchise Bundle",
+   "gorsel": "https://images.gog-statics.com/07051ce69a3aab73f9ade7ea1cb53237d75517e65398052711588ebf67be2aeb.png",
+   "link": "https://www.gog.com/en/game/fallout_franchise_bundle",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 4498.44,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 899.65,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Turn-based, Sci-fi",
+   "puanlar": []
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Batman™: Arkham Bundle",
+   "gorsel": "https://images.gog-statics.com/8480718b9eda57e44a6193fb92954b9195b8b7032458a96fb6a42f183ab089ee.png",
+   "link": "https://www.gog.com/en/game/batman_arkham_bundle",
+   "indirim": 86,
+   "normal_fiyat": {
+    "tutar": 5509.35,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 757.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Stealth",
+   "puanlar": []
+  },
+  {
+   "magaza": "gog",
+   "baslik": "The Saboteur™",
+   "gorsel": "https://images.gog-statics.com/9a75d59eaa74cc18c107944890a824fdac9decc652c126b1de6a0f427b311bb0.png",
+   "link": "https://www.gog.com/en/game/saboteur",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 91.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, TPP, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 1183,
+     "link": "https://www.gog.com/en/game/saboteur#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Assassin's Creed®: Director's Cut",
+   "gorsel": "https://images.gog-statics.com/792fd887d9b8b773c6ee33d60626f39d4b82440374f733e53cbc6e36e4eb2609.png",
+   "link": "https://www.gog.com/en/game/assassins_creed_directors_cut",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 229.55,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Historical",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.7,
+     "olcek": 5,
+     "adet": 1604,
+     "link": "https://www.gog.com/en/game/assassins_creed_directors_cut#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "I.G.I. 2: Covert Strike",
+   "gorsel": "https://images.gog-statics.com/39ee4e983d71b4e4ffdda66b2469009799da02cacd6e6017c4dc11fedd667c38.png",
+   "link": "https://www.gog.com/en/game/i_g_i_2_covert_strike",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Shooter, FPP, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.6,
+     "olcek": 5,
+     "adet": 533,
+     "link": "https://www.gog.com/en/game/i_g_i_2_covert_strike#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Hitman 2: Silent Assassin",
+   "gorsel": "https://images.gog-statics.com/a2b90a3c1e0ebc0d294d862ee9992fd9b48f74e3adde6453b76145c7ca413776.png",
+   "link": "https://www.gog.com/en/game/hitman_2_silent_assassin",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 229.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 22.89,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Simulation, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.1,
+     "olcek": 5,
+     "adet": 659,
+     "link": "https://www.gog.com/en/game/hitman_2_silent_assassin#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Fallout 2",
+   "gorsel": "https://images.gog-statics.com/35d3d17c64d03d60395fe5e891a72e8d430e24190a8a187ac8aab31efe56b9ea.png",
+   "link": "https://www.gog.com/en/game/fallout_2",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Turn-based, Sci-fi",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 1231,
+     "link": "https://www.gog.com/en/game/fallout_2#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Tomb Raider I-VI Remastered",
+   "gorsel": "https://images.gog-statics.com/5a043dc56451a0a49bd5e08ffd674487cc41b07997a35801241c76e59690e12b.png",
+   "link": "https://www.gog.com/en/game/tomb_raider_ivi_remastered",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 1252.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 187.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Exploration",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.9,
+     "olcek": 5,
+     "adet": 29,
+     "link": "https://www.gog.com/en/game/tomb_raider_ivi_remastered#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Pathfinder: Wrath of the Righteous - Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/e4ea7ae6a264902aaf5d48548dffbe19939fb370decb3f9dff7ce46dc86ff876.png",
+   "link": "https://www.gog.com/en/game/pathfinder_wrath_of_the_righteous",
+   "indirim": 80,
+   "normal_fiyat": {
+    "tutar": 505.25,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 101.05,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Adventure, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.4,
+     "olcek": 5,
+     "adet": 781,
+     "link": "https://www.gog.com/en/game/pathfinder_wrath_of_the_righteous#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Divinity: Original Sin - Enhanced Edition",
+   "gorsel": "https://images.gog-statics.com/848d214df130e1606052c2e1fda7f13199da21bf805544843ad0ff2bdfae146c.png",
+   "link": "https://www.gog.com/en/game/divinity_original_sin_enhanced_edition",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 1055.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 158.39,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Turn-based, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.2,
+     "olcek": 5,
+     "adet": 1561,
+     "link": "https://www.gog.com/en/game/divinity_original_sin_enhanced_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "World in Conflict: Complete Edition",
+   "gorsel": "https://images.gog-statics.com/4829015ac0659f0ccd6ab212ed0fead101db794af571a093a33d73a11f870209.png",
+   "link": "https://www.gog.com/en/game/world_in_conflict_complete_edition",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 458.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 114.69,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Real-time, Modern",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 1161,
+     "link": "https://www.gog.com/en/game/world_in_conflict_complete_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Hitman: Blood Money",
+   "gorsel": "https://images.gog-statics.com/cec1348b3067dec876242af1a972eedc6e7dad695b724a130914ec85a68ec8b7.png",
+   "link": "https://www.gog.com/en/game/hitman_blood_money",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 265.95,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 26.59,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, TPP, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 512,
+     "link": "https://www.gog.com/en/game/hitman_blood_money#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Divine Divinity",
+   "gorsel": "https://images.gog-statics.com/370d03749313745491bc54aeaf84fbd5537cc0077309dfd11fb90231246fa3d1.png",
+   "link": "https://www.gog.com/en/game/divine_divinity",
+   "indirim": 85,
+   "normal_fiyat": {
+    "tutar": 164.89,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 24.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Action, Fantasy",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 3113,
+     "link": "https://www.gog.com/en/game/divine_divinity#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Rayman® Forever",
+   "gorsel": "https://images.gog-statics.com/da28dfea86e08ae4c02ce73a6317b37833661c079898f02826b7475bbb685921.png",
+   "link": "https://www.gog.com/en/game/rayman_forever",
+   "indirim": 75,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 68.75,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, Adventure, Platformer",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.3,
+     "olcek": 5,
+     "adet": 1081,
+     "link": "https://www.gog.com/en/game/rayman_forever#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Sid Meier's Colonization",
+   "gorsel": "https://images.gog-statics.com/1833a4832ae03cdc2e0fe9b0d0c5e6ee626a1402324fb00476fee4a1781b91c0.png",
+   "link": "https://www.gog.com/en/game/sid_meiers_colonization",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 275.09,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 27.49,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Strategy, Turn-based, Managerial",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.5,
+     "olcek": 5,
+     "adet": 1170,
+     "link": "https://www.gog.com/en/game/sid_meiers_colonization#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Outward Definitive Edition",
+   "gorsel": "https://images.gog-statics.com/7c4cd2e23abe549391b2a009eba3bc45c6096cb7c46a9d297c1054da64f2acb1.png",
+   "link": "https://www.gog.com/en/game/outward_definitive_edition",
+   "indirim": 95,
+   "normal_fiyat": {
+    "tutar": 1377.45,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 68.85,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Role-playing, Fantasy, Survival",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 3.7,
+     "olcek": 5,
+     "adet": 292,
+     "link": "https://www.gog.com/en/game/outward_definitive_edition#reviews"
+    }
+   ]
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Hitman: Absolution",
+   "gorsel": "https://images.gog-statics.com/6f11f7a9ddfa5aca0cdbdeaaa4200e691f2560432d6e9ab555007d0125ac8e77.png",
+   "link": "https://www.gog.com/en/game/hitman_absolution",
+   "indirim": 90,
+   "normal_fiyat": {
+    "tutar": 481.79,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 48.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "turler": "Action, TPP, Stealth",
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.2,
+     "olcek": 5,
+     "adet": 1108,
+     "link": "https://www.gog.com/en/game/hitman_absolution#reviews"
+    }
+   ]
+  }
+ ],
+ "son_kontrol": "2026-12-26T19:22:32Z",
+ "kur": {
+  "USD_TRY": 51.5492,
+  "tarih": "25.12.2026",
+  "kaynak": "TCMB döviz satış kuru"
+ },
+ "dogrulandi": [
+  {
+   "magaza": "epic",
+   "baslik": "UNBEATABLE",
+   "aciklama": "UNBEATABLE, müziğin yasadışı olduğu ve suç işlediğiniz bir ritim macerasıdır. Beat ve grubunun koşudaki hikayesini, arcade-flawless ritim oyunu ile güçlendirilmiş büyük duygularla dolu bir anlatı deneyiminde izleyin.",
+   "aciklama_dil": "tr",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/d87816d1c9bf4a348d604fe9e0eadf4e/unbeatable-1cwd2.jpg",
+   "link": "https://store.epicgames.com/tr/p/unbeatable-e0ea49",
+   "tur": "Oyun",
+   "baslangic": "2026-12-26T16:00:00Z",
+   "bitis": "2026-12-27T16:00:00Z",
+   "dogrulama": "Epic Games Store'un resmi ücretsiz oyun servisi",
+   "normal_fiyat": {
+    "tutar": 27.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "TRY",
+    "kaynak": "Epic Games Store",
+    "yaklasik": false
+   },
+   "steam_karsiligi": {
+    "appid": 2240620,
+    "ad": "UNBEATABLE",
+    "link": "https://store.steampowered.com/app/2240620/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 93,
+     "adet": 8073,
+     "link": "https://store.steampowered.com/app/2240620/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "detay": {
+    "uzun_aciklama": "Bir fikri açıklarken, fikir temelde değişir. UNBEATABLE, sahnede (tam anlamıyla) yok ederken sahnede yok ettiğiniz anime-suiced ritim macerasıdır. Ritm oynanışı sırasında, sadece iki düğme gerekir: yukarı bir düğme ve aşağı bir düğme. Anlaması kolay! Karmaşık kısım bunu yapıyor. Kendini yok etmemeye çalış. Oyunun yarısı etrafta dolaşmak ve işleri kendi hızınıza taşımaktır. Diğer yarısı da bizimkilere ayak uydurmaya çalışıyor. Pembe saçlı kız Beat, ve o sensin ve endişelenmen gereken çok şey var. Polisler her yerde ve hissettikleri için sana kızgınlar...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "D-CELL GAMES",
+    "yayinci": "Playstack",
+    "cikis": "9 Ara 2025",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_d58ef74e7145e0e27467d3623bf0383e070a00be.600x338.jpg?t=1795793628",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_2f40f20342ee6e0eb21ae04d1ca13ed383b74376.600x338.jpg?t=1795793628",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_6151f4f1d8c8a80cf4e98f7381b775f3e405fb3b.600x338.jpg?t=1795793628",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_4478a525e9e4b5f5a00322e09b7e92c5138922a5.600x338.jpg?t=1795793628",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_b35128f66cda1fee8bee0576df34b2915c77077c.600x338.jpg?t=1795793628",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2240620/ss_dafb550c7e71f44c1372bd2fe660a99d2490ceaa.600x338.jpg?t=1795793628"
+    ],
+    "kaynak": "Steam sürümüne göre",
+    "uzun_aciklama_orijinal": "You know, when you explain an idea, the idea fundamentally changes. UNBEATABLE is an anime-juiced rhythm adventure where you (figuratively) destroy on stage while you (literally) destroy on stage. During rhythm gameplay, you only need two buttons: a button for up and a button for down. Simple to understand! The complicated part is doing it. Try not to get destroyed yourself. Half the game is walking around and taking things at your own pace. The other half is trying to keep up with ours. The pink-haired girl is Beat, and she is you, and you have a lot of things to worry about. The cops are everywhere, and they are mad at you for what feels…",
+    "uzun_aciklama_makine": true
+   },
+   "gamerpower": "https://www.gamerpower.com/unbeatable-epic-games-giveaway",
+   "aciklama_orijinal": "UNBEATABLE is a rhythm adventure where music is illegal and you do crimes. Follow the story of Beat and her band on the run, in a narrative experience full of big emotions powered by arcade-flawless rhythm gameplay.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "gog",
+   "baslik": "Memoria",
+   "aciklama": "İki hikaye, iki ana karakter, bir destansı deneyim: Memoria'ta oyuncular farklı zaman dilimleri boyunca seyahat ederken, iki farklı kahramanı takip ediyorlar: bir savaş kahramanı olmak isteyen güneyli bir prenses olan Sadja ve bir savaş kahramanı kaldırmak isteyen bir kuş yakalayıcısı olan Geron.",
+   "turler": "Adventure, Indie, Fantasy",
+   "tur": "Oyun",
+   "gorsel": "https://images.gog-statics.com/8cd8ee0340dc6ef06126ad97dadeb91206fde33fadc1371f26fe917c1e76d3e3.png",
+   "link": "https://www.gog.com/en/game/memoria",
+   "talep_notu": "GOG ana sayfasındaki hediye kutusundan alınır.",
+   "aciklama_dil": "tr",
+   "diller": {
+    "turkce": false,
+    "seslendirme": null,
+    "kaynak": "GOG"
+   },
+   "puanlar": [
+    {
+     "kaynak": "GOG kullanıcıları",
+     "puan": 4.4,
+     "olcek": 5,
+     "adet": 462,
+     "link": "https://www.gog.com/en/game/memoria#reviews"
+    }
+   ],
+   "detay": {
+    "uzun_aciklama": "İki hikaye, iki ana karakter, bir destansı deneyim: Memoria'ta oyuncular farklı zaman dilimleri boyunca seyahat ederken, iki farklı kahramanı takip ediyorlar: Savaş kahramanı olmak isteyen güneyli bir prenses olan Sadja ve kız arkadaşından bir lanet kaldırmak isteyen bir kuş yakalayıcısı olan Geron. Oyun, benzersiz sihir becerileri ile nokta ve tıklama oynanışını birleştirir. Güneyli bir prenses olan Sadja, tarihteki en büyük kahraman olmak için durdurulamaz bir arzuya sahiptir - Aventuria'nın gördüğü en büyük savaşa katılarak ve başarılı olarak: Yaşanamaz bir çölün ortasında savaşan Mages savaşı. Kuş yakalayıcısı Geron, Büyük Dünya Savaşı'ndan neredeyse 450 yıl sonra yaşıyor.",
+    "uzun_aciklama_dil": "tr",
+    "cikis": "30 Ağu 2013",
+    "platformlar": [
+     "Windows",
+     "macOS"
+    ],
+    "ekran_goruntuleri": [
+     "https://images-3.gog-statics.com/784f7fa5141e6530cbbd7f7d6cf009b092e8c25d88800cf7a9cb8ce2105b9fce_ggvgm.jpg",
+     "https://images-4.gog-statics.com/c17edc4d9e80dfc8f0f38c09603aee7739769d1b726180f2141ba2ffd3d629df_ggvgm.jpg",
+     "https://images-4.gog-statics.com/38d798deea2bf35a16f7eac06931578b64580104b9a4ddb18f046561b0ec65d0_ggvgm.jpg",
+     "https://images-1.gog-statics.com/f9a4eea1899a1110b8f260658e3099b307e3bc59c22d2f67251041d2051929d1_ggvgm.jpg",
+     "https://images-1.gog-statics.com/e60f5f97752ebc23c5b3585217e326057aed1102fe6a8bf4a5e2e301a66166e2_ggvgm.jpg",
+     "https://images-1.gog-statics.com/8df14a579c65bc986b537b8158d77c3da0ae58527040e1ff7d51380334dbca69_ggvgm.jpg"
+    ],
+    "kaynak": "GOG",
+    "gelistirici": "Daedalic Entertainment",
+    "yayinci": "Daedalic Entertainment",
+    "uzun_aciklama_orijinal": "Two stories, two main characters, one epic experience: in Memoria, players travel through different time periods, while following two distinct protagonists: Sadja, a southern princess who wants to be a war hero, and Geron, a bird catcher who wants to lift a curse from his girlfriend. The game combines point & click gameplay with unique magic skills. Sadja, a Southern princess, has an unstoppable desire to become the greatest hero in history – by joining and succeeding in the biggest war Aventuria has ever seen: The war of the Mages, fought in the middle of an uninhabitable desert. Bird catcher Geron lives almost 450 years after the Great…",
+    "uzun_aciklama_makine": true
+   },
+   "normal_fiyat": {
+    "tutar": 918.15,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "TRY",
+    "kaynak": "GOG hediye bölümü",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-28T14:00:59Z",
+   "dogrulama": "GOG ana sayfasındaki resmi hediye (giveaway) bölümü",
+   "gamerpower": "https://www.gamerpower.com/memoria-gog-giveaway",
+   "baslangic": "2026-12-25T09:38:18Z",
+   "aciklama_orijinal": "Two stories, two main characters, one epic experience: in Memoria, players travel through different time periods, while following two distinct protagonists: Sadja, a southern princess who wants to be a war hero, and Geron, a bird catcher who wants to lift a…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam"
+   },
+   "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "Avatar Sonam'ın bir öğrencisi olan Tagah, hava bükücülüğü ile eski bir dönemi çağrıştırıyor. Güçlü, uzun zamandır unutulmuş teknikleri kullanan Tagah, göklere komuta eden ve çevik ve hassas bir bükme stili ile yere hakim olan sağlam bir güç merkezidir. İçerir: Oynanabilir bir karakter olarak Tagah Tagah A benzersiz HUD için renk varyantları",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Gameplay Group International",
+    "yayinci": "Paramount Games",
+    "cikis": "21 Ara 2026",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/1d112588a164e8d276c715d26eb483dcd5fc1f97/ss_1d112588a164e8d276c715d26eb483dcd5fc1f97.600x338.jpg?t=1797908661",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/5b4df401b8f9bbb1d93c81fd9479465934519718/ss_5b4df401b8f9bbb1d93c81fd9479465934519718.600x338.jpg?t=1797908661",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/700c98a69ddc87a06c20b05311fd462aac9a7a6b/ss_700c98a69ddc87a06c20b05311fd462aac9a7a6b.600x338.jpg?t=1797908661",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/8288c52259dd4bbab55d3e9690cf253f4dd127ae/ss_8288c52259dd4bbab55d3e9690cf253f4dd127ae.600x338.jpg?t=1797908661",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/780d0d2f8296aa6d407f9ae2d0a2d4c716644581/ss_780d0d2f8296aa6d407f9ae2d0a2d4c716644581.600x338.jpg?t=1797908661",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/32c0a3b83bf0f024bd6b0c13bc64ed7d0ecb458c/ss_32c0a3b83bf0f024bd6b0c13bc64ed7d0ecb458c.600x338.jpg?t=1797908661"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style. Includes: Tagah as a playable character Color variants for Tagah A unique HUD",
+    "uzun_aciklama_makine": true
+   },
+   "aciklama": "Avatar Sonam'ın bir öğrencisi olan Tagah, hava bükücülüğü ile eski bir dönemi çağrıştırıyor. Güçlü, uzun zamandır unutulmuş teknikleri kullanan Tagah, göklere komuta eden ve çevik ve hassas bir bükme stili ile yere hakim olan sağlam bir güç merkezidir.",
+   "aciklama_dil": "tr",
+   "turler": "Aksiyon",
+   "tur": "Eklenti",
+   "ana_oyun": "Avatar Legends: The Fighting Game",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/347e3ee36dd381a82a52a7e00eadc27d3462d88e/header.jpg?t=1797908661",
+   "link": "https://store.steampowered.com/app/5557680/",
+   "normal_fiyat": {
+    "tutar": 3.75,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-28T17:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)",
+   "aciklama_orijinal": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "NIGHTBELL",
+   "aciklama": "Nightbell, annesiyle evde kalan bir çocuğun gözünden anlatılan birinci şahıs Noel Arifesi korku filmidir. Zili olan bir cadı hakkında bir masaldan sonra, aynı tanıdık çınlamaya uyanır, annesinin kayıp olduğunu keşfeder ve yüz yüze gelir.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, atmospheric, christmas",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI0OTMzODg3LnBuZw==/315x250%23c/iJbE6Y.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDkzNDAwMC5wbmc=/347x500/XO0XpF.png",
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDkzNDAwMy5wbmc=/347x500/Q8r%2FEs.png",
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDkzNDAwNC5wbmc=/347x500/sv0LkM.png",
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDkzNDAwNS5wbmc=/347x500/RjcGfk.png",
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDk0MDAyOS5wbmc=/347x500/edT7zF.png",
+     "https://img.itch.zone/aW1hZ2UvNDE4MzQzNC8yNDkzNDAwMi5wbmc=/347x500/xkR8bn.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "TrueGamesStudio",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Nightbell, rahat bir evin güvenli bir yer olmayı bıraktığı bir Noel arifesini anlatan atmosferik bir korku oyunudur. Tatilin arifesinde, genç bir çocuk annesiyle evde kalır: süslenmiş bir ağaç, şenlikli bir masa, bir mucize beklentisi. Ancak geceleri ev değişir, sesler ve gölgeler yabancılaşır ve çocuğun yapması gereken tek bir şey kalır - gerçekte ne olduğunu ve etrafındaki her şeyin neden yanlış hissettiğini anlamaya çalışın. Oyuncu dönüştürülmüş evde dolaşacak, bir zilin çanını takip edecek, bilinmeyen bir tehditten saklanacak ve dağınık ipuçlarını bir araya getirmeye çalışacaktır. Sabah olunca, her şey basit bir korku rüyası gibi görünür.",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "TrueGames",
+    "cikis": "10 Oca 2026",
+    "uzun_aciklama_orijinal": "Nightbell is an atmospheric horror game about a Christmas Eve when a cozy home stops being a safe place. On the eve of the holiday, a young boy stays home with his mother: a decorated tree, a festive table, the anticipation of a miracle. But at night, the house changes, sounds and shadows become unfamiliar, and the boy has only one thing left to do — figure out what is really happening and why everything around feels wrong. The player will wander through the transformed house, follow the chime of a bell, hide from an unknown threat, and try to piece together scattered clues. By morning, everything looks like a simple dream of a frightened…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://truegamesstudio.itch.io/nightbell",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-31T14:57:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 4216630,
+    "ad": "NIGHTBELL",
+    "link": "https://store.steampowered.com/app/4216630/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çoğunlukla Olumlu",
+     "yuzde": 73,
+     "adet": 89,
+     "link": "https://store.steampowered.com/app/4216630/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/nightbell-itch-io-giveaway",
+   "baslangic": "2026-12-23T15:49:40Z",
+   "aciklama_orijinal": "Nightbell is a first-person Christmas Eve horror told through the eyes of a boy who stayed home with his mother. After a bedtime story about a witch with a bell, he wakes up to that same familiar chime, discovers his mother is missing, and comes face to face…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "DIRE ECHO",
+   "aciklama": "Dire Echo, oyuncuları terk edilmiş derin uzayın ürkütücü ve baskıcı atmosferine sokan psikolojik bir korku yürüyüş simülatörüdür.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, atmospheric, creepy",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI3NzExNzE0LnBuZw==/315x250%23c/Zzt6vC.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDY1MDM5Ni8yNzcxMTczNC5wbmc=/347x500/ivwGbV.png",
+     "https://img.itch.zone/aW1hZ2UvNDY1MDM5Ni8yNzcxMTc4Ny5qcGc=/347x500/bMgYxD.jpg",
+     "https://img.itch.zone/aW1hZ2UvNDY1MDM5Ni8yNzcxMTc5OC5qcGc=/347x500/U54Zrw.jpg",
+     "https://img.itch.zone/aW1hZ2UvNDY1MDM5Ni8yNzcxMTc5Ny5qcGc=/347x500/Iqsck%2F.jpg",
+     "https://img.itch.zone/aW1hZ2UvNDY1MDM5Ni8yNzcxMTgyOC5qcGc=/347x500/VM2iYQ.jpg"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "TrueGamesStudio",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Yakın gelecekte, insanlık sürekli olarak uzayın derinliklerine doğru genişliyor. Rutin ama önemli bir görevde olan bir astronotsunuz: uzak bir istasyona belirlenmiş bir rotayı takip edin ve teknik verileri teslim edin. Yol boyunca, komut ek bir istekle sizinle iletişime geçer - son zamanlarda sessizleşen \"Echo-7\" araştırma gemisinden belgeleri alın. Sessizlik, iletişimi bozan yeni bir jeomanyetik fırtınaya atfedilir. Echo-7'ye yaklaşırken, mürettebatla iletişim kurmaya çalışırsınız - ancak yanıt yok. Gemi dışarıdan işlevsel görünüyor. İçerde - hiçbir şey. Karşılama partisi yok, yaşam belirtisi yok. Sadece boş koridorlar...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "TrueGames",
+    "cikis": "5 Haz 2026",
+    "uzun_aciklama_orijinal": "In the near future, humanity is steadily expanding into the depths of space. You are an astronaut on a routine but important mission: follow a designated route to a remote station and deliver technical data. Along the way, command contacts you with an additional request — retrieve documents from the research vessel \"Echo-7\" , which recently went silent. The silence is attributed to a recent geomagnetic storm disrupting communications. As you approach Echo-7, you attempt to contact the crew — but there’s no response. The ship appears functional from the outside. Inside — nothing. No welcoming party, no signs of life. Just empty corridors…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://truegamesstudio.itch.io/dire-echo",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-31T14:57:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 3743180,
+    "ad": "Dire Echo",
+    "link": "https://store.steampowered.com/app/3743180/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Karışık",
+     "yuzde": 67,
+     "adet": 70,
+     "link": "https://store.steampowered.com/app/3743180/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": true,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/dire-echo-itchio-giveaway",
+   "baslangic": "2026-12-23T14:53:19Z",
+   "aciklama_orijinal": "Dire Echo is a psychological horror walking simulator that immerses players in the eerie and oppressive atmosphere of abandoned deep space.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Rulebound",
+   "aciklama": "Rulebound, hayatta kalmanın bölünmüş dikkate bağlı olduğu gerçeküstü bir korku artırıcı oyundur. Void'de kapana kısılmış, eski bir CRT TV'de garip bir disk birleştirme oyunu oynayın. Diskleri zıplatın ve birleştirin, yükseltmeleri satın alın ve 3 Golden Discs'i şekillendirin, aynı zamanda...",
+   "aciklama_dil": "tr",
+   "turler": "3d, analog-horror, clicker",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzMyNzE3MTM0LnBuZw==/315x250%23c/3S9RMi.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjUxNS5wbmc=/347x500/quvV7u.png",
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjY0OS5wbmc=/347x500/8v4dMk.png",
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjY2NC5wbmc=/347x500/QlQ7Z2.png",
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjUxNC5wbmc=/347x500/Y5w4MU.png",
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjY0Mi5wbmc=/347x500/Uf2iqN.png",
+     "https://img.itch.zone/aW1hZ2UvNTQyOTg3MS8zMjcxNjY3Ny5wbmc=/347x500/BtkSHC.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "garage monke",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Gerçeklik ve Boşluk arasında sıkışmış, tek kaçışınız eski bir CRT TV'de garip bir disk birleştirme oyunu. 3 Altın Disk oluşturmak için diskleri zıplatın ve yükseltmeleri istifleyin. Garip varlıklar izliyor ve kuralları çiğnemek bir ölüm cezası. Watch'em Bounce: Her sınır vuruşu puan kazanır; her köşe vuruşu büyük ikramiyeleri tetikler. Birleştirme & Çarpma: Daha yüksek katmanların ve büyük puan çarpanlarının kilidini açmak için 3 diski birleştirin. Oyunu Kır: Gizli hile kodlarını çalıştır, kalıcı yükseltmeler satın al ve puanlarını milyarlara itmek için hızlı ileri çubuğunu doldur. Odaklanmış Kal: Boşluk yavaş yavaş sizi istila ederken ince değişiklikleri izlerken diskleri yönetin...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Garage Monke",
+    "cikis": "10 Kas 2026",
+    "uzun_aciklama_orijinal": "Trapped between reality and the Void, your only escape is a strange disc-merging game on an old CRT TV. Bounce discs and stack upgrades to forge 3 Golden Discs. Strange entities are watching, and breaking the rules is a death sentence. Watch’em Bounce: Every border hit earns points; every corner hit triggers massive bonuses. Merge & Multiply: Merge 3 discs to unlock higher tiers and massive score multipliers. Break the Game: Execute secret cheat codes, buy permanent upgrades, and fill your fast-forward bar to push your points into the billions. Stay Focused: Manage the discs while watching for subtle changes as the Void slowly invades your…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://garagemonke.itch.io/rulebound",
+   "normal_fiyat": {
+    "tutar": 1.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2026-12-31T17:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 5057050,
+    "ad": "Rulebound",
+    "link": "https://store.steampowered.com/app/5057050/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/rulebound-itch-io-giveaway",
+   "baslangic": "2026-11-27T18:10:28Z",
+   "aciklama_orijinal": "Rulebound is a surreal horror incremental game where survival depends on split attention. Trapped in the Void, play a strange disc-merging game on an old CRT TV. Bounce and merge discs, buy upgrades, and forge 3 Golden Discs while watching for entities in the…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Hotdog Killer [Full Game]",
+   "aciklama": "Hotdog Killer kulağa geldiği kadar aptaldır. Yığına eklemek için biraz tuhaf bir indie.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, cooking, crime",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI4NDU5MzMxLmpwZw==/315x250%23c/o1yq%2BW.jpg",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODA5OTkwMy5naWY=/original/WWJGqz.gif",
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODA5OTgwNy5naWY=/original/fiwibo.gif",
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODA5OTk5My5naWY=/original/C5GkZb.gif",
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODA5OTU5OC5naWY=/original/2KKBIL.gif",
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODA5OTcxMS5naWY=/original/UkppDU.gif",
+     "https://img.itch.zone/aW1hZ2UvNDcxMjk1Ni8yODEwMDA0Mi5wbmc=/347x500/kiRmfZ.png"
+    ],
+    "platformlar": [],
+    "gelistirici": "imranaziz",
+    "kaynak": "itch.io"
+   },
+   "link": "https://imranaziz.itch.io/hotdogkiller",
+   "normal_fiyat": {
+    "tutar": 3.5,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-01T19:52:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "gamerpower": "https://www.gamerpower.com/hotdog-killer-itch-io-giveaway",
+   "baslangic": "2026-12-25T09:37:18Z",
+   "aciklama_orijinal": "Hotdog Killer is exactly as silly as it sounds. A weird little indie to add to the pile.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Liminal Lane",
+   "aciklama": "Liminal Lane'a hoş geldiniz. Kısa, tek kişilik, birinci şahıs, atmosferik yürüme simülatörü. Liminal Uzayları keşfetmek için nostaljik, gerçeküstü bir deneyim. Liminal Lane'ın sırlarını ortaya çıkarın ve Lucid Dreams ve Haunting Nightmares'tan kaçının.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, atmospheric, backroms",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzIwNTkyMzIzLmdpZg==/original/XUEB7j.gif",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjY5NC5wbmc=/347x500/V1t7Xi.png",
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjY5Ni5wbmc=/347x500/xtdO3K.png",
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjcwNy5wbmc=/347x500/%2B6Zzvk.png",
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjcwMi5wbmc=/347x500/JsRZoe.png",
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjY5NS5wbmc=/347x500/JJ7OM2.png",
+     "https://img.itch.zone/aW1hZ2UvMzQwNTQ5NS8yMDMyNjcwMC5wbmc=/347x500/H3re0s.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "Ravenhome",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Liminal Lane Liminal Lane'a hoş geldiniz, kısa, tek kişilik, birinci şahıs, atmosferik yürüyüş simülatörüdür. Liminal Uzayları keşfetmek için nostaljik, gerçeküstü bir deneyim. Liminal Lane'ın sırlarını ortaya çıkarın ve Lucid Dreams ve Haunting Nightmares'tan kaçının. Oyun, bazı bulmacalar ve kaçış alanları ile birçok farklı doğrusal ve benzersiz Liminal seviyeye sahiptir. Her biri benzersiz ortamlara, atmosferlere, bulmacalara ve karakterlere sahip 10 seviyeyi keşfedin. Çocukluk Nostaljisi, Genç Yıllar, Ofis Grind, Aile Tatilleri ve yalnız olma temalarını keşfedin. Her seviye ya hafıza şeridinden aşağı bir yolculuk ya da deliliğe düşmektir. Relax Film izle ve...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Ravenhome Studios",
+    "cikis": "20 Mar 2025",
+    "uzun_aciklama_orijinal": "Welcome to Liminal Lane Liminal Lane is a short, single player, first person, atmospheric walking simulator. A nostalgic, surreal experience exploring Liminal Spaces. Uncover the secrets of Liminal Lane and escape the Lucid Dreams and Haunting Nightmares. The Game features many different linear and unique Liminal levels with some puzzles and escape areas. Explore 10 levels , each with unique environments, atmospheres, puzzles and characters. Explore themes of Childhood Nostalgia, Teenage Years, The Office Grind, Family Holidays and being alone. Each level is either a trip down memory lane or a fall into madness. Relax Watch Movies and…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://ravenhome.itch.io/liminal-lane",
+   "normal_fiyat": {
+    "tutar": 1.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-01T21:14:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 3542420,
+    "ad": "Liminal Lane",
+    "link": "https://store.steampowered.com/app/3542420/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çoğunlukla Olumlu",
+     "yuzde": 76,
+     "adet": 84,
+     "link": "https://store.steampowered.com/app/3542420/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/liminal-lane-itch-io-giveaway",
+   "baslangic": "2026-12-23T14:20:40Z",
+   "aciklama_orijinal": "Welcome to Liminal Lane. A short, single player, first person, atmospheric walking simulator. A nostalgic, surreal experience exploring Liminal Spaces. Uncover the secrets of Liminal Lane and escape the Lucid Dreams and Haunting Nightmares.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Liminal Space Holiday",
+   "aciklama": "Hayattan bir mola verin ve bir Liminal Space Holiday'ın tadını çıkarın. Güzel Atmosferik Nostaljik Mekanlar ve Sanat Eserleriyle Dolu Rahatlatıcı Bir Liminal Uzay Macerası.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, artgame, atmospheric",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI4OTM0MjM4LmdpZg==/original/7FsKjE.gif",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMDkxOS5wbmc=/347x500/ODFC%2By.png",
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMDk0Mi5wbmc=/347x500/5sW21a.png",
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMTA5MC5wbmc=/347x500/WpQKqf.png",
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMDk0OS5wbmc=/347x500/Higf4n.png",
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMDk1Ni5wbmc=/347x500/QadtLy.png",
+     "https://img.itch.zone/aW1hZ2UvNDg0NDU2OS8yODkzMTA5OS5wbmc=/347x500/61oM8i.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "Ravenhome",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Hayattan bir mola verin ve bir Liminal Space Holiday'ın tadını çıkarın. Rahatlatıcı bir Liminal Uzay Retro Nostaljik Macerası. Nostalji, gizem ve Liminal Uzaylarla dolu bir dünyaya adım atın. Özellikler - Kendi kişilikleriyle dolu 5 büyük güzel el yapımı Liminal Space temalı haritayı keşfedin. Bulmacaları çözün ve kendi orijinal yağlıboya resimlerimi içeren çeşitli sanat galerilerini keşfedin. Liminal Otel'de rahatlayın, TV izleyin ve biraz çay için. Oyunun her yerinde saklı olan kayıp Ördeklere dikkat etmeyi unutmayın. Liminal Uzay tatili, keşif boyunca kendini çözen yavaş bir yanık hikayesine sahiptir. Oyun Zamanı - Liminal Uzay...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Ravenhome Studios",
+    "cikis": "21 Ağu 2026",
+    "uzun_aciklama_orijinal": "Take a break from life and enjoy a Liminal Space Holiday. A Relaxing Liminal Space Retro Nostalgic Adventure. Step into a world full of nostalgia, mystery and Liminal Spaces. Features - Explore 5 large beautiful hand crafted Liminal Space themed maps that are full of their own personality. Solve puzzles and explore various Art Galleries all featuring my own original Oil Paintings. Relax in the Liminal Hotel, watch TV and drink some tea. Don't forget to look out for lost Duck's that are hidden all over the game. Story - Liminal Space holiday features a slow burn story that unravels itself throughout exploration. Playtime - Liminal Space…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://ravenhome.itch.io/liminal-space-holiday",
+   "normal_fiyat": {
+    "tutar": 3.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-01T21:14:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 5041880,
+    "ad": "Liminal Space Holiday",
+    "link": "https://store.steampowered.com/app/5041880/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Olumlu",
+     "yuzde": 87,
+     "adet": 32,
+     "link": "https://store.steampowered.com/app/5041880/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/liminal-space-holiday-itch-io-giveaway",
+   "baslangic": "2026-12-23T09:13:46Z",
+   "aciklama_orijinal": "Take a break from life and enjoy a Liminal Space Holiday. A Relaxing Liminal Space Adventure full of Beautiful Atmospheric Nostalgic Locations and Artwork.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "The Lost Painter",
+   "aciklama": "The Lost Painter'a hoş geldiniz, tek bir oyuncu, birinci kişi, atmosferik yürüyüş simülatörü, liminal alanları keşfediyor. Resimlerinizi girin ve gizem ve korku dolu bir dünyayı keşfedin. Normandiya sahillerini fırtınalayın, Backroooms'ta kaybolun ve hayatta kalın...",
+   "aciklama_dil": "tr",
+   "turler": "adventure, atmospheric, backrooms",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI1NzkxNzIyLmdpZg==/original/%2FCprmw.gif",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTkyMC5wbmc=/347x500/xQFd%2FI.png",
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTg0Ni5wbmc=/347x500/xT4RCu.png",
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTc4MC5wbmc=/347x500/JZA0Kd.png",
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTc4OS5wbmc=/347x500/MMIkvB.png",
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTkyOC5wbmc=/347x500/puwv1R.png",
+     "https://img.itch.zone/aW1hZ2UvMzk1MTkxNS8yNTc5MTc5Mi5wbmc=/347x500/11e82R.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "Ravenhome",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "The Lost Painter'a hoş geldiniz Tek bir oyuncu, ilk kişi, atmosferik, yürüyüş simülatörü liminal alanları keşfeder. Resimlerinizi girin ve gizem ve korku dolu bir dünyayı keşfedin. Normandiya sahillerini vurun, Backrooms'ta kaybolun ve Devils Labyrinth'te hayatta kalın. Zihninin içinde güzel bir sanat galerisinin içinde sıkışıp kaldın Hafıza kaybından muzdarip bir sanatçı olarak oynuyorsun. Durumunuz kötüleşmeye başladıkça, en değerli anılarınızı ve ailenizi kurtarmak için geçmiş anıları, hayalleri ve kabusları aramanız gerekir. Özellikler: Oyun, bazı Survival, Puzzles ve...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Ravenhome Studios",
+    "cikis": "10 Eyl 2025",
+    "uzun_aciklama_orijinal": "Welcome to The Lost Painter A single player, first person, atmospheric, walking simulator exploring liminal spaces. Enter your Paintings and explore a world full of mystery and Horror. Storm the beaches of Normandy, get lost in the Backrooms and Survive the Devils Labyrinth. Trapped inside a Beautiful Art Gallery inside your mind You play as an Artist who is suffering from memory loss. As your condition begins to deteriorate, you must search past memories, dreams and nightmares to save your most treasured memories and your family. Features: The Game features many different linear and unique Liminal levels with some Survival, Puzzles and…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://ravenhome.itch.io/the-lost-painter",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-01T21:14:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 3973630,
+    "ad": "The Lost Painter",
+    "link": "https://store.steampowered.com/app/3973630/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Olumlu",
+     "yuzde": 95,
+     "adet": 23,
+     "link": "https://store.steampowered.com/app/3973630/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/the-lost-painter-itchio-giveaway",
+   "baslangic": "2026-12-23T08:07:10Z",
+   "aciklama_orijinal": "Welcome to The Lost Painter, A single player, first person, atmospheric walking simulator exploring liminal spaces. Enter your Paintings and explore a world full of mystery and Horror. Storm the beaches of Normandy, Get lost in the Backroooms and Survive the…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Sleep Demon",
+   "aciklama": "Uyku Paralizini deneyimlemenin nasıl bir şey olduğunu hiç merak ettiniz mi? Tek bir oyuncu Phycological Horror Walking Simulator, hepsi kendi kişisel deneyimlerime dayanan Uyku Felci, Lucid rüya ve Liminal Uzay korkularını araştırıyor.",
+   "aciklama_dil": "tr",
+   "turler": "adventure, artgame, creepy",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI1Nzc3NzgyLmdpZg==/original/QEYFAg.gif",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNTc0NDkwNS5wbmc=/347x500/oT%2Bym6.png",
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNjA3MjAwNC5wbmc=/347x500/yLXZ17.png",
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNTc0NTA0Ny5wbmc=/347x500/t5clS7.png",
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNjA3MjAwOC5wbmc=/347x500/Ijrcpx.png",
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNTc1MTc4Mi5wbmc=/347x500/RDISpc.png",
+     "https://img.itch.zone/aW1hZ2UvNDMxNDYyOC8yNTc0NDk5Ny5wbmc=/347x500/Ediwzy.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "Ravenhome",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Uyku Paralizini deneyimlemenin nasıl bir şey olduğunu hiç merak ettiniz mi? Tek bir oyuncu Phycological Horror Walking Simulator, Uyku Felci'nin dehşetini ve Lucid rüya ve Liminal Uzayların tuhaf ve büyülü harikalarını araştırıyor, hepsi uyku felci ve berrak rüya ile kendi kişisel deneyimlerime dayanıyor. 90'ların sonunda soğuk yağmurlu bir gün ve uzun ve stresli bir günün ardından yatağa girmek üzeresiniz. Felç sizi kabusun derinliklerine götürürken, rüyaların çeşitli farklı aşamalarında ilerleyecek ve kaçmaya çalışacak ve sonunda uyanacaksınız. Kabustan kurtulabilir misin? Liminal Anomali Motel'den kaçabilir misiniz?",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Ravenhome Studios",
+    "cikis": "13 Mar 2026",
+    "uzun_aciklama_orijinal": "Ever wondered what it is like to experience Sleep Paralysis? A Single player Phycological Horror Walking Simulator exploring the horrors of Sleep Paralysis and the bizarre and magical wonders of Lucid dreaming and Liminal Spaces, all based on my own personal experiences with sleep paralysis and lucid dreaming. It's a cold rainy day in the late 90s and you are just about to go to bed after a long and stressful day. As the paralysis takes you deeper into the nightmare you will progress through various different stages of dreams and try to escape and finally awake. Can you survive the nightmare? Can you escape the Liminal Anomaly Motel?…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://ravenhome.itch.io/sleep-demon",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-01T21:14:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 4465030,
+    "ad": "Sleep Demon",
+    "link": "https://store.steampowered.com/app/4465030/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/sleep-demon-itchio-giveaway",
+   "baslangic": "2026-07-01T20:24:19Z",
+   "aciklama_orijinal": "Ever wondered what it is like to experience Sleep Paralysis? A Single player Phycological Horror Walking Simulator exploring the horrors of Sleep Paralysis, Lucid dreaming and Liminal Spaces, all based on my own personal experiences.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "steam",
+   "baslik": "The Holiday Express",
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam"
+   },
+   "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "Lütfen dikkat: Train Simulator bu oyunu oynamak için gerekli değildir. Tatil Ekspresi'ne binin! Noel'den bir gece önceydi, evin her yerinde bir yaratık bile kıpırdamıyordu, hatta bir fare bile; çoraplar baca tarafından dikkatle asıldı Bir tavşan kadar hızlı bir tren tarafından vuruldu! Richie Rails 'Electric' Holiday Express ile İlgili Yorumları Oku Parça Oturma Odası'na atıldı, hediyeler ağacın altında, macera başlasın! Nostaljik bir Noel yolculuğunun tadını çıkarmak için ihtiyacınız olan her şey kutuya dahil edilir; bir dizi mevsimsel görevi tamamlayın veya sadece keşfedin ve yolculuğun tadını çıkarın. Bir tavsiye, fareye dikkat et...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Dovetail Games",
+    "yayinci": "Dovetail Games - Trains",
+    "cikis": "4 Ara 2013",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_74d707a1cbbd6ab91550482987607a39dc025f6c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_6da431dc796fe37b1893f53d1a467f84973eae14.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_278e53afce12ec04bf113913c111d3ff6ef18c0c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_0cf555c84c147243c0a7fc001b43d3f0b5a7053c.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_464250e10767acb7f70a2ec064317d77cb19e56f.600x338.jpg?t=1796406978",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/ss_1b2b64dd5eb62e5d25162655f70e618fa1cbafe2.600x338.jpg?t=1796406978"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "PLEASE NOTE: Train Simulator is not required to play this game. All Aboard the Holiday Express! ‘Twas the night before Christmas, when all through the house Not a creature was stirring, not even a mouse; The stockings were hung by the chimney with care A train shot by as fast as a hare! Get yourself the Richie Rails 'Electric' Holiday Express. The track has been laid in the Living Room, the presents are under the tree, let the adventure begin! Everything you need to enjoy a nostalgic Christmas journey is included in the box; complete a series of seasonal missions or just explore and enjoy the ride. A word of advice, watch out for the mouse…",
+    "uzun_aciklama_makine": true
+   },
+   "aciklama": "Lütfen dikkat: Train Simulator bu oyunu oynamak için gerekli değildir. Tatil Ekspresi'nin tamamı!' Noel'den önceki geceydi, evin her yerinde bir yaratık bile kıpırdamıyordu, hatta bir fare bile; Çoraplar baca tarafından özenle asılmıştıA treni...",
+   "aciklama_dil": "tr",
+   "turler": "Simülasyon",
+   "tur": "Eklenti",
+   "ana_oyun": "Train Simulator Classic",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
+   "link": "https://store.steampowered.com/app/222621/",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-04T18:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)",
+   "aciklama_orijinal": "PLEASE NOTE: Train Simulator is not required to play this game. All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "steam",
+   "baslik": "Train Sim World® 7: Metrolink Holiday Train Pack",
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam"
+   },
+   "puanlar": [],
+   "detay": {
+    "uzun_aciklama": "Önceki bir Train Sim World için piyasaya sürülen TSW Uyumlu içerik - özellikler orijinal sürümden değişmeden kalabilir ve tüm yeni çekirdek özelliklerden yararlanamayabilir. Los Angeles'ı aydınlatın ve Tren Sim World'deki San Bernardino Hattı boyunca ek hizmetler ve Scenariolar ile tatillerde yolcuları sevindirin. Metrolink'in F125 lokomotifine ve Rotem yolcu arabalarına tırmanın, hepsi Kaliforniya'dan tatil ruhunu getirmek için şenlikli ışıklarla süslenmiştir. F125, bu itme-çekme oluşumunda dönüş yolculuğuna öncülük eden Rotem taksi aracıyla birlikte Metrolink filosunun düzenli bir parçasını oluşturur. Her ne kadar eski birimler tipik olarak...",
+    "uzun_aciklama_dil": "tr",
+    "gelistirici": "Dovetail Games",
+    "yayinci": "Dovetail Games - TSW",
+    "cikis": "25 Ağu 2026",
+    "platformlar": [
+     "Windows"
+    ],
+    "ekran_goruntuleri": [
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/57e4bd3dd363fd3a5658582c154e0d4f64c1ac9a/ss_57e4bd3dd363fd3a5658582c154e0d4f64c1ac9a.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/cec48085700636290bd2ba6ea999b9f9382d4f0e/ss_cec48085700636290bd2ba6ea999b9f9382d4f0e.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/2692308720e9cac5f17ccbbe9cff1e9577a3ac0d/ss_2692308720e9cac5f17ccbbe9cff1e9577a3ac0d.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/114891a53ba2d5698347e0236592d97bd3a6b79f/ss_114891a53ba2d5698347e0236592d97bd3a6b79f.600x338.jpg?t=1797532564",
+     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/0799877fe95a036a08125867bc7426cdc48ba419/ss_0799877fe95a036a08125867bc7426cdc48ba419.600x338.jpg?t=1797532564"
+    ],
+    "kaynak": "Steam",
+    "uzun_aciklama_orijinal": "TSW Compatible content released for a previous Train Sim World® - features may remain unchanged from the original release and may not make use of all newer core features. Light up Los Angeles and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125 locomotive and its Rotem passenger cars, all adorned with festive lights to bring holiday spirit through California. The F125 forms a regular part of the Metrolink fleet along with the Rotem cab car that leads the return journey in this push-pull formation. Though older units typically run the…",
+    "uzun_aciklama_makine": true
+   },
+   "aciklama": "LA'yı aydınlatın ve Tren Sim World'deki San Bernardino Hattı boyunca ek hizmetler ve Scenario'lar ile tatillerde yolcuları sevindirin. Metrolink'in F125'ına tırmanın, hepsi Kaliforniya'dan tatil ruhu getirmek için şenlikli ışıklarla süslendi.",
+   "aciklama_dil": "tr",
+   "turler": "Simülasyon",
+   "tur": "Eklenti",
+   "ana_oyun": "Train Sim World® 7 ",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
+   "link": "https://store.steampowered.com/app/4680240/",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-04T18:00:00Z",
+   "dogrulama": "Steam mağazası: %100 indirim (Türkiye bölgesi)",
+   "aciklama_orijinal": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Labyrinthine Dreams",
+   "aciklama": "Labyrinthine Dreams, geçmişin izlerinin üstesinden gelmek ve ezici zorluklar karşısında bile doğru yolu takip etmek hakkında kısa bir bulmaca oyunudur.",
+   "aciklama_dil": "tr",
+   "turler": "atmospheric, casual, female-protagonist",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE2Ny5naWY=/original/q8YWev.gif",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3OS5wbmc=/347x500/JDAIHM.png",
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3Ni5wbmc=/347x500/oJAvQk.png",
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3NS5wbmc=/347x500/Ov6UqJ.png",
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3My5wbmc=/347x500/H3SVdA.png",
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3OC5wbmc=/347x500/OnEPhs.png",
+     "https://img.itch.zone/aW1hZ2UvMTg0ODM3Lzg2NjE3Ny5wbmc=/347x500/EEMlDS.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "Stoic",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Labyrinthine Dreams, Ölüm Kapısı'nda duran genç bir kadın olan Beth hakkında kısa bir bulmaca oyunudur. Travmatik bir çocukluktan ve yetişkinlik dünyasına zorlu bir girişten sonra, hayatının kontrolünü ele geçirmeye yeni başlamıştı. Ancak, şimdi her şeyi elinden almakla tehdit eden sinsi bir düşmanla karşı karşıya. Son saatleri ne olursa olsun, Beth hayatındaki önemli anlarda dolaşırken, aynı zamanda artık dinlenmeyecek olan canavarın birkaç adım önünde kalır. Rüyalardaki Mazes'in hayalperestin \"kapalı olma\" hissini sembolize ettiği söylenir. Beth hayatında anlam ve güç bulmaya çalışırken, oyuncular...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "KOMODO",
+    "cikis": "26 May 2015",
+    "uzun_aciklama_orijinal": "Labyrinthine Dreams is a short puzzle game about Beth, a young woman who is standing at Death’s Door. After a traumatic childhood and a tough entry into the world of adulthood, she was just starting to take control of her life. However, she is now up against an insidious enemy who threatens to take everything away from her. During what may be her final hours, Beth wanders through important moments in her life while also staying a few steps ahead of the monster who won’t rest until she is no more. Mazes in dreams are said to symbolize the dreamer’s feeling of “being trapped.” As Beth tries to find meaning and strength in her life, players…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://artbane.itch.io/labyrinthine-dreams",
+   "normal_fiyat": {
+    "tutar": 5.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 278570,
+    "ad": "Labyrinthine Dreams",
+    "link": "https://store.steampowered.com/app/278570/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çok Olumlu",
+     "yuzde": 80,
+     "adet": 212,
+     "link": "https://store.steampowered.com/app/278570/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/labyrinthine-dreams-itch-io-giveaway",
+   "baslangic": "2026-12-25T09:37:18Z",
+   "aciklama_orijinal": "Labyrinthine Dreams is a short puzzle game about overcoming the scars of the past and following the right path, even in the face of overwhelming challenges.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "What Happened to Squad 7",
+   "aciklama": "Squad 7'ye olan şey, dünyanın sonucuna, oyuncu kadrosunun hangi üyelerinin yaşayıp öleceğine karar vereceğiniz askeri bir görsel roman ve Squad 7'nin Önderi Orion'dur. Emirlere uyacak mısınız? Yoksa daha derine mi ineceksin?",
+   "aciklama_dil": "tr",
+   "turler": "2d, anime, dark",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzI4NTg3ODM4LnBuZw==/315x250%23c/YGsdti.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNzQyNTY1My5wbmc=/347x500/2z2t6n.png",
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNTg2NTkzNy5wbmc=/347x500/RwxMSI.png",
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNzQyNTY2OC5wbmc=/347x500/WdsGs6.png",
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNTg2NTkzOS5wbmc=/347x500/AUHnzP.png",
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNzQyNTY1MS5wbmc=/347x500/Y8HUxc.png",
+     "https://img.itch.zone/aW1hZ2UvNDMzMjczMS8yNTg2NTkzNS5wbmc=/347x500/6DmyGA.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "BlueScarfGames",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Squad 7'ye olan şey, hikâyenin tamamı boyunca seçimlerinizi yansıtan ve aynı adı taşıyan zaten oynanabilir bir metin tabanlı macera oyununa dayanan 6 benzersiz sona sahip anlatı ve cesur bir askeri, görsel romandır. Orion of Squad 7 olarak oynayın, 10 gün içinde 10 yıllık deneyime sahip bir asker olmak için gerekli her şeyi sivillere öğreten fütüristik teknoloji ile donatılmış bir askeri görev birimi. Bu teknoloji ile Squad 7, Amerika'nın yaşam tarzını ve muhtemelen dünyayı tehdit eden \"Eidolons\" adlı yeni saldıran bir uzaylı tehdidini ortadan kaldırmak için Güney Amerika Birleşik Devletleri'ne gönderilir. Hakkında daha fazla bilgi edinin...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Blue Scarf Games",
+    "cikis": "26 Tem 2026",
+    "uzun_aciklama_orijinal": "What happened to Squad 7 is a narrative and gritty military, visual novel with 6 unique endings that reflect your choices throughout the entirety of the story and is based on an already playable text-based adventure game of the same name. Play as Orion of Squad 7, a military task unit equipped with futuristic technology that teaches civilians everything required to become a soldier with 10 years of experience, in 10 days. With this technology, Squad 7 is sent into the Southern United States to eliminate a newly attacking alien threat called \"Eidolons\" which threaten the American way of living, and possibly the world. Learn more about your…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://bluescarfgames.itch.io/what-happened-to-squad-7",
+   "normal_fiyat": {
+    "tutar": 1.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 4454880,
+    "ad": "What Happened to Squad 7",
+    "link": "https://store.steampowered.com/app/4454880/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/what-happened-to-squad-7-itch-io-giveaway",
+   "baslangic": "2026-12-25T08:37:00Z",
+   "aciklama_orijinal": "What happened to Squad 7 is a military visual novel where you will decide the outcome of the world, what members of the cast live and die, and Orion, the Frontman of Squad 7 which you play as. Will you follow orders? Or will you dig deeper beyond what you're…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Easy as Pi",
+   "aciklama": "Easy as Pi, her seviyeyi yenmek için sadece 3.14 saniyenizin olduğu zorlu bir hızlı koşu oyunudur! Farklı alanlardan geçerek P.I.E.S.'yi toplayın. Pi'nin hızıyla etrafı yakınlaştırırken!",
+   "aciklama_dil": "tr",
+   "turler": "2d, action, arcade",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzg0MjQ4ODEuanBn/315x250%23c/IYuRZH.jpg",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMTQxOTYxMS84NDI0OTUyLmdpZg==/original/vvUlWH.gif",
+     "https://img.itch.zone/aW1hZ2UvMTQxOTYxMS84MzAyNTc1LmpwZw==/347x500/Nn%2FEkI.jpg",
+     "https://img.itch.zone/aW1hZ2UvMTQxOTYxMS84NDI0OTU4LmdpZg==/original/sZGIzn.gif",
+     "https://img.itch.zone/aW1hZ2UvMTQxOTYxMS84NDI0OTU5LnBuZw==/347x500/n9qYjb.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "snugpig",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Pi'nin hızında seviyelere doğru ilerleyin, ama dikkat edin! Her seviyeyi yenmek için sadece 3.14 saniyeniz var! Easy as Pi, beceri ve optimizasyonun ödüllendirildiği zor ve hızlı tempolu bir hızlı koşu oyunudur! Pi, öl ve tekrar dene! Easy as Pi'ta çok fazla ölebilirsin, ama bu sadece öğreniyorsun demektir! Benzersiz mekaniklerle 4 farklı alanı keşfedin ve ulaşılması zor P.I.E.S. toplayın. Maceranız boyunca! Kontroller - Hareket: Ok tuşları; WASD; Kontrolör joystick/D-Pad - Hızlı Yeniden Başlatma: R; Sağ tetikleyici - Menüye dön: Z; Sol tetikleyici - Tam ekran: F - Oyun oda girişi üzerine otomatik kaydeder Not: Joystick önerilmez. Bazı özellikler: - 60...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "snugpig",
+    "cikis": "14 Mar 2025",
+    "uzun_aciklama_orijinal": "Dash through levels at the speed of Pi, but watch out! You only have 3.14 seconds to beat each level! Easy as Pi is a difficult and fast paced speed running game where skill and optimization is rewarded! Pi, die, and try again! In Easy as Pi you might die a lot, but that just means you're learning! Explore 4 different areas with unique mechanics , and collect hard-to-reach P.I.E.S. throughout your adventure! Controls - Movement: Arrow keys; WASD; Controller joystick/D-Pad - Quick Restart: R; Right trigger - Return to menu: Z; Left trigger - Fullscreen: F - Game auto-saves upon room entry Note: Joystick not recommended. Some features: - 60…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://snugpig.itch.io/easy-as-pi",
+   "normal_fiyat": {
+    "tutar": 3.14,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 3536140,
+    "ad": "Easy as Pi",
+    "link": "https://store.steampowered.com/app/3536140/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/easy-as-pi-itch-io-giveaway",
+   "baslangic": "2026-12-23T09:42:34Z",
+   "aciklama_orijinal": "Easy as Pi is a challenging speed-running game where you only have 3.14 seconds to beat each level! Traverse through different areas and collect P.I.E.S. all while zooming around at the speed of Pi!",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Assassin at Crimson Keep",
+   "aciklama": "Assassin at Crimson Keep, karanlık, yarı fantastik bir dünyada geçen kısa, nokta ve tıklama görsel bir romandır. Bozulmuş bir suikast girişiminden sonra, Kral'ı Kızıl Kale olarak bilinen inine kadar takip edersiniz. Küçük seçimlerin de büyük sonuçlar doğurabilir...",
+   "aciklama_dil": "tr",
+   "turler": "adventure, casual, fantasy",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzE5MTIyMjE0LnBuZw==/315x250%23c/RyQVe5.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS8xMDgwNTYyNi5wbmc=/347x500/QNELr8.png",
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS83MDYzMjk1LnBuZw==/347x500/8JRUO4.png",
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS83MDYzMjk3LnBuZw==/347x500/w96CL0.png",
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS83MDYzMzMxLnBuZw==/347x500/jiLdWz.png",
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS83MDczMjgwLnBuZw==/347x500/cu60W6.png",
+     "https://img.itch.zone/aW1hZ2UvMTIxMDEwOS83MDYzMjk4LnBuZw==/347x500/fgO4wE.png"
+    ],
+    "platformlar": [
+     "Windows",
+     "macOS",
+     "Linux"
+    ],
+    "gelistirici": "ShadowGlass",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Assassin at Crimson Keep, karanlık, yarı fantastik bir dünyada geçen kısa bir görsel romandır. Bozulmuş bir suikast girişiminden sonra, Kral'ı Kızıl Kale olarak bilinen inine kadar takip edersiniz. Küçük seçimlerin iyi ya da kötü için büyük sonuçlar doğurabilir. Eldritch Güncellemesi Eldritch iğrençlikleri (doğal olarak) Yepyeni bir son ve başarı İki kat daha fazla diyalog ve açıklama eklendi! 1.0 Yeni tuzaklardan karakterleri etkileyebilecek yeni karakterleri ve etkileşimleri keşfetmek için iki yeni alan (ki bu da yeni ölüm yolları anlamına gelir!) Yeniden işlenmiş sanat (özellikle Intro Movie'de) Daha ödüllendirici hale getirmek için Tüm İşletmeler üzerinde küçük yeniden çalışma...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Shadow Glass Studios LLC",
+    "cikis": "7 Oca 2022",
+    "uzun_aciklama_orijinal": "Assassin at Crimson Keep is a short visual novel set in a dark, quasi-fantasy world. After a botched assassination attempt, you pursue the King into his lair known as the Crimson Keep. Your small choices can have great consequences, either for good or for evil. The Eldritch Update Eldritch abominations (naturally) One brand new ending and achievement Twice as much dialogue and descriptions added! Two new areas to discover New characters and interactions which can affect characters from 1.0 New traps (which means new ways to die!) Reworked art (most notably in the Intro Movie) Minor rework on the All Business ending to make it more rewarding…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://shadowglass.itch.io/assassin-at-crimson-keep",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 1773460,
+    "ad": "Assassin at Crimson Keep",
+    "link": "https://store.steampowered.com/app/1773460/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/assassin-at-crimson-keep",
+   "baslangic": "2026-12-23T09:20:43Z",
+   "aciklama_orijinal": "Assassin at Crimson Keep is a short, point and click visual novel set in a dark, quasi-fantasy world. After a botched assassination attempt, you pursue the King into his lair known as the Crimson Keep. Your small choices can have great consequences, either…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Maze Burrow",
+   "aciklama": "Bir echidna, bir gün, rahat yuvasının şeytani bir köstebek çetesi tarafından dev bir labirente dönüştüğünü bulmak için uyanır! Çukurda ilerlemek, köstebek çetesini yenmek ve bu Sokoban esinli bulmacacıda özgürlüğe kaçmak için bulmacaları çözün.",
+   "aciklama_dil": "tr",
+   "turler": "16-bit, 2d, drm-free",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzMxMDgwMDgucG5n/315x250%23c/Mpt6bF.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMzM2OTYzLzMxMDgxNzAucG5n/347x500/2v8k4%2F.png",
+     "https://img.itch.zone/aW1hZ2UvMzM2OTYzLzMxMDgxNzEucG5n/347x500/u2RWK4.png",
+     "https://img.itch.zone/aW1hZ2UvMzM2OTYzLzMxMDgxNzQucG5n/347x500/H7iQel.png",
+     "https://img.itch.zone/aW1hZ2UvMzM2OTYzLzMxMDgxNzYucG5n/347x500/6%2FGz9k.png",
+     "https://img.itch.zone/aW1hZ2UvMzM2OTYzLzMxMDgxODMucG5n/347x500/qWmrpB.png"
+    ],
+    "platformlar": [
+     "Windows",
+     "macOS",
+     "Linux"
+    ],
+    "gelistirici": "Kimimaru",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "Maze Burrow, blokları itmeyi ve çekmeyi içeren Sokoban esintili bir bulmaca oyunudur. Echidna'nın her seviyede portalı etkinleştirmek ve köstebeklere karşı savaşmak için bulmacaları çözerek labirent benzeri yuvasından kaçmasına yardımcı olun! Zamansız Oyun Push ve klasik bulmaca iyilik 60'ın üzerinde düzeyde seviye portalı etkinleştirmek için eşleşen fayans içine blokları çekin. Çözümleri optimize etmek ve mümkün olan en düşük puanları ve zamanı hedeflemek için zekanızı kullanın. Köstebekler, Echidna'nın aşması gereken birçok engel içeren ayrıntılı bir oyuk kazdılar. Geçilmez duvarların üstesinden gelmek için anahtarlar ve çözgüler kullanın. Buz ve çamurun içinden geçerek, ki...",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "Thomas \"Kimimaru\" Deeb",
+    "cikis": "31 Mar 2020",
+    "uzun_aciklama_orijinal": "Maze Burrow is a Sokoban-inspired puzzle game that involves pushing and pulling blocks. Help the echidna escape its maze-like burrow by solving puzzles to activate the portal in each level and fight back against the moles! Timeless Gameplay Push and pull blocks into matching tiles to activate the level portal in over 60 levels of classic puzzle goodness. Use your wits to optimize solutions and aim for the lowest scores and time possible. Traverse the Burrow The moles have dug an elaborate burrow that contains many obstacles the echidna must overcome. Utilize switches and warps to tackle unpassable walls. Traverse through ice and mud, which…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://kimimaru.itch.io/maze-burrow",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 1244190,
+    "ad": "Maze Burrow",
+    "link": "https://store.steampowered.com/app/1244190/"
+   },
+   "puanlar": [],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/maze-burrow-itch-io-giveaway",
+   "baslangic": "2026-12-23T08:01:47Z",
+   "aciklama_orijinal": "An echidna wakes up one day to find its cozy burrow turned into a giant maze by an evil mole gang! Solve puzzles to progress through the burrow, defeat the mole gang, and escape to freedom in this Sokoban-inspired puzzler.",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Will Glow the Wisp",
+   "aciklama": "Elektornik ritimler eşliğinde psikedelik labirentlerde gezinin. Super Meat Boy ve Geometry Wars karışımı bir oyun hayal edin.",
+   "aciklama_dil": "tr",
+   "turler": "2d, abstract, arcade",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzIwMTk3NjIucG5n/315x250%23c/ldPxn1.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvNDA2OTM1LzIwMTk3NjgucG5n/347x500/gDD1V4.png",
+     "https://img.itch.zone/aW1hZ2UvNDA2OTM1LzIwMTk3NjMucG5n/347x500/KxXQeX.png",
+     "https://img.itch.zone/aW1hZ2UvNDA2OTM1LzIwMTk3NjQucG5n/347x500/zJG7qS.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "PartTimeIndie",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "AÇIKLAMA Özellikler [liste] Basit ama derin mekanikler Başka bir oyuncunun kayıtlarına karşı oynayın Geliştiriciyi Yen Küresel Yüksek Puan Çok Sayıda Parçacık ve Mermi Geliştiriciyi Yen Will Glow the Wisp'te Geliştiriciye karşı oynayabilirsiniz, ancak yalnızca en iyi oyuncular bu mücadelenin üstesinden gelebilir. Denemek ister misiniz? İçerik Üreticilerine Karşı Oynayın (Oyun Gazetecileri, Youtuberlar, Yayıncılar...) Tüm içerik oluşturucuları seviyoruz, bu yüzden içerik oluşturucuların kayıtlarına karşı oynayabilirsiniz. İçerik oluşturucular ayrı bir Highscore'a sahip olarak görünürlük kazanır ve insanlar bağlantılı ana sayfalarına ulaşarak…",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "PartTimeIndie",
+    "cikis": "15 Eyl 2017"
+   },
+   "link": "https://parttimeindie.itch.io/will-glow-the-wisp",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-01-05T18:00:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 640890,
+    "ad": "Will Glow the Wisp",
+    "link": "https://store.steampowered.com/app/640890/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Olumlu",
+     "yuzde": 86,
+     "adet": 37,
+     "link": "https://store.steampowered.com/app/640890/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": true,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/will-glow-the-wisp-itchio",
+   "baslangic": "2026-12-11T10:38:44Z",
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Madness Inside",
+   "aciklama": "\"Madness Inside\" sizi bir zamanlar korkunç deneylerin yapıldığı terk edilmiş bir psikiyatri hastanesinin karanlık derinliklerine daldırıyor. Polis Teğmeni Vic Voight, tehlikeli bir suçlunun peşinde, beklenmedik bir şekilde kendisini bu kabusun içinde bulur.",
+   "aciklama_dil": "tr",
+   "turler": "3d, atmospheric, creepy",
+   "tur": "Oyun",
+   "gorsel": "https://img.itch.zone/aW1nLzE5MDkxOTg2LnBuZw==/315x250%23c/nZJRuv.png",
+   "detay": {
+    "ekran_goruntuleri": [
+     "https://img.itch.zone/aW1hZ2UvMzE5NzU5Ni8xOTA5MTk5Ni5wbmc=/347x500/LJ1Wts.png",
+     "https://img.itch.zone/aW1hZ2UvMzE5NzU5Ni8xOTA5MTk5NS5wbmc=/347x500/HKn%2FUm.png",
+     "https://img.itch.zone/aW1hZ2UvMzE5NzU5Ni8xOTA5MTk5OS5wbmc=/347x500/03Bcrw.png",
+     "https://img.itch.zone/aW1hZ2UvMzE5NzU5Ni8xOTA5MTk5Ny5wbmc=/347x500/6PAK9P.png",
+     "https://img.itch.zone/aW1hZ2UvMzE5NzU5Ni8xOTA5MTk5OC5wbmc=/347x500/Pbuawl.png"
+    ],
+    "platformlar": [
+     "Windows"
+    ],
+    "gelistirici": "zv_games",
+    "kaynak": "itch.io ve Steam sürümü",
+    "uzun_aciklama": "WHAT MADNESS mi? \"Madness Inside\" psikolojik korku yürüyüş simülatörüdür. Oyunu tamamlamak için ortalama zaman: 60-80 dakika Tehlikeli bir suçluyu kovalayan Teğmen Vic Voyt, beklenmedik bir şekilde kendini korkunç deneylerin bir zamanlar gerçekleştiği bu karanlık yerde bulur. Oyuncular karanlık koridorları keşfedecek, bulmacaları çözecek ve hastanenin sırlarını ortaya çıkarmak ve bir çıkış yolu bulmak için ipuçları toplayacak. Onlar ilerledikçe, gerçeklik kabuslarla karışır, psikolojik korkunun gergin bir atmosferini yaratır. WARNING: Bazı insanlar hiç olmamış olsalar bile yanıp sönen ışıklar ve titreyen görüntülerle tetiklenen nöbetler yaşayabilirler.",
+    "uzun_aciklama_dil": "tr",
+    "yayinci": "ZV GAMES",
+    "cikis": "4 Ara 2024",
+    "uzun_aciklama_orijinal": "WHAT IS MADNESS? \"Madness Inside\" is a psychological horror walking simulator. Average time to complete the game: 60-80 minutes There are two endings Lieutenant Vic Voyt, chasing a dangerous criminal, unexpectedly finds himself in this dark place where horrifying experiments once took place. Players will explore dark corridors, solve puzzles, and gather clues to uncover the hospital's secrets and find a way out. As they progress, reality blends with nightmares, creating a tense atmosphere of psychological horror. WARNING: Some people may experience seizures triggered by flashing lights and flickering images, even if they have never been…",
+    "uzun_aciklama_makine": true
+   },
+   "link": "https://zv-games.itch.io/madness-inside",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "simdiki_fiyat": {
+    "tutar": 0.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "bitis": "2027-12-31T13:08:00Z",
+   "dogrulama": "itch.io oyun sayfası: %100 indirim",
+   "steam_karsiligi": {
+    "appid": 3102000,
+    "ad": "Madness inside",
+    "link": "https://store.steampowered.com/app/3102000/"
+   },
+   "puanlar": [
+    {
+     "kaynak": "Steam kullanıcıları",
+     "etiket": "Çoğunlukla Olumlu",
+     "yuzde": 75,
+     "adet": 82,
+     "link": "https://store.steampowered.com/app/3102000/#app_reviews_hash"
+    }
+   ],
+   "diller": {
+    "turkce": false,
+    "seslendirme": false,
+    "kaynak": "Steam sürümüne göre"
+   },
+   "gamerpower": "https://www.gamerpower.com/madness-inside-itch-io-giveaway",
+   "baslangic": "2026-12-23T09:03:43Z",
+   "aciklama_orijinal": "\"Madness Inside\"\" immerses you in the dark depths of an abandoned psychiatric hospital, where horrifying experiments were once conducted. Police Lieutenant Vic Voight, in pursuit of a dangerous criminal, unexpectedly finds himself trapped in this nightmarish…",
+   "makine_cevirisi": true,
+   "gecmis": {
+    "onceki_sayi": 0,
+    "son": null,
+    "magazalar": []
+   }
+  }
+ ],
+ "yakinda": [
+  {
+   "magaza": "epic",
+   "baslik": "Gizemli oyun",
+   "aciklama": "Epic hangi oyun olduğunu açılış anında gösteriyor.",
+   "aciklama_dil": "tr",
+   "gorsel": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+   "link": "https://store.epicgames.com/tr/free-games",
+   "tur": "Oyun",
+   "baslangic": "2026-12-27T16:00:00Z",
+   "bitis": "2026-12-28T16:00:00Z",
+   "gizemli": true,
+   "normal_fiyat": null
+  }
+ ],
+ "dogrulanamadi": [
+  {
+   "magaza": "epic",
+   "baslik": "Together After Dark",
+   "aciklama": "Kim karanlık ve tehlikeli bir ormanın derinliklerine dalmayı sevmez ki? Together After Dark, 1-4 oyuncu için bir co-op hayatta kalma oyunudur. Dene bakalım!",
+   "gorsel": "https://www.gamerpower.com/offers/1b/69cafab460c8e.jpg",
+   "link": "https://store.epicgames.com/en-US/p/together-after-dark-fa0ce0",
+   "normal_fiyat": {
+    "tutar": 2.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-02T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/together-after-dark-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "Who does not like to dive deep into a dark and dangerous forest? Together After Dark is a co-op survival game for 1-4 players. Try it out!",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "epic",
+   "baslik": "The Seven Enchantments",
+   "aciklama": "Bugün lanetli bir köyü keşfedin! The Seven Enchantments, Revolt Entertainment'ın birinci şahıs halk korku macerasıdır.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg",
+   "link": "https://store.epicgames.com/p/the-seven-enchantments-374db8",
+   "normal_fiyat": {
+    "tutar": 9.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2026-12-29T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/the-seven-enchantments-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "Explore a cursed village today! The Seven Enchantments is a first-person folk horror adventure from Revolt Entertainment.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "epic",
+   "baslik": "Courier of the Dead",
+   "aciklama": "Bazı teslimatlar diğerlerinden daha ağırdır. Courier of the Dead, ruhlarının nihayet dinlenebilmesi için ölülerden mesajlar taşıdığınız yavaş yanan psikolojik bir macera oyunudur.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
+   "link": "https://store.epicgames.com/p/courier-of-the-dead-a4dcd9",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-03T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/courier-of-the-dead-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "Some deliveries are heavier than others. Courier of the Dead is a slow-burn psychological adventure game where you carry messages from the dead so their souls can finally rest.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "epic",
+   "baslik": "Bunnyhop",
+   "aciklama": "Sevimli bir şeye atlayın! Bunnyhop, Cloverbell Vadisi'nde, dört değişen mevsim boyunca taze sebzeler toplayarak ve tavşan arkadaşlarınızı kurtararak sıçrayacağınız rahat bir küçük yan kaydırma macerasıdır.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
+   "link": "https://store.epicgames.com/p/bunnyhop-a179fb",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2026-12-31T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/bunnyhop-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "Hop into something adorable! Bunnyhop is a cozy little side-scrolling adventure set in Cloverbell Valley, where you'll bounce through all four changing seasons gathering fresh veggies and rescuing your bunny buddies.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "epic",
+   "baslik": "PInlody Midnight Gold",
+   "aciklama": "PInlody Midnight Gold bir 2d pinball oyunudur.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
+   "link": "https://store.epicgames.com/p/pinlody-midnight-gold-0befd9",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-09T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/pinlody-midnight-gold-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "PInlody Midnight Gold is a 2d pinball game.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "epic",
+   "baslik": "Wondering Heart",
+   "aciklama": "Epic Games Store üzerinden Wondering Heart'ı ücretsiz indirin! Wondering Heart, 21 resimli sahne ile 2d gündelik resim bulmaca oyunudur, Kontrol edin!",
+   "gorsel": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
+   "link": "https://store.epicgames.com/p/wondering-heart-411758",
+   "normal_fiyat": {
+    "tutar": 4.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": "2027-01-09T23:59:00Z",
+   "gamerpower": "https://www.gamerpower.com/wondering-heart-epic-games-giveaway",
+   "neden": "Epic'in resmi ücretsiz oyun listesinde yok; mağaza sayfası otomatik okunamıyor.",
+   "aciklama_orijinal": "Download Wondering Heart for free via Epic Games Store! Wondering Heart is a 2d casual picture puzzle game with 21 illustrated scenes, Check it out!",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  },
+  {
+   "magaza": "itch",
+   "baslik": "Dual Chroma: Academy Carols",
+   "aciklama": "Dual Chroma: Academy Carols, bir yaşam dilimi görsel romanıdır.",
+   "gorsel": "https://www.gamerpower.com/offers/1b/63c6f67bb9c8b.jpg",
+   "link": "https://galengames.itch.io/academy-carols",
+   "normal_fiyat": {
+    "tutar": 2.0,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitis_bildirilen": null,
+   "gamerpower": "https://www.gamerpower.com/dual-chroma-academy-carols-itch-io-giveaway",
+   "neden": "itch.io sayfası %100 indirim göstermiyor ya da okunamadı.",
+   "aciklama_orijinal": "Dual Chroma: Academy Carols is a slice-of-life Visual Novel.",
+   "aciklama_dil": "tr",
+   "makine_cevirisi": true
+  }
+ ],
+ "uyarilar": [],
+ "kaynaklar": [
+  "Epic Games Store",
+  "Steam",
+  "GOG",
+  "itch.io",
+  "GamerPower",
+  "TCMB"
+ ],
+ "arsiv": [
+  {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "epic",
+   "baslik": "DEATHLOOP",
+   "link": "https://store.epicgames.com/tr/p/deathloop",
+   "gorsel": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
+   "normal_fiyat": {
+    "tutar": 59.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-26T16:00:00Z",
+   "baslangic": "2026-12-25T16:00:00Z",
+   "aciklama": "DEATHLOOP, Dishonored serisinin arkasındaki ödüllü stüdyo Arkane Lyon imzalı yeni nesil bir birinci şahıs nişancı oyunu. DEATHLOOP'ta, Blackreef Adası'nda aynı günü sonsuza dek tekrar etmeye mahkum olan iki rakip suikastçı var.",
+   "son_goruldu": "2026-12-26T14:51:37Z",
+   "bitti": "2026-12-26T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Saga of the Moon Priestess",
+   "link": "https://pixel-trash.itch.io/saga-of-the-moon-priestess",
+   "gorsel": "https://img.itch.zone/aW1nLzEwNTAxMjY1LmdpZg==/original/JZbcr5.gif",
+   "normal_fiyat": {
+    "tutar": 5.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, action, adventure",
+   "bitis": "2026-12-26T04:59:00Z",
+   "baslangic": "2026-12-25T09:07:06Z",
+   "aciklama": "Klasik tepeden görünümlü tarzda mistik bir dünyayı keşfedin ve kaçırılan prensi kurtarın! Saga of the Moon Priestess, 8-bit ve 16-bit tarzdaki klasik oyunlardan ilham alan tepeden görünümlü bir retro aksiyon-macera oyunudur.",
+   "son_goruldu": "2026-12-26T01:38:13Z",
+   "bitti": "2026-12-26T04:59:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-25T16:30:05Z",
+   "magaza": "itch",
+   "baslik": "Poubelle City",
+   "link": "https://rono-ok.itch.io/poubelle-city",
+   "gorsel": "https://img.itch.zone/aW1nLzI2MzI0NjEwLnBuZw==/315x250%23c/IffHrU.png",
+   "normal_fiyat": {
+    "tutar": 3.99,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "2d, absurd, comedy",
+   "bitis": "2026-12-26T00:00:00Z",
+   "baslangic": "2026-12-23T11:22:34Z",
+   "aciklama": "Poubelle City, Fransa'da bulunan bir metropoldür. Otantik ve pitoresk, sizi ikonik simgelerini keşfetmeye ve DJ Aye-Aye ile efsanevi gece hayatını yaşamaya davet ediyor!",
+   "son_goruldu": "2026-12-25T21:31:36Z",
+   "bitti": "2026-12-26T00:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "World of Warships — Başlangıç Paketi: Ishizuchi",
+   "link": "https://store.steampowered.com/app/844890/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/844890/c6b82804ac904eced60c18bbc650774f0839b6a8/header.jpg?t=1794565828",
+   "normal_fiyat": {
+    "tutar": 24.2,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Eklenti",
+   "turler": "Aksiyon, Devasa Çok Oyunculu, Simülasyon",
+   "bitis": "2026-12-25T18:00:00Z",
+   "aciklama": "World of Warships'in tehlikeli sularına ilk kez mi adım atıyorsunuz? Premium bir zırhlı, ilerlemenizi hızlandıracak bir dizi ekonomik bonus ve başka değerli kaynaklar da içeren kutularla güçlü bir başlangıç yapın.",
+   "son_goruldu": "2026-12-25T16:30:05Z",
+   "bitti": "2026-12-25T18:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-24T16:22:41Z",
+   "magaza": "epic",
+   "baslik": "Sea of Stars: Sunset Edition",
+   "link": "https://store.epicgames.com/tr/p/sea-of-stars-sunset-edition-c9cf97",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
+   "tur": "Oyun",
+   "bitis": "2026-12-25T16:00:00Z",
+   "baslangic": "2026-12-24T16:00:00Z",
+   "aciklama": "Sea of Stars, klasiklerden ilham alan sıra tabanlı bir RPG. Güneşin ve ayın güçlerini birleştirerek kötülüğün canavarca yaratımlarını savuşturabilecek tek güç olan Eclipse Magic'i gerçekleştirecek olan iki Gündönümü Çocuğu'nun hikayesini anlatıyor.",
+   "son_goruldu": "2026-12-25T08:53:00Z",
+   "normal_fiyat": {
+    "tutar": 34.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "bitti": "2026-12-25T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-23T21:16:12Z",
+   "magaza": "epic",
+   "baslik": "Fortune Seller",
+   "link": "https://store.epicgames.com/tr/p/fortune-seller-218103",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/3c0718aa4b08464eb049d8c05afab31b/fortune-seller-dsox8.jpg",
+   "normal_fiyat": {
+    "tutar": 6.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-24T16:00:00Z",
+   "baslangic": "2026-12-23T16:00:00Z",
+   "aciklama": "Antika sattığınız, tarot okuduğunuz ve ezici kira artışlarında hayatta kalmak için envanterinizi yönettiğiniz gotik haydut benzeri bir mağazacılık oyunu. Garip müşterileri arzuladıkları emanetlerle eşleştirin, güçlü kartların kilidini açın ve borçtan kurtulma yolunda kumar oynayın, bir anlaşma...",
+   "son_goruldu": "2026-12-24T08:41:55Z",
+   "bitti": "2026-12-24T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-22T20:47:24Z",
+   "magaza": "epic",
+   "baslik": "Dungeon Clawler",
+   "link": "https://store.epicgames.com/tr/p/dungeon-clawler-e9f16f",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
+   "normal_fiyat": {
+    "tutar": 14.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-23T16:00:00Z",
+   "baslangic": "2026-12-22T16:00:00Z",
+   "aciklama": "Dungeon Clawler, bir Roguelike Pençe Makinesi Deste Oluşturucudur. Desteni oluştur, düşmanlarla savaşmak için pençe makinesindeki silahları ve ögeleri kap, yenilikçi sinerjiler oluşturan güçlü avantajları keşfet ve zindanda savaşarak ilerlerken çılgın…",
+   "son_goruldu": "2026-12-23T15:43:31Z",
+   "bitti": "2026-12-23T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-21T17:51:16Z",
+   "magaza": "epic",
+   "baslik": "Demonic Mahjong",
+   "link": "https://store.epicgames.com/tr/p/demonic-mahjong-b2778d",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/deab0f327953498eadab2da419bd91f6/demonic-mahjong-185x7.png",
+   "normal_fiyat": {
+    "tutar": 16.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-22T16:00:00Z",
+   "baslangic": "2026-12-21T16:00:00Z",
+   "aciklama": "Demonic Mahjong, Mahjong'un zamansız mekaniğinden ilham alan bir Roguelike güverte inşa oyunudur. Güçlü kombinasyonlar oluşturmak, şaşırtıcı yüksek puanlara ulaşmak ve benzersiz bir şekilde size ait stratejiler geliştirmek için elinizdeki karoları ustaca kullanın!",
+   "son_goruldu": "2026-12-22T14:54:51Z",
+   "bitti": "2026-12-22T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T18:47:18Z",
+   "magaza": "epic",
+   "baslik": "Graveyard Keeper",
+   "link": "https://store.epicgames.com/tr/p/graveyard-keeper-fa5116",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+   "normal_fiyat": {
+    "tutar": 19.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-21T16:00:00Z",
+   "baslangic": "2026-12-20T16:00:00Z",
+   "aciklama": "Etik ikilemlerle karşı karşıya kalırken ve şüpheli kararlar verirken bir ortaçağ mezarlığı inşa edin ve yönetin. Yılın en yanlış ortaçağ mezarlık simi olan Graveyard Keeper'a hoş geldiniz.",
+   "son_goruldu": "2026-12-21T07:48:35Z",
+   "bitti": "2026-12-21T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "gog",
+   "baslik": "Circle Empires",
+   "link": "https://www.gog.com/en/game/circle_empires",
+   "gorsel": "https://images.gog-statics.com/669488b4dde28b7b866ba292b61a28b4c87bc8e65f26fcfcc251da26cde68b4a.png",
+   "normal_fiyat": {
+    "tutar": 229.19,
+    "para": "TRY",
+    "kaynak": "GOG (Türkiye)",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "Indie, Fantasy, Strategy",
+   "bitis": "2026-12-21T14:00:59Z",
+   "baslangic": "2026-12-18T09:14:15Z",
+   "aciklama": "Circle Empires evreni, her biri yağmalanacak ganimetlerle ve bozguna uğratılacak düşmanlarla dolu birbirine bağlı çemberlerden oluşmaktadır. Güce ulaşma yolunda olan minik krallığınızın tanrısal liderisiniz.",
+   "son_goruldu": "2026-12-21T07:48:35Z",
+   "bitti": "2026-12-21T14:00:59Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "itch",
+   "baslik": "MOLOKAUST",
+   "link": "https://elp3luca.itch.io/molokaust",
+   "gorsel": "https://img.itch.zone/aW1nLzI2MjU0MzkyLmpwZw==/315x250%23c/c8KbYq.jpg",
+   "normal_fiyat": {
+    "tutar": 10.0,
+    "para": "USD",
+    "kaynak": "itch.io",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "action, atmospheric, first-person",
+   "bitis": "2026-12-20T16:18:00Z",
+   "baslangic": "2026-10-28T16:45:37Z",
+   "aciklama": "Birinci şahıs bu acımasız korku oyununda lanetli bir kasabaya adım at. Hiper gerçekçi atmosfer ve zorlu hayatta kalma mekaniklerinde, karını ve kızını kurtarmak için envanterini idareli kullanmalı, en kötü kâbuslarınla yüzleşmelisin.",
+   "son_goruldu": "2026-12-20T15:26:04Z",
+   "bitti": "2026-12-20T16:18:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "epic",
+   "baslik": "1000xRESIST",
+   "link": "https://store.epicgames.com/tr/p/1000xresist-fd0537",
+   "gorsel": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-1igwe.jpg",
+   "normal_fiyat": {
+    "tutar": 19.99,
+    "para": "USD",
+    "kaynak": "GamerPower (ABD fiyatı)",
+    "yaklasik": true
+   },
+   "tur": "Oyun",
+   "bitis": "2026-12-20T16:00:00Z",
+   "baslangic": "2026-12-19T16:00:00Z",
+   "aciklama": "1000xRESIST heyecan verici bir bilimkurgu macerasıdır. Yıl bilinmiyor ve bir uzaylı istilası tarafından yayılan bir hastalık sizi yeraltında tutuyor. Sen Gözetmen'sin. ALLMOTHER'e hizmet etme amacınızı titizlikle yerine getiriyorsunuz, ta ki şok edici bir sırrı keşfedene kadar...",
+   "son_goruldu": "2026-12-20T15:26:04Z",
+   "bitti": "2026-12-20T16:00:00Z",
+   "toplam_sayi": 1
+  },
+  {
+   "ilk_goruldu": "2026-12-20T15:26:04Z",
+   "magaza": "steam",
+   "baslik": "Vampire Party",
+   "link": "https://store.steampowered.com/app/5711280/",
+   "gorsel": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg?t=1797637102",
+   "normal_fiyat": {
+    "tutar": 0.99,
+    "para": "USD",
+    "kaynak": "Steam (Türkiye bölgesi)",
+    "yaklasik": false
+   },
+   "tur": "Oyun",
+   "turler": "Aksiyon, Basit Eğlence",
+   "bitis": "2026-12-20T16:00:00Z",
+   "baslangic": "2026-12-18T12:18:18Z",
+   "aciklama": "Vampire Party'ta kazalar meydana gelirken, 4 oyuncu birbirine taş atar.",
+   "son_goruldu": "2026-12-20T15:26:04Z",
+   "bitti": "2026-12-20T16:00:00Z",
+   "toplam_sayi": 1
+  }
+ ],
+ "arsiv_baslangic": "2026-12-20T15:26:04Z",
+ "yeni_sayisi": 1
+}
