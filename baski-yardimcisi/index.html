@@ -876,6 +876,7 @@ const Motor = (() => {
     });
     if (seri && !oynar) Object.assign(P, { inner_wall_line_width: 0.5, sparse_infill_line_width: 0.5, internal_solid_infill_line_width: 0.5 }); // görünmeyen çizgiler geniş: daha az tur
     if (v.ivme > 500) for (const k of ['x', 'y', 'extruding']) K['machine_max_acceleration_' + k] = [v.ivme, v.ivme];
+    K.machine_max_speed_z = ['5', '5']; // standart Ender 3 yazılımının Z sınırı; Orca profili 10 yazıyor
 
     // Dolgu tipi
     const y = s.dolu;
