@@ -1,10 +1,10 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü Atölyesi arayüzü: seçimler, önizleme, indirme ve paylaşım bağlantısı.
-import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=9";
-import { Sahne } from "./sahne.js?v=9";
+import { SECENEK, AKSESUAR, HAZIR, VARSAYILAN, secimTemizle } from "./model.js?v=10";
+import { Sahne } from "./sahne.js?v=10";
 
 const $ = (id) => document.getElementById(id);
-const KAYIT = "lulu-atolyesi-v1", SURUM = "9";
+const KAYIT = "lulu-atolyesi-v1", SURUM = "10";
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const telefon = matchMedia("(max-width: 860px)").matches || navigator.maxTouchPoints > 1;
 
@@ -15,29 +15,40 @@ const el = (etiket, ozellik = {}, ...cocuk) => {
 };
 
 // ---------- durum ----------
+const BASKI = { yapi: "tek", siki: "soket", boy: 100 };      // tasarımla birlikte saklanan ve paylaşılan baskı seçimleri
+const baskiTemizle = (s) => {
+  const yapi = ["tek", "soket", "yapistir"].includes(s.yapi) ? s.yapi : "tek", b = Math.round(+s.boy / 5) * 5 || 100;
+  return { yapi, siki: ["siki", "soket", "bol"].includes(s.siki) ? s.siki : "soket", boy: Math.max(yapi === "tek" ? 70 : 100, Math.min(180, b)) };
+};
 const baglantidan = () => {
-  const p = new URLSearchParams(location.hash.slice(1)); if (![...p.keys()].length) return null;
+  // #indir ve #baski gibi sayfa içi bağlantılar tasarım değildir; yalnız bilinen seçenekler okunur
+  const p = [...new URLSearchParams(location.hash.slice(1))].filter(([a]) => a in VARSAYILAN || a in BASKI); if (!p.length) return null;
   const s = {}; for (const [a, d] of p) s[a] = d === "1" && AKSESUAR.some(([k]) => k === a) ? true : /^[0-9a-f]{6}$/i.test(d) && a !== "yazi" ? "#" + d : d;
   return s;
 };
 let kayitli = null; try { kayitli = JSON.parse(localStorage.getItem(KAYIT)); } catch { /* kayıt yoksa sorun değil */ }
-let secim = secimTemizle(baglantidan() || kayitli || {});
+const acilis = baglantidan() || kayitli || {};
+let secim = secimTemizle(acilis), { yapi, siki: sikilik, boy } = baskiTemizle(acilis);
 const gecmis = [];
-let bolum = "hazir", no = 0, olcum = null, boy = 100, ustu = 102;
+let bolum = "hazir", no = 0, olcum = null, ustu = 102;
 
 function baglanti() {
-  const p = new URLSearchParams();
-  for (const a in secim) if (secim[a] !== VARSAYILAN[a]) p.set(a, secim[a] === true ? "1" : String(secim[a]).replace(/^#/, ""));
-  return location.pathname + (String(p) ? "#" + p : "");
+  // Kıyafet hep yazılır: boş bağlantı, alıcının kendi eski tasarımını açardı
+  const p = new URLSearchParams({ kiyafet: secim.kiyafet }), b = { yapi, siki: sikilik, boy };
+  for (const a in secim) if (secim[a] !== VARSAYILAN[a]) p.set(a, secim[a] === true ? "1" : a === "yazi" ? secim[a] : String(secim[a]).replace(/^#/, ""));
+  for (const a in b) if (b[a] !== BASKI[a]) p.set(a, b[a]);
+  return location.pathname + "#" + p;
+}
+function sakla() {
+  try { localStorage.setItem(KAYIT, JSON.stringify({ ...secim, yapi, siki: sikilik, boy })); } catch { /* gizli pencere */ }
+  history.replaceState(null, "", baglanti()); $("paylas").setAttribute("data-share", baglanti());
 }
 function degistir(yeni, hatirla = true) {
   const once = JSON.stringify(secim), sonra = secimTemizle({ ...secim, ...yeni });
   if (once === JSON.stringify(sonra)) return;
   if (hatirla) { gecmis.push(once); if (gecmis.length > 60) gecmis.shift(); }
   secim = sonra; $("geri").disabled = !gecmis.length;
-  try { localStorage.setItem(KAYIT, JSON.stringify(secim)); } catch { /* gizli pencere */ }
-  history.replaceState(null, "", baglanti()); $("paylas").setAttribute("data-share", baglanti());
-  isaretle(); iste();
+  sakla(); isaretle(); iste();
 }
 
 // ---------- yazı: harfler tuvalde çizilir, kenara uzaklığı hesaplanır ----------
@@ -73,7 +84,7 @@ let bicim = "stl", sahne = null, isciler = [], adimlar = {}, dosyaIsci = null, i
 const cozunur = new Map();   // katman kimliği -> { anahtar, h }
 function durumYaz(t, hata) { const d = $("durum"); if (t) d.textContent = t; d.classList.toggle("bos", !t); d.classList.toggle("hata", !!hata); }
 let bekle = 0;
-function iste() { clearTimeout(bekle); if (yapi !== "tek") sahne.parcaSil(); bekle = setTimeout(() => { no++; olcum = null; durumYaz("Şekil veriliyor…"); olcumYaz(); adimlar = {}; isciler.forEach((w, dilim) => w.postMessage({ tur: "onizle", no, dilim, secim, yazi: yaziAl(), adimlar: telefon ? [1, 0.55] : [1, 0.42], varOlan: [...cozunur.values()].filter((k) => k.son).map((k) => k.anahtar) })); }, 40); }
+function iste() { clearTimeout(bekle); no++; olcum = null; parcaIptal(); if (!sahne) return; if (yapi !== "tek") sahne.parcaSil(); bekle = setTimeout(() => { durumYaz("Şekil veriliyor…"); olcumYaz(); adimlar = {}; isciler.forEach((w, dilim) => w.postMessage({ tur: "onizle", no, dilim, secim, yazi: yaziAl(), adimlar: telefon ? [1, 0.55] : [1, 0.42], varOlan: [...cozunur.values()].filter((k) => k.son).map((k) => k.anahtar) })); }, 40); }
 
 function isciKur() {
   let liste = [];
@@ -105,11 +116,8 @@ function gram() {
 function olcumYaz() {
   $("boyYazi").textContent = (boy / 10).toLocaleString("tr") + " cm";
   $("boyNot").textContent = boy < 85 ? "Bu boyda parmaklar ve antenler çok ince olur, kopabilir. 10 cm ve üstü daha rahat basılır." : boy > 150 ? "Yazıcının yüksekliğine sığdığından emin ol." : "Kaideden antenlerin ucuna kadar.";
-  if (!olcum) { for (const i of ["gram", "destek"]) $(i).textContent = "…"; return; }
-  const s = boy / ustu, ada = olcum.ada.filter((a) => a.alan * s * s > 0.8);
+  if (!olcum) { $("gram").textContent = "…"; return; }
   $("gram").textContent = "yaklaşık " + Math.round(gram()) + " g";
-  // Kolların, çenenin ve parmakların altı yatık olduğu için ağaç destek her figürde önerilir
-  $("destek").textContent = yapi !== "tek" || ada.length ? "Ağaç, her yerden" : "Ağaç, az";
 }
 
 // ---------- tak-çıkar sürüm ----------
@@ -120,29 +128,42 @@ const YAPI = {
   soket: "Her parça pim ve yuvayla takılır, yapıştırıcısız sökülür. Birleşme çizgisi 0,1 mm, pim boşluğunu aşağıda seçebilirsin.",
   yapistir: "Dıştaki çizgi 0,04 mm: neredeyse görünmez. Pim yalnız hizalar (0,12 mm), yuvanın dibinde yapıştırıcı fazlası için 0,8 mm yer var.",
 };
-let yapi = "tek", sikilik = "soket", parcaIsci = null, parcaNo = 0;
+let parcaIsci = null, parcaNo = 0, parcaSuruyor = false, parcaHazir = false;
 const gecme = () => yapi === "soket" ? sikilik : yapi;
+// Eski seçimin hesabı yarıda kesilir: ne sıraya girip bekletir ne de yeni figürün üstüne yazar
+function parcaIptal() {
+  parcaNo++; parcaHazir = false; $("parcaSayi").textContent = "…"; document.querySelectorAll(".lu-tekindir").forEach((d) => { d.disabled = true; });
+  if (parcaSuruyor) { parcaIsci.terminate(); parcaIsci = null; parcaSuruyor = false; durumYaz(""); }
+}
 function parcaIste() {
+  parcaIptal();
   if (!parcaIsci) {
     parcaIsci = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
+    parcaIsci.onerror = () => { parcaIptal(); durumYaz("Parçalar hazırlanamadı. Bağlantını denetleyip yeniden seç.", true); };
     parcaIsci.onmessage = ({ data: m }) => {
+      parcaSuruyor = false;
       if (m.tur === "hata") return durumYaz("Parçalar hazırlanamadı: " + m.metin, true);
       if (m.no !== parcaNo || yapi === "tek") return;
-      sahne.parcalar(m.l); sahne.ayir(+$("ayir").value / 100); durumYaz("");
-      $("parcaListe").replaceChildren(...m.l.map((k) => el("li", {}, el("b", {}, PARCA_AD[k.ad] || k.ad), el("button", { type: "button", class: "lu-tekindir", "data-parca": k.ad, "aria-label": `${PARCA_AD[k.ad] || k.ad}: ayrı indir` }, "İndir"), el("span", {}, k.ad === "alt" && m.l[0].ad === "alt" ? "İlk parça bu; kollar gövdeyle bir." : NASIL[k.ad] || ""))));
+      parcaHazir = true; sahne.parcalar(m.l); sahne.ayir(+$("ayir").value / 100); durumYaz("");
+      $("parcaListe").replaceChildren(...m.l.map((k) => el("li", {}, el("b", {}, PARCA_AD[k.ad] || k.ad), el("button", { type: "button", class: "lu-tekindir", disabled: $("indirDugme").disabled, "data-parca": k.ad, "aria-label": `${PARCA_AD[k.ad] || k.ad}: ayrı indir` }, "İndir"), el("span", {}, k.ad === "alt" && m.l[0].ad === "alt" ? "İlk parça bu; kollar gövdeyle bir." : NASIL[k.ad] || ""))));
       $("parcaSayi").textContent = m.l.length; if (!$("indirDugme").disabled) bicimSec(bicim);
     };
   }
-  parcaNo++; durumYaz("Parçalara ayrılıyor…");
+  parcaSuruyor = true; durumYaz("Parçalara ayrılıyor…");
   parcaIsci.postMessage({ tur: "parca", no: parcaNo, secim, yazi: yaziAl(), h: telefon ? 0.55 : 0.42, gecme: gecme(), olcek: boy / ustu });
 }
 function yapiSec(y) {
   yapi = y; const p = y !== "tek"; $("yapiNot").textContent = YAPI[y]; $("parcaBolum").hidden = $("ayirKutu").hidden = !p; $("sikilikKutu").hidden = y !== "soket"; $("parcaSatir").hidden = !p;
   $("boy").min = p ? 100 : 70; if (p && boy < 100) { boy = 100; $("boy").value = 100; }
-  olcumYaz(); bicimSec(bicim); if (p) { if (olcum) parcaIste(); } else sahne.parcaSil();
+  olcumYaz(); bicimSec(bicim); if (p) { if (olcum) parcaIste(); } else { parcaIptal(); sahne?.parcaSil(); }
 }
-document.querySelectorAll('[name="yapi"]').forEach((r) => { r.onchange = () => yapiSec(r.value); });
-document.querySelectorAll('[name="gecme"]').forEach((r) => { r.onchange = () => { sikilik = r.value; if (olcum) parcaIste(); }; });
+// Ekrandaki düğmeler her zaman koddaki seçimi gösterir (geri tuşunda tarayıcı kendi hatırladığını yazmasın)
+function baskiGoster() {
+  for (const [ad, d] of [["yapi", yapi], ["gecme", sikilik]]) document.querySelectorAll(`[name="${ad}"]`).forEach((r) => { r.checked = r.value === d; });
+  $("boy").min = yapi === "tek" ? 70 : 100; $("boy").value = boy; yapiSec(yapi);
+}
+document.querySelectorAll('[name="yapi"]').forEach((r) => { r.onchange = () => { yapiSec(r.value); sakla(); }; });
+document.querySelectorAll('[name="gecme"]').forEach((r) => { r.onchange = () => { sikilik = r.value; sakla(); if (olcum) parcaIste(); }; });
 $("ayir").oninput = (e) => sahne.ayir(+e.target.value / 100);
 
 // ---------- panel ----------
@@ -210,6 +231,7 @@ $("don").onclick = (e) => { sahne.c.autoRotate = bas(e.currentTarget); };
 $("tek").onclick = (e) => sahne.tekRenk(bas(e.currentTarget) ? "#b9bfc6" : null);
 document.querySelectorAll("[data-bak]").forEach((b) => { b.onclick = () => sahne.bak(b.dataset.bak); });
 $("boy").oninput = (e) => { boy = +e.target.value; olcumYaz(); };
+$("boy").onchange = sakla;
 
 const ascii = (t) => t.toLowerCase().replace(/[çğıöşü]/g, (h) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[h]).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 function dosyaAdi() {
@@ -238,7 +260,7 @@ function bicimSec(b) {
 document.querySelectorAll('[name="duzen"]').forEach((r) => { r.onchange = () => { duzen = r.value; bicimSec(bicim); }; });
 function dosyaIste(deneme, tek) {
   if (!dosyaIsci) dosyaIsci = new Worker(new URL("isci.js?v=" + SURUM, import.meta.url), { type: "module" });
-  const kilit = (k) => { $("indirDugme").disabled = $("deneme").disabled = k; document.querySelectorAll('[name="bicim"], [name="duzen"], .lu-tekindir').forEach((r) => { r.disabled = k; }); $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
+  const kilit = (k) => { $("indirDugme").disabled = $("deneme").disabled = k; document.querySelectorAll('[name="bicim"], [name="duzen"], .lu-tekindir').forEach((r) => { r.disabled = k || (r.className === "lu-tekindir" && !parcaHazir); }); $("cubuk").hidden = !k; $("cubuk").firstElementChild.style.width = "4%"; };
   const bitti = (t) => { kilit(false); $("dosyaNot").textContent = t; };
   const cok = () => { dosyaIsci = null; bitti("Dosya hazırlanamadı. Cihazın belleği yetmemiş olabilir; diğer sekmeleri kapatıp yeniden dene."); };
   dosyaIsci.onerror = cok;
@@ -249,18 +271,18 @@ function dosyaIste(deneme, tek) {
   };
   const tur = tek && bicim === "glb" ? "stl" : bicim, kok = dosyaAdi() + (yapi === "tek" ? "" : yapi === "soket" ? "_soketli" : "_yapistirmali"), ayri = !tek && ayriMi();
   kilit(true); $("dosyaNot").textContent = deneme ? "Deneme parçası hazırlanıyor…" : "Lülü örülüyor, birkaç saniye sürer…";
-  dosyaIsci.postMessage(deneme ? { tur: "dosya", bicim: "stl", gecme: "soket", deneme: true, ad: "lulu_deneme_parcasi.stl" } : { tur: "dosya", gecme: yapi === "tek" ? "" : gecme(), bicim: tur, secim, yazi: yaziAl(), h: tur === "stl" ? 0.36 : 0.45, olcek: boy / ustu, tek, ayri, kok, ad: ayri ? `${kok}_${tur}.zip` : `${kok}.${tur}` });
+  dosyaIsci.postMessage(deneme ? { tur: "dosya", bicim: "stl", gecme: "soket", deneme: true, ad: "lulu_deneme_parcasi.stl" } : { tur: "dosya", gecme: yapi === "tek" ? "" : gecme(), bicim: tur, secim, yazi: yaziAl(), h: tur === "stl" ? 0.36 : 0.45, olcek: olcum ? boy / ustu : null, boy, tek, ayri, kok, ad: ayri ? `${kok}_${tur}.zip` : `${kok}.${tur}` });
 }
 $("indirDugme").onclick = () => dosyaIste(false);
 $("deneme").onclick = () => dosyaIste(true);
 $("parcaListe").onclick = (e) => { const d = e.target.closest("[data-parca]"); if (d) dosyaIste(false, d.dataset.parca); };
 document.querySelectorAll('[name="bicim"]').forEach((r) => { r.onchange = () => bicimSec(r.value); if (r.checked) bicimSec(r.value); });
 $("resim").onclick = () => sahne.resim(1600, 1600, "#232936").toBlob((b) => kaydet(b, dosyaAdi() + ".png"), "image/png");
-addEventListener("hashchange", () => { const s = baglantidan(); if (s) { degistir({ ...VARSAYILAN, ...s }); panelCiz(); } });
+addEventListener("hashchange", () => { const s = baglantidan(); if (s) { ({ yapi, siki: sikilik, boy } = baskiTemizle(s)); baskiGoster(); degistir({ ...VARSAYILAN, ...s }); sakla(); panelCiz(); } });
 
 // ---------- başla ----------
 try { sahne = new Sahne($("tuval")); } catch { durumYaz("3D görüntü açılamadı. Tarayıcında WebGL kapalı görünüyor.", true); }
-sekmeSec("hazir"); $("yapiNot").textContent = YAPI.tek;
+sekmeSec("hazir"); baskiGoster();
 $("paylas").setAttribute("data-share", baglanti());
 if (sahne) { isciKur(); olcumYaz(); (secim.yazi ? document.fonts.load('800 64px Inter', secim.yazi) : Promise.resolve()).finally(iste); }
 document.fonts.load("800 64px Inter", "Aığş");

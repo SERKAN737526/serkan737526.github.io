@@ -1,9 +1,9 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=9";
-import { lulu, ALT } from "./model.js?v=9";
-import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=9";
-import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=9";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=10";
+import { lulu, ALT } from "./model.js?v=10";
+import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=10";
+import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=10";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
@@ -41,11 +41,14 @@ async function onizle(m) {
   const g = await butun(hepsi, 0.7, () => m.no !== sonIs);
   if (!g) return;
   payanda(g);
-  const r = denetle(g), d = g.d;
-  let ust = 0;
-  for (let i = d.length - 1; i >= 0; i--) if (d[i] < 0) { ust = g.o[2] + Math.floor(i / (g.n[0] * g.n[1])) * g.h - ALT; break; }
+  const r = denetle(g), ust = tepe(g);
   postMessage({ tur: "olcum", no: m.no, hacim: r.hacim, yuzey: r.yuzey, dik: r.dik, ada: r.ada, ust });
 }
+
+// En üst dolu noktanın kaide altından yüksekliği, mm
+function tepe({ d, o, h, n }) { for (let i = d.length - 1; i >= 0; i--) if (d[i] < 0) return o[2] + Math.floor(i / (n[0] * n[1])) * h - ALT; return 0; }
+// Önizleme ölçümü bitmeden indirilirse gerçek boy burada ölçülür; yoksa figür seçilenden kısa çıkar
+const olcekBul = async (m) => m.olcek || m.boy / tepe(await butun(katmanlar(m), 0.7, () => false));
 
 async function butun(l, h, dur) {
   for (const k of l) k.d = derle(k.ops);
@@ -56,6 +59,7 @@ async function butun(l, h, dur) {
 }
 
 async function dosya(m) {
+  m.olcek = await olcekBul(m);
   const l = katmanlar(m), h = m.h / m.olcek, ilerle = (o) => postMessage({ tur: "ilerleme", oran: o });
   if (m.bicim === "stl") {
     for (const k of l) k.d = derle(k.ops);
@@ -91,6 +95,7 @@ const birlestir = (l) => {
 let sonParca = null;
 async function parcaDosya(m) {
   const ilerle = (o) => postMessage({ tur: "ilerleme", oran: o });
+  if (!m.deneme) m.olcek = await olcekBul(m);
   // Parçalar bir kez hazırlanır; sırayla indirilen her parça için yeniden hesaplanmaz (yazının metni seçimin içindedir)
   const anahtar = m.deneme ? "" : JSON.stringify([m.secim, m.h, m.gecme, m.olcek]);
   if (m.deneme || !sonParca || sonParca.anahtar !== anahtar) {
