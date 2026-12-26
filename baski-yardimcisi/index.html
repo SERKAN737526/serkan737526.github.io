@@ -59,7 +59,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--mavi);margin:0}
 .dug.ana{background:var(--mavi);border-color:var(--mavi);color:var(--mavi-yazi);font-size:18px;min-height:58px;width:100%}
 .dug[disabled]{opacity:.55;cursor:default}
 .ust .bas .dug{background:#17150d;color:#ffe9a3;border-color:#17150d;min-height:50px}
-.son{display:grid;gap:3px}
+.son{display:grid;gap:3px}.indirme{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin-bottom:-8px;z-index:2}
 .son output{font-size:30px}.son span{color:var(--soluk);font-size:14px}
 #uyari{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 #uyari li{background:var(--alan2);border-radius:9px;padding:10px 12px;font-size:15px}
@@ -128,7 +128,7 @@ summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}
     <p id="duz-not" hidden><b></b>, <a href="#sorun">değiştir</a></p>
     <ul id="uyari"></ul>
     <div id="oneri"></div>
-    <div><button class="dug ana" id="indir" type="button">Orca dosyasını indir</button><p id="durum" role="status"></p></div>
+    <div class="indirme"><button class="dug ana" id="indir" type="button">Orca dosyasını indir</button><p id="durum" role="status"></p></div>
   </form>
 </div></header>
 
@@ -912,6 +912,8 @@ const Motor = (() => {
 
     const delik = M.delik + (s.delik || 0); if (delik) uyari.push('Modelin yüzeyinde ' + delik + ' açık yer vardı, dosyada kapatıldı. Eksik görünen bir yüz varsa modeli başka bir kaynaktan indir.');
     if (C.kapaliBos > 1) uyari.push('Modelin içinde tamamen kapalı bir boşluk var. Oraya destek konmaz, çünkü sonradan çıkarılamaz. Boşluğun tavanı biraz sarkabilir.');
+    if (M.sdz == null) { M.sdz = 0; for (let t = 0; t < M.nT; t++) if (Math.abs(M.N[t * 3 + 2]) < 0.97) { const a = M.V[M.T[t * 3] * 3 + 2], b = M.V[M.T[t * 3 + 1] * 3 + 2], c = M.V[M.T[t * 3 + 2] * 3 + 2]; M.sdz += Math.max(a, b, c) - Math.min(a, b, c); } }
+    if (M.sdz / d.h > 150000) uyari.push('Bu modelin yüzeyi çok ayrıntılı. Süre tahmini burada çok kısa kalabilir, iki katına kadar sürebilir. Kesin süreye Orca’da bak.');
     if (s.hiz === 'enhizli' && v.ivme > 1000) uyari.push('En hızlı ayarda köşelerin yanında hafif dalga izi kalabilir. Görünüşü önemli parçada “Hızlı” seçeneğini kullan.');
     if (y < 10) uyari.push('Doluluk %' + y + ': parçanın içi neredeyse boş, kolay kırılır ve üst yüzey dalgalı çıkabilir. Çoğu iş için %15 yeter.');
 
@@ -977,8 +979,8 @@ const Motor = (() => {
     return { P, F, K, boya, oynar, kenar, devrilir: dev, pay, destek: des, dolguAd: ad, neden: ned, uyari, oneri, duzeltme: duz, ...sure(C, P, F, v, kenar, des, s.adet || 1, oynar) };
   }
 
-  // Süre tahmini (saniye). Katsayılar 92 deneme modelinin gerçek OrcaSlicer 2.5.4 sürelerine göre ayarlandı; kesin süreyi Orca yazar.
-  const KS = { oynar: [0.179, 1.667, 0.836, 0, 1.194, 7.49, 0.165, 0.25, 0.434], sabit: [0.98, 1.02, 0.729, 1.666, 0, 3.049, 0.429, 0.087, 1.584] };
+  // Süre tahmini (saniye). Katsayılar 29 modelin 8 ayarla alınan 224 gerçek OrcaSlicer 2.5.4 süresine göre ayarlandı; kesin süreyi Orca yazar.
+  const KS = { oynar: [0.221, 0, 0.823, 0, 1.178, 2.705, 0.649, 0.442, 3.25], sabit: [0.187, 1.292, 1.066, 1.32, 0, 3.384, 1.277, 0, 2.965] };
   const KG = [0.921, 0.703, 0.83, 1.223, 0.471, 0, 6.054, 5.028];
   function sure(C, P, F, v, kenar, des, adet, oynar) {
     const h = P.layer_height, H = Math.max(C.boyut[2], 0.1), n = Math.max(1, H / h), lw = P.inner_wall_line_width || 0.45, a = v.ivme, akis = F.filament_max_volumetric_speed, wl = P.wall_loops;
@@ -992,7 +994,7 @@ const Motor = (() => {
     const Z = [yan / h / vd + yan / h * tur / vi, kati / h / lw / vk + (sey + yil) / h / lw / vs, ks * (vd + tur * vi) / a, kati / h / lw / ort * vk / a + (sey + yil) / h / lw / ort * vs / a, C.halka / h, n / Math.sqrt(adet), dh / h / 0.38 / v.destek, dc / h, (C.temas + kn) / 0.45 / v.ilkd];
     const Y = [yan * 0.45, yan * tur * lw, kati, sey, yil, dh, dc, kn * 0.2], k = KS[oynar ? 'oynar' : 'sabit'];
     const t = adet * Z.reduce((x, q, i) => x + q * k[i], 0), hac = Y.reduce((x, q, i) => x + q * KG[i], 0);
-    return { sn: Math.max(t, n * (F.slow_down_layer_time - 0.5)) + 260, gram: adet * hac * C.tek / 1000 * 1.24 };
+    return { sn: Math.max(t, n * (F.slow_down_layer_time - 0.5)) + 65, gram: adet * hac * C.tek / 1000 * 1.24 };
   }
 
   // Farklı parçaları tablaya yerleştirir. Her parça kendi en iyi duruşuna getirilir, raf düzeniyle dizilir. Sığmayanlar sonraki baskıya kalır.
@@ -1155,7 +1157,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
   $('b-sorun').innerHTML = Object.entries(SORUN).map(([k, y]) => `<button type="button" data-v="${k}">${y}</button>`).join('');
 
   const secenek = (kap, ad, L) => { $(kap).innerHTML = L.map(([d, y, a]) => `<label><input type="radio" name="${ad}" id="${ad}-${d}" value="${d}"${S[ad] === d ? ' checked' : ''}><span>${y}<small id="${ad}-${d}-s">${a || ''}</small></span></label>`).join(''); };
-  secenek('hiz', 'hiz', [['enhizli', 'En hızlı'], ['hizli', 'Hızlı'], ['normal', 'Normal'], ['ozenli', 'Özenli']]);
+  secenek('hiz', 'hiz', [['enhizli', 'En hızlı'], ['hizli', 'Hızlı'], ['normal', 'Orta'], ['ozenli', 'Özenli']]);
   secenek('detay', 'detay', [['kaba', 'Kaba'], ['normal', 'Normal'], ['ince', 'İnce'], ['cokince', 'Çok ince']]);
   secenek('malzeme', 'malzeme', [['PLA', 'PLA', 'en kolayı'], ['PETG', 'PETG', 'ısıya dayanıklı']]);
   $('dolu').value = S.dolu;
@@ -1236,8 +1238,8 @@ if (typeof module !== 'undefined') module.exports = Motor;
 
   const bitis = yok => {
     if (!K || yok) { $('bitis').textContent = ''; return; }
-    const s = new Date(), b = new Date(Date.now() + K.sn * 1000), g = Math.round((new Date(b).setHours(12, 0, 0, 0) - new Date(s).setHours(12, 0, 0, 0)) / 864e5);
-    $('bitis').textContent = 'Şimdi başlarsan bitiş: ' + (g > 1 ? g + ' gün sonra ' : g ? 'yarın ' : 'bugün ') + String(b.getHours()).padStart(2, '0') + '.' + String(b.getMinutes()).padStart(2, '0');
+    const s = new Date(), b = new Date(Date.now() + (K.sn + 300 /* 5 dk ısınma */) * 1000), g = Math.round((new Date(b).setHours(12, 0, 0, 0) - new Date(s).setHours(12, 0, 0, 0)) / 864e5);
+    $('bitis').textContent = 'Şimdi başlarsan bitiş (ısınma dahil): ' + (g > 1 ? g + ' gün sonra ' : g ? 'yarın ' : 'bugün ') + String(b.getHours()).padStart(2, '0') + '.' + String(b.getMinutes()).padStart(2, '0');
   };
   setInterval(() => { if ($('bitis').textContent) { bitis(); yetis(); } }, 30000);
 
@@ -1274,7 +1276,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     $('duzeltme').replaceChildren(...K.duzeltme.map(u => { const l = document.createElement('li'); l.textContent = u; return l; }));
     $('duz-not').hidden = !S.sorun.length; $('duz-not').firstElementChild.textContent = S.sorun.length + ' düzeltme açık';
     const b = C.boyut;
-    $('ad').textContent = ornekMi ? 'Örnek model: telefon standı' : hamAd;
+    $('ad').textContent = ornekMi ? 'Örnek model (senin dosyan değil)' : hamAd;
     $('olculer').textContent = b.map(x => x.toLocaleString('tr-TR', { maximumFractionDigits: x < 10 ? 1 : 0 })).join(' × ') + ' mm';
     $('dolu-yaz').textContent = '%' + S.dolu;
     const sigmaz = b[0] > 220 || b[1] > 220 || b[2] > 250;
@@ -1302,6 +1304,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     const r = []; if (K.destek.var) r.push(['#e8551c', 'destek gelecek yer (temsili)']); if (K.destek.var && C.dar > 1) r.push(['#214af2', 'destek girmesi yasak aralık']);
     $('renk').innerHTML = r.map(([a, y]) => `<span><i style="background:${a}"></i>${y}</span>`).join('') + '<span>çevirmek için yana sürükle</span>';
     $('indir').disabled = sigmaz || !$('perde').hidden;
+    $('indir').textContent = ornekMi ? 'Örnek dosyayı indir' : 'Orca dosyasını indir';
     listele();
   }
 
@@ -1320,7 +1323,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
 
   async function hesapla(bastan, yeni) {
     if (yukleniyor) return; // dosya okunurken yapılan seçim, okuma bitince hesaba katılır
-    const no = ++sira; perde('Model inceleniyor…'); $('indir').disabled = true; await nefes(); if (no !== sira) return;
+    const no = ++sira; perde(ham && ham.length > 2700000 ? 'Büyük model inceleniyor. Sayfa 10 saniye kadar donabilir, bekle…' : 'Model inceleniyor…'); $('indir').disabled = true; await nefes(); if (no !== sira) return;
     try {
       if (coklu) {
         const kop = S.sorun.includes('koptu'), b = S.durus + S.olcek + kop; if (coklu.bol !== b) { coklu.tablalar = Motor.birlestir(coklu.liste, S.durus, S.olcek / 100, kop); coklu.bol = b; coklu.no = Math.min(coklu.no, coklu.tablalar.length - 1); }
