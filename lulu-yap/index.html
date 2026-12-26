@@ -16,10 +16,10 @@
   <link rel="canonical" href="https://serkan737526.github.io/lulu-yap/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css?v=9">
-  <link rel="stylesheet" href="stil.css?v=9">
+  <link rel="stylesheet" href="stil.css?v=10">
   <script src="../assets/site.js?v=9" defer></script>
   <script src="../assets/js/sayac.js" defer></script>
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=10"></script>
 <!-- bakim:bilgi -->
   <meta property="og:site_name" content="Serkan A.">
   <meta property="og:locale" content="tr_TR">
@@ -74,16 +74,16 @@
     <section class="lu-indir" id="indir">
       <div class="lu-boy">
         <h2>Lülü'nü indir</h2>
-        <div class="lu-hiz lu-yapi" role="radiogroup" aria-label="Figür nasıl basılsın"><label><input type="radio" name="yapi" value="tek" checked><span>Tek parça</span></label><label><input type="radio" name="yapi" value="soket"><span>Soketli</span></label><label><input type="radio" name="yapi" value="yapistir"><span>Yapıştırmalı</span></label></div>
+        <div class="lu-hiz lu-yapi" role="radiogroup" aria-label="Figür nasıl basılsın"><label><input type="radio" autocomplete="off" name="yapi" value="tek" checked><span>Tek parça</span></label><label><input type="radio" autocomplete="off" name="yapi" value="soket"><span>Soketli</span></label><label><input type="radio" autocomplete="off" name="yapi" value="yapistir"><span>Yapıştırmalı</span></label></div>
         <p class="lu-not" id="yapiNot"></p>
         <label for="boy">Boy <output id="boyYazi" for="boy">10 cm</output></label>
-        <input type="range" id="boy" min="70" max="180" step="5" value="100">
+        <input type="range" autocomplete="off" id="boy" min="70" max="180" step="5" value="100">
         <p class="lu-not" id="boyNot"></p>
       </div>
       <dl class="lu-olcum">
         <div><dt>Filament</dt><dd id="gram">…</dd></div>
         <div id="parcaSatir" hidden><dt>Parça</dt><dd id="parcaSayi">…</dd></div>
-        <div><dt>Destek</dt><dd id="destek">…</dd></div>
+        <div><dt>Destek</dt><dd>Ağaç, her yerden</dd></div>
       </dl>
       <div class="lu-dugme">
         <div class="lu-hiz" role="radiogroup" aria-label="Dosya türü"><label><input type="radio" name="bicim" value="stl" checked><span>STL</span></label><label><input type="radio" name="bicim" value="3mf"><span>3MF</span></label><label><input type="radio" name="bicim" value="obj"><span>OBJ</span></label><label><input type="radio" name="bicim" value="glb"><span>GLB</span></label><label><input type="radio" name="bicim" value="ply"><span>PLY</span></label></div>
@@ -103,15 +103,16 @@
       </div>
       <div>
         <h2>Önce deneme parçasını bas</h2>
-        <p>Küçük bir blok ve bir pim. Pimi üç yuvaya da dene; elle itince giren ve sallanmadan duran hangisiyse aşağıda onu seç.</p>
+        <p>Bir blok ve üç pim. Kalın dik pim üstteki geniş yuvalara (kafa, şapka), ince yatık pim yanındaki dar yuvalara (anten), öteki yatık pim bloğun arkasındaki eğik yuvalara (kollar) girer. Noktalar sıkılığı gösterir. Elle itince giren ve sallanmadan duran hangisiyse aşağıda onu seç; ikisi arasında kalırsan bol olanı al.</p>
         <button type="button" class="btn" id="deneme" data-sayac="Lülü deneme parçası">Deneme parçasını indir</button>
         <div id="sikilikKutu">
           <h3>Pim çevresindeki boşluk</h3>
-          <div class="lu-hiz" role="radiogroup" aria-label="Geçme sıkılığı"><label><input type="radio" name="gecme" value="siki"><span>1 nokta: 0,14 mm</span></label><label><input type="radio" name="gecme" value="soket" checked><span>2 nokta: 0,20 mm</span></label><label><input type="radio" name="gecme" value="bol"><span>3 nokta: 0,28 mm</span></label></div>
+          <div class="lu-hiz" role="radiogroup" aria-label="Geçme sıkılığı"><label><input type="radio" autocomplete="off" name="gecme" value="siki"><span>1 nokta: 0,14 mm</span></label><label><input type="radio" autocomplete="off" name="gecme" value="soket" checked><span>2 nokta: 0,20 mm</span></label><label><input type="radio" autocomplete="off" name="gecme" value="bol"><span>3 nokta: 0,28 mm</span></label></div>
         </div>
         <ul class="lu-ipucu">
           <li>Her parçayı takmadan boya. Pimlere ve yuvaların içine boya sürme, yoksa sıkışır.</li>
           <li>Göz, diş, düğme, bıyık ve gözlük ince olduğu için kendi parçasının üstünde kalır; fırçayla boyanır.</li>
+          <li>Üst gövdenin kol yuvalarına destek dolar. Takmadan önce cımbız ya da ince tornavidayla boşalt, pimin altındaki destek izini maket bıçağıyla düzelt. Dilimleyicinde varsa o yuvalara destek engelleyici koy.</li>
           <li>Anten, kol ve eldeki eşya yatık basılır; böylece kolay kırılmaz. Destek: Ağaç, her yerden.</li>
           <li>Küçük parçalar yutulabilir. 3 yaşından küçük çocuklara verme.</li>
         </ul>
@@ -135,7 +136,7 @@
             <tr><th scope="row">Duvar / Walls</th><td>3</td></tr>
             <tr><th scope="row">Dolgu / Infill</th><td>Izgara / Grid, %15</td></tr>
             <tr><th scope="row">Üst ve alt / Top, bottom</th><td>4 ve 3 katman</td></tr>
-            <tr><th scope="row">Destek / Supports</th><td id="destekAyar">Ağaç / Organic</td></tr>
+            <tr><th scope="row">Destek / Supports</th><td>Ağaç / Organic, her yerden / Everywhere</td></tr>
             <tr><th scope="row">Yapışma kenarı / Brim</th><td>Gerekmez</td></tr>
           </tbody>
         </table>

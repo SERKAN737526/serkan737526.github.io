@@ -117,3 +117,15 @@
 .lu-parca ol span { color: var(--muted); font-size: .9rem; }
 .lu-ipucu { margin: 24px 0 0; padding-left: 20px; color: var(--muted); font-size: .94rem; } .lu-ipucu li { margin: 0 0 8px; }
 @media (max-width: 860px) { .lu-ana .lu-parca { grid-template-columns: 1fr; } .lu-ayir { bottom: auto; top: 58px; left: 14px; transform: none; padding: 6px 14px; } .lu-ayir input { width: 110px; } .lu-dugme .lu-hiz span { font-size: .82rem; padding: 9px 2px; } }
+
+/* Dar telefon: dört düğme tek satırda kalsın, kaidedeki isim örtülmesin */
+@media (max-width: 389px) { .lu-arac { gap: 4px; flex-wrap: nowrap; left: 6px; right: 6px; bottom: 6px; } .lu-arac .btn { padding: 8px; font-size: .78rem; white-space: nowrap; } }
+/* Yatay telefon: önizleme solda, seçenekler sağda kendi içinde kayar */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lu-alan { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: calc(100vh - 84px); min-height: 270px; gap: 10px; }
+  .lu-sahne { position: relative; top: auto; height: auto; min-height: 0; }
+  .lu-panel { overflow: hidden; } .lu-icerik { overflow-y: auto; min-height: 0; padding: 10px; }
+  .lu-sekmeler { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px; }
+  .lu-arac { gap: 4px; flex-wrap: nowrap; left: 6px; right: 6px; bottom: 6px; } .lu-arac .btn { padding: 8px 9px; font-size: .78rem; min-height: 36px; white-space: nowrap; }
+  .lu-bakis { top: 6px; right: 6px; gap: 4px; } .lu-bakis button { min-height: 32px; }
+}

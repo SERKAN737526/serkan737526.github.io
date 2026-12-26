@@ -1,8 +1,8 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Tak-çıkar sürüm: figürü ayrı boyanacak parçalara böler, her birleşme yerine pim ve yuva açar.
 // Temel işlem "kes": B parçası takılırken geçtiği bütün yol A'dan oyulur; böylece her parça yerine gerçekten girer.
-import { derle, izgaraKur, isle, temizle, agYap, birim, carp } from "./sdf.js?v=9";
-import { luluParcali, ALT } from "./model.js?v=9";
+import { derle, izgaraKur, isle, temizle, agYap, birim, carp, topla } from "./sdf.js?v=10";
+import { luluParcali, cerceve, ALT } from "./model.js?v=10";
 
 export const PARCA_AD = {
   kaide: "Kaide", yan: "Yandaki eşya", alt: "Bacaklar ve gövde", ust: "Üst gövde ve kıyafet", ortaSag: "Orta kol, sağ", ortaSol: "Orta kol, sol",
@@ -57,6 +57,18 @@ function enBuyuk(g) {
   return silinen * g.h ** 3;
 }
 
+// En büyüğün dışında kalan, "az" mm³'ten iri bölümlerin haritası; yoksa null
+function kopuklar(g, az) {
+  const { d, n: [nx, ny] } = g, nxy = nx * ny, no = new Uint16Array(d.length), yigin = new Int32Array(d.length), say = [0];
+  for (let b = 0; b < d.length; b++) if (d[b] < 0 && !no[b]) {
+    let u = 0, s = 0; const k = say.length; yigin[u++] = b; no[b] = k;
+    while (u) { const i = yigin[--u]; s++; for (const j of [i - 1, i + 1, i - nx, i + nx, i - nxy, i + nxy]) if (d[j] < 0 && !no[j]) { no[j] = k; yigin[u++] = j; } }
+    say.push(s);
+  }
+  const en = say.indexOf(Math.max(...say)), iri = say.map((s, k) => k !== en && s * g.h ** 3 > az);
+  return iri.some(Boolean) ? Uint8Array.from(no, (k) => iri[k] ? 1 : 0) : null;
+}
+
 function kirp(g, f) { const { o, h, n: [nx, ny, nz], d } = g; let i = 0; for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++, i++) if (d[i] < 1) { const q = f(o[0] + x * h, o[1] + y * h, o[2] + z * h, d[i]); if (q > d[i]) d[i] = q; } }
 
 // secim -> parçalar: { ad, g (ızgara), renk (nokta başına), yon (sökülme yönü) }
@@ -75,6 +87,23 @@ export function parcala(secim, yazi, h, gecme, olcek = 1, ilerle = () => {}) {
   });
   const g = (ad) => P[ad] && P[ad].g, oy = (a, b, yon, pay) => { if (g(a) && g(b)) rapor[a + " < " + b] = +kes(g(a), g(b), yon, pay).toFixed(1); };
   const pimle = (ad) => { for (const p of P[ad]?.pim || []) { isle(P[ad].g, p.kutu()); const y = p.kutu(PIM, DIP); kes(g(p.yuva), isle(izgaraKur(y.box, h), y), p.yon, 0); } };
+  const atilan = {};
+  // Dizi saran parmaklar bacağın yolunda kalıp koldan kopar: silmek yerine bacağa geçer, figür takılınca yerinde durur
+  const parmakVer = (a) => {
+    const A = g(a), B = g("alt"); atilan[a] = enBuyuk(A); const once = Float32Array.from(A.d);      // yenin içinde kalan kırıntılar önce gider
+    oy(a, "alt", [0, 0, -1], DIK * 3);
+    const kop = kopuklar(A, 5); if (!kop) return;
+    const yak = Math.ceil((DIK * 3 + 0.5) / h), [nx, ny, nz] = A.n, maske = new Uint8Array(once.length);
+    for (let i = 0; i < kop.length; i++) if (kop[i]) {
+      const x = i % nx, y = ((i / nx) | 0) % ny, z = (i / (nx * ny)) | 0;
+      for (let c = Math.max(0, z - yak); c <= Math.min(nz - 1, z + yak); c++) for (let b = Math.max(0, y - yak); b <= Math.min(ny - 1, y + yak); b++) for (let e = Math.max(0, x - yak); e <= Math.min(nx - 1, x + yak); e++) maske[(c * ny + b) * nx + e] = 1;
+    }
+    const D = Float32Array.from(once, (v, i) => maske[i] ? v : Math.max(v, 0.6 * h)), oku = alanOku({ ...A, d: D }), no = P.alt.l.length; P.alt.l.push({ id: "parmak-" + a, renk: P[a].l[0].renk, ops: [] });
+    const [mx, my, mz] = B.n; let i = 0;
+    for (let z = 0; z < mz; z++) for (let y = 0; y < my; y++) for (let x = 0; x < mx; x++, i++) { const q = oku(B.o[0] + x * h, B.o[1] + y * h, B.o[2] + z * h); if (q < B.d[i]) { B.d[i] = q; P.alt.kim[i] = no; } }
+    oy(a, "alt", [0, 0, -1], DIK * 3);
+    if (giyim) oy("ust", "alt", [0, 0, -1], (p) => p[2] > 27 ? PIM : DIK);
+  };
   const Z = [0, 0, 1], ters = (v) => v.map((q) => -q), ana = giyim ? "ust" : "alt", eller = ["elSag", "elSol"], ortalar = ["ortaSag", "ortaSol"];
   // Kanat arkadan takılır, düz sırtı gövdeye yaslanır
   oy("ust", "kanat", [0, 1, 0], DIK); oy("alt", "kanat", [0, 1, 0], DIK); for (const a of [...eller, ...ortalar]) oy("kanat", a, [0, -1, 0], DIK * 3);
@@ -87,27 +116,27 @@ export function parcala(secim, yazi, h, gecme, olcek = 1, ilerle = () => {}) {
   }
   oy(ana, "kafa", Z, DIK); oy("kanat", "kafa", Z, DIK);
   for (const a of [...eller, ...ortalar]) if (P[a]) { const p = P[a].pim[0]; oy(a, "ust", ters(p.yon), DIK); }
-  for (const a of ortalar) oy(a, "alt", [0, 0, -1], DIK * 3);
+  for (const a of ortalar) if (P[a]) parmakVer(a);
   for (const a of eller) oy(a, "alt", [0, 0, -1], DIK * 2);
   for (const a of eller) for (const b of ortalar) if (P[b]) oy(b, a, ters(P[b].pim[0].yon), DIK * 3);
   if (P.kulaklik) oy("kulaklik", "kafa", ters(tepe), DIK);
   if (P.sapka) oy("sapka", "kafa", ters(tepe), DIK);
   for (const a of ["antenSag", "antenSol"]) { const y = P[a].pim[0].yon; oy(a, "kafa", ters(y), DIK); oy("sapka", a, y, PIM); oy("kulaklik", a, y, PIM); }
-  for (const a of adlar) { enBuyuk(g(a)); }
+  for (const a of adlar) atilan[a] = enBuyuk(g(a));
   for (const a of adlar) if (P[a].pim.length) pimle(a);
   for (const a of ["antenSag", "antenSol"]) for (const p of P[a].pim) for (const b of ["sapka", "kulaklik"]) if (g(b)) { const y = p.kutu(PIM); kes(g(b), isle(izgaraKur(y.box, h), y), p.yon, 0); }
   ilerle(0.65);
   if (P.esya && sapYon) {
     // Sap D kesitlidir: arkası düz, elde dönmez
     const m = P.esya.l[0].ops[0].m; if (m) kirp(P.esya.g, (x, y, z) => { const a = [x - m[9], y - m[10], z - m[11]], Y = m[1] * a[0] + m[4] * a[1] + m[7] * a[2], W = m[2] * a[0] + m[5] * a[1] + m[8] * a[2]; return W < 5 ? Y - 1.15 : -9; });
-    enBuyuk(P.esya.g);
+    atilan.esya += enBuyuk(P.esya.g);
     for (const a of ["elSag", "ust", "alt", "ortaSag", "kanat"]) oy(a, "esya", sapYon, PIM);
   }
   // Yandaki eşya önce kaideye oturur, figür üstten iner
   for (const a of ["elSol", "alt", "ust", "ortaSol", "kanat"]) oy("yan", a, Z, DIK * 3);
   for (const a of ["alt", "kanat", "yan"]) {
     if (!g(a)) continue;
-    enBuyuk(g(a));
+    atilan[a] += enBuyuk(g(a));
     // Taban izi aşağı uzatılır: her ayak kendi biçimindeki yuvaya girer, ters takılamaz
     const q = g(a), nxy = q.n[0] * q.n[1], k = Math.round((8.35 - q.o[2]) / h);
     for (let z = 0; z < k && z < q.n[2]; z++) for (let i = 0; i < nxy; i++) q.d[z * nxy + i] = Math.max(q.d[k * nxy + i], 8 - CEP - (q.o[2] + z * h));
@@ -117,7 +146,7 @@ export function parcala(secim, yazi, h, gecme, olcek = 1, ilerle = () => {}) {
   // Sıra aynı zamanda takma sırasıdır; dağılma yönü ekranda ayırmak için
   const sira = ["ust", ...eller, ...ortalar, "alt", "kanat", "kafa", "kulaklik", "sapka", "antenSag", "antenSol", "esya", "yan", "kaide"].filter((a) => P[a]);
   return { rapor, parca: sira.map((ad) => {
-    const q = P[ad]; temizle(q.g, { kopuk: false }); q.silinen = enBuyuk(q.g);
+    const q = P[ad]; temizle(q.g, { kopuk: false }); q.silinen = (atilan[ad] || 0) + enBuyuk(q.g);
     const y = { kaide: Z, yan: Z, alt: [0, 0, -1], ust: Z, kanat: [0, 1, 0], kafa: Z, kulaklik: tepe, sapka: tepe, esya: sapYon }[ad] || q.pim[0].yon;
     const kf = [0, 0, 20], ek = (a, b, s) => a.map((v, i) => v + b[i] * s);
     const ayir = { ust: [0, 0, 0], alt: giyim ? [0, 0, -30] : [0, 0, 0], kaide: [0, 0, giyim ? -52 : -26], yan: [16, -6, giyim ? -36 : -12], kanat: [0, 30, 0], kafa: kf, sapka: ek(kf, tepe, 22), kulaklik: ek(kf, tepe, 22), esya: ek(P.elSag ? P.elSag.pim[0].yon.map((v) => v * 16) : [0, 0, 0], sapYon || Z, 26) }[ad]
@@ -142,9 +171,9 @@ export function renkliAg(p) {
 }
 
 // ---------- tablaya yatırma ----------
-const DON = { x90: [1, 0, 0, 0, 0, 1, 0, -1, 0], x_90: [1, 0, 0, 0, 0, -1, 0, 1, 0] };   // satır satır: yeni eksenler
+const DON = { x_90: [1, 0, 0, 0, 0, -1, 0, 1, 0] };   // satır satır: yeni eksenler
 function donusTuru(p) {
-  if (p.ad === "kanat") return DON.x90;                       // düz sırtı tablaya
+  if (p.ad === "kanat") return DON.x_90;                      // gövdeye bakan düz yüzü tablaya, kubbesi yukarı
   if (/^(anten|orta|el|esya)/.test(p.ad)) {                    // ince uzunlar yatık basılır: katmanlar boyunca dayanıklı olur
     const v = birim(p.yon), z = birim(carp(v, Math.abs(v[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0]));
     let yuz = carp(z, v); if (yuz[1] > 0) yuz = yuz.map((q) => -q);
@@ -172,16 +201,21 @@ export function diz(l, en = 214, ara = 4) {
 }
 
 // ---------- deneme parçası ----------
-// Üç yuvalı blok ile iki boy pim: 1, 2, 3 noktalı yuvalar sıkı, normal ve bol geçmeyi dener
+// Üstte dik basılan kalın pim (kafa, şapka) ve yatık basılan ince pim (anten) için üçer yuva; arkada aşağı bakan eğik kol yuvaları.
+// Sütunlar soldan sağa 1, 2, 3 noktalı: sıkı, normal, bol. Gerçek parçalarla aynı kesit, aynı basım yönü.
 export function denemeParcasi() {
   const b = (c, o, op = "add", r = 0.5) => ({ t: "box", c, h: o.map((v) => v / 2), r, op });
-  const blok = [b([0, 0, 5], [42, 13, 10], "add", 1)];
+  const blok = [b([0, 0.4, 5.75], [28, 20, 11.5], "add", 1)], egik = birim([0, 0.74, -0.67]);
   [GECME.siki, GECME.soket, GECME.bol].forEach((g, i) => {
-    blok.push(b([-14 + 14 * i, 0, 7], [3.6 + 2 * g.pim, 3.6 + 2 * g.pim, 9.2], "cut", 0.4));
-    for (let k = 0; k <= i; k++) blok.push({ t: "ball", c: [-14 + 14 * i + (k - i / 2) * 2.6, -4.2, 10], r: [0.9, 0.9, 0.8], op: "cut" });
+    const x = -8.8 + 8.8 * i, yuva = (y, k) => b([x, y, 11.5 - 2.9], [k + 2 * g.pim, k + 2 * g.pim, 9.4], "cut", 0.4);
+    blok.push(yuva(-4.2, 3.6), yuva(0.8, 2.7));
+    const m = cerceve(topla([x, 10.4, 3.6], egik, -2.7), egik, [0, 1, 0]);
+    blok.push({ t: "group", op: "cut", m, ops: [b([0, 0, 0], [3.2 + 2 * g.pim, 3.2 + 2 * g.pim, 9.4], "add", 0.4)] });
+    for (let k = 0; k <= i; k++) blok.push({ t: "ball", c: [x + (k - i / 2) * 2.3, -7.9, 11.5], r: [0.9, 0.9, 0.8], op: "cut" });
   });
-  const pim = [b([0, 0, 3], [12, 9, 6], "add", 1), b([0, 0, 9], [3.6, 3.6, 8], "add", 0.6)];
-  return [["blok", blok], ["pim", pim]].map(([ad, ops]) => { const d = derle(ops), g = izgaraKur(d.box, 0.25); isle(g, d); return { ad, g, yon: [0, 0, 1], kim: new Uint8Array(g.d.length), renkler: ["#8d949c"] }; });
+  const dik = [b([0, 0, 2.5], [8, 7, 5], "add", 1), b([0, 0, 8], [3.6, 3.6, 8], "add", 0.6)];
+  const yatik = (k) => [b([0, 0, 2], [7, 7, 4], "add", 1), b([6.6, 0, k / 2], [9, k, k], "add", 0.6)];
+  return [["blok", blok], ["pim", dik], ["antenPimi", yatik(2.7)], ["kolPimi", yatik(3.2)]].map(([ad, ops]) => { const d = derle(ops), g = izgaraKur(d.box, 0.25); isle(g, d); return { ad, g, yon: [0, 0, 1], kim: new Uint8Array(g.d.length), renkler: ["#8d949c"] }; });
 }
 
 // ---------- denetim: son hâlde ve takılırken çakışma ----------
