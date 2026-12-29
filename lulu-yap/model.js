@@ -1,7 +1,7 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Lülü'nün tarifi: seçimler girer, renk renk katmanlar çıkar. Ölçüler mm, figür 100 mm boy için çizilidir.
 // Yönler: x sağa, y arkaya (yüz -y'ye bakar), z yukarı. Kaidenin üstü z = 8.
-import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=10";
+import { topla, fark, carp, birim, egri, donusum } from "./sdf.js?v=11";
 
 export const ALT = 1.6;   // kaidenin altı (dosyaya yazılırken sıfıra çekilir)
 
@@ -281,15 +281,15 @@ const karis = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slic
 
 // Sırt: enseden kaideye inen tek, kubbeli, yumurta biçimli kabuk. Üstte küçük bir çentik, omuz hizasında
 // göğüs plakasının basamağı, ortadan aşağıda seyrek pürüzler var. Önü düzdür: gövdeye yaslanır, ayrı basılınca tablaya oturur.
-const KABUK = { c: [0, 6, 35], r: [21, 12.8, 30.6] };
+const KABUK = { c: [0, 5, 35.5], r: [23.2, 22, 33.4] };      // en arka nokta y = 27: yandan bakınca dolgun kambur
 const PURUZ = [[2.6, 46.5], [-3.4, 46], [6.8, 45], [-8.2, 43.6], [11, 42.4], [-12.4, 40.4], [4.8, 40.6], [-5, 39.4], [13.6, 37], [-9.4, 36.2], [9, 35.4], [0.9, 35], [-14.6, 33.4], [-3.6, 32.6], [5.6, 30.4], [12.4, 29.4], [-7.4, 28.8], [-12.2, 26.4], [1.8, 26], [8.4, 24], [-4.2, 22.2], [4.6, 18.6], [-8, 18.4], [-1.4, 15]];
 function kanat(D, bol) {
-  const yan = [[0, 62.6], [3, 64.2], [8.4, 62.6], [13.2, 58.4], [16.4, 53], [16.8, 51.2]], alt = [[15.8, 50], [18.3, 44], [19.6, 35.5], [18.8, 26], [15.4, 16.6], [10.6, 10], [8, 6.4]];
+  const yan = [[0, 63.8], [3.2, 65.4], [9, 63.8], [14.4, 59.4], [18, 53.6], [18.4, 51.8]], alt = [[17.5, 50.6], [20, 44.4], [21.3, 35.5], [20.4, 25.6], [16.8, 16.2], [12, 10], [9.4, 6.4]];
   const sag = [...egri(yan, 10), ...egri(alt, 14)], cizgi = [...sag, ...sag.slice(1).reverse().map(([x, z]) => [-x, z])];
   const { c, r } = KABUK, ust = (x, z) => c[1] + r[1] * Math.sqrt(Math.max(0, 1 - ((x - c[0]) / r[0]) ** 2 - ((z - c[2]) / r[2]) ** 2));
   const tum = [
-    { t: "ball", c, r, k: 0, op: "add" }, levha(cizgi, [7.3, 24], 0, 1.3, "keep"),
-    ...PURUZ.map(([x, z]) => top([x * 1.15, ust(x * 1.15, z) - 0.25, z], 1.7, 0.4)),
+    { t: "ball", c, r, k: 0, op: "add" }, levha(cizgi, [7.3, 40], 0, 1.8, "keep"),
+    ...PURUZ.map(([x, z]) => top([x * 1.25, ust(x * 1.25, z) - 0.25, z], 1.8, 0.4)),
   ];
   if (bol) bol.kanat = tum;
   return { ops: tum };
@@ -687,7 +687,8 @@ function imza(mx) {      // arkadan bakınca soldan sağa okunsun diye x ters
 // ---------- kaide ----------
 function kaide(s, yaziBiti) {
   const dar = s.yan === "yok", en = dar ? 28 : 37, mx = dar ? -1.5 : 0;     // yanında eşya yoksa kaide küçülür
-  const taban = (pay, z0, z1, pah, altPah) => ({ t: "plaka", c: [mx, -1.5], h: s.kaide === "oval" ? [en + 2 + pay, 25.5 + pay] : [en + pay, 23.5 + pay], r: 9 + pay, oval: s.kaide === "oval", z0, z1, pah, altPah });
+  // Kubbe arkaya ağırlık verdiği için kaide arkada 6 mm uzundur, figür devrilmez
+  const taban = (pay, z0, z1, pah, altPah) => ({ t: "plaka", c: [mx, 1.5], h: s.kaide === "oval" ? [en + 2 + pay, 28.5 + pay] : [en + pay, 26.5 + pay], r: 9 + pay, oval: s.kaide === "oval", z0, z1, pah, altPah });
   const c = [{ id: "kaide", renk: s.taban, ops: [taban(0, ALT, 8, 1.1, 0.4)] }];
   const renk = parlaklik(s.taban) > 0.6 ? "#23262e" : "#ffffff";
   c.push({ id: "imza", renk, ops: [obek([taban(0.9, ALT + 0.2, 7.6, 0, 0), { ...obek(imza(mx)), op: "keep" }])] });
