@@ -1,9 +1,9 @@
 // © 2026 Serkan A. Tüm hakları saklıdır.
 // Ağır hesaplar burada: sayfa donmadan katmanları örer, ölçer, STL ve 3MF dosyasını hazırlar.
-import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=10";
-import { lulu, ALT } from "./model.js?v=10";
-import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=10";
-import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=10";
+import { derle, izgaraKur, isle, temizle, agYap, denetle, payanda } from "./sdf.js?v=11";
+import { lulu, ALT } from "./model.js?v=11";
+import { parcala, renkliAg, yatir, diz, denemeParcasi, dosyaAdi } from "./parca.js?v=11";
+import { zip, stlYaz, ucmfYaz, objYaz, plyYaz, glbYaz } from "./dosya.js?v=11";
 
 const onbellek = new Map();          // anahtar -> ağ (son kullanılanlar)
 let sonIs = 0;
