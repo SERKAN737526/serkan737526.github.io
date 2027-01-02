@@ -147,6 +147,7 @@ summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px}
       <div class="kucuk" id="b-destek"><button type="button" data-v="oto">Otomatik</button><button type="button" data-v="yok">Desteksiz bas</button></div></div>
     <div><h3>Tablaya yapışma</h3><strong id="k-taban"></strong><p id="n-taban"></p></div>
     <div><h3>Dolgu tipi</h3><strong id="k-dolgu"></strong><p id="n-dolgu"></p></div>
+    <div><h3>Katman</h3><strong id="k-katman"></strong><p id="n-katman"></p></div>
     <div><h3>Hareketli parça</h3><strong id="k-oynar"></strong><p id="n-oynar"></p>
       <div class="kucuk" id="b-oynar"><button type="button" data-v="oto">Otomatik</button><button type="button" data-v="evet">Hareketli</button><button type="button" data-v="hayir">Hareketsiz</button></div></div>
     <div><h3>Tabladaki duruş</h3><strong id="k-durus"></strong><p id="n-durus"></p>
@@ -653,7 +654,7 @@ const Motor = (() => {
         return false;
       };
       for (const [a, b, d] of aday) if (takilir(a, b, 2) && takilir(a, b, 0) && takilir(a, b, 1)) { eklem++; enDar = Math.min(enDar, d); } else komsu = Math.min(komsu, d);
-      for (let a = 0; a < M.nP; a++) for (let b = a + 1; b < M.nP; b++) if (!bos.has(a + '_' + b) && ic(a, b) && takilir(a, b)) eklem++;
+      for (let a = 0; a < M.nP; a++) for (let b = a + 1; b < M.nP; b++) if (!bos.has(a + '_' + b) && ic(a, b) && takilir(a, b, 2) && takilir(a, b, 0) && takilir(a, b, 1)) eklem++; // her yönde takılıyorsa
     }
     M.eklem = eklem; M.enDar = enDar; M.komsu = komsu;
     return M;
@@ -692,15 +693,15 @@ const Motor = (() => {
     return aday.map(d => {
       let en = -Infinity, uz = Infinity;
       for (let i = 0; i < V.length; i += 3) { const h = V[i] * d[0] + V[i + 1] * d[1] + V[i + 2] * d[2]; if (h > en) en = h; if (h < uz) uz = h; }
-      let temas = 0, hacim = 0;
+      let temas = 0, hacim = 0, sark = 0;
       for (let t = 0; t < nT; t += ad) {
         const c = N[t * 3] * d[0] + N[t * 3 + 1] * d[1] + N[t * 3 + 2] * d[2]; if (c < 0.82) continue;
         const a = T[t * 3] * 3, b = T[t * 3 + 1] * 3, e = T[t * 3 + 2] * 3;
         const h = en - ((V[a] + V[b] + V[e]) * d[0] + (V[a + 1] + V[b + 1] + V[e + 1]) * d[1] + (V[a + 2] + V[b + 2] + V[e + 2]) * d[2]) / 3;
-        if (h < 0.15) temas += A[t] * c * ad; else if (!M.kapali[t]) hacim += A[t] * c * h * ad;
+        if (h < 0.15) temas += A[t] * c * ad; else if (!M.kapali[t]) { hacim += A[t] * c * h * ad; sark += A[t] * c * ad; }
       }
       const H = en - uz, risk = (temas < 40 ? 2400 : 0) + (H / Math.sqrt(temas + 1) > 7 ? 1500 : 0);
-      return { d, temas, hacim, H, puan: hacim * 0.05 + H * 14 + risk };
+      return { d, temas, hacim, H, puan: hacim * 0.05 + sark * 0.6 + H * 4 + risk };
     });
   }
 
@@ -878,13 +879,22 @@ const Motor = (() => {
     if (v.ivme > 500) for (const k of ['x', 'y', 'extruding']) K['machine_max_acceleration_' + k] = [v.ivme, v.ivme];
     K.machine_max_speed_z = ['5', '5']; // standart Ender 3 yazılımının Z sınırı; Orca profili 10 yazıyor
 
+    // Kıvrılan dikişin üstünden yavaş geçilir: bozulan baskılarda kapalıydı
+    P.slowdown_for_curled_perimeters = 1;
+    const katAn = 'k' + s.detay; C.degisken = C.degisken || {};
+    if (seri && !oynar && C.degisken[katAn] === undefined) C.degisken[katAn] = katmanlar(M, d.h, d.ilk, { kaba: 0, normal: 0.28, ince: 0.24, cokince: 0.2 }[s.detay]);
+    let kat = seri && !oynar ? C.degisken[katAn] : null; if (kat) { const ort = C.boyut[2] / kat.length; if (ort < d.h * 1.06) kat = null; } // kazanç yoksa dosyayı karıştırma
+    if (C.boyun === undefined) C.boyun = oynar || M.nP > 1 ? null : boyun(M);
+    const boy = C.boyun;
+
     // Dolgu tipi
     const y = s.dolu;
     let tip, ad;
     if (y >= 100) { tip = 'alignedrectilinear'; ad = 'Düz çizgi'; ned.dolgu = 'İçi tamamen dolu parçada en sorunsuz tip.'; }
     else if (y <= 0) { tip = 'grid'; ad = 'Yok'; ned.dolgu = 'Doluluk sıfır, parça içi boş basılır.'; }
     else if (oynar) { tip = 'line'; ad = 'Çizgi'; ned.dolgu = 'Çizgiler aynı katmanda kesişmez, nozul küçük parçalara çarpıp yerinden oynatmaz.'; }
-    else if (y <= 15 && !so.has('kirildi')) { tip = 'lightning'; ad = 'Yıldırım'; ned.dolgu = 'En hızlısı. Yalnızca üst yüzeyi taşıyacak kadar dolgu koyar. Yük taşıyacak parçada doluluğu 20 ve üstü seç.'; }
+    else if (y <= 15 && !so.has('kirildi') && !C.saglam && !(C.boyut[2] > 20 && C.temas < 150)) { tip = 'lightning'; ad = 'Yıldırım'; ned.dolgu = 'Bu parça tablaya sağlam oturuyor, en hızlı dolgu yeter. Yalnızca üst yüzeyi taşıyacak kadar dolgu koyar. Yük taşıyacak parçada doluluğu 20 ve üstü seç.'; }
+    else if (y <= 15 && !so.has('kirildi')) { tip = 'adaptivecubic'; ad = 'Uyarlanabilir kübik'; ned.dolgu = 'Bu parça ince ya da yüksek, kolay kırılmasın diye içi her yönde desteklenir.'; }
     else if (y <= 45) { tip = 'adaptivecubic'; ad = 'Uyarlanabilir kübik'; ned.dolgu = 'Kenarlarda sık, ortada seyrek. Her yönde sağlam ve hızlı.'; }
     else { tip = 'cubic'; ad = 'Kübik'; ned.dolgu = 'Yüksek dolulukta her yönde sağlam.'; }
     P.sparse_infill_density = y + '%'; P.sparse_infill_pattern = tip;
@@ -911,10 +921,13 @@ const Motor = (() => {
       if (gerek) uyari.push('Havada kalan bölgeler var ama destek kapalı. Oralar sarkabilir veya kopabilir.');
     }
 
+    if (kat) { const e = Math.max(...kat.slice(1).map(a => a[1])); ned.katman = 'Eğimli yerler seçtiğin ' + String(d.h).replace('.', ',') + ' mm ile, dik yerler ' + e.toFixed(2).replace('.', ',') + ' mm’ye kadar kalın katmanla basılır. Dik duvarda basamak izi olmadığı için daha az katmanla biter.'; }
+    if (boy) ned.boyun = boy.z.toFixed(0) + ' mm yükseklikte parça inceliyor (' + boy.alan.toFixed(0) + ' mm²). Kolay kırılmasın diye yalnız orası fazla duvarla doldurulur.';
     const delik = M.delik + (s.delik || 0); if (delik) uyari.push('Modelin yüzeyinde ' + delik + ' açık yer vardı, dosyada kapatıldı. Eksik görünen bir yüz varsa modeli başka bir kaynaktan indir.');
     if (C.kapaliBos > 1) uyari.push('Modelin içinde tamamen kapalı bir boşluk var. Oraya destek konmaz, çünkü sonradan çıkarılamaz. Boşluğun tavanı biraz sarkabilir.');
     if (M.sdz == null) { M.sdz = 0; for (let t = 0; t < M.nT; t++) if (Math.abs(M.N[t * 3 + 2]) < 0.97) { const a = M.V[M.T[t * 3] * 3 + 2], b = M.V[M.T[t * 3 + 1] * 3 + 2], c = M.V[M.T[t * 3 + 2] * 3 + 2]; M.sdz += Math.max(a, b, c) - Math.min(a, b, c); } }
-    if (M.sdz / d.h > 150000) uyari.push('Bu modelin yüzeyi çok ayrıntılı. Süre tahmini burada çok kısa kalabilir, iki katına kadar sürebilir. Kesin süreye Orca’da bak.');
+    const ayr = M.nT0 ? Math.min(M.sdz, 0.9 * Math.sqrt(2.3 * M.A.reduce((x, y) => x + y, 0) * M.nT0)) : M.sdz; // dosyadaki gerçek ayrıntı; büyük üçgenler içeride bölündüğü için sayılmaz
+    if (ayr / d.h > 150000) uyari.push('Bu modelin yüzeyi çok ayrıntılı. Süre tahmini burada çok kısa kalabilir, iki katına kadar sürebilir. Kesin süreye Orca’da bak.');
     if (s.hiz === 'enhizli' && v.ivme > 1000) uyari.push('En hızlı ayarda köşelerin yanında hafif dalga izi kalabilir. Görünüşü önemli parçada “Hızlı” seçeneğini kullan.');
     if (y < 10) uyari.push('Doluluk %' + y + ': parçanın içi neredeyse boş, kolay kırılır ve üst yüzey dalgalı çıkabilir. Çoğu iş için %15 yeter.');
 
@@ -922,7 +935,8 @@ const Motor = (() => {
     const kok_ = Math.sqrt(C.temas + 1), uzun = Math.max(C.boyut[0], C.boyut[1]);
     let kenar = 0;
     if ((!oynar || M.nP === 1) && !yakin) {
-      if (H / kok_ > 9 || (C.temas < 60 && H > 8)) kenar = 8; else if (H / kok_ > 5 || C.temas < 150 && H > 15) kenar = 5; else if (uzun > 140) kenar = 4;
+      const pay = C.tut && H > 8 ? [0, 5, 8, 12].find(b => C.tut(b) >= 1.5) : 0; // sökülmeye karşı yeten en dar kenarlık
+      if (pay == null) kenar = 12; else if (pay) kenar = pay; else if (C.temas < 60 && H > 8) kenar = 8; else if (C.saglam || C.temas < 60 && H > 2) kenar = 5; else if (!C.tut && H / kok_ > 5) kenar = 5; else if (uzun > 140) kenar = 4;
     }
     if (s.kenarEn != null && (!oynar || M.nP === 1) && !yakin) kenar = s.kenarEn; // yan yana dizilen parçalarda her birinin kendi ihtiyacına bakıldı
     const tutmadi = so.has('koptu'), kenarOlur = (!oynar || M.nP === 1) && !yakin;
@@ -934,6 +948,7 @@ const Motor = (() => {
     P.brim_type = kenar ? 'outer_only' : 'no_brim'; P.brim_width = kenar; P.brim_object_gap = kenar ? 0.1 : 0; P.skirt_loops = kenar || Math.max(C.boyut[0], C.boyut[1]) > 208 ? 0 : 2; P.raft_layers = 0;
     const dev = oynar && !kenar && C.temas >= 5 && H / Math.sqrt(Math.min(...[...C.temasP].filter(a => a > 1), C.temas)) > 5;
     if (s.kenarEn != null ? s.devrilir || (s.kenarEn >= 5 && !kenarOlur) : dev) uyari.push((s.kenarEn != null ? 'Parçalardan biri' : 'Model') + ' yüksek ama tabanı küçük, baskı sırasında devrilebilir. Yatık bas ya da tablaya ince bir kat yapıştırıcı sür.');
+    if (!oynar && M.nP === 1 && !C.saglam && H > 15 && C.tut && C.tut(kenar) < 1) uyari.push('Bu parça tablaya çok az değiyor, baskının ortasında devrilip sökülebilir. Daha iyi bir duruş bulunamadı. “Tabladaki duruş” bölümünden çevirerek geniş bir yüzünü alta getirmeyi dene.');
     P.elefant_foot_compensation = oynar || yakin ? 0.25 : 0.15;
     if (so.has('yapisti')) P.elefant_foot_compensation = oynar || yakin ? 0.35 : 0.25;
     if (tutmadi) { P.initial_layer_speed = Math.round(v.ilk * 0.75); P.initial_layer_infill_speed = Math.round(v.ilkd * 0.75); }
@@ -954,20 +969,21 @@ const Motor = (() => {
       if (d.h > 0.2 && M.enDar < 0.5) uyari.push('Eklem boşluğu dar, 0,28 mm detay eklemi kaynatabilir. Bu modelde “Normal” detay daha güvenli.');
     }
     // Sıcaklık
-    let is = petg ? 235 : oynar ? 205 : s.hiz === 'enhizli' ? 220 : seri ? 215 : 205;
-    is = Math.min(petg ? 245 : 220, Math.max(petg ? 225 : 195, is + (so.has('kirildi') ? 10 : 0) - (so.has('ip') ? 10 : 0)));
+    // PLA her zaman 220: gerçek baskıda 205 tablaya ve katmana yeterince tutunmadı
+    const is = petg ? Math.min(245, Math.max(225, 235 + (so.has('kirildi') ? 10 : 0) - (so.has('ip') ? 10 : 0))) : 220;
     F.slow_down_layer_time = seri && !oynar && !petg ? 6 : 8;
-    F.nozzle_temperature = is; F.nozzle_temperature_initial_layer = petg ? Math.max(235, is) : Math.max(so.has('yapisti') ? 205 : 210, is > 215 ? is : 0); F.filament_max_volumetric_speed = petg ? 7 : oynar ? 8 : 9.5;
+    F.nozzle_temperature = is; F.nozzle_temperature_initial_layer = petg ? Math.max(235, is) : is; F.filament_max_volumetric_speed = petg ? 7 : oynar ? 8 : 9.5;
     if (petg) { F.fan_min_speed = 30; F.fan_max_speed = 50; } // 235 °C’de güçlü fan katmanları ayırır
     const tb = petg ? [75, 70] : oynar ? [60, 55] : [60, 60], tk = (tutmadi ? 5 : 0) - (so.has('yapisti') ? 5 : 0); tb[0] += tk; tb[1] += tk;
     if (tutmadi) F.close_fan_the_first_x_layers = 3;
     if ((oynar || s.hiz === 'enhizli') && !tutmadi) K.z_hop = 0.2; // çok parçalı baskıda sürenin dörtte biri nozul kaldırmaya gidiyordu
-    if (so.has('ip')) { K.retraction_length = 5; P.reduce_crossing_wall = 1; }
+    K.retraction_length = so.has('ip') ? 6 : 5; // uzun borulu besleyicide 4 mm gerçek baskıda ip bıraktı
+    if (so.has('ip')) { P.reduce_crossing_wall = 1; }
     if (so.has('yapisti')) duz.push('İlk katman ' + String(P.elefant_foot_compensation).replace('.', ',') + ' mm içeri çekildi' + (pay ? ', eklem aralıkları genişletildi' : '') + (tutmadi ? '.' : ', tabla 5 °C serinletildi.'));
     if (so.has('destek')) duz.push(des.var ? 'Destekle parça arasındaki boşluk büyütüldü. Desteğin üstündeki yüzey biraz pürüzlü çıkar.' : 'Bu modelde destek yok, bu yüzden değişen bir şey olmadı.');
     if (tutmadi) duz.push((kenarOlur ? kenar + ' mm kenarlık kondu, ilk katman yavaşlatıldı' : 'İlk katman yavaşlatıldı. Parçaları birbirine yapıştırmasın diye kenarlık konmadı') + (so.has('yapisti') ? '.' : ', tabla 5 °C ısıtıldı.'));
-    if (so.has('ip')) duz.push('Geri çekme 5 mm oldu, nozul parçanın dışından daha az geçer' + (so.has('kirildi') ? '.' : ', nozul ' + is + ' °C.'));
-    if (so.has('kirildi')) duz.push('Bir duvar eklendi' + (y > 0 && y <= 15 && !oynar ? ', dolgu daha sağlam bir tipe geçti' : '') + (so.has('ip') ? '.' : ', nozul ' + is + ' °C.') + (y < 20 ? ' Doluluğu %20 ve üstüne çıkarırsan daha da sağlam olur.' : ''));
+    if (so.has('ip')) duz.push('Geri çekme 6 mm oldu, nozul parçanın dışından daha az geçer' + (so.has('kirildi') || !petg ? '.' : ', nozul ' + is + ' °C.'));
+    if (so.has('kirildi')) duz.push('Bir duvar eklendi' + (y > 0 && y <= 15 && !oynar ? ', dolgu daha sağlam bir tipe geçti' : '') + (so.has('ip') || !petg ? '.' : ', nozul ' + is + ' °C.') + (y < 20 ? ' Doluluğu %20 ve üstüne çıkarırsan daha da sağlam olur.' : ''));
     for (const k of ['hot_plate_temp', 'cool_plate_temp', 'textured_plate_temp', 'eng_plate_temp']) { F[k + '_initial_layer'] = tb[0]; F[k] = tb[1]; }
 
     if (C.boyut[0] > 220 || C.boyut[1] > 220 || H > 250) uyari.unshift('Model yazıcıya sığmıyor. Ender 3 Pro en çok 220 × 220 × 250 mm basar. Boyutu küçült.');
@@ -977,14 +993,14 @@ const Motor = (() => {
     if (C.temas < 5) uyari.push('Modelin tablaya oturan düz bir yüzü yok. Başka bir duruş dene.');
     const kisa = [...C.temasP].filter(a => a > 0 && a < 12).length;
     if (oynar && kisa > 0) uyari.push(kisa + ' parça tablaya çok az değiyor. Baskıdan önce tablayı alkolle sil, istersen ince bir kat yapıştırıcı sür.');
-    return { P, F, K, boya, oynar, kenar, devrilir: dev, pay, destek: des, dolguAd: ad, neden: ned, uyari, oneri, duzeltme: duz, ...sure(C, P, F, v, kenar, des, s.adet || 1, oynar) };
+    return { P, F, K, kat, boyun: boy, boya, oynar, kenar, devrilir: dev, pay, destek: des, dolguAd: ad, neden: ned, uyari, oneri, duzeltme: duz, ...sure(C, P, F, v, kenar, des, s.adet || 1, oynar, kat) };
   }
 
-  // Süre tahmini (saniye). Katsayılar 29 modelin 8 ayarla alınan 224 gerçek OrcaSlicer 2.5.4 süresine göre ayarlandı; kesin süreyi Orca yazar.
-  const KS = { oynar: [0.221, 0, 0.823, 0, 1.178, 2.705, 0.649, 0.442, 3.25], sabit: [0.187, 1.292, 1.066, 1.32, 0, 3.384, 1.277, 0, 2.965] };
+  // Süre tahmini (saniye). Katsayılar gerçek OrcaSlicer 2.5.4 sürelerine göre ayarlandı (hareketsiz parçada 158 ölçüm); kesin süreyi Orca yazar.
+  const KS = { oynar: [0.221, 0, 0.823, 0, 1.178, 2.705, 0.649, 0.442, 3.25], sabit: [0.779, 1.081, 0.615, 0.806, 0, 3.775, 0.898, 0, 1.886] };
   const KG = [0.921, 0.703, 0.83, 1.223, 0.471, 0, 6.054, 5.028];
-  function sure(C, P, F, v, kenar, des, adet, oynar) {
-    const h = P.layer_height, H = Math.max(C.boyut[2], 0.1), n = Math.max(1, H / h), lw = P.inner_wall_line_width || 0.45, a = v.ivme, akis = F.filament_max_volumetric_speed, wl = P.wall_loops;
+  function sure(C, P, F, v, kenar, des, adet, oynar, kat) {
+    const H = Math.max(C.boyut[2], 0.1), h = kat ? H / kat.length : P.layer_height, n = Math.max(1, H / h), lw = P.inner_wall_line_width || 0.45, a = v.ivme, akis = F.filament_max_volumetric_speed, wl = P.wall_loops;
     const hz = (q, w) => Math.min(q, akis / (h * w)), yan = C.cevre || C.yan, don = parseFloat(P.sparse_infill_density) / 100, tip = P.sparse_infill_pattern;
     const kab = Math.min(C.hacim * 0.97, yan * (0.45 + lw * (wl - 1))), ic = Math.max(0, C.hacim - kab), tur = Math.max(0, Math.min(wl - 1, (kab / (yan + 0.01) - 0.45) / lw));
     const kati = Math.min(ic, C.ust * h * (P.top_shell_layers + P.bottom_shell_layers)), kal = Math.max(0, ic - kati);
@@ -1095,7 +1111,9 @@ const Motor = (() => {
     const blob = await zipYap([
       ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n</Types>\n'],
       ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n</Relationships>\n'],
-      ['3D/3dmodel.model', model], ['Metadata/project_settings.config', JSON.stringify(cfg, null, 4)], ['Metadata/model_settings.config', ms]
+      ['3D/3dmodel.model', model], ['Metadata/project_settings.config', JSON.stringify(cfg, null, 4)], ['Metadata/model_settings.config', ms],
+      ...(k.kat ? [['Metadata/layer_heights_profile.txt', 'object_id=1|' + k.kat.flatMap(([z, h], i) => [z, h, i < k.kat.length - 1 ? k.kat[i + 1][0] : M.boyut[2], h]).map(x => x.toFixed(4)).join(';') + '\n']] : []),
+      ...(k.boyun ? [['Metadata/layer_config_ranges.xml', '<?xml version="1.0" encoding="utf-8"?>\n<objects>\n <object id="1">\n  <range min_z="' + k.boyun.z0.toFixed(2) + '" max_z="' + k.boyun.z1.toFixed(2) + '">\n   <option opt_key="extruder">0</option>\n   <option opt_key="layer_height">' + k.P.layer_height + '</option>\n   <option opt_key="wall_loops">' + (+k.P.wall_loops + 3) + '</option>\n  </range>\n </object>\n</objects>\n']] : [])
     ]);
     return { blob, cfg, fark };
   }
@@ -1103,26 +1121,117 @@ const Motor = (() => {
   // ---------- Tek kapı ----------
   function hazirla(pos, olcek = 1) {
     if (olcek !== 1) { pos = pos.slice(); for (let i = 0; i < pos.length; i++) pos[i] *= olcek; }
-    const p = bol(pos); let M = orgu(p); const d = delikler(M);
+    const p = bol(pos), nT0 = pos.length / 9; let M = orgu(p); const d = delikler(M);
     if (d.uc.length || d.cevrildi) { const m = M.nT * 9, y = new Float32Array(m + d.uc.length); for (let i = 0; i < M.nT * 3; i++) for (let k = 0; k < 3; k++) y[i * 3 + k] = M.V[M.T[i] * 3 + k]; y.set(d.uc, m); M = orgu(bol(y)); }
-    M.delik = d.adet; return parcala(M);
+    M.delik = d.adet; M.nT0 = nT0; return parcala(M);
+  }
+  // ---------- Değişken katman ve zayıf boyun ----------
+  // Basamak izi eğik yüzeyde görünür, dik duvarda görünmez. Her yükseklikte en yatık %10'luk yüzeyin izi seçilen detayı aşmayacak kadar kalın katman alınır;
+  // seçilen detaydan ince katmana inilmez. Katmanlar düz yüzlerin tam yüksekliğinde biter. Dönen: [başlangıç z, kalınlık] listesi ya da null.
+  function katmanlar(M, h0, ilk, enKalin) {
+    const { V, T, N, A, nT } = M, B = 0.1, H = M.boyut[2], n = Math.ceil(H / B); if (H < 3 || enKalin <= h0) return null;
+    const top = new Float64Array(n), G = 12, kutu = new Float64Array(n * G), duz = new Map();
+    for (let t = 0; t < nT; t++) {
+      const a = V[T[t * 3] * 3 + 2], b = V[T[t * 3 + 1] * 3 + 2], c = V[T[t * 3 + 2] * 3 + 2], z0 = Math.min(a, b, c), z1 = Math.max(a, b, c), e = Math.abs(N[t * 3 + 2]);
+      if (z1 - z0 < 0.01) { const k = Math.round(z0 * 50); duz.set(k, (duz.get(k) || 0) + A[t]); continue; }
+      const i0 = Math.max(0, Math.floor(z0 / B)), i1 = Math.min(n - 1, Math.floor((z1 - 1e-6) / B)), pay = A[t] / (i1 - i0 + 1), g = Math.min(G - 1, Math.floor(e * G));
+      for (let i = i0; i <= i1; i++) { top[i] += pay; kutu[i * G + g] += pay; }
+    }
+    const izin = h0 * 0.6, h = new Float64Array(n);
+    for (let i = 0; i < n; i++) { let say = 0, g = G - 1; for (; g > 0; g--) { say += kutu[i * G + g]; if (say > top[i] * 0.1) break; } h[i] = top[i] ? Math.max(h0, Math.min(enKalin, izin / ((g + 1) / G))) : h0; }
+    for (let i = 1; i < n; i++) h[i] = Math.min(h[i], h[i - 1] + 0.02); // komşu katmanlar arasında ani sıçrama olmasın
+    for (let i = n - 2; i >= 0; i--) h[i] = Math.min(h[i], h[i + 1] + 0.02);
+    const dur = [...duz].filter(([k, a]) => a > 2 && k / 50 > ilk + h0 && k / 50 < H - h0 / 2).map(([k]) => k / 50).sort((a, b) => a - b), son = [ilk];
+    for (const z of [...dur, H]) if (z - son[son.length - 1] > h0 * 0.95) son.push(z); else if (z === H) son[son.length - 1] = H;
+    const L = [[0, ilk]];
+    for (let q = 1; q < son.length; q++) {
+      const a = son[q - 1], boy = son[q] - a, P = []; let z = a;
+      while (z < son[q] - 1e-6 && P.length < 20000) { let m = h[Math.min(n - 1, Math.floor(z / B))]; for (let i = Math.floor(z / B); i < n && i * B < z + m; i++) m = Math.min(m, Math.max(h0, h[i])); P.push(m); z += m; }
+      let say = P.reduce((x, y) => x + y, 0); if (P.length > 1 && say - boy > P[P.length - 1] * 0.6 && boy / (say - P[P.length - 1]) * Math.max(...P) <= enKalin + 0.01) say -= P.pop();
+      z = a; for (const m of P) { const w = m * boy / say; L.push([z, w]); z += w; }
+    }
+    return L;
+  }
+  // Parçanın yatay kesitinin belirgin daraldığı, üstünde yük kalan yer. Katmanlar orada az yüzeyle tutunur, ilk orası kırılır.
+  function boyun(M) {
+    const H = M.boyut[2], n = Math.floor(H / 0.5); if (n < 12) return null; const K = new Float64Array(n), { V, T, nT } = M;
+    for (let t = 0; t < nT; t++) {
+      const p = [0, 1, 2].map(k => T[t * 3 + k] * 3), zz = p.map(i => V[i + 2]), i0 = Math.max(0, Math.ceil(Math.min(...zz) / 0.5 - 0.5)), i1 = Math.min(n - 1, Math.floor(Math.max(...zz) / 0.5 - 0.5));
+      for (let i = i0; i <= i1; i++) {
+        const z = (i + 0.5) * 0.5 + 1e-5; let gx, gy, cx, cy, ic = 0;
+        for (let k = 0; k < 3; k++) { const a = p[k], b = p[(k + 1) % 3], za = zz[k], zb = zz[(k + 1) % 3]; if ((za > z) === (zb > z)) continue; const u = (z - za) / (zb - za), x = V[a] + (V[b] - V[a]) * u, y = V[a + 1] + (V[b + 1] - V[a + 1]) * u; if (za > z) { gx = x; gy = y; } else { cx = x; cy = y; } ic++; }
+        if (ic === 2) K[i] += (gx * cy - cx * gy) / 2;
+      }
+    }
+    { const Q = K.map(Math.abs); for (let i = 0; i < n; i++) K[i] = [Q[Math.max(0, i - 1)], Q[i], Q[Math.min(n - 1, i + 1)]].sort((a, b) => a - b)[1]; } // tek kesitlik ölçüm hatası elenir
+    const alt = new Float64Array(n), ust = new Float64Array(n); for (let i = 1; i < n; i++) alt[i] = Math.max(alt[i - 1], K[i - 1]); for (let i = n - 2; i >= 0; i--) ust[i] = Math.max(ust[i + 1], K[i + 1]);
+    let en = null; for (let i = 3; i < n - 6; i++) { if (K[i] < 1 || K[i] > 150) continue; const oran = K[i] / Math.min(alt[i], ust[i]); if (oran < 0.4 && (!en || K[i] < K[en])) en = i; }
+    if (en == null) return null; let a = en, b = en; while (a > 0 && K[a - 1] < K[en] * 1.6) a--; while (b < n - 1 && K[b + 1] < K[en] * 1.6) b++;
+    return { z0: Math.max(0.6, a * 0.5 - 1.5), z1: Math.min(H - 0.6, (b + 1) * 0.5 + 1.5), alan: K[en], z: (en + 0.5) * 0.5 };
+  }
+
+  // ---------- Tabladan sökülme hesabı ----------
+  // Nozul, kıvrılmış bir dikişe takılınca parçayı yana iter; kol boyu o anki yüksekliktir. Karşı koyan, ilk katmanın alanı ve genişliğidir.
+  // Kuvvet ve yapışma sayıları PrusaSlicer'ın yayımlanmış kararlılık denetiminden: 10 g olağan, +65 g tam kıvrık dikiş, PLA-tabla 0,02 MPa.
+  // Desteğin tutması hesaba katılmaz. Dönen: kenarlık genişliğine göre güvenlik payı (1 = sınırda).
+  function tutunma(M) {
+    const { V, T, N, A, nT, kapali } = M, dolu = new Map(), ek = (x, y) => { const i = Math.round(x), j = Math.round(y); dolu.set(i * 4096 + j, [i, j]); };
+    const L = []; let sark = 0;
+    for (let t = 0; t < nT; t++) {
+      const a = T[t * 3] * 3, b = T[t * 3 + 1] * 3, c = T[t * 3 + 2] * 3, z = (V[a + 2] + V[b + 2] + V[c + 2]) / 3, nz = N[t * 3 + 2];
+      if (nz < -0.5 && Math.max(V[a + 2], V[b + 2], V[c + 2]) < 0.25) {
+        const n = Math.max(1, Math.min(300, Math.ceil(Math.sqrt(A[t] * 2) * 1.5))); // üçgenin içi ızgarayla doldurulur
+        for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, w = j / n, q = 1 - u - w; ek(V[a] * q + V[b] * u + V[c] * w, V[a + 1] * q + V[b + 1] * u + V[c + 1] * w); }
+      } else if (nz < -0.64 && z > 2 && !kapali[t]) { L.push([z, A[t]]); sark += A[t]; }
+    }
+    L.sort((a, b) => b[0] - a[0]); let zk = 0, say = 0; if (sark > 5) for (const [z, a] of L) { say += a; if (say > Math.max(3, sark * 0.03)) { zk = z; break; } }
+    const bellek = {};
+    return b => {
+      if (bellek[b] != null) return bellek[b]; if (!dolu.size) return bellek[b] = 0;
+      const H = new Map(dolu); if (b) for (const [i, j] of dolu.values()) { if (dolu.has((i + 1) * 4096 + j) && dolu.has((i - 1) * 4096 + j) && dolu.has(i * 4096 + j + 1) && dolu.has(i * 4096 + j - 1)) continue; for (let x = -b; x <= b; x++) for (let y = -b; y <= b; y++) if (x * x + y * y <= b * b) H.set((i + x) * 4096 + j + y, [i + x, j + y]); }
+      const P = [...H.values()]; let mx = 0, my = 0; for (const p of P) { mx += p[0]; my += p[1]; } mx /= P.length; my /= P.length; let W = Infinity;
+      for (let k = 0; k < 12; k++) { const c = Math.cos(k * Math.PI / 12), e = Math.sin(k * Math.PI / 12); let I = 0, en = 0.5, uz = 0.5; for (const p of P) { const u = (p[0] - mx) * c + (p[1] - my) * e; I += u * u + 1 / 12; if (u > en) en = u; if (-u > uz) uz = -u; } W = Math.min(W, I / en, I / uz); }
+      const tork = W * 0.02e6 / 9806.65; return bellek[b] = Math.min(tork / (10 * M.boyut[2]), zk ? tork / (75 * zk) : Infinity);
+    };
   }
   // durus: 'oto' | 'dosya' ; ek: kullanıcının üstüne koyduğu dönüş
   function cozumle(M0, { durus = 'oto', ek = BIR, detay = 'normal', hareketli = null } = {}) {
     const oynar = hareketli == null ? M0.eklem > 0 : hareketli; let R = BIR, yatirildi = false, hazir = null;
     if (durus === 'oto') { // adaylar hızlı puanla sıralanır, sonra gerçek çıkıntı çözümlemesiyle sınanır
       const teta = DETAY[detay].teta, bak = d => { const M = donustur(M0, asagi(d)), C = cikintilar(M, teta); C.M = M; return C; }, L = duruslar(M0), ilk = L[0], C0 = bak(ilk.d);
-      const puan = C => { let s = 0; const n = C.direk.length / 4; for (let i = 0; i < n; i++) s += C.direk[i * 4 + 2] - C.direk[i * 4 + 3]; return (n ? C.destekAlan * s / n * 0.05 : 0) + C.boyut[2] * 14 + C.ada * 60 + (C.temas < 40 ? 2400 : 0) + (C.boyut[2] / Math.sqrt(C.temas + 1) > 7 ? 1500 : 0); };
+      const puan = C => { let s = 0; const n = C.direk.length / 4; for (let i = 0; i < n; i++) s += C.direk[i * 4 + 2] - C.direk[i * 4 + 3]; return (n ? C.destekAlan * s / n * 0.05 : 0) + C.destekAlan * 0.6 + C.boyut[2] * 4 + C.ada * 60 + (C.temas < 40 ? 100 : 0) + Math.max(0, 1.5 - tutunma(C.M)(5)) * 400; };
       const olur = C => C.destekAlan <= C0.destekAlan && C.ada <= C0.ada, p0 = puan(C0), temasli = C => [...C.temasP].every(a => a > 0);
+      const taban = (C, destekli) => { // tablada oturduğu alanın dar kenarı
+        let a = Infinity, b = -Infinity, c = Infinity, e = -Infinity; const ek = (x, y) => { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > e) e = y; }, D = C.direk, V = C.M.V;
+        if (destekli) for (let i = 0; i < D.length; i += 4) if (D[i + 3] < 0.3) ek(D[i], D[i + 1]);
+        for (let i = 0; i < V.length; i += 3) if (V[i + 2] < 0.15) ek(V[i], V[i + 1]);
+        return Math.max(0, Math.min(b - a, e - c));
+      };
       let sec = null; hazir = C0;
       if (oynar) { // hareketli modelin duruşuna ancak yan ya da dik duruyorsa dokunulur
         const L6 = L.slice(1).filter(l => l.temas > 4 * C0.temas && l.temas > 40).sort((a, b) => b.temas - a.temas).slice(0, 5), degen = C => [...C.temasP].filter(a => a > 0).length; let en = null;
         for (const l of L6) { const C = bak(l.d); if (!olur(C) || C.temas <= 4 * C0.temas || degen(C) < degen(C0) || (C.dar > C0.dar + 20 && degen(C) <= degen(C0))) continue; const q = [C.ada, C.destekAlan, -C.temas]; if (!en || q[0] < en[0] || (q[0] === en[0] && (q[1] < en[1] - 1 || (q[1] < en[1] + 1 && q[2] < en[2])))) { en = q; sec = l; hazir = C; } }
-      } else if (p0 > 240) {
-        let en = p0 - Math.max(240, p0 * 0.15);
-        for (const l of L.slice(1).sort((a, b) => a.puan - b.puan).slice(0, M0.nT > 200000 ? 2 : 5)) { const C = bak(l.d), p = puan(C); if (p < en && olur(C) && (M0.nP === 1 || temasli(C))) { en = p; sec = l; hazir = C; } }
+      } else {
+        let en = p0 - Math.max(30, p0 * 0.1); // dosyadaki duruş ancak belirgin kazanç varsa bozulur
+        for (const l of L.slice(1).sort((a, b) => a.puan - b.puan).slice(0, M0.nT > 200000 ? 3 : 7)) { if (l.H * 4 >= en) continue; const C = bak(l.d), p = puan(C); if (p < en && taban(C, true) > 0.25 * C.boyut[2] && (C.temas > 60 || C.temas > 0.5 * C0.temas || tutunma(C.M)(0) >= 1.5) && (M0.nP === 1 || temasli(C))) { en = p; sec = l; hazir = C; } }
       }
-      if (sec) { R = asagi(sec.d); yatirildi = true; }
+      // Üstü geniş, tabanı küçük ve yüksek parça (figür kafası, bacak) dik basılınca tabladan kopuyor.
+      // Böylesi, daha çok destek istese bile alçak ve geniş oturan bir yüzüne yatırılır.
+      let saglam = false; const S0 = hazir;
+      const sallanir = C => C.boyut[2] > 25 && C.boyut[2] / Math.sqrt(C.temas + 1) > 3 && C.boyut[0] * C.boyut[1] > 4 * C.temas && (C.temas < 300 || taban(C) < C.boyut[2] / 4);
+      const zayif = !oynar && M0.nP === 1 && S0.boyut[2] > 15 && tutunma(S0.M)(12) < 1.5; // en geniş kenarlık bile tutmaz
+      if (!oynar && M0.nP === 1 && (zayif || sallanir(S0) && tutunma(S0.M)(0) < 2)) {
+        let en = Infinity;
+        for (const l of L.filter(l => l.H <= 0.8 * S0.boyut[2] || l.temas > 300 && l.temas > 4 * S0.temas).sort((a, b) => b.temas - a.temas > 300 ? 1 : a.temas - b.temas > 300 ? -1 : a.H - b.H).slice(0, M0.nT > 200000 ? 3 : 8)) {
+          const C = bak(l.d), q = C.destekAlan + C.ada * 10 - C.temas; if (q < en && (zayif || C.destekAlan <= S0.destekAlan + 250) && taban(C, true) > 0.4 * C.boyut[2] && (C.temas > 60 || C.destekAlan > 60) && (zayif || C.temas > 0.1 * S0.temas)) { en = q; sec = l; hazir = C; saglam = true; }
+        }
+      }
+      if (sec) { R = asagi(sec.d); yatirildi = saglam ? 'saglam' : true; }
+    }
+    if (yatirildi) { // eğik gelen parça tablada çapraz kalmasın: en az yer kaplayan açıya döndürülür
+      const Q = donustur(M0, R), V = Q.V, ad = Math.max(3, Math.floor(V.length / 90000) * 3); let en = Q.boyut[0] * Q.boyut[1] * 0.97, ac = 0;
+      for (let a = -44.5; a <= 45; a += 0.5) { const c = Math.cos(a * Math.PI / 180), e = Math.sin(a * Math.PI / 180); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < V.length; i += ad) { const x = c * V[i] - e * V[i + 1], y = e * V[i] + c * V[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } const b = (x1 - x0) * (y1 - y0); if (b < en) { en = b; ac = a; } }
+      if (ac) { const c = Math.cos(ac * Math.PI / 180), e = Math.sin(ac * Math.PI / 180); R = mcarp([c, -e, 0, e, c, 0, 0, 0, 1], R); hazir.M = null; hazir = null; }
     }
     R = mcarp(ek, R);
     let M = donustur(M0, R); const ilkM = M;
@@ -1131,7 +1240,7 @@ const Motor = (() => {
       if (en) M = en.Q;
     }
     let C = null; if (hazir) { if (M === ilkM && ek.every((x, i) => x === BIR[i])) { C = hazir; M = C.M; } hazir.M = null; }
-    C = C || cikintilar(M, DETAY[detay].teta); Object.assign(C, koseler(M), { nP: M.nP });
+    C = C || cikintilar(M, DETAY[detay].teta); Object.assign(C, koseler(M), { nP: M.nP, tut: !oynar && M.nP === 1 ? tutunma(M) : null, saglam: yatirildi === 'saglam' });
     return { M, C, yatirildi };
   }
 
@@ -1289,6 +1398,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     $('k-destek').textContent = K.destek.ad; $('n-destek').textContent = K.neden.destek;
     $('k-taban').textContent = K.kenar ? v1(K.kenar) + ' mm kenarlık' : 'Kenarlık yok'; $('n-taban').textContent = K.neden.taban;
     $('k-dolgu').textContent = K.dolguAd; $('n-dolgu').textContent = K.neden.dolgu;
+    $('k-katman').textContent = v1(+K.P.layer_height, 2) + (K.kat ? '–' + v1(Math.max(...K.kat.slice(1).map(a => a[1])), 2) : '') + ' mm'; $('n-katman').textContent = [K.neden.katman || 'Her yerde seçtiğin detay kullanılır.', K.neden.boyun].filter(Boolean).join(' ');
     $('k-oynar').textContent = K.oynar ? 'Evet' : 'Hayır';
     $('n-oynar').textContent = S.oynar !== 'oto' ? 'Bunu sen seçtin.' : K.oynar ? 'İç içe duran ' + M.nP + ' ayrı parça bulundu' + (isFinite(M.enDar) ? ', en dar eklem boşluğu ' + v1(M.enDar, 2) + ' mm' : '') + '.' : M.nP > 1 ? M.nP + ' ayrı parça var ama birbirine geçmiyor.' : 'Model tek parça.';
     const tb = coklu && coklu.tablalar.length > 1 ? coklu.tablalar : []; $('baskilar').hidden = !tb.length;
@@ -1296,7 +1406,7 @@ if (typeof module !== 'undefined') module.exports = Motor;
     $('cevir').hidden = !!coklu;
     const cevrik = S.ek.some((x, i) => x !== Motor.BIR[i]);
     $('k-durus').textContent = cevrik ? 'Elle çevrildi' : coklu ? 'Yan yana dizildi' : yatirildi ? 'Yeniden yatırıldı' : 'Dosyadaki gibi';
-    $('n-durus').textContent = cevrik ? 'Otomatik düğmesi baştan seçer.' : coklu ? tabla().kim.length + ' parça tek tablaya yerleştirildi.' + (S.durus === 'oto' ? ' Her biri kendi en uygun yüzüne yatırıldı.' : '') : yatirildi ? (K.oynar ? 'Model dik ya da yan duruyordu. Eklemler desteksiz çıksın diye yatırıldı.' : 'Daha az destek ve daha kısa süre için başka bir yüzü tablaya getirildi.') : K.oynar && S.durus === 'oto' ? 'Hareketli modellerde tasarımcının duruşu korunur.' : S.durus === 'dosya' ? 'Bunu sen seçtin.' : 'Dosyadaki duruş zaten uygun.';
+    $('n-durus').textContent = cevrik ? 'Otomatik düğmesi baştan seçer.' : coklu ? tabla().kim.length + ' parça tek tablaya yerleştirildi.' + (S.durus === 'oto' ? ' Her biri kendi en uygun yüzüne yatırıldı.' : '') : yatirildi === 'saglam' ? 'Dik basılınca tabladan kopabilirdi. Daha alçak ve sağlam dursun diye yatırıldı. Altına daha çok destek gelir.' : yatirildi ? (K.oynar ? 'Model dik ya da yan duruyordu. Eklemler desteksiz çıksın diye yatırıldı.' : 'Daha az destek ve daha kısa süre için başka bir yüzü tablaya getirildi.') : K.oynar && S.durus === 'oto' ? 'Hareketli modellerde tasarımcının duruşu korunur.' : S.durus === 'dosya' ? 'Bunu sen seçtin.' : 'Dosyadaki duruş zaten uygun.';
     $('k-boyut').textContent = b.map(x => x.toLocaleString('tr-TR', { maximumFractionDigits: 1 })).join(' × ') + ' mm';
     for (const [k, d] of [['destek', S.destek], ['oynar', S.oynar], ['durus', cevrik ? '' : S.durus]]) for (const q of $('b-' + k).children) q.setAttribute('aria-pressed', q.dataset.v === d);
     $('uyari').replaceChildren(...K.uyari.map(u => { const l = document.createElement('li'); l.textContent = u; return l; }));
